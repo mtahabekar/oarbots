@@ -731,10 +731,11 @@ if b:
     text = twin.read_text()
     m = re.search(r'\n  bend: \[([0-9.e+-]+), ([0-9.e+-]+), ([0-9.e+-]+)\]', text)
     vals = [float(x) for x in m.groups()]
-    if b['identified']:
+    if b['identified'] or b.get('start_excluded'):
         s = float(b['bend_scale'])
         twin.write_text(text[:m.start()] + '\n  bend: [' + ', '.join(f'{v*s:.3g}' for v in vals) + ']' + text[m.end():])
-        print(f'twin.yaml bending x{s:.3f}: {vals[0]:g} -> {vals[0]*s:.3g} N m (identified, within 1 mm: x{10**lo:.3g}-x{10**hi:.3g})')
+        print(f'twin.yaml bending x{s:.3f}: {vals[0]:g} -> {vals[0]*s:.3g} N m ({b["verdict"]}; start {b.get("start_minus_best_mm")} mm '
+              f'above the best; within 1 mm: x{10**lo:.3g}-x{10**hi:.3g})')
     else:
         print(f'bending kept at {vals[0]:g} N m: {b["verdict"]} from this warm-up (within 1 mm of the best: '
               f'x{10**lo:.3g}-x{10**hi:.3g} of twin.yaml)')

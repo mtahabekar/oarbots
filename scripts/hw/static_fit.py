@@ -122,13 +122,20 @@ def fit_run(run, a, override, workers):
             identified = left is not None and right is not None and (right-left)/2 <= a.bend_max_sd*2
             low = a.bend_range[0] if left is None else left
             high = a.bend_range[1] if right is None else right
-            verdict = ('IDENTIFIED' if identified else 'upper bound only' if left is None and right is not None
+            # A start clearly worse than the best (>= DETECTION_MM, e.g. a too-stiff twin) is moved to the best even when
+            # the curve is open on the other side (user, 2026-11-21: stiff shows and is corrected, soft cannot be).
+            start_cost = table.get(0.0, min(table.items(), key=lambda kv: abs(kv[0]))[1])
+            start_excluded = bool(start_cost-best >= DETECTION_MM)
+            verdict = ('IDENTIFIED' if identified else
+                       'corrected from a start outside the 1 mm range' if start_excluded else
+                       'upper bound only' if left is None and right is not None
                        else 'lower bound only' if right is None and left is not None else 'not identifiable')
             print(f'  stage 3 bending: {b.start_cost_mm:.2f} -> {b.cost_mm:.2f} mm, {b.simulations} simulations, {b.seconds:.0f} s; '
                   f'best x{10**value:.3f}; within {DETECTION_MM:g} mm of it: x{10**low:.3g}-x{10**high:.3g}'
                   f'{"" if left is not None else " (open below)"}{"" if right is not None else " (open above)"}: {verdict}',
                   flush=True)
-            bend = dict(b.as_dict(), identified=bool(identified), verdict=verdict, window=a.bend_window,
+            bend = dict(b.as_dict(), identified=bool(identified), start_excluded=start_excluded,
+                        start_minus_best_mm=round(float(start_cost-best), 2), verdict=verdict, window=a.bend_window,
                         bend_scale=float(10**value), consistent_log10=[float(low), float(high)],
                         bounded_below=left is not None, bounded_above=right is not None)
         out = dict(run=str(run), window=a.window, override=override, grips=g.as_dict(), stretch=m.as_dict(),
