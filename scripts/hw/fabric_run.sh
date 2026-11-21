@@ -103,6 +103,8 @@
 #                                       the still hold, bending on the hand cues), then grip offsets into the cell
 #                                       (grip-apply --write, added to the recorded ones), the stretch scale into twin.yaml
 #                                       (refused outside x0.3-x3), bending only if identified; cell files backed up first
+#   fabric_run.sh grip-check <warmup_run>   after fit-apply, offline, ~1 min: recorded vs fitted grip points (and hands or
+#                                       robots alone) on the still hold and on the hand-cue motion the grip fit did not use
 #   fabric_run.sh grip-apply <result.json> --bag <bag_dir> [--write]   write those grip points into the cell config:
 #                                       fabric_grip transforms, hand offsets, twin grip insets (scripts/hw/grip_point_apply.py)
 #   fabric_run.sh warmup-calibrate <warmup_run> --grips <result.json> --out <dir> [--validate run:window ...]
@@ -832,6 +834,12 @@ PY
         echo "restored=$(date '+%F %T')" >> "$backup/../distortion.txt"; rm -f "$marker"
         echo "Cell restored from $backup (the distorted/fitted cell kept in $(dirname "$backup")/cell_at_restore)."
         git -C "$repo" status --short experiments/hardware/cell ;;
+    grip-check)
+        # Held-out check of a warm-up's grip fit: recorded vs fitted grips (and hands / robots alone) on the still hold and
+        # on the hand-cue motion (scripts/hw/grip_check.py -> <run>/fit_apply/grip_check.json)
+        if [ -n "$(twin_pids)" ]; then echo "A twin (compute launch) is running: stop it first" >&2; exit 1; fi
+        offline_env
+        fenced ~/venvs/fabric_ros/bin/python "$here/grip_check.py" "${1:?grip-check <warmup_run>}" "${@:2}" ;;
     static-fit)
         if [ -n "$(twin_pids)" ]; then echo "A twin (compute launch) is running: stop it first" >&2; exit 1; fi
         offline_env
