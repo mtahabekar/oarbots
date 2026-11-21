@@ -29,9 +29,11 @@ ROBOTS = ('blue', 'silver')
 
 
 class AutoStart(Node):
-    def __init__(self, log, quiet):
+    def __init__(self, log, quiet, cue_seconds=120.):
         super().__init__('fabric_auto_start')
         self.log, self.quiet = log, quiet
+        # One spoken cue after this much motion (deadman on), for the E3/E4 protocol (2026-11-21: run 1 ended at 88 s)
+        self.cue_seconds, self.moved, self.moving_since, self.cued = cue_seconds, 0., None, False
         self.enable_pub = self.create_publisher(Bool, '/fabric/twin/enable_commands', 1)
         self.arm_pubs = {r: self.create_publisher(Bool, f'/oarbot_{r}/fabric_cbf/arm', 1) for r in ROBOTS}
         self.twin, self.twin_seen, self.bridges = '', 0., {}
@@ -87,15 +89,29 @@ class AutoStart(Node):
             if self.ready():
                 self.send(True)
                 self.started = True
+                self.moving_since = time.monotonic()
                 self.event('deadman pressed: commands ON, bridges armed (formation captured now)', 'commands on')
             else:
                 why = self.twin or 'no twin status'
                 self.event(f'deadman pressed, twin not ready: {why}', f'not ready. {why}')
         elif self.started:
             # toggle deadman (2026-11-21): each press switches between moving and stopped
-            self.event('deadman ' + ('on: moving' if pressed else 'off: arms stopped'), 'moving' if pressed else 'stopped')
+            if pressed:
+                self.moving_since = time.monotonic()
+            elif self.moving_since is not None:
+                self.moved += time.monotonic() - self.moving_since
+                self.moving_since = None
+            self.event('deadman ' + ('on: moving' if pressed else 'off: arms stopped') + f' ({self.motion():.0f} s of motion)',
+                       'moving' if pressed else 'stopped')
+
+    def motion(self):
+        return self.moved + (time.monotonic() - self.moving_since if self.moving_since is not None else 0.)
 
     def tick(self):
+        if self.cue_seconds > 0 and not self.cued and self.motion() >= self.cue_seconds:
+            self.cued = True
+            self.event(f'{self.cue_seconds:.0f} s of motion', 'Two minutes. Press the deadman to end.'
+                       if self.cue_seconds == 120 else f'{self.cue_seconds:.0f} seconds. Press the deadman to end.')
         if not self.started and not self.ready() and time.monotonic() - self.last_wait_say > 30.:
             self.last_wait_say = time.monotonic()
             self.event(f'waiting: {self.twin or "no twin status yet"}', 'waiting for the twin')
@@ -106,6 +122,7 @@ def main():
     ap.add_argument('--run-dir', default='.')
     ap.add_argument('--seconds', type=float, default=1800.)
     ap.add_argument('--quiet', action='store_true', help='no speech')
+    ap.add_argument('--cue-seconds', type=float, default=120., help='say when this much motion is done (0: never)')
     a = ap.parse_args()
     # A closed terminal (SIGHUP) or a kill (SIGTERM) ends it like Ctrl+C: commands off, bridges disarmed. The 12:46 and
     # 13:48 runs of 2026-11-19 ended without that and left bridges armed.
@@ -114,7 +131,7 @@ def main():
     signal.signal(signal.SIGTERM, interrupt)
     signal.signal(signal.SIGHUP, interrupt)
     rclpy.init(signal_handler_options=rclpy.signals.SignalHandlerOptions.NO)
-    node = AutoStart(Path(a.run_dir) / 'auto_start.log', a.quiet)
+    node = AutoStart(Path(a.run_dir) / 'auto_start.log', a.quiet, a.cue_seconds)
     node.send(False)
     node.event('commands off, bridges disarmed; waiting for the twin and the first deadman press')
     end = time.monotonic() + a.seconds

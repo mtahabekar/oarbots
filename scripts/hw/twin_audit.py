@@ -81,6 +81,31 @@ def inside_polygon(xy, polygon):
     return inside
 
 
+def deadman_intervals(run):
+    """[(start_s, end_s)] epoch seconds with the deadman on and commands on, from <run>/auto_start.log (1 s resolution;
+    2026-11-21: commands stay enabled after the last press until stop-go, and that idle tail is not the experiment)."""
+    import re
+    import time as _time
+    path = run / 'auto_start.log'
+    if not path.exists():
+        return []
+    day = run.parent.name[:10]
+    out, start = [], None
+    for line in path.read_text().splitlines():
+        m = re.match(r'(\d\d:\d\d:\d\d) (.*)', line)
+        if not m:
+            continue
+        t = _time.mktime(_time.strptime(f'{day} {m.group(1)}', '%Y-%m-%d %H:%M:%S'))
+        msg = m.group(2)
+        if start is None and (msg.startswith('deadman pressed: commands ON') or msg.startswith('deadman on: moving')):
+            start = t
+        elif start is not None and (msg.startswith('deadman off') or msg.startswith('commands off')):
+            out.append((start, t+1.)); start = None
+    if start is not None:
+        out.append((start, float('inf')))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('run', type=Path)
@@ -173,7 +198,12 @@ def main():
                 if d.get('twin_time') is not None and d.get('min_clearance') is not None:
                     rows.append((d['twin_time'], d['min_clearance'], float(bool(d.get('commands_enabled')))))
         cbf = np.array(rows, float)
-        real, inside_frames = [], 0
+        real, inside_frames, inside_moving = [], 0, 0
+        moving_iv = deadman_intervals(run)
+        try:
+            margin = float((yaml.safe_load((run / 'cell' / 'twin.yaml').read_text()).get('cbf') or {}).get('margin_m', .095))
+        except (OSError, AttributeError, yaml.YAMLError):
+            margin = .095
         for j in range(len(depth['stamps_ns'])):
             p = depth['points'][offsets[j]:offsets[j + 1]].astype(float)
             if len(p) < 50:
@@ -182,10 +212,12 @@ def main():
             k = int(np.argmin(abs(cbf[:, 0] - t)))
             if abs(cbf[k, 0] - t) > .1:
                 continue
-            real.append((np.sort(dist(p))[2], cbf[k, 1], cbf[k, 2]))
+            real.append((np.sort(dist(p))[2], cbf[k, 1], cbf[k, 2], t))
             if len(footprint) >= 3 and cbf[k, 2] > 0:
                 inside = inside_polygon(p[:, :2], footprint) & (p[:, 2] < top)
                 inside_frames += int(inside.sum() >= 3)
+                if inside.sum() >= 3 and any(a <= t <= b for a, b in moving_iv):
+                    inside_moving += 1
         real = np.array(real)
         if len(real):   # every frame, commands on or off (a shadow run has them off)
             gap = real[:, 0] - real[:, 1]
@@ -202,6 +234,20 @@ def main():
                 real_minus_twin_median_m=round(float(np.median(gap)), 3), real_minus_twin_p5_m=round(float(np.percentile(gap, 5)), 3),
                 frames_real_below_zero=int((real[on, 0] < 0).sum()), frames_with_depth_inside_prism=inside_frames,
                 note='real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact')
+        moving = deadman_intervals(run)
+        if len(real) and moving:
+            # real[:, 3] = the depth frame's time; only frames with the deadman on (the experiment itself)
+            mv = on & np.array([any(a <= t <= b for a, b in moving) for t in real[:, 3]])
+            if mv.any():
+                gap = real[mv, 0] - real[mv, 1]
+                result['clearance_moving'] = dict(
+                    seconds=round(float(sum(min(b, real[:, 3].max()) - a for a, b in moving)), 1), frames=int(mv.sum()),
+                    twin_min_m=round(float(real[mv, 1].min()), 3), real_p5_m=round(float(np.percentile(real[mv, 0], 5)), 3),
+                    real_min_m=round(float(real[mv, 0].min()), 3), real_minus_twin_median_m=round(float(np.median(gap)), 3),
+                    real_minus_twin_p5_m=round(float(np.percentile(gap, 5)), 3),
+                    frames_real_below_zero=int((real[mv, 0] < 0).sum()), frames_real_within_margin=int((real[mv, 0] < margin).sum()),
+                    margin_m=margin, frames_with_depth_inside_prism=inside_moving,
+                    note='deadman on and commands on (auto_start.log, 1 s resolution)')
         if estimate is not None:
             ce = []
             for t, q in zip(e_ns / 1e9, e_q):

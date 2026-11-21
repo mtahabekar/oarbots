@@ -1,0 +1,110 @@
+written /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/live_161421/audit.json
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/live_161421",
+ "twin_vs_depth": {
+  "1": {
+   "points": 184682,
+   "median_mm": -4.0,
+   "mad_mm": 32.2,
+   "p95_abs_mm": 89.2,
+   "over_30mm": 0.526
+  },
+  "0": {
+   "points": 234135,
+   "median_mm": -0.5,
+   "mad_mm": 27.8,
+   "p95_abs_mm": 70.6,
+   "over_30mm": 0.471
+  }
+ },
+ "twin_vs_depth_map_mm": [
+  [
+   24,
+   38,
+   12,
+   -29,
+   -20,
+   10
+  ],
+  [
+   -14,
+   3,
+   50,
+   10,
+   -2,
+   12
+  ],
+  [
+   -5,
+   -26,
+   -41,
+   -42,
+   -26,
+   8
+  ],
+  [
+   19,
+   -10,
+   -47,
+   -62,
+   -42,
+   -16
+  ],
+  [
+   34,
+   17,
+   -30,
+   -76,
+   -35,
+   -13
+  ],
+  [
+   24,
+   31,
+   -20,
+   -8,
+   12,
+   4
+  ]
+ ],
+ "estimate_vs_depth": {
+  "1": {
+   "points": 155017,
+   "median_mm": -3.5,
+   "mad_mm": 6.0,
+   "p95_abs_mm": 74.1,
+   "over_30mm": 0.102
+  },
+  "0": {
+   "points": 126798,
+   "median_mm": -2.3,
+   "mad_mm": 5.3,
+   "p95_abs_mm": 46.4,
+   "over_30mm": 0.07
+  }
+ },
+ "estimate_edge_strain_p95": 0.687,
+ "clearance_all_frames": {
+  "frames": 2080,
+  "twin_min_m": -0.026,
+  "real_p5_m": 0.112,
+  "real_min_m": -0.014,
+  "real_minus_twin_median_m": 0.028,
+  "real_minus_twin_p5_m": -0.059
+ },
+ "clearance_commands_on": {
+  "frames": 1679,
+  "twin_min_m": -0.026,
+  "real_p5_m": 0.112,
+  "real_min_m": 0.025,
+  "real_minus_twin_median_m": 0.131,
+  "real_minus_twin_p5_m": -0.057,
+  "frames_real_below_zero": 0,
+  "frames_with_depth_inside_prism": 0,
+  "note": "real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact"
+ },
+ "estimate_clearance_commands_on": {
+  "p5_m": 0.092,
+  "minus_twin_median_m": 0.034
+ }
+}
