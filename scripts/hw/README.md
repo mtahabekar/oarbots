@@ -22,7 +22,7 @@ scripts/hw/fabric_run.sh warmup-start                  # arms to the 77 cm start
 BANK_MAX_SECONDS=30 scripts/hw/fabric_run.sh warmup-auto --nominal   # warm-up at the twin's material: still hold + motion
 scripts/hw/fabric_run.sh fit-apply experiments/hardware/sessions/<day>_fabric_run/warmup_1_1_<time>
 #   ~40 s: grip points (corner-weighted LM) then stretch on the still hold, at the twin's numerics; written to the cell
-#   (backup in <run>/fit_apply/cell_before); refused if stretch moves outside x0.3-x3
+#   (backup in <run>/fit_apply/cell_before); refused if stretch moves outside x0.3-x3 (x0.03-x30 on a distorted cell)
 scripts/hw/fabric_run.sh obstacle clear                # the virtual box of twin.yaml (or: obstacle detect / use <dir>)
 scripts/hw/fabric_run.sh go                            # twin + CBF + stretch guard; first press after "twin ready" =
                                                        # commands on; press = stop / resume
@@ -35,6 +35,19 @@ scripts/hw/fabric_run.sh go                            # (a) CBF on, fitted twin
 TWIN=nominal scripts/hw/fabric_run.sh go               # (b) CBF on, same model, nominal stretch, no fitted grip offsets
 TWIN=old scripts/hw/fabric_run.sh go                   #     CBF on, the 2026-11-20 sheet model (patches, self-contact)
 CBF=off scripts/hw/fabric_run.sh go                    # (c) following only: nothing keeps the sheet off the obstacle
+GUARD=off scripts/hw/fabric_run.sh go                  # E4: stretch guard off, CBF on (GUARD=off CBF=off is refused)
+```
+E5, a deliberately wrong twin and what the warm-up recovers (the marker experiments/hardware/cell/distortion.txt
+makes every go/warm-up record DISTORT=<spec> in condition.txt; backup and record in sessions/<date>_distort/):
+```bash
+scripts/hw/fabric_run.sh cell-distort stretch=10       # D1 (D2 stretch=0.1, D3 hands=0.03, D4 stretch=10 hands=0.03,
+                                                       #     D5 bend=30, D6 bend=0.1); show = current state
+scripts/hw/fabric_run.sh go                            # 5 runs on the distorted twin, no warm-up
+BANK_MAX_SECONDS=30 scripts/hw/fabric_run.sh warmup-auto --nominal; scripts/hw/fabric_run.sh fit-apply <warmup_run>
+                                                       # on a distorted cell fit-apply searches stretch x10^-2.5..x10^1.5
+                                                       # and accepts +/-1.5 decades (FIT_MAX_DECADES overrides)
+scripts/hw/fabric_run.sh go                            # 5 runs after the warm-up
+scripts/hw/fabric_run.sh cell-restore                  # the cell as before cell-distort (fit-apply results discarded)
 ```
 Offline after a session (GPU):
 ```bash

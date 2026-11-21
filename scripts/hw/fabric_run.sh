@@ -35,6 +35,13 @@
 #   TWIN=fitted|nominal|old CBF=on|off fabric_run.sh go   E3 conditions (default fitted, on): nominal = same model with
 #                                       nominal stretch and no grip offsets; old = the 2026-11-20 sheet model; CBF=off =
 #                                       following only (clearance still logged); written to <run>/condition.txt
+#   GUARD=on|off fabric_run.sh go       E4: stretch guard on (default) or off (CBF must stay on); in condition.txt
+#   fabric_run.sh cell-distort stretch=10 bend=30 hands=0.03   E5: deliberately wrong twin (any of the three: stretch and
+#                                       bending scales, both hands' grip points this many m higher); cell backed up
+#                                       first, refused if already distorted; every go/warm-up records it (DISTORT= in
+#                                       condition.txt); fit-apply then searches and accepts +/-1.5 decades of stretch
+#   fabric_run.sh cell-restore          the cell as it was before cell-distort (discards fit-apply results since)
+#   fabric_run.sh cell-distort show     whether the cell is distorted, and how
 #   fabric_run.sh status [seconds]      go/no-go readout (scripts/hw/twin_monitor.py)
 #   fabric_run.sh watch [seconds]       readout every 5 s during a commanded run
 #   fabric_run.sh enable                twin commands on (formation captured now) + both bridges armed; checks that
@@ -255,6 +262,13 @@ case "$cmd" in
             *) echo "bridges start|stop"; exit 2 ;;
         esac ;;
     twin|go|warmup-twin)
+        # Run condition checked first, before anything is stopped, moved or created (2026-11-21: a refused condition had
+        # already run the start pose and restarted the bridges).
+        twin_variant="${TWIN:-fitted}"; cbf_mode="${CBF:-on}"; guard_mode="${GUARD:-on}"
+        case "$twin_variant" in fitted|nominal|old) ;; *) echo "TWIN must be fitted, nominal or old, not $twin_variant" >&2; exit 1 ;; esac
+        case "$cbf_mode" in on|off) ;; *) echo "CBF must be on or off, not $cbf_mode" >&2; exit 1 ;; esac
+        case "$guard_mode" in on|off) ;; *) echo "GUARD must be on or off, not $guard_mode" >&2; exit 1 ;; esac
+        if [ "$guard_mode" = off ] && [ "$cbf_mode" = off ]; then echo "GUARD=off with CBF=off is refused: nothing would limit the motion but the deadman" >&2; exit 1; fi
         if [ "$cmd" = warmup-twin ]; then
             # The warm-up session: parameter bank on, deliberately wrong starting material, and an empty work area
             # (no real obstacle model; the virtual collider 50 m below the cell, as in the 2026-11-20 07:53 session)
@@ -316,16 +330,16 @@ PY
         # self-contact, nominal stretch, no grip offsets); CBF=on (default) | off (following only: the nominal formation
         # command goes to the arms unfiltered; clearance still computed and logged; stretch guard on). Only the run's own
         # copy of the cell changes; condition.txt records it.
-        twin_variant="${TWIN:-fitted}"; cbf_mode="${CBF:-on}"
-        case "$twin_variant" in fitted|nominal|old) ;; *) echo "TWIN must be fitted, nominal or old, not $twin_variant" >&2; exit 1 ;; esac
-        case "$cbf_mode" in on|off) ;; *) echo "CBF must be on or off, not $cbf_mode" >&2; exit 1 ;; esac
-        if [ "$cmd" != warmup-twin ] && { [ "$twin_variant" != fitted ] || [ "$cbf_mode" = off ]; }; then
+        # GUARD=on (default) | off (E4, 2026-11-21: the stretch guard disabled, CBF on; refused with CBF=off, where nothing
+        # model-based would limit the motion). Deadman (toggle), bridge force stop and workspace box are unchanged.
+        [ "$cmd" = warmup-twin ] && guard_mode=off   # the warm-up profile already runs without guard and CBF
+        if [ "$cmd" != warmup-twin ] && { [ "$twin_variant" != fitted ] || [ "$cbf_mode" = off ] || [ "$guard_mode" = off ]; }; then
             [ "$cell" = "$run/cell" ] || { cell="$run/cell"; cp experiments/hardware/cell/fabric_cell.rviz "$cell/"; }
-            python3 - "$cell" "$twin_variant" "$cbf_mode" "$repo/experiments/hardware/sessions/2026-11-20_grip_calibration/cell_before_apply" <<'PY' || exit 1
+            python3 - "$cell" "$twin_variant" "$cbf_mode" "$repo/experiments/hardware/sessions/2026-11-20_grip_calibration/cell_before_apply" "$guard_mode" <<'PY' || exit 1
 import re, shutil, sys
 from pathlib import Path
 import yaml
-cell, variant, cbf, old = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4])
+cell, variant, cbf, old, guard = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4]), sys.argv[5]
 twin = yaml.safe_load((cell / 'twin.yaml').read_text())
 notes = []
 if variant == 'nominal':
@@ -348,12 +362,17 @@ if cbf == 'off':
     twin.setdefault('cbf', {})['controller'] = 'none'
     notes.append('CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; '
                  'stretch guard on)')
+if guard == 'off':
+    twin.setdefault('stretch_guard', {})['enabled'] = False
+    notes.append('GUARD=off: stretch guard disabled (CBF on; the deadman, force stop and workspace box unchanged)')
 (cell / 'twin.yaml').write_text('# Run condition: ' + '; '.join(notes) + '\n' + yaml.safe_dump(twin, sort_keys=False))
 print('\n'.join(notes))
 PY
         fi
-        printf 'TWIN=%s\nCBF=%s\nNO_OBSTACLE=%s\n' "$twin_variant" "$cbf_mode" "${NO_OBSTACLE:-0}" > "$run/condition.txt"
-        echo "Condition: TWIN=$twin_variant CBF=$cbf_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')"
+        distort="$(sed -n 's/^spec=//p' "$repo/experiments/hardware/cell/distortion.txt" 2>/dev/null)"
+        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" > "$run/condition.txt"
+        echo "Condition: TWIN=$twin_variant CBF=$cbf_mode GUARD=$guard_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')$([ "$guard_mode" = off ] && [ "$cmd" != warmup-twin ] && echo ' (STRETCH GUARD OFF: watch the sheet, press the deadman to stop)')"
+        [ -n "$distort" ] && echo "CELL DISTORTED ($distort): fabric_run.sh cell-restore when the E5 block is done"
         if [ -f "$cell/obstacle.yaml" ]; then   # the obstacle this run uses: its model plus the capture's mesh and picture
             obj="$(cat "$repo/experiments/hardware/cell/obstacle_source.txt" 2>/dev/null)"
             [ -d "$obj" ] && [ -f "$obj/obstacle.yaml" ] && cmp -s "$obj/obstacle.yaml" "$cell/obstacle.yaml" || obj="$(sed -n 's/^  object: //p' "$cell/obstacle.yaml")"
@@ -702,13 +721,19 @@ PY
         [ -d "$bag" ] || { echo "no saved bag for $run ($bag): fabric_run.sh save it first" >&2; exit 1; }
         read -r cx cy ss it <<< "$(python3 -c "import yaml; s=yaml.safe_load(open('$repo/experiments/hardware/cell/twin.yaml'))['sheet']; print(s['cells_x'], s['cells_y'], s['substeps'], s['iterations'])")"
         mkdir -p "$run/fit_apply/cell_before" && cp "$repo"/experiments/hardware/cell/{twin,fusion,calibration}.yaml "$run/fit_apply/cell_before/"
+        # Stretch accepted within FIT_MAX_DECADES of twin.yaml (default 0.5 = x0.3-x3); on a distorted cell (E5) 1.5, and the
+        # search widened to cover it (a x10 or x0.1 start must be correctable).
+        range=(-2.5 0.5); max_dec="${FIT_MAX_DECADES:-0.5}"
+        if [ -f "$repo/experiments/hardware/cell/distortion.txt" ]; then range=(-2.5 1.5); max_dec="${FIT_MAX_DECADES:-1.5}"
+            echo "Cell distorted ($(sed -n 's/^spec=//p' "$repo/experiments/hardware/cell/distortion.txt")): stretch searched over x10^${range[0]}-x10^${range[1]}, accepted within ${max_dec} decades"; fi
         echo "== fit at the twin's numerics: ${cx}x${cy}, ${ss}x${it}"
-        "$0" static-fit "$run" --override cells_x=$cx cells_y=$cy substeps=$ss iterations=$it --tag fit_apply --bend || exit 1
+        "$0" static-fit "$run" --override cells_x=$cx cells_y=$cy substeps=$ss iterations=$it --tag fit_apply --bend \
+            --stretch-range "${range[@]}" || exit 1
         offline_env
-        ~/venvs/fabric_ros/bin/python - "$run" "$repo/experiments/hardware/cell/twin.yaml" <<'PY' || exit 1
-import json, re, sys
+        ~/venvs/fabric_ros/bin/python - "$run" "$repo/experiments/hardware/cell/twin.yaml" "$max_dec" <<'PY' || exit 1
+import json, math, re, sys
 from pathlib import Path
-run, twin = Path(sys.argv[1]), Path(sys.argv[2])
+run, twin, max_dec = Path(sys.argv[1]), Path(sys.argv[2]), float(sys.argv[3])
 r = json.loads((run / 'fit_apply/result.json').read_text())
 # grip-apply reads grip_point_search's format
 (run / 'fit_apply/grips_for_apply.json').write_text(json.dumps(dict(run=str(run.resolve()), window=r['window'],
@@ -717,8 +742,9 @@ scale = float(r['stretch_scale'])
 text = twin.read_text()
 m = re.search(r'\n  stretch: \[([0-9.e+-]+), ([0-9.e+-]+), ([0-9.e+-]+)\]', text)
 weft, warp, shear = (float(x) for x in m.groups())
-if not 0.3 <= scale <= 3.:
-    print(f'stretch x{scale:.3f} relative to twin.yaml is outside x0.3-x3: NOT applied (check the fit; the twin keeps {weft:g})')
+if abs(math.log10(scale)) > max_dec:
+    print(f'stretch x{scale:.3f} relative to twin.yaml is outside x{10**-max_dec:.2g}-x{10**max_dec:.2g}: NOT applied '
+          f'(check the fit; the twin keeps {weft:g})')
 else:
     new = f'\n  stretch: [{weft*scale:.1f}, {warp*scale:.1f}, {shear:g}]'
     twin.write_text(text[:m.start()] + new + text[m.end():])
@@ -743,6 +769,63 @@ PY
         echo "== grip offsets into the cell (added to the ones the run was recorded with)"
         "$0" grip-apply "$run/fit_apply/grips_for_apply.json" --bag "$bag" --write
         echo "Cell files before: $run/fit_apply/cell_before (revert = copy back). The next twin start uses the fit." ;;
+    cell-distort)
+        # E5 (2026-11-21): a deliberately wrong twin, to measure what the warm-up (grip fit, stretch, bending) recovers.
+        # Only twin.yaml (stretch, bend) and fusion.yaml (hand grip points) change; the next go / warmup-twin uses them.
+        marker="$repo/experiments/hardware/cell/distortion.txt"
+        if [ "${1:-show}" = show ]; then [ -f "$marker" ] && cat "$marker" || echo "cell not distorted"; exit 0; fi
+        [ -f "$marker" ] && { echo "cell already distorted:"; cat "$marker"; echo "fabric_run.sh cell-restore first"; exit 1; } >&2
+        [ -n "$(twin_pids)" ] && echo "note: a twin is running; it keeps its configuration until restarted" >&2
+        backup="$repo/experiments/hardware/sessions/$(date +%F)_distort/$(date +%H%M%S)_$(echo "$*" | tr ' =' '_-')"
+        mkdir -p "$backup/cell_before" && cp "$repo"/experiments/hardware/cell/{twin,fusion,calibration}.yaml "$backup/cell_before/"
+        python3 - "$repo/experiments/hardware/cell" "$@" <<'PY' || { rm -rf "$backup"; exit 1; }
+import json, re, sys
+from pathlib import Path
+cell, args = Path(sys.argv[1]), sys.argv[2:]
+spec = {}
+for a in args:
+    k, _, v = a.partition('=')
+    if k not in ('stretch', 'bend', 'hands') or not v:
+        sys.exit(f'cell-distort: {a!r}: use stretch=SCALE, bend=SCALE, hands=METRES_HIGHER')
+    spec[k] = float(v)
+if not spec:
+    sys.exit('cell-distort: nothing to distort (stretch=10, bend=30, hands=0.03)')
+for k in ('stretch', 'bend'):
+    if k in spec and not 1e-3 <= spec[k] <= 1e3:
+        sys.exit(f'cell-distort: {k} scale {spec[k]} outside x0.001-x1000')
+if 'hands' in spec and abs(spec['hands']) > .1:
+    sys.exit('cell-distort: hands offset over 10 cm')
+text = (cell / 'twin.yaml').read_text()
+for key, i in (('stretch', 2), ('bend', 3)):     # stretch: weft and warp only (shear is the third, not fitted)
+    if key not in spec:
+        continue
+    m = re.search(rf'\n  {key}: \[([0-9.e+-]+), ([0-9.e+-]+), ([0-9.e+-]+)\]', text)
+    vals = [float(x) for x in m.groups()]
+    new = [v*spec[key] if j < i else v for j, v in enumerate(vals)]
+    text = text[:m.start()] + f'\n  {key}: [' + ', '.join(f'{v:.4g}' for v in new) + ']' + text[m.end():]
+    print(f'twin.yaml {key}: {vals} -> {[float(f"{v:.4g}") for v in new]} (x{spec[key]:g})')
+(cell / 'twin.yaml').write_text(text)
+if 'hands' in spec:      # world_grip_offset_m: left xyz, right xyz; +z = up
+    fusion = (cell / 'fusion.yaml').read_text()
+    m = re.search(r'(world_grip_offset_m: )(\[[^\]]*\])', fusion)
+    off = json.loads(m.group(2))
+    off[2] += spec['hands']; off[5] += spec['hands']
+    (cell / 'fusion.yaml').write_text(fusion[:m.start(2)] + '[' + ', '.join(f'{v:.4g}' for v in off) + ']' + fusion[m.end(2):])
+    print(f'fusion.yaml world_grip_offset_m: both hands {spec["hands"]*100:+.1f} cm in z (higher) -> {off}')
+PY
+        { echo "spec=$*"; echo "since=$(date '+%F %T')"; echo "backup=$backup/cell_before"; } > "$marker"
+        cp "$marker" "$backup/distortion.txt"
+        echo "Cell DISTORTED ($*); backup $backup/cell_before. Next go/warm-up uses it; fabric_run.sh cell-restore to undo." ;;
+    cell-restore)
+        marker="$repo/experiments/hardware/cell/distortion.txt"
+        [ -f "$marker" ] || { echo "cell not distorted (no $marker)"; exit 0; }
+        backup="$(sed -n 's/^backup=//p' "$marker")"
+        [ -f "$backup/twin.yaml" ] && [ -f "$backup/fusion.yaml" ] && [ -f "$backup/calibration.yaml" ] || { echo "backup missing: $backup" >&2; exit 1; }
+        mkdir -p "$backup/../cell_at_restore" && cp "$repo"/experiments/hardware/cell/{twin,fusion,calibration}.yaml "$backup/../cell_at_restore/"
+        cp "$backup"/{twin,fusion,calibration}.yaml "$repo/experiments/hardware/cell/"
+        echo "restored=$(date '+%F %T')" >> "$backup/../distortion.txt"; rm -f "$marker"
+        echo "Cell restored from $backup (the distorted/fitted cell kept in $(dirname "$backup")/cell_at_restore)."
+        git -C "$repo" status --short experiments/hardware/cell ;;
     static-fit)
         if [ -n "$(twin_pids)" ]; then echo "A twin (compute launch) is running: stop it first" >&2; exit 1; fi
         offline_env
