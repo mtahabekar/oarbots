@@ -58,6 +58,10 @@ def nodes(context):
                                          'search_workers': int(get('search_workers'))}]))
     if get('rviz') == 'true':
         out.append(Node(package='fabric_sim_cell', executable='demo_markers', name='fabric_estimate_markers'))
+        # Blue's gripper does not work: its fingers are closed on the sheet but the driver reports them open. RViz draws
+        # them closed from /rviz/oarbot_blue/robot_description (fabric_cell/closed_fingers.py); joint states untouched.
+        out.append(Node(package='fabric_cell', executable='closed_fingers', name='blue_closed_fingers', output='log',
+                        parameters=[{'robot': 'oarbot_blue'}]))
         out.append(Node(package='rviz2', executable='rviz2', name='fabric_cell_rviz', output='log',
                         arguments=['-d', str(cell/'fabric_cell.rviz')]))
     if get('record'):

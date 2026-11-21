@@ -42,6 +42,9 @@
 #                                       condition.txt); fit-apply then searches and accepts +/-1.5 decades of stretch
 #   fabric_run.sh cell-restore          the cell as it was before cell-distort (discards fit-apply results since)
 #   fabric_run.sh cell-distort show     whether the cell is distorted, and how
+#   fabric_run.sh closed-fingers [seconds]   RViz only: Blue's fingers drawn closed (its gripper does not work; the
+#                                       driver reports 0 = open). go/twin start it with RViz; this is for an RViz started
+#                                       otherwise with experiments/hardware/cell/fabric_cell.rviz (fabric_cell/closed_fingers.py)
 #   fabric_run.sh status [seconds]      go/no-go readout (scripts/hw/twin_monitor.py)
 #   fabric_run.sh watch [seconds]       readout every 5 s during a commanded run
 #   fabric_run.sh enable                twin commands on (formation captured now) + both bridges armed; checks that
@@ -816,6 +819,9 @@ PY
         { echo "spec=$*"; echo "since=$(date '+%F %T')"; echo "backup=$backup/cell_before"; } > "$marker"
         cp "$marker" "$backup/distortion.txt"
         echo "Cell DISTORTED ($*); backup $backup/cell_before. Next go/warm-up uses it; fabric_run.sh cell-restore to undo." ;;
+    closed-fingers)
+        ( ros_env
+          if [ -n "${1:-}" ]; then timeout -s INT "$1" ros2 run fabric_cell closed_fingers; else ros2 run fabric_cell closed_fingers; fi ) ;;
     cell-restore)
         marker="$repo/experiments/hardware/cell/distortion.txt"
         [ -f "$marker" ] || { echo "cell not distorted (no $marker)"; exit 0; }

@@ -7,7 +7,8 @@
   <exec_depend>fabric_state_estimator</exec_depend><exec_depend>fabric_twin</exec_depend>
   <exec_depend>fabric_sim_cell</exec_depend>
   <!-- robot_host.launch.py also needs oarbot_runtime (and kinova_msgs), which exist only on the helpers. -->
-  <exec_depend>launch_ros</exec_depend><exec_depend>rviz2</exec_depend>
+  <exec_depend>rclpy</exec_depend><exec_depend>std_msgs</exec_depend><exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend><exec_depend>launch_ros</exec_depend><exec_depend>rviz2</exec_depend>
   <test_depend>python3-pytest</test_depend>
   <export><build_type>ament_python</build_type></export>
 </package>
