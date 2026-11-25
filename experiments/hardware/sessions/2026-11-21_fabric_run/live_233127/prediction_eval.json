@@ -1,0 +1,218 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/live_233127",
+ "config": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/live_233127/cell/twin.yaml",
+ "mesh": [
+  28,
+  28
+ ],
+ "solver": [
+  8,
+  6
+ ],
+ "stretch": [
+  1230.9,
+  1230.9,
+  6000
+ ],
+ "starts": 88,
+ "every_s": 1.0,
+ "horizons_s": [
+  0.1,
+  0.33,
+  1.0
+ ],
+ "results": {
+  "0.1": {
+   "model": {
+    "1": {
+     "points": 955,
+     "median_mm": -2.0,
+     "mad_mm": 30.7,
+     "p95_abs_mm": 138.7,
+     "rms_tanh50_mm": 31.5
+    },
+    "all": {
+     "points": 955,
+     "median_mm": -2.0,
+     "mad_mm": 30.7,
+     "p95_abs_mm": 138.7,
+     "rms_tanh50_mm": 31.5
+    }
+   },
+   "hold": {
+    "1": {
+     "points": 956,
+     "median_mm": -2.3,
+     "mad_mm": 31.0,
+     "p95_abs_mm": 139.2,
+     "rms_tanh50_mm": 31.5
+    },
+    "all": {
+     "points": 956,
+     "median_mm": -2.3,
+     "mad_mm": 31.0,
+     "p95_abs_mm": 139.2,
+     "rms_tanh50_mm": 31.5
+    }
+   },
+   "live": {
+    "1": {
+     "points": 957,
+     "median_mm": -2.3,
+     "mad_mm": 30.8,
+     "p95_abs_mm": 139.1,
+     "rms_tanh50_mm": 31.5
+    },
+    "all": {
+     "points": 957,
+     "median_mm": -2.3,
+     "mad_mm": 30.8,
+     "p95_abs_mm": 139.1,
+     "rms_tanh50_mm": 31.5
+    }
+   }
+  },
+  "0.33": {
+   "model": {
+    "0": {
+     "points": 857,
+     "median_mm": -9.0,
+     "mad_mm": 20.4,
+     "p95_abs_mm": 50.6,
+     "rms_tanh50_mm": 23.5
+    },
+    "1": {
+     "points": 2025,
+     "median_mm": -7.6,
+     "mad_mm": 19.3,
+     "p95_abs_mm": 51.4,
+     "rms_tanh50_mm": 22.8
+    },
+    "all": {
+     "points": 2882,
+     "median_mm": -8.0,
+     "mad_mm": 19.6,
+     "p95_abs_mm": 51.1,
+     "rms_tanh50_mm": 23.0
+    }
+   },
+   "hold": {
+    "0": {
+     "points": 857,
+     "median_mm": -9.6,
+     "mad_mm": 22.2,
+     "p95_abs_mm": 55.3,
+     "rms_tanh50_mm": 24.6
+    },
+    "1": {
+     "points": 2025,
+     "median_mm": -8.5,
+     "mad_mm": 21.1,
+     "p95_abs_mm": 55.3,
+     "rms_tanh50_mm": 24.0
+    },
+    "all": {
+     "points": 2882,
+     "median_mm": -8.8,
+     "mad_mm": 21.4,
+     "p95_abs_mm": 55.3,
+     "rms_tanh50_mm": 24.2
+    }
+   },
+   "live": {
+    "0": {
+     "points": 857,
+     "median_mm": -8.0,
+     "mad_mm": 19.5,
+     "p95_abs_mm": 49.3,
+     "rms_tanh50_mm": 22.9
+    },
+    "1": {
+     "points": 2025,
+     "median_mm": -6.8,
+     "mad_mm": 18.8,
+     "p95_abs_mm": 50.2,
+     "rms_tanh50_mm": 22.4
+    },
+    "all": {
+     "points": 2882,
+     "median_mm": -7.2,
+     "mad_mm": 19.1,
+     "p95_abs_mm": 49.9,
+     "rms_tanh50_mm": 22.6
+    }
+   }
+  },
+  "1.0": {
+   "model": {
+    "1": {
+     "points": 5655,
+     "median_mm": -7.0,
+     "mad_mm": 23.7,
+     "p95_abs_mm": 64.6,
+     "rms_tanh50_mm": 25.7
+    },
+    "0": {
+     "points": 6884,
+     "median_mm": -13.2,
+     "mad_mm": 28.7,
+     "p95_abs_mm": 82.1,
+     "rms_tanh50_mm": 29.4
+    },
+    "all": {
+     "points": 12539,
+     "median_mm": -9.8,
+     "mad_mm": 26.4,
+     "p95_abs_mm": 76.0,
+     "rms_tanh50_mm": 27.8
+    }
+   },
+   "hold": {
+    "1": {
+     "points": 5562,
+     "median_mm": -11.4,
+     "mad_mm": 32.0,
+     "p95_abs_mm": 97.0,
+     "rms_tanh50_mm": 31.3
+    },
+    "0": {
+     "points": 6726,
+     "median_mm": -17.1,
+     "mad_mm": 37.7,
+     "p95_abs_mm": 116.2,
+     "rms_tanh50_mm": 34.0
+    },
+    "all": {
+     "points": 12288,
+     "median_mm": -14.3,
+     "mad_mm": 34.9,
+     "p95_abs_mm": 108.9,
+     "rms_tanh50_mm": 32.8
+    }
+   },
+   "live": {
+    "1": {
+     "points": 5652,
+     "median_mm": -6.2,
+     "mad_mm": 21.9,
+     "p95_abs_mm": 59.1,
+     "rms_tanh50_mm": 24.7
+    },
+    "0": {
+     "points": 6867,
+     "median_mm": -12.2,
+     "mad_mm": 27.4,
+     "p95_abs_mm": 80.0,
+     "rms_tanh50_mm": 28.8
+    },
+    "all": {
+     "points": 12519,
+     "median_mm": -8.7,
+     "mad_mm": 24.9,
+     "p95_abs_mm": 72.7,
+     "rms_tanh50_mm": 27.0
+    }
+   }
+  }
+ }
+}

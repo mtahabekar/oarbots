@@ -137,13 +137,33 @@ Mann–Whitney p = 0.0001, Hodges–Lehmann shift −133 frames (−161 to −82
 p = 0.0008, shift +20.9 cm (12.2 to 33.2). Per obstacle: box_1 p = 0.008 (frames, p5), box_2 p = 0.057 (frames),
 0.029 (p5). Hand speed p95 did not differ (25.5 vs 27.1 cm/s, p = 0.34). Contact counts are lower bounds (A1).
 
+**A7 (correction, withheld camera; `a7/correction.csv`, `withheld.csv`, `tests.json`).** Each run's commanded window
+replayed from the live twin's recorded state with the run's configuration and obstacle: free, corrected (recorded
+estimates through `Nudger`, applied at max(measurement, received − delay) against the twin state at the measurement
+time, as the live node does), and the live record. Replay check: corrected vs live mean particle distance median
+8.5 mm (max 30), free vs live 21 mm; corrected and live do not differ against depth (p = 0.63). Correction vs free
+(47 runs): robust RMS −1.2 mm (33.3 → 31.4), better in 45, p = 3e-11; p95 −5.8 mm (112 → 102), 44 of 47; bias −28.3 →
+−19.4 mm; real − twin clearance −6.2 → −5.2 cm. On Silver's wrist camera (withheld, 21 runs): corrected better in 20
+of 21 (−1.2 mm, p = 5e-6). The estimator itself on that camera: RMS 17.7 mm, median +8.6 mm, p95 42 mm, far closer
+than the corrected twin (31.3 mm, p95 97 mm): the correction transfers a small part of what the estimator knows.
+
+**A8 prediction (`a8/prediction.csv`, `prediction_summary.json`; `prediction-eval` on all 47 runs).** Robust RMS
+against raw depth, medians over runs, at 0.1 / 0.33 / 1 s: twin free-run prediction 33.3 / 32.8 / 32.3 mm, holding the
+start state 33.4 / 33.1 / 34.4 mm, the live corrected twin at the later time 33.3 / 32.7 / 31.6 mm. The model beats
+holding still at 1 s by 1.45 mm (41 of 46 runs, p = 3e-7) and at 0.33 s by 0.2 mm (p = 0.007), not at 0.1 s; it trails
+the live corrected twin by 0.5 mm at 1 s (3 of 46 better). Prediction error is dominated by the static gap, not the
+dynamics.
+
+**A3 step 3 (per-run refit, `a3/refit.csv`, `refit_tests.json`).** No run had a 3 s still segment before its first
+command by hand speed (glove jitter); by position (both hands within 2 cm, p95, of their median for 3 s) 18 of 47
+did. static-fit on that window (grips; stretch held within ±0.01 decade; `identify_replay` window `held:A:B`) lowered
+the hold's own error 11.7 → 8.8 mm (median; offsets median 1.2 cm, p95 5.7 cm). Over the run's commanded motion
+(free-run replay, recorded vs refitted grips): robust RMS −0.16 mm (13 of 18, p = 0.09), p95 −0.28 mm (p = 0.73),
+|median| −0.38 mm (p = 0.83). A grip refit at the start does not remove the drift: report the gap as observable with
+the margin it requires, online refitting as future work (plan §10 fallback). M4 for the refit was not computed (the
+free-run replay keeps no positions).
+
 ### Open items (next session)
 
-- A4 step 6 identifiability (`paper a4 sensitivity`, GPU, minutes); A8 `paper a8 prediction` (GPU).
-- A3 step 3 per-run refit: `scripts/hw/identify_replay.py` has an uncommitted, untested `pre[:S]` window (S s before
-  commands were first enabled, grips median-held) for static-fit on each run's still start; then replay as-run vs
-  refitted grips and compare M3, M4.
-- A7 corrected replay (feedback with the recorded estimates): also the check the A4 free-run replay could not pass.
-- A2 timeline figures per class; A1 second (human) labeller on `results/paper/a1/labels.csv`.
-- Update docs/fabric-ral-paper-plan.md numbers from these outputs (several first-pass numbers are corrected above).
+- A1 second (human) labeller on `results/paper/a1/labels.csv`.
 - R1–R7 simulation re-runs (not started).

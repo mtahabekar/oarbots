@@ -1,16 +1,21 @@
 {
- "step": "a3 conformal",
- "date": "2026-11-25T01:01:43-05:00",
- "commit": "bd0f8aa4bf129768f2d6ae2130696d2a6ae39f2d",
+ "step": "a3 refit",
+ "date": "2026-11-25T08:30:09-05:00",
+ "commit": "9b0c69146e212c1e2d7351bf94807cf8b81f86af",
  "analysis_code_dirty": true,
  "dirty_files": [
-  "M experiments/hardware/analysis/metrics.py",
-  "?? experiments/hardware/analysis/a2_attribution.py",
-  "?? experiments/hardware/analysis/a3_drift.py"
+  "M experiments/hardware/analysis/README.md",
+  " M experiments/hardware/analysis/a3_drift.py",
+  " M experiments/hardware/analysis/a4_warmup.py",
+  " M experiments/hardware/analysis/a8_timing.py",
+  " M scripts/hw/identify_replay.py"
  ],
  "catalogue_hash": "f2a73e3cc44f",
- "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a3_drift.py conformal",
- "params": {},
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a3_drift.py refit",
+ "params": {
+  "spread_m": 0.02,
+  "hold_s": 3.0
+ },
  "runs": [
   "11-21/live_162658",
   "11-21/live_164006",

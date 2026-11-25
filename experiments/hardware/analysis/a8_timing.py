@@ -137,13 +137,36 @@ def prediction(a):
         cmd = [str(catalog.REPO / 'scripts/hw/fabric_run.sh'), 'prediction-eval', str(r.folder)]
         print('$', ' '.join(cmd), flush=True)
         subprocess.run(cmd, check=False)
+    from scipy.stats import wilcoxon
     rows = []
     for r in runs:
         p = r.folder / 'prediction_eval.json'
-        if p.exists():
-            d = json.loads(p.read_text())
-            rows.append(dict(run=r.id, label=r.label, **{k: v for k, v in flatten(d).items() if not isinstance(v, (list, dict))}))
+        if not p.exists():
+            continue
+        d = json.loads(p.read_text())
+        row = dict(run=r.id, label=r.label, starts=d.get('starts'))
+        for h, res in d['results'].items():
+            for m, cams in res.items():
+                s = cams.get('all') or {}
+                for k in ('median_mm', 'p95_abs_mm', 'rms_tanh50_mm'):
+                    row[f'{h}s_{m}_{k}'] = s.get(k)
+        rows.append(row)
     write_csv(OUT / 'prediction.csv', rows)
+    summary = {}
+    for h in ('0.1', '0.33', '1.0'):
+        for m in ('model', 'hold', 'live'):
+            x = [r.get(f'{h}s_{m}_rms_tanh50_mm') for r in rows]
+            x = np.array([v for v in x if v is not None], float)
+            summary[f'{h} s {m} rms_tanh50 (median over runs)'] = float(np.median(x)) if len(x) else None
+        for a_, b_ in (('model', 'hold'), ('model', 'live')):
+            dd = np.array([r[f'{h}s_{a_}_rms_tanh50_mm'] - r[f'{h}s_{b_}_rms_tanh50_mm'] for r in rows
+                           if r.get(f'{h}s_{a_}_rms_tanh50_mm') is not None and r.get(f'{h}s_{b_}_rms_tanh50_mm') is not None])
+            if len(dd) >= 3:
+                summary[f'{h} s {a_} - {b_}'] = dict(n=len(dd), median=float(np.median(dd)), better=int((dd < 0).sum()),
+                                                     p=float(wilcoxon(dd).pvalue))
+    (OUT / 'prediction_summary.json').write_text(json.dumps(summary, indent=1))
+    for k, v in summary.items():
+        print(f'{k:42s} {v}')
     write_provenance(OUT, step='a8 prediction', runs=runs)
 
 

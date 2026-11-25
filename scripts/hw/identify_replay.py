@@ -89,6 +89,15 @@ def load(run, window, depth_every, points, skip):
         corners = np.array(corners, float, copy=True)
         corners[sel] = np.median(corners[sel], axis=0)
         return make_window(corners_ns, corners, depth['stamps_ns'], points_list, start, end, depth_every, points, skip)
+    if window.startswith('held:'):
+        # held:A:B: seconds A to B from the first grip record with the grips held at their median there, like `still`, for
+        # a still segment found elsewhere (2026-11-25, A3 per-run refit on each live run's last still hold before motion)
+        a, b = (float(x) for x in window.split(':')[1:3])
+        start, end = int(corners_ns[0] + a * 1e9), int(corners_ns[0] + b * 1e9)
+        sel = (corners_ns >= start) & (corners_ns <= end)
+        corners = np.array(corners, float, copy=True)
+        corners[sel] = np.median(corners[sel], axis=0)
+        return make_window(corners_ns, corners, depth['stamps_ns'], points_list, start, end, depth_every, points, skip)
     if window.startswith('warmup'):
         found = warmup_windows(run)
         if not found:

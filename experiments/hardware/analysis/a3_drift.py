@@ -302,6 +302,79 @@ def conformal(a):
     write_provenance(OUT, step='a3 conformal', runs=train + sum(tests.values(), []))
 
 
+# ------------------------------------------------------------------------------------------------ per-run refit
+SPREAD_M, HOLD_S = .02, 3.
+
+
+def still_window(run):
+    """The last 3 s window before the first command in which both hands stay within SPREAD_M (p95) of their median
+    (glove jitter is 1-2 cm, so a speed threshold finds none): (a, b) seconds from the first grip record, or None."""
+    t, q = hwdata.corners(run)
+    c = hwdata.cbf(run)
+    on = c['t'][c['enabled']][0]
+    g, qs = hwdata.resample(t, q, 10.)
+    best = None
+    for i in np.flatnonzero(g < on - HOLD_S):
+        j = np.flatnonzero((g >= g[i]) & (g <= g[i] + HOLD_S))
+        h = qs[j][:, 2:]
+        if len(j) < 28 or not np.isfinite(h).all():
+            continue
+        if np.percentile(np.linalg.norm(h - np.median(h, 0), axis=2), 95) < SPREAD_M:
+            best = (g[i] - t[0], g[i] + HOLD_S - t[0])
+    return best
+
+
+def refit(a):
+    import subprocess
+    import yaml
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import a4_warmup
+    out_dir = WORK / 'refit'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for r in catalog.closed_loop():
+        win = still_window(r)
+        if win is None:
+            rows.append(dict(run=r.id, label=r.label, still_window=None))
+            continue
+        res_path = r.folder / 'a3_refit/result.json'
+        if not res_path.exists() or a.force:
+            s = yaml.safe_load((r.folder / 'cell/twin.yaml').read_text())['sheet']
+            cmd = [str(catalog.REPO / 'scripts/hw/fabric_run.sh'), 'static-fit', str(r.folder), '--config',
+                   str(r.folder / 'cell/twin.yaml'), '--window', f'held:{win[0]:.2f}:{win[1]:.2f}', '--override',
+                   f"cells_x={s['cells_x']}", f"cells_y={s['cells_y']}", f"substeps={s['substeps']}",
+                   f"iterations={s['iterations']}", '--tag', 'a3_refit', '--stretch-range', '-0.01', '0.01']
+            print('$', ' '.join(cmd), flush=True)
+            subprocess.run(cmd, check=False)
+        if not res_path.exists():
+            rows.append(dict(run=r.id, label=r.label, still_window=list(win), error='static-fit failed'))
+            continue
+        fit = json.loads(res_path.read_text())['grips']
+        zero = {n: 0. for n in a4_warmup.GRIP_NAMES}
+        refit_off = {n: float(fit['values'].get(n, 0.)) for n in a4_warmup.GRIP_NAMES}
+        cfg = str(r.folder / 'cell/twin.yaml')
+        a4_warmup.replay_one((r.id, [('asrun', cfg, True, False, zero), ('refit', cfg, True, False, refit_off)]), 2, 64,
+                             out_dir=out_dir, live_check=False)
+        d = json.loads((out_dir / f"{r.id.replace('/', '_')}.json").read_text())
+        rows.append(dict(run=r.id, label=r.label, still_window=list(win), grip_cost_start_mm=fit['start_cost_mm'],
+                         grip_cost_mm=fit['cost_mm'], **{f'{k}_cm': round(100 * v, 2) for k, v in refit_off.items()},
+                         **{f'{h}_{k}': d[h][k] for h in ('asrun', 'refit') for k in ('median_mm', 'p95_abs_mm', 'rms_tanh50_mm')}))
+    write_csv(OUT / 'refit.csv', rows)
+    done = [x for x in rows if 'refit_rms_tanh50_mm' in x]
+    if len(done) >= 3:
+        from scipy.stats import wilcoxon
+        res = {}
+        for k in ('rms_tanh50_mm', 'p95_abs_mm'):
+            dlt = np.array([x[f'refit_{k}'] - x[f'asrun_{k}'] for x in done])
+            res[k] = dict(n=len(dlt), median=float(np.median(dlt)), improved=int((dlt < 0).sum()), p=float(wilcoxon(dlt).pvalue))
+        dm = np.array([abs(x['refit_median_mm']) - abs(x['asrun_median_mm']) for x in done])
+        res['abs_median_mm'] = dict(n=len(dm), median=float(np.median(dm)), improved=int((dm < 0).sum()), p=float(wilcoxon(dm).pvalue))
+        res['runs_with_still_window'] = f"{sum(x.get('still_window') is not None for x in rows)} of {len(rows)}"
+        (OUT / 'refit_tests.json').write_text(json.dumps(res, indent=1))
+        print(json.dumps(res, indent=1))
+    write_provenance(OUT, step='a3 refit', params=dict(spread_m=SPREAD_M, hold_s=HOLD_S), runs=catalog.closed_loop())
+
+
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
@@ -315,9 +388,10 @@ def write_csv(path, rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['series', 'drift', 'gap', 'conformal'])
+    ap.add_argument('step', choices=['series', 'drift', 'gap', 'conformal', 'refit'])
+    ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
-    dict(series=series, drift=drift, gap=gap, conformal=conformal)[a.step](a)
+    dict(series=series, drift=drift, gap=gap, conformal=conformal, refit=refit)[a.step](a)
 
 
 if __name__ == '__main__':

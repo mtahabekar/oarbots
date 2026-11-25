@@ -224,14 +224,14 @@ def commanded_window_ns(run):
     return int(iv[0][0] * 1e9), int(iv[-1][1] * 1e9)
 
 
-def replay_one(job, depth_every, points):
+def replay_one(job, depth_every, points, out_dir=None, live_check=True):
     os.environ.setdefault('WARP_CACHE_PATH', '/tmp/oarbots-fabric-audit-gpu')
     sys.path.insert(0, str(catalog.REPO / 'src/fabric_twin'))
     from fabric_twin import identify as idf
     from fabric_twin.node import load_twin_config
     rid, hyps = job
     run = catalog.BY_ID[rid]
-    out_path = WORK / 'replay' / f"{rid.replace('/', '_')}.json"
+    out_path = Path(out_dir or WORK / 'replay') / f"{rid.replace('/', '_')}.json"
     done = json.loads(out_path.read_text()) if out_path.exists() else {}
     w = commanded_window_ns(run)
     tw = np.load(hwdata.data_file(run, 'twin.npz'))
@@ -256,7 +256,7 @@ def replay_one(job, depth_every, points):
             return self.models[key]
 
     asrun_name = {'E5': recorded_cell(run), 'E3': 'fitted', 'pre': 'nominal_20nov'}.get(run.experiment)
-    if 'live_match' not in done:
+    if live_check and 'live_match' not in done:
         # Check before any comparison (procedure A4): the free-run replay of the as-run cell against the live twin's
         # recorded positions (the live twin also had the estimate feedback; a free run does not).
         name, cfg, point, selfc, off = next(h for h in hyps if h[0] == asrun_name)

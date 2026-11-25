@@ -193,12 +193,15 @@ the CBF on (the first pass also used the two excluded E3 runs). Windows use the 
 | Contact episodes | – | 29: 25 "no solution"; in all 29 the twin's own clearance fell below the margin; at the contact frames the twin still saw 6.0 cm (−0.3 to 11.8) and the real sheet was 11.6 cm further in (4–39): both the CBF's infeasibility and the twin's error were needed | `a2/`, `a2/timeline_*.pdf` |
 | Gap vs residual (primary test 3) | r = 0.71, slope 1.3, 49 runs | r = 0.77 (0.64–0.88) with the first-pass definition, n = 48; **r = 0.84 (0.72–0.93), slope 1.6**, n = 47 with commanded frames | `a3/gap_vs_residual.json` |
 | Drift | 20–80 mm within 10–50 min | theta_drift 45 mm; drift episodes > 1 s in 36 of 47 runs; disconnected corners rare | `a3/` |
+| Per-run grip refit (A3 step 3) | – | 18 of 47 runs had a 3 s still hold before motion; the refit lowered that hold's error 11.7 → 8.8 mm but not the run's error (robust RMS −0.16 mm, p = 0.09; p95 p = 0.73): the drift is not a start-of-run grip error | `a3/refit_tests.json` |
 | Depth-calibrated margin | – | Split-conformal from box_1 frames: +11.7 cm; coverage box_2 86 %, E4 88 %, E5 96 % (does not fully transfer) | `a3/conformal.json` |
 | Warm-up, paired replay (primary test 2) | to test | **No overall gain**: fitted vs distorted cell −0.12 mm (−0.40 to +0.19), 16 of 24 runs, p = 0.62; D5 and combined better (6/6 each), D3 worse (0/7) | `a4/paired_tests.json` |
 | Calibration across days (paired replay) | −50 to −84 mm vs ±14 mm (not paired) | Calibrated model better than the 20 Nov nominal in **24 of 24 runs**: median \|twin − depth\| −36.5 mm (E3, p = 7.6e-6), −52.1 mm (20 Nov runs) | `a4/` |
 | D3 failure | cause open | Hand height is informed on the still hold but trades off with stretch (correlation −0.62 in D3, +0.04 in E1): the staged fit, not a missing signal | `a4/d3_sensitivity.json` |
 | Stretch fits | 7 of 8 within ×0.034–0.041 | same; CV 7.4 % without D3 | `a5/` |
 | Guard layers (A6) | – | CBF only: spans to −2.7/−3.3 cm of rest, clearance p5 −0.9 cm; both: −7.7/−8.5 cm, +5.6 cm; guard only: −9.3 cm, −11.1 cm. Wrist force change uninformative (12–13 N p95 everywhere, gate H5 open) | `a6/` |
+| Visual correction on hardware (A7) | – | Corrected vs free twin, 47 runs: robust RMS 33.3 → 31.4 mm (45 of 47, p = 3e-11), p95 112 → 102 mm, real − twin clearance −6.2 → −5.2 cm; on the withheld Silver wrist camera better in 20 of 21. The estimator alone on that camera: 17.7 mm RMS, p95 42 mm | `a7/` |
+| Prediction (A8, E2) | – | Free-run prediction vs holding still, robust RMS: 1 s 32.3 vs 34.4 mm (better in 41 of 46, p = 3e-7), 0.33 s −0.2 mm, 0.1 s none; the live corrected twin 0.5 mm better at 1 s. Error dominated by the static gap | `a8/prediction_summary.json` |
 | Timing (A8) | frame p95 11–17 ms | frame p95 15.5 ms (10.9–18.1), CBF 5.8 ms p95; hand state age 137 ms, depth age 144–153 ms, estimator 245 ms (p95 405) | `a8/` |
 
 Claims affected: §1 item 3 and §5.2 (failures from latency when the person moved fast) are replaced by the approach

@@ -1,0 +1,47 @@
+{
+ "0.1 s model rms_tanh50 (median over runs)": 33.3,
+ "0.1 s hold rms_tanh50 (median over runs)": 33.400000000000006,
+ "0.1 s live rms_tanh50 (median over runs)": 33.3,
+ "0.1 s model - hold": {
+  "n": 42,
+  "median": -0.04999999999999716,
+  "better": 21,
+  "p": 0.3145752794885992
+ },
+ "0.1 s model - live": {
+  "n": 42,
+  "median": 0.10000000000000142,
+  "better": 9,
+  "p": 0.0024416454537266484
+ },
+ "0.33 s model rms_tanh50 (median over runs)": 32.8,
+ "0.33 s hold rms_tanh50 (median over runs)": 33.1,
+ "0.33 s live rms_tanh50 (median over runs)": 32.7,
+ "0.33 s model - hold": {
+  "n": 39,
+  "median": -0.1999999999999993,
+  "better": 25,
+  "p": 0.007173943073193933
+ },
+ "0.33 s model - live": {
+  "n": 39,
+  "median": 0.29999999999999716,
+  "better": 3,
+  "p": 2.8302691676890304e-05
+ },
+ "1.0 s model rms_tanh50 (median over runs)": 32.25,
+ "1.0 s hold rms_tanh50 (median over runs)": 34.4,
+ "1.0 s live rms_tanh50 (median over runs)": 31.549999999999997,
+ "1.0 s model - hold": {
+  "n": 46,
+  "median": -1.4499999999999993,
+  "better": 41,
+  "p": 3.256856401499315e-07
+ },
+ "1.0 s model - live": {
+  "n": 46,
+  "median": 0.5,
+  "better": 3,
+  "p": 1.1435190572228748e-09
+ }
+}
