@@ -101,3 +101,25 @@ clearance p5 −0.9 cm, 17 M2 frames; both (35): −7.7/−8.5 cm, +5.6 cm, 0; g
 **A8 (timing).** Twin frame p50 4.8 ms, p95 15.5 ms (10.9–18.1; budget 16.7); CBF compute p95 5.8 ms, QP 0.8 ms;
 hand state age 137 ms (p95 176); depth age 144–153 ms; estimator latency 245 ms (p95 405); twin delay 150 ms; CBF
 period 67 ms; hand-to-robot follow lag 0.47–0.53 s. tau = lag + hand-state age = 0.64 s (0.7 used).
+
+**A4 paired replay, final (49 runs, `paired_replay.csv`, `paired_tests.json`).** Primary test (2), E5 fitted vs
+distorted cell (robust RMS, tanh 50 mm): median −0.12 mm (CI −0.40 to +0.19), 16 of 24 runs better, Wilcoxon p = 0.62:
+no overall gain. By distortion: D1 −0.10 mm (4/5), D5 −0.50 mm (6/6, p = 0.031), combined −0.43 mm (6/6, p = 0.031),
+D3 +0.94 mm worse (0/7, p = 0.016; p95 +10 mm): the D3 fit stiffened stretch ×3.2 instead of lowering the hands, which
+helped the still hold and hurt the motion. Fitted cells stay worse than the reference (+0.65 mm, 5/24, p = 0.0005). The
+distortions are small against the free-run floor (p95 62–110 mm). Across days (step 5), same recorded grips: the
+calibrated model (point grips, fitted stretch, strip bending, self-contact off) against the 20 Nov nominal model
+(3 cm patches, nominal stretch, self-contact on): E3 runs 18 of 18 better, median |twin − depth| −36.5 mm (CI −43.9 to
+−32.2), p95 −41.8 mm, p = 7.6e-6; 20 Nov runs 6 of 6 better, median −52.1 mm, p95 −41.2 mm, p = 0.031. Calibration
+closes most of the gap; the short warm-up from a small distortion does not measurably add to it.
+
+### Open items (next session)
+
+- A4 step 6 identifiability (`paper a4 sensitivity`, GPU, minutes); A8 `paper a8 prediction` (GPU).
+- A3 step 3 per-run refit: `scripts/hw/identify_replay.py` has an uncommitted, untested `pre[:S]` window (S s before
+  commands were first enabled, grips median-held) for static-fit on each run's still start; then replay as-run vs
+  refitted grips and compare M3, M4.
+- A7 corrected replay (feedback with the recorded estimates): also the check the A4 free-run replay could not pass.
+- A2 timeline figures per class; A1 second (human) labeller on `results/paper/a1/labels.csv`.
+- Update docs/fabric-ral-paper-plan.md numbers from these outputs (several first-pass numbers are corrected above).
+- R1–R7 simulation re-runs (not started).

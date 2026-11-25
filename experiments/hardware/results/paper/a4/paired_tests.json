@@ -78,29 +78,29 @@
   "note": ""
  },
  "E3: fitted vs nominal_20nov (rms_tanh50_mm)": {
-  "n": 1,
+  "n": 18,
   "metric": "rms_tanh50_mm",
   "compare": "fitted - nominal_20nov",
-  "median_diff": -11.040000000000003,
+  "median_diff": -7.705,
   "ci95": [
-   null,
-   null
+   -9.879999999999999,
+   -6.340000000000003
   ],
-  "improved": 1,
-  "wilcoxon_p": null,
+  "improved": 18,
+  "wilcoxon_p": 7.62939453125e-06,
   "note": ""
  },
  "20 Nov: fitted vs nominal_20nov (rms_tanh50_mm)": {
-  "n": 0,
+  "n": 6,
   "metric": "rms_tanh50_mm",
   "compare": "fitted - nominal_20nov",
-  "median_diff": null,
+  "median_diff": -9.675000000000004,
   "ci95": [
-   null,
-   null
+   -13.320000000000002,
+   -8.275000000000002
   ],
-  "improved": 0,
-  "wilcoxon_p": null,
+  "improved": 6,
+  "wilcoxon_p": 0.03125,
   "note": ""
  },
  "E5 all: F vs D (median_mm)": {
@@ -182,29 +182,29 @@
   "note": "median_mm compared as |median|"
  },
  "E3: fitted vs nominal_20nov (median_mm)": {
-  "n": 1,
+  "n": 18,
   "metric": "median_mm",
   "compare": "fitted - nominal_20nov",
-  "median_diff": -41.94,
+  "median_diff": -36.51,
   "ci95": [
-   null,
-   null
+   -43.9,
+   -32.209999999999994
   ],
-  "improved": 1,
-  "wilcoxon_p": null,
+  "improved": 18,
+  "wilcoxon_p": 7.62939453125e-06,
   "note": "median_mm compared as |median|"
  },
  "20 Nov: fitted vs nominal_20nov (median_mm)": {
-  "n": 0,
+  "n": 6,
   "metric": "median_mm",
   "compare": "fitted - nominal_20nov",
-  "median_diff": null,
+  "median_diff": -52.050000000000004,
   "ci95": [
-   null,
-   null
+   -80.495,
+   -44.66000000000001
   ],
-  "improved": 0,
-  "wilcoxon_p": null,
+  "improved": 6,
+  "wilcoxon_p": 0.03125,
   "note": "median_mm compared as |median|"
  },
  "E5 all: F vs D (p95_abs_mm)": {
@@ -286,29 +286,29 @@
   "note": ""
  },
  "E3: fitted vs nominal_20nov (p95_abs_mm)": {
-  "n": 1,
+  "n": 18,
   "metric": "p95_abs_mm",
   "compare": "fitted - nominal_20nov",
-  "median_diff": -68.50999999999999,
+  "median_diff": -41.81,
   "ci95": [
-   null,
-   null
+   -51.65,
+   -36.6
   ],
-  "improved": 1,
-  "wilcoxon_p": null,
+  "improved": 18,
+  "wilcoxon_p": 7.62939453125e-06,
   "note": ""
  },
  "20 Nov: fitted vs nominal_20nov (p95_abs_mm)": {
-  "n": 0,
+  "n": 6,
   "metric": "p95_abs_mm",
   "compare": "fitted - nominal_20nov",
-  "median_diff": null,
+  "median_diff": -41.19499999999999,
   "ci95": [
-   null,
-   null
+   -57.765,
+   -28.765
   ],
-  "improved": 0,
-  "wilcoxon_p": null,
+  "improved": 6,
+  "wilcoxon_p": 0.03125,
   "note": ""
  }
 }
