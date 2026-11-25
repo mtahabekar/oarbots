@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/twin_audit.py", line 268, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/twin_audit.py", line 131, in main
+    flat, normals = surface(twin['positions'][k].astype(float)[grid])
+                            ~~~~^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/lib/npyio.py", line 256, in __getitem__
+    return format.read_array(bytes,
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/lib/format.py", line 831, in read_array
+    data = _read_bytes(fp, read_size, "array data")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/numpy/lib/format.py", line 966, in _read_bytes
+    r = fp.read(size - len(data))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/zipfile/__init__.py", line 1005, in read
+    data = self._read1(n)
+           ^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/zipfile/__init__.py", line 1095, in _read1
+    self._update_crc(data)
+  File "/usr/lib/python3.12/zipfile/__init__.py", line 1020, in _update_crc
+    self._running_crc = crc32(newdata, self._running_crc)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

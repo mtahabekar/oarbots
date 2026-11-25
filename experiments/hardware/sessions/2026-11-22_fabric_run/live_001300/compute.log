@@ -1,0 +1,211 @@
+[INFO] [launch]: All log files can be found below /home/taha/.ros/log/2026-11-22-00-13-01-019854-taha-Legion-7-16IAX10-742539
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Using nominal grip transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/cell/calibration.yaml (shadow run, no commands).
+[INFO] [calibration_publisher-1]: process started with pid [742543]
+[INFO] [fusion-2]: process started with pid [742544]
+[INFO] [observer-3]: process started with pid [742545]
+[INFO] [twin-4]: process started with pid [742546]
+[INFO] [demo_markers-5]: process started with pid [742547]
+[INFO] [closed_fingers-6]: process started with pid [742548]
+[INFO] [rviz2-7]: process started with pid [742549]
+[INFO] [recorder-8]: process started with pid [742550]
+[INFO] [twin_recorder-9]: process started with pid [742551]
+[INFO] [run_bag-10]: process started with pid [742552]
+[rviz2-7] [INFO] [1795324381.421914041] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-7] [INFO] [1795324381.422001936] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[rviz2-7] [INFO] [1795324381.444148201] [rviz2]: Stereo is NOT SUPPORTED
+[run_bag-10] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1795324381.451352648] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[run_bag-10] [INFO] [1795324381.451362916] [rosbag2_recorder]: Event publisher thread: Started
+[run_bag-10] [INFO] [1795324381.460366924] [rosbag2_recorder]: Starting recording to '/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-22_fabric_run/live_001300/bag'
+[run_bag-10] [INFO] [1795324381.462301181] [rosbag2_recorder]: Listening for topics...
+[run_bag-10] [INFO] [1795324381.462324482] [rosbag2_recorder]: Recording...
+[run_bag-10] [INFO] [1795324381.462354622] [rosbag2_recorder]: Topics discovery started.
+[run_bag-10] [INFO] [1795324381.465037215] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/joint_states'
+[run_bag-10] [WARN] [1795324381.465984137] [ROSBAG2_TRANSPORT]: Topic '/oarbot_silver/commands/joint/arm' has unknown type 'kinova_msgs/msg/JointVelocity' . Only topics with known type are supported. Reason: 'package 'kinova_msgs' not found, searching: [/home/taha/ros2_colcon_ws/install/fabric_cell, /home/taha/ros2_colcon_ws/install/fabric_sim_cell, /home/taha/ros2_colcon_ws/install/rokubi_force_torque_publisher, /home/taha/ros2_colcon_ws/install/oarbot_runtime, /home/taha/ros2_colcon_ws/install/oarbot_description, /home/taha/ros2_colcon_ws/install/joint_state_renamer, /home/taha/ros2_colcon_ws/install/fabric_twin, /home/taha/ros2_colcon_ws/install/fabric_reference_reconstruction, /home/taha/ros2_colcon_ws/install/fabric_state_estimator, /home/taha/ros2_colcon_ws/install/fabric_perception, /home/taha/ros2_colcon_ws/install/human_hand_tracking, /home/taha/ros2_colcon_ws/install/fabric_sim_experiments, /home/taha/ros2_colcon_ws/install/fabric_sim_bringup, /home/taha/ros2_colcon_ws/install/fabric_teleop, /home/taha/ros2_colcon_ws/install/fabric_state_msgs, /opt/ros/jazzy]
+[run_bag-10] [INFO] [1795324381.468285339] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/diagnostics'
+[run_bag-10] [INFO] [1795324381.469437786] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/force_torque_calibrated'
+[run_bag-10] [INFO] [1795324381.469967954] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/force_torque_raw'
+[run_bag-10] [INFO] [1795324381.471829361] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/diagnostics'
+[run_bag-10] [INFO] [1795324381.484992254] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[run_bag-10] [WARN] [1795324381.486967151] [ROSBAG2_TRANSPORT]: Topic '/oarbot_silver/commands/fabric_cbf/arm' has unknown type 'kinova_msgs/msg/PoseVelocity' . Only topics with known type are supported. Reason: 'package 'kinova_msgs' not found
+[calibration_publisher-1] [INFO] [1795324381.488757075] [cell_calibration]: published 5 calibration transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/cell/calibration.yaml
+[run_bag-10] [INFO] [1795324381.489896664] [rosbag2_recorder]: Subscribed to topic '/tf'
+[run_bag-10] [INFO] [1795324381.490416605] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/force_torque_calibrated'
+[run_bag-10] [INFO] [1795324381.490909065] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/force_torque_raw'
+[run_bag-10] [INFO] [1795324381.492361039] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/gloves'
+[run_bag-10] [INFO] [1795324381.497096387] [rosbag2_recorder]: Subscribed to topic '/nuc/preview/rgb/camera_info'
+[run_bag-10] [INFO] [1795324381.500961911] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/observations'
+[run_bag-10] [INFO] [1795324381.504642883] [rosbag2_recorder]: Subscribed to topic '/nuc/preview/rgb/image_raw'
+[run_bag-10] [INFO] [1795324381.506979337] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/diagnostics'
+[run_bag-10] [INFO] [1795324381.513485450] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/joint_states'
+[run_bag-10] [INFO] [1795324381.514161534] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/diagnostics'
+[run_bag-10] [INFO] [1795324381.519052006] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/observations'
+[run_bag-10] [INFO] [1795324381.522612541] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/gloves'
+[run_bag-10] [INFO] [1795324381.596067145] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/dingo/platform/emergency_stop'
+[run_bag-10] [INFO] [1795324381.610416358] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/dingo/platform/emergency_stop'
+[run_bag-10] [INFO] [1795324381.625224353] [rosbag2_recorder]: Subscribed to topic '/tablet_gui/e_stop'
+[rviz2-7] [INFO] [1795324381.656586878] [rviz2]: Stereo is NOT SUPPORTED
+[run_bag-10] [INFO] [1795324381.661046939] [rosbag2_recorder]: Subscribed to topic '/tablet_gui/deadman'
+[run_bag-10] [INFO] [1795324381.703088806] [rosbag2_recorder]: Subscribed to topic '/fabric/hand_states'
+[run_bag-10] [INFO] [1795324381.716317072] [rosbag2_recorder]: Subscribed to topic '/fabric/hand_tracking_status'
+[closed_fingers-6] [INFO] [1795324381.775450298] [blue_closed_fingers]: oarbot_blue: 6 finger links drawn closed in RViz (fingers [1.416, 1.541, 1.526], tips [0.0, 0.0, 0.0]; joint states untouched)
+[twin-4] [WARN] [1795324382.621674632] [fabric_twin]: obstacle from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/cell/obstacle.yaml: 18-sided prism to 0.548 m; capsule center [0.0479, 0.1064], radius 0.124 m, cylinder 0.548 m, cap sphere 97.618 m (replaces twin.yaml)
+[run_bag-10] [INFO] [1795324382.635517880] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/fabric_cbf/cmd_world'
+[run_bag-10] [INFO] [1795324382.639585784] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/fabric_cbf/cmd_world'
+[run_bag-10] [INFO] [1795324382.639979021] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/cbf_debug'
+[run_bag-10] [INFO] [1795324382.642046931] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/warmup_window'
+[twin-4] [INFO] [1795324382.642554479] [fabric_twin]: fabric twin waiting for four grips; cloth library at /home/taha/ros2_colcon_ws/src/fabric_sim_isaacsim_newton
+[run_bag-10] [INFO] [1795324382.643904766] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/corners'
+[run_bag-10] [INFO] [1795324382.647354030] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/state'
+[run_bag-10] [INFO] [1795324382.647708606] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/follower_cmd/blue'
+[run_bag-10] [INFO] [1795324382.649734286] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/status'
+[run_bag-10] [INFO] [1795324382.656254124] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/follower_cmd/silver'
+[observer-3] [INFO] [1795324382.714521075] [fabric_state_estimator]: Preparing physics backend before accepting live captures
+[run_bag-10] [INFO] [1795324383.325376387] [rosbag2_recorder]: Subscribed to topic '/fabric/estimated_state'
+[run_bag-10] [INFO] [1795324383.326006017] [rosbag2_recorder]: Subscribed to topic '/fabric/model'
+[run_bag-10] [INFO] [1795324383.326369179] [rosbag2_recorder]: Subscribed to topic '/fabric/predicted_states'
+[run_bag-10] [INFO] [1795324383.327988832] [rosbag2_recorder]: Subscribed to topic '/fabric/estimator_status'
+[twin-4] [INFO] [1795324386.011647745] [fabric_twin]: twin started from a surface between the grips in 0.9 s: 841 particles, obstacle clearance 0.422 m
+[run_bag-10] [INFO] [1795324401.081105075] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/fabric_cbf/arm'
+[run_bag-10] [INFO] [1795324401.081501112] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/enable_commands'
+[run_bag-10] [INFO] [1795324401.081816617] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/fabric_cbf/arm'
+[twin-4] [WARN] [1795324401.093903759] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324401.176740420] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324401.286333996] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324401.377239157] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324401.486719360] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324403.556805104] [fabric_twin]: robot commands ENABLED
+[twin-4] [WARN] [1795324403.641201002] [fabric_twin]: robot commands ENABLED
+[twin-4] [WARN] [1795324403.756111698] [fabric_twin]: robot commands ENABLED
+[twin-4] [WARN] [1795324403.839136799] [fabric_twin]: robot commands ENABLED
+[twin-4] [WARN] [1795324403.952267208] [fabric_twin]: robot commands ENABLED
+[twin-4] [WARN] [1795324475.325692913] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324475.425819859] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324475.525725552] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324475.625848747] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1795324475.726364407] [fabric_twin]: robot commands disabled
+[rviz2-7] [INFO] [1795324486.102728153] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [rviz2-7]: process has finished cleanly [pid 742549]
+[observer-3] Warp 1.17.0 initialized:
+[observer-3]    CUDA Toolkit 12.9, Driver 13.0
+[observer-3]    Devices:
+[observer-3]      "cpu"      : "x86_64"
+[observer-3]      "cuda:0"   : "NVIDIA GeForce RTX 5070 Laptop GPU" (8 GiB, sm_120, mempool enabled)
+[observer-3]    Kernel cache:
+[observer-3]      /tmp/oarbots-fabric-audit-gpu/1.17.0
+[observer-3] Module newton._src.utils.mesh 92b663b load on device 'cpu' took 0.83 ms  (cached)
+[observer-3] Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.95 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.kernels 6e609e0 load on device 'cuda:0' took 1.71 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.collision.bvh.kernels eed0ece load on device 'cuda:0' took 0.97 ms  (cached)
+[observer-3]     Module newton._src.solvers.style3d.builder eb1b915 load on device 'cpu' took 0.16 ms  (cached)
+[observer-3]     Module newton._src.solvers.style3d.builder 013f25b load on device 'cuda:0' took 2.60 ms  (cached)
+[observer-3] SolverStyle3D::precompute() took 7.94 ms
+[observer-3] Module fabric_state_estimator.newton_backend ac93137 load on device 'cuda:0' took 0.50 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.linear_solver f457b3c load on device 'cuda:0' took 1.58 ms  (cached)
+[INFO] [calibration_publisher-1]: process has finished cleanly [pid 742543]
+[closed_fingers-6] Traceback (most recent call last):
+[closed_fingers-6]   File "/home/taha/ros2_colcon_ws/install/fabric_cell/lib/fabric_cell/closed_fingers", line 33, in <module>
+[closed_fingers-6]     sys.exit(load_entry_point('fabric-cell==0.1.0', 'console_scripts', 'closed_fingers')())
+[closed_fingers-6]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[closed_fingers-6]   File "/home/taha/ros2_colcon_ws/install/fabric_cell/lib/python3.12/site-packages/fabric_cell/closed_fingers.py", line 100, in main
+[closed_fingers-6]     rclpy.spin(node)
+[closed_fingers-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[closed_fingers-6]     executor.spin_once()
+[closed_fingers-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[closed_fingers-6]     self._spin_once_impl(timeout_sec)
+[closed_fingers-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[closed_fingers-6]     handler, entity, node = self.wait_for_ready_callbacks(
+[closed_fingers-6]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[closed_fingers-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[closed_fingers-6]     return next(self._cb_iter)
+[closed_fingers-6]            ^^^^^^^^^^^^^^^^^^^
+[closed_fingers-6]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+[closed_fingers-6]     raise ExternalShutdownException()
+[closed_fingers-6] rclpy.executors.ExternalShutdownException
+[observer-3] Traceback (most recent call last):
+[observer-3]   File "/home/taha/ros2_colcon_ws/install/fabric_state_estimator/lib/fabric_state_estimator/observer", line 33, in <module>
+[observer-3]     sys.exit(load_entry_point('fabric-state-estimator==0.1.0', 'console_scripts', 'observer')())
+[observer-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/fabric_state_estimator/fabric_state_estimator/node.py", line 325, in main
+[observer-3]     rclpy.spin(node)
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[observer-3]     executor.spin_once()
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[observer-3]     self._spin_once_impl(timeout_sec)
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[observer-3]     handler, entity, node = self.wait_for_ready_callbacks(
+[observer-3]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[observer-3]     return next(self._cb_iter)
+[observer-3]            ^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 765, in _wait_for_ready_callbacks
+[observer-3]     wait_set = _rclpy.WaitSet(
+[observer-3]                ^^^^^^^^^^^^^^^
+[observer-3] rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+[INFO] [fusion-2]: process has finished cleanly [pid 742544]
+[INFO] [recorder-8]: process has finished cleanly [pid 742550]
+[ERROR] [closed_fingers-6]: process has died [pid 742548, exit code 1, cmd '/home/taha/ros2_colcon_ws/install/fabric_cell/lib/fabric_cell/closed_fingers --ros-args -r __node:=blue_closed_fingers --params-file /tmp/launch_params_hoezkfd_'].
+[INFO] [demo_markers-5]: process has finished cleanly [pid 742547]
+[INFO] [twin_recorder-9]: process has finished cleanly [pid 742551]
+[twin-4] Warp 1.17.0 initialized:
+[twin-4]    CUDA Toolkit 12.9, Driver 13.0
+[twin-4]    Devices:
+[twin-4]      "cpu"      : "x86_64"
+[twin-4]      "cuda:0"   : "NVIDIA GeForce RTX 5070 Laptop GPU" (8 GiB, sm_120, mempool enabled)
+[twin-4]    Kernel cache:
+[twin-4]      /tmp/oarbots-fabric-audit-gpu/1.17.0
+[twin-4] Module newton._src.geometry.inertia 060c986 load on device 'cuda:0' took 1.28 ms  (cached)
+[twin-4] Module newton._src.utils.mesh 92b663b load on device 'cpu' took 0.88 ms  (cached)
+[twin-4] Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.83 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.kernels 6e609e0 load on device 'cuda:0' took 1.82 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.collision.bvh.kernels eed0ece load on device 'cuda:0' took 1.07 ms  (cached)
+[twin-4]     Module newton._src.solvers.style3d.builder eb1b915 load on device 'cpu' took 0.18 ms  (cached)
+[twin-4]     Module newton._src.solvers.style3d.builder 013f25b load on device 'cuda:0' took 2.02 ms  (cached)
+[twin-4] SolverStyle3D::precompute() took 7.78 ms
+[twin-4] Module fabric_twin.cloth 2b29def load on device 'cuda:0' took 0.39 ms  (cached)
+[twin-4] Module capsule_cbf.newton_runtime 8379e06 load on device 'cuda:0' took 0.33 ms  (cached)
+[twin-4] Module newton._src.sim.collide f369c1a load on device 'cuda:0' took 0.68 ms  (cached)
+[twin-4] Module narrow_phase_primitive_write_contact_False_False_False 6b2fd5c load on device 'cuda:0' took 0.74 ms  (cached)
+[twin-4] Module newton._src.geometry.narrow_phase 3519ebf load on device 'cuda:0' took 0.85 ms  (cached)
+[twin-4] Module newton._src.geometry.contact_reduction_global b72a9c8 load on device 'cuda:0' took 0.80 ms  (cached)
+[twin-4] Module mesh_triangle_contacts_to_reducer_kernel_d568a18a f540cef load on device 'cuda:0' took 2.85 ms  (cached)
+[twin-4] Module newton._src.geometry.contact_reduction_global 381ab34 load on device 'cuda:0' took 0.76 ms  (cached)
+[twin-4] Module export_reduced_contacts_write_contact c09a53f load on device 'cuda:0' took 2.97 ms  (cached)
+[twin-4] Module newton._src.geometry.kernels d546c9d load on device 'cuda:0' took 2.57 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.collision.bvh.kernels ebf1724 load on device 'cuda:0' took 0.84 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.collision.kernels f54ca9e load on device 'cuda:0' took 1.70 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.linear_solver f457b3c load on device 'cuda:0' took 1.43 ms  (cached)
+[twin-4] SolverStyle3D::precompute() took 4.30 ms
+[twin-4] Traceback (most recent call last):
+[twin-4]   File "/home/taha/ros2_colcon_ws/install/fabric_twin/lib/fabric_twin/twin", line 33, in <module>
+[twin-4]     sys.exit(load_entry_point('fabric-twin==0.1.0', 'console_scripts', 'twin')())
+[twin-4]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twin-4]   File "/home/taha/ros2_colcon_ws/install/fabric_twin/lib/python3.12/site-packages/fabric_twin/node.py", line 666, in main
+[twin-4]     rclpy.spin(node)
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[twin-4]     executor.spin_once()
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[twin-4]     self._spin_once_impl(timeout_sec)
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in _spin_once_impl
+[twin-4]     raise handler.exception()
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+[twin-4]     result = coro.send(None)
+[twin-4]              ^^^^^^^^^^^^^^^
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 600, in handler
+[twin-4]     await call_coroutine()
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 462, in _execute
+[twin-4]     await await_or_execute(tmr.callback)
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 116, in await_or_execute
+[twin-4]     return callback(*args)
+[twin-4]            ^^^^^^^^^^^^^^^
+[twin-4]   File "/home/taha/ros2_colcon_ws/install/fabric_twin/lib/python3.12/site-packages/fabric_twin/node.py", line 482, in tick
+[twin-4]     self.step(self.twin_time+dt_ns)
+[twin-4]   File "/home/taha/ros2_colcon_ws/install/fabric_twin/lib/python3.12/site-packages/fabric_twin/node.py", line 535, in step
+[twin-4]     self.publish_commands(time_ns)
+[twin-4]   File "/home/taha/ros2_colcon_ws/install/fabric_twin/lib/python3.12/site-packages/fabric_twin/node.py", line 562, in publish_commands
+[twin-4]     publisher.publish(msg)
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+[twin-4]     self.__publisher.publish(msg)
+[twin-4] rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+[ERROR] [observer-3]: process has died [pid 742545, exit code 1, cmd '/home/taha/ros2_colcon_ws/install/fabric_state_estimator/lib/fabric_state_estimator/observer --ros-args -r __node:=fabric_state_estimator --params-file /tmp/launch_params_9cu2g879'].
+[ERROR] [twin-4]: process has died [pid 742546, exit code 1, cmd '/home/taha/ros2_colcon_ws/install/fabric_twin/lib/fabric_twin/twin --ros-args -r __node:=fabric_twin --params-file /tmp/launch_params_bwu3r4iv'].

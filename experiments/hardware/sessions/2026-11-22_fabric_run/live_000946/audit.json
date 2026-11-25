@@ -1,0 +1,123 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-22_fabric_run/live_000946",
+ "twin_vs_depth": {
+  "0": {
+   "points": 78307,
+   "median_mm": -58.4,
+   "mad_mm": 37.8,
+   "p95_abs_mm": 136.7,
+   "over_30mm": 0.775
+  },
+  "1": {
+   "points": 72126,
+   "median_mm": -55.9,
+   "mad_mm": 43.7,
+   "p95_abs_mm": 135.6,
+   "over_30mm": 0.721
+  }
+ },
+ "twin_vs_depth_map_mm": [
+  [
+   -4,
+   17,
+   -75,
+   -125,
+   -60,
+   -25
+  ],
+  [
+   -42,
+   -85,
+   null,
+   -23,
+   -51,
+   -24
+  ],
+  [
+   -93,
+   -123,
+   null,
+   116,
+   -96,
+   -34
+  ],
+  [
+   -90,
+   -119,
+   null,
+   95,
+   -92,
+   -49
+  ],
+  [
+   -29,
+   -79,
+   -118,
+   -9,
+   -84,
+   -65
+  ],
+  [
+   3,
+   -25,
+   -37,
+   9,
+   -20,
+   -13
+  ]
+ ],
+ "estimate_vs_depth": {
+  "0": {
+   "points": 75952,
+   "median_mm": -6.6,
+   "mad_mm": 9.0,
+   "p95_abs_mm": 70.9,
+   "over_30mm": 0.151
+  },
+  "1": {
+   "points": 90163,
+   "median_mm": -7.6,
+   "mad_mm": 9.2,
+   "p95_abs_mm": 72.7,
+   "over_30mm": 0.144
+  }
+ },
+ "estimate_edge_strain_p95": 0.516,
+ "clearance_all_frames": {
+  "frames": 1071,
+  "twin_min_m": -0.023,
+  "real_p5_m": 0.038,
+  "real_min_m": -0.079,
+  "real_minus_twin_median_m": -0.069,
+  "real_minus_twin_p5_m": -0.161
+ },
+ "clearance_commands_on": {
+  "frames": 843,
+  "twin_min_m": -0.003,
+  "real_p5_m": 0.032,
+  "real_min_m": -0.079,
+  "real_minus_twin_median_m": -0.074,
+  "real_minus_twin_p5_m": -0.17,
+  "frames_real_below_zero": 17,
+  "frames_with_depth_inside_prism": 16,
+  "note": "real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact"
+ },
+ "clearance_moving": {
+  "seconds": 70.0,
+  "frames": 674,
+  "twin_min_m": 0.014,
+  "real_p5_m": 0.026,
+  "real_min_m": -0.079,
+  "real_minus_twin_median_m": -0.086,
+  "real_minus_twin_p5_m": -0.176,
+  "frames_real_below_zero": 16,
+  "frames_real_within_margin": 176,
+  "margin_m": 0.095,
+  "frames_with_depth_inside_prism": 16,
+  "note": "deadman on and commands on (auto_start.log, 1 s resolution)"
+ },
+ "estimate_clearance_commands_on": {
+  "p5_m": 0.007,
+  "minus_twin_median_m": -0.08
+ }
+}

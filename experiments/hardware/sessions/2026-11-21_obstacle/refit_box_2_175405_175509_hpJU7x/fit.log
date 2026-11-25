@@ -1,0 +1,29 @@
+{
+ "overhead": {
+  "changed_pixels": 6406,
+  "points_in_roi": 6293,
+  "floor_z_corrected_m": 0.0027,
+  "floor_points": 35284,
+  "floor_tilt_error_deg": 0.682
+ },
+ "blue_wrist": {
+  "changed_pixels": 31783,
+  "points_in_roi": 31779,
+  "floor_z_corrected_m": -0.0055,
+  "floor_points": 56145,
+  "floor_tilt_error_deg": 0.134
+ },
+ "silver_wrist": {
+  "changed_pixels": 29813,
+  "points_in_roi": 28865,
+  "floor_z_corrected_m": -0.0135,
+  "floor_points": 48860,
+  "floor_tilt_error_deg": 0.98
+ }
+}
+66937 foreground points, 1 supported clusters; the selected obstacle has 66792 points (100 %)
+overhead: 6207 points in the selected obstacle
+blue_wrist: 31738 points in the selected obstacle
+silver_wrist: 28847 points in the selected obstacle
+prism: 18 sides (20 faces), top 0.339 m; capsule: center [0.1105, 0.2313], radius 0.361 m, cylinder 0.339 m, cap 0.001 m (sphere 100.000 m), 139 L (the earlier box-based capsule: 456 L)
+written: /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_obstacle/refit_box_2_175405_175509_hpJU7x/obstacle.yaml, .urdf, .obj, .png, obstacle_points.npz

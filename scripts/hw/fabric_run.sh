@@ -427,7 +427,7 @@ REC
         fi
         echo "Twin running in the background (log $run/compute.log, RViz open). Go to the robots: the laptop speaks."
         trap 'true' INT TERM HUP   # a handler, not '' (ignored would be inherited: Ctrl+C would not reach auto_start); bash runs the wrap-up after it
-        python3 "$here/auto_start.py" --run-dir "$run"
+        python3 "$here/auto_start.py" --run-dir "$run" --cue-seconds "${RUN_CUE_SECONDS:-60}"
         echo "Stopping the twin (writes the recordings), saving, reviewing ..."
         stop_twin; save_run "$run"
         python3 "$here/run_review.py" "$run" > "$run/review.txt" 2>&1; grep -E '^(blue|silver|twin)' "$run/review.txt"

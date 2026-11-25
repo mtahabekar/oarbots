@@ -1,0 +1,35 @@
+blue: commands for 74 s, grip range from its start: x -12/+14 cm, y -12/+12 cm, z -4/+7 cm
+   median 14.3 cm/s; grip [-0.411, -0.418, 1.075] -> [-0.351, -0.479, 1.143]; at most 0.7 cm past the box
+   t+   0 s  commanded 13.3 cm/s (mean vector [0.2, 3.3, 6.4])  delivered  7.9 cm/s  faces [y+z+]  past 0.3 cm
+   t+   5 s  commanded 12.7 cm/s (mean vector [0.8, -2.3, 0.7])  delivered 10.0 cm/s  faces []  past 0.7 cm
+   t+  10 s  commanded 10.5 cm/s (mean vector [0.0, -4.9, 4.1])  delivered  6.4 cm/s  faces [y-z+]  past 0.2 cm
+   t+  15 s  commanded 12.1 cm/s (mean vector [0.5, 2.7, 6.8])  delivered  6.5 cm/s  faces [z+]  past 0.0 cm
+   t+  20 s  commanded 11.5 cm/s (mean vector [2.7, 0.4, 4.6])  delivered  5.9 cm/s  faces []  past 0.4 cm
+   t+  25 s  commanded 12.0 cm/s (mean vector [-3.3, 0.8, 2.1])  delivered 10.7 cm/s  faces []  past 0.0 cm
+   t+  30 s  commanded 11.0 cm/s (mean vector [3.5, -1.4, 3.4])  delivered  7.5 cm/s  faces []  past 0.2 cm
+   t+  35 s  commanded 11.0 cm/s (mean vector [-1.5, -0.3, 5.8])  delivered  5.8 cm/s  faces []  past 0.1 cm
+   t+  40 s  commanded 11.5 cm/s (mean vector [-0.3, 2.2, 2.4])  delivered  7.0 cm/s  faces []  past 0.0 cm
+   t+  45 s  commanded 12.4 cm/s (mean vector [8.4, -2.0, 1.0])  delivered  8.3 cm/s  faces [x+]  past 0.0 cm
+   t+  50 s  commanded 14.9 cm/s (mean vector [10.4, -3.7, 6.8])  delivered  2.2 cm/s  faces [x+]  past 0.4 cm
+   t+  55 s  commanded 11.2 cm/s (mean vector [-0.5, 2.5, 8.5])  delivered  4.4 cm/s  faces []  past 0.3 cm
+   t+  60 s  commanded 12.2 cm/s (mean vector [-1.7, -3.0, 4.5])  delivered  7.0 cm/s  faces []  past 0.3 cm
+   t+  65 s  commanded 13.7 cm/s (mean vector [-0.4, -0.1, 8.8])  delivered  7.2 cm/s  faces []  past 0.2 cm
+   t+  70 s  commanded 11.1 cm/s (mean vector [2.5, -2.3, 5.6])  delivered  2.1 cm/s  faces [z+]  past 0.1 cm
+silver: commands for 74 s, grip range from its start: x -16/+14 cm, y -12/+12 cm, z -19/+3 cm
+   median 14.6 cm/s; grip [0.417, -0.419, 1.124] -> [0.33, -0.426, 1.153]; at most 0.5 cm past the box
+   t+   0 s  commanded 14.0 cm/s (mean vector [-0.2, 3.7, 6.7])  delivered  7.9 cm/s  faces [z+]  past 0.1 cm
+   t+   5 s  commanded 11.3 cm/s (mean vector [-3.3, 0.8, 2.9])  delivered  8.7 cm/s  faces []  past 0.2 cm
+   t+  10 s  commanded 12.5 cm/s (mean vector [0.7, -4.4, 5.2])  delivered  8.6 cm/s  faces [z+]  past 0.0 cm
+   t+  15 s  commanded 12.7 cm/s (mean vector [2.0, 2.5, 8.6])  delivered  6.5 cm/s  faces [z+]  past 0.2 cm
+   t+  20 s  commanded 12.3 cm/s (mean vector [1.5, -0.8, 9.1])  delivered  5.8 cm/s  faces [z+]  past 0.1 cm
+   t+  25 s  commanded 12.7 cm/s (mean vector [-5.2, 3.6, 3.2])  delivered  9.4 cm/s  faces []  past 0.2 cm
+   t+  30 s  commanded 11.5 cm/s (mean vector [2.7, -1.8, 4.2])  delivered  9.0 cm/s  faces [z+]  past 0.0 cm
+   t+  35 s  commanded 12.4 cm/s (mean vector [-2.6, 3.5, 3.4])  delivered  7.6 cm/s  faces []  past 0.0 cm
+   t+  40 s  commanded 13.5 cm/s (mean vector [-1.8, 3.9, -1.2])  delivered 10.5 cm/s  faces [y+]  past 0.0 cm
+   t+  45 s  commanded 11.3 cm/s (mean vector [4.9, -1.2, 5.3])  delivered  7.9 cm/s  faces [z+]  past 0.0 cm
+   t+  50 s  commanded 13.9 cm/s (mean vector [3.5, -0.9, 11.5])  delivered  4.6 cm/s  faces [x+z+]  past 0.1 cm
+   t+  55 s  commanded 12.1 cm/s (mean vector [-5.7, -0.6, 8.4])  delivered  8.0 cm/s  faces [z+]  past 0.4 cm
+   t+  60 s  commanded 13.3 cm/s (mean vector [-1.5, 2.3, 9.8])  delivered  6.3 cm/s  faces [z+]  past 0.4 cm
+   t+  65 s  commanded 14.4 cm/s (mean vector [2.0, -0.1, 11.5])  delivered  7.2 cm/s  faces [z+]  past 0.4 cm
+   t+  70 s  commanded 11.6 cm/s (mean vector [-1.4, -2.6, 5.9])  delivered  1.0 cm/s  faces [z+]  past 0.5 cm
+twin while enabled: none (commands sent) 92 %, a grip measurement is missing 8 %

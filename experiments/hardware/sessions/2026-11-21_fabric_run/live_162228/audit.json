@@ -1,0 +1,94 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/live_162228",
+ "twin_vs_depth": {
+  "0": {
+   "points": 198828,
+   "median_mm": 0.5,
+   "mad_mm": 4.0,
+   "p95_abs_mm": 38.7,
+   "over_30mm": 0.07
+  },
+  "1": {
+   "points": 98723,
+   "median_mm": 2.8,
+   "mad_mm": 8.5,
+   "p95_abs_mm": 74.3,
+   "over_30mm": 0.189
+  }
+ },
+ "twin_vs_depth_map_mm": [
+  [
+   -5,
+   5,
+   1,
+   1,
+   0,
+   -35
+  ],
+  [
+   -17,
+   -25,
+   -21,
+   -10,
+   8,
+   22
+  ],
+  [
+   -8,
+   -25,
+   -28,
+   -25,
+   -6,
+   13
+  ],
+  [
+   12,
+   -10,
+   -27,
+   -31,
+   -27,
+   -14
+  ],
+  [
+   28,
+   25,
+   -3,
+   -30,
+   -27,
+   -14
+  ],
+  [
+   36,
+   43,
+   10,
+   -16,
+   -9,
+   13
+  ]
+ ],
+ "estimate_vs_depth": {
+  "0": {
+   "points": 40772,
+   "median_mm": -2.8,
+   "mad_mm": 6.9,
+   "p95_abs_mm": 115.3,
+   "over_30mm": 0.245
+  },
+  "1": {
+   "points": 57318,
+   "median_mm": -2.6,
+   "mad_mm": 11.3,
+   "p95_abs_mm": 111.6,
+   "over_30mm": 0.326
+  }
+ },
+ "estimate_edge_strain_p95": 0.479,
+ "clearance_all_frames": {
+  "frames": 1811,
+  "twin_min_m": 0.08,
+  "real_p5_m": 0.224,
+  "real_min_m": -0.075,
+  "real_minus_twin_median_m": 0.355,
+  "real_minus_twin_p5_m": -0.035
+ }
+}

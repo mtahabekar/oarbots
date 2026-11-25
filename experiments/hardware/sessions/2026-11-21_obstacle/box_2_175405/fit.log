@@ -1,0 +1,28 @@
+{
+ "overhead": {
+  "changed_pixels": 6406,
+  "points_in_roi": 6293,
+  "floor_z_corrected_m": 0.0027,
+  "floor_points": 35284,
+  "floor_tilt_error_deg": 0.682
+ },
+ "blue_wrist": {
+  "changed_pixels": 31783,
+  "points_in_roi": 31779,
+  "floor_z_corrected_m": -0.0055,
+  "floor_points": 56145,
+  "floor_tilt_error_deg": 0.134
+ },
+ "silver_wrist": {
+  "changed_pixels": 29813,
+  "points_in_roi": 28865,
+  "floor_z_corrected_m": -0.0135,
+  "floor_points": 48860,
+  "floor_tilt_error_deg": 0.98
+ }
+}
+66937 foreground points, 1 supported clusters; the selected obstacle has 66792 points (100 %)
+overhead: 6207 points in the selected obstacle
+blue_wrist: 31738 points in the selected obstacle
+silver_wrist: 28847 points in the selected obstacle
+Scan size [0.431, 0.666, 0.329] m disagrees with supplied [0.39, 0.55, 0.33] m (short side, long side, height)
