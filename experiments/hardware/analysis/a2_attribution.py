@@ -429,6 +429,66 @@ def figure_speed(pts, runs, res):
         fig.savefig(OUT / f'speed_clearance.{ext}', dpi=200)
 
 
+# ------------------------------------------------------------------------------------------------ timelines
+def timeline(a):
+    """One representative episode per strict class (the one with the median duration; contact preferred for no
+    solution): clearances, layer bands and hand speed over [start - 3 s, end + 3 s]."""
+    sys.path.insert(0, str(catalog.REPO / 'experiments/sim_eval/analysis'))
+    import plotstyle as ps
+    import matplotlib.pyplot as plt
+    ps.setup()
+    eps = list(csv.DictReader(open(OUT / 'episodes.csv')))
+    chosen = {}
+    for c in CLASS_ORDER:
+        sel = [e for e in eps if e['primary_strict'] == c]
+        if c == 'no_solution':
+            sel = [e for e in sel if int(e['contact_m2']) > 0] or sel
+        if sel:
+            sel.sort(key=lambda e: float(e['duration_s']))
+            chosen[c] = sel[len(sel) // 2]
+    for c, e in chosen.items():
+        run = catalog.BY_ID[e['run']]
+        u = metrics.updates(run)
+        fr = metrics.frames(run)
+        g, speed, vel = metrics.corner_speeds(run)
+        t0, t1 = float(e['start']) - 3, float(e['end']) + 3
+        su = (u['t'] >= t0) & (u['t'] <= t1)
+        sf = fr['window'] & (fr['t'] >= t0) & (fr['t'] <= t1)
+        sg = (g >= t0) & (g <= t1)
+        fig, (ax, axb, axs) = plt.subplots(3, 1, figsize=(ps.SINGLE_COLUMN, 3.4), sharex=True,
+                                          gridspec_kw=dict(height_ratios=[2.2, 1, 1]))
+        ref = float(e['start'])
+        ax.plot(u['t'][su] - ref, 100 * u['twin_clear'][su], color=ps.SERIES[0], lw=1, label='twin clearance')
+        ax.scatter(fr['t'][sf] - ref, 100 * fr['real_clear'][sf], s=3, color=ps.SERIES[1], label='real (depth)', zorder=3)
+        ins = sf & (np.nan_to_num(fr['inside_n']) >= 3)
+        if ins.any():
+            ax.scatter(fr['t'][ins] - ref, 100 * fr['real_clear'][ins], s=8, marker='x', color=ps.SERIES[7], label='depth inside box')
+        ax.axhline(100 * hwdata.margin(run), color=ps.INK2, lw=.7, ls='--')
+        ax.axhline(0, color=ps.INK, lw=.5)
+        ax.axvspan(0, float(e['end']) - ref, color=ps.GRID, alpha=.6, lw=0)
+        ax.set_ylabel('clearance (cm)')
+        ax.legend(fontsize=5.5, loc='upper right')
+        ax.set_title(f"{c.replace('_', ' ')}: {run.label}, {run.name}", fontsize=7)
+        bands = [('CBF active', 'm5'), ('no solution', 'm6'), ('guard', 'm7'), ('wall vs CBF', 'm10c'), ('speed cap', 'm24')]
+        for k, (name, key) in enumerate(bands):
+            m = u[key][su]
+            axb.fill_between(u['t'][su] - ref, k + .1, k + .9, where=m, step='mid', color=ps.SERIES[k], lw=0)
+        axb.set_yticks(np.arange(len(bands)) + .5, [b[0] for b in bands], fontsize=5.5)
+        axb.set_ylim(0, len(bands))
+        axs.plot(g[sg] - ref, 100 * np.nanmax(speed[sg][:, 2:], axis=1), color=ps.SERIES[2], lw=.8, label='hand speed (max)')
+        axs.plot(g[sg] - ref, 100 * np.nanmax(speed[sg][:, :2], axis=1), color=ps.SERIES[6], lw=.8, label='robot speed (max)')
+        axs.axhline(15, color=ps.MUTED, lw=.6, ls=':')
+        axs.set_ylabel('cm/s')
+        axs.set_xlabel('s from episode start')
+        axs.legend(fontsize=5.5, loc='upper right')
+        fig.tight_layout()
+        for ext in ('pdf', 'png'):
+            fig.savefig(OUT / f'timeline_{c}.{ext}', dpi=200)
+        plt.close(fig)
+        print(f"{c}: {run.id} episode {e['episode']} ({e['duration_s']} s, contact frames {e['contact_m2']})")
+    write_provenance(OUT, step='a2 timeline', params=dict(chosen={c: (e['run'], e['episode']) for c, e in chosen.items()}))
+
+
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
@@ -442,14 +502,14 @@ def write_csv(path, rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['tables', 'episodes', 'speed'])
+    ap.add_argument('step', choices=['tables', 'episodes', 'speed', 'timeline'])
     ap.add_argument('--workers', type=int, default=6)
     ap.add_argument('--tau', type=float, default=metrics.P.tau)
     ap.add_argument('--boot', type=int, default=500)
     ap.add_argument('--sensitivity', action='store_true', help='also v_act 0.005/0.02 and d_face 0.005/0.02')
     ap.add_argument('--firstpass', action='store_true', help='the first pass run set (49 runs) instead of the catalogue')
     a = ap.parse_args()
-    dict(tables=tables, episodes=episodes, speed=speed)[a.step](a)
+    dict(tables=tables, episodes=episodes, speed=speed, timeline=timeline)[a.step](a)
 
 
 if __name__ == '__main__':

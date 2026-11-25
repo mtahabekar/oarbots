@@ -17,6 +17,8 @@ Scripts for [docs/fabric-analysis-procedure.md](../../../docs/fabric-analysis-pr
 | `a3_drift.py` | A3: `series`, `drift`, `gap`, `conformal` |
 | `a6_guard.py` | A6: `run` |
 | `a8_timing.py` | A8: `timing`, `prediction` (GPU) |
+| `a7_correction.py` | A7: `replay` (GPU, free / corrected / live, Silver withheld), `report` |
+| `stats_primary.py` | Primary test (1), `paper stats` |
 | `provenance.py` | `provenance.json` writer |
 
 ## Log
@@ -112,6 +114,28 @@ calibrated model (point grips, fitted stretch, strip bending, self-contact off) 
 (3 cm patches, nominal stretch, self-contact on): E3 runs 18 of 18 better, median |twin − depth| −36.5 mm (CI −43.9 to
 −32.2), p95 −41.8 mm, p = 7.6e-6; 20 Nov runs 6 of 6 better, median −52.1 mm, p95 −41.2 mm, p = 0.031. Calibration
 closes most of the gap; the short warm-up from a small distortion does not measurably add to it.
+
+### 2026-11-25 (morning)
+
+**A4 step 6 (identifiability, `d3_sensitivity.json`).** On the still hold, with 20 mm independent noise per point,
+stretch, hand height and bending are all locally informed in both warm-ups (hand height 18.6 mm of residual per 2 cm
+in D3, 7.5 mm in E1). The difference is coupling: hand height and stretch correlate −0.62 in D3, +0.04 in E1. The D3
+failure is therefore more likely the staged fit (the grip stage is corner-weighted, far points at 0.1, and left the
+hands almost unchanged; the stretch stage then absorbed the hand-height error as ×3.2) than a missing signal. Test in
+R2 with known truth (joint grip + stretch stage, or whole-sheet weighting).
+
+**A2 step 6 (timelines, `timeline_<class>.pdf`).** One episode per strict class. In the contact episodes the two
+causes act together: at the frames with depth inside the box the twin's clearance was a median 6.0 cm (−0.3 to 11.8;
+above the margin in 3 of 29) and the real sheet a further 11.6 cm in (4 to 39 cm, against the capsule, which is larger
+than the box). The CBF could not hold the margin (no solution, with the guard, a wall or the speed cap against it), and
+the twin's error turned the remaining 6 cm into contact. The class order (no solution before twin error) must not be
+read as "twin error played no part".
+
+**Primary test (1): contact, E3 CBF on vs off (`stats_primary.py`, `results/paper/stats/`).** Runs with depth inside
+the box: on 4 of 9, off 9 of 9, Fisher p = 0.029. Frames inside: on median 0 (0–79), off 147 (67–245), exact
+Mann–Whitney p = 0.0001, Hodges–Lehmann shift −133 frames (−161 to −82). Real clearance p5: on +3.1 cm, off −11.1 cm,
+p = 0.0008, shift +20.9 cm (12.2 to 33.2). Per obstacle: box_1 p = 0.008 (frames, p5), box_2 p = 0.057 (frames),
+0.029 (p5). Hand speed p95 did not differ (25.5 vs 27.1 cm/s, p = 0.34). Contact counts are lower bounds (A1).
 
 ### Open items (next session)
 

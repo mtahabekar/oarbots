@@ -1,67 +1,43 @@
 {
- "step": "a2 episodes",
- "date": "2026-11-25T01:04:31-05:00",
- "commit": "bd0f8aa4bf129768f2d6ae2130696d2a6ae39f2d",
+ "step": "a2 timeline",
+ "date": "2026-11-25T08:03:11-05:00",
+ "commit": "803503a79c3c16e835b773ddc478310e7d9acb12",
  "analysis_code_dirty": true,
  "dirty_files": [
-  "M experiments/hardware/analysis/metrics.py",
-  "?? experiments/hardware/analysis/a2_attribution.py",
-  "?? experiments/hardware/analysis/a3_drift.py",
-  "?? experiments/hardware/analysis/a6_guard.py",
-  "?? experiments/hardware/analysis/a8_timing.py"
+  "M experiments/hardware/analysis/a2_attribution.py",
+  " M scripts/hw/identify_replay.py",
+  "?? experiments/hardware/analysis/a7_correction.py"
  ],
  "catalogue_hash": "f2a73e3cc44f",
- "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a2_attribution.py episodes --workers 5",
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a2_attribution.py timeline",
  "params": {
-  "tau": 0.7,
-  "share": 0.25,
-  "share_sensitivity": [
-   0.1,
-   0.25,
-   0.5
-  ],
-  "merge_gap": 0.5,
-  "v_act": 0.01
+  "chosen": {
+   "input_loss": [
+    "11-22/live_005849",
+    "6"
+   ],
+   "no_solution": [
+    "11-21/live_182231",
+    "6"
+   ],
+   "reach_limited": [
+    "11-21/live_220422",
+    "9"
+   ],
+   "avoidable_latency_speed": [
+    "11-21/live_191632",
+    "3"
+   ],
+   "avoidable_twin_error": [
+    "11-21/live_171907",
+    "3"
+   ],
+   "unexplained": [
+    "11-21/live_222651",
+    "2"
+   ]
+  }
  },
- "runs": [
-  "11-21/live_162658",
-  "11-21/live_164006",
-  "11-21/live_164441",
-  "11-21/live_170719",
-  "11-21/live_171907",
-  "11-21/live_175723",
-  "11-21/live_181815",
-  "11-21/live_182231",
-  "11-21/live_183921",
-  "11-21/live_185038",
-  "11-21/live_191632",
-  "11-21/live_192103",
-  "11-21/live_185508",
-  "11-21/live_190001",
-  "11-21/live_220106",
-  "11-21/live_220422",
-  "11-21/live_222651",
-  "11-21/live_223035",
-  "11-21/live_223427",
-  "11-21/live_224137",
-  "11-21/live_224554",
-  "11-21/live_224903",
-  "11-21/live_230247",
-  "11-21/live_230601",
-  "11-21/live_230900",
-  "11-21/live_232813",
-  "11-21/live_233127",
-  "11-21/live_233540",
-  "11-21/live_235519",
-  "11-22/live_000946",
-  "11-22/live_001300",
-  "11-22/live_001638",
-  "11-22/live_003324",
-  "11-22/live_003919",
-  "11-22/live_004225",
-  "11-22/live_005524",
-  "11-22/live_005849",
-  "11-22/live_010204"
- ],
+ "runs": [],
  "inputs": {}
 }

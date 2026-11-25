@@ -28,6 +28,9 @@ lab logs in `experiments/hardware/sessions/2026-11-1*_lab_log.md` and `2026-11-2
 
 ## 1. Summary
 
+*25 November: the scripted analyses replace the first-pass numbers; see §5.0 for the final values and the claims they
+change (items 3, 6 and 8 below in particular).*
+
 1. **The paper becomes a hardware study of the twin–reality gap and what it means for safety.** The
    16 November plan led with "what makes a cloth twin useful". The hardware data support a narrower and stronger
    story: how far the twin is from the real sheet, what closes the gap, how the gap can be seen online, and how
@@ -164,6 +167,44 @@ figures in `experiments/sim_eval/`. Tag `sim-eval-2026-11-16` in this repository
 ---
 
 ## 5. First-pass results
+
+### 5.0 Scripted results of 25 November (supersede the first-pass numbers below)
+
+From `experiments/hardware/analysis/` (`fabric_run.sh paper <step>`), outputs in `experiments/hardware/results/paper/`,
+log and definitions in `experiments/hardware/analysis/README.md`. Frozen catalogue: 47 closed-loop runs kept, 38 with
+the CBF on (the first pass also used the two excluded E3 runs). Windows use the bag's deadman edges.
+
+| Quantity | First pass | Scripted (final) | Output |
+| --- | --- | --- | --- |
+| E3 contact runs (depth inside the box), CBF on / off | 4 of 9 / 9 of 9 | same; Fisher p = 0.029; frames inside 0 (0–79) / 147 (67–245), p = 0.0001; real clearance p5 +3.1 / −11.1 cm, Hodges–Lehmann +20.9 cm (12.2–33.2), p = 0.0008; hand speed equal (p = 0.34) | `stats/` |
+| Is depth inside the box contact? (A1) | to check | Specific: decidable flagged frames are contact in 34 of 35 (provisional labels, to be repeated by a person); Silver's unused wrist camera sees depth inside in 23 of 39 flagged, 0 of 23 controls. Not sensitive: a sheet resting on the box top is not "inside" (4 of 7 low-box controls look like contact): counts are lower bounds | `a1/` |
+| CBF active, E3 CBF on | 66 % (58–77) | 66.2 % (57.6–78.7) | `a2/aggregate.json` |
+| Guard active, E3 CBF on / off | 24 % / 83 % | **13.4 % / 5.6 %**: the first pass counted the 0.15 m/s speed cap applied after the CBF as guard action (all of it with the CBF off) | `a2/` |
+| CBF–guard conflict, E3 CBF on | 19 % | **9.0 %** (4.7–17.0) | `a2/` |
+| CBF asked for more than the 15 cm/s cap | – | 22.5 % of updates (9.8–43.5) | `a2/` |
+| No solution while guard or wall limiting, CBF-on runs | 24 % (10–52), 40 of 40 | 24.1 % (8.9–50.3), 38 of 38 | `a2/` |
+| Wall clip, E3 CBF on / off | 69 % / 64 % | 71.7 % / 66.2 % (grip taken when the command reaches the bridge) | `a2/` |
+| Grip missing | 29 % (2–62) | **0.5 % (0–3.6) of the motion**; 29 % reproduces over all enabled time, i.e. the idle tail after the last release | `a2/` |
+| Span at full length (twin clamp) | 35 / 27 / 9 % | **0–5 % of commanded updates**; the first pass counted all updates | `a2/` |
+| Hand speed p95 | 33 cm/s (24–40) | 26.3 cm/s (20.5–35.1) with the procedure's 0.23 s median filter | `a2/` |
+| Robot speed p95; follow lag | 14.8 cm/s; 0.50 s | 14.7 cm/s; 0.5 s (0.47–0.53) | `a2/`, `a8/` |
+| What predicts losing the margin | hand speed (first-order 8 cm/s) | **Not hand speed** (below-margin share falls from 41 % to 12 % as hand speed rises). The twin clearance's approach rate does: 11–14 % when not approaching, 31 % at 5–10 cm/s, 39 % at 10–20 cm/s, 50 % at 17 cm/s (near the 15 cm/s cap) | `a2/speed_clearance.json` |
+| Lost-clearance episodes, CBF on (strict classes) | – | 301: no solution 216, avoidable twin error 37, avoidable latency/speed 26, reach-limited 15, unexplained 6, input loss 1 | `a2/class_summary.csv` |
+| Contact episodes | – | 29: 25 "no solution"; in all 29 the twin's own clearance fell below the margin; at the contact frames the twin still saw 6.0 cm (−0.3 to 11.8) and the real sheet was 11.6 cm further in (4–39): both the CBF's infeasibility and the twin's error were needed | `a2/`, `a2/timeline_*.pdf` |
+| Gap vs residual (primary test 3) | r = 0.71, slope 1.3, 49 runs | r = 0.77 (0.64–0.88) with the first-pass definition, n = 48; **r = 0.84 (0.72–0.93), slope 1.6**, n = 47 with commanded frames | `a3/gap_vs_residual.json` |
+| Drift | 20–80 mm within 10–50 min | theta_drift 45 mm; drift episodes > 1 s in 36 of 47 runs; disconnected corners rare | `a3/` |
+| Depth-calibrated margin | – | Split-conformal from box_1 frames: +11.7 cm; coverage box_2 86 %, E4 88 %, E5 96 % (does not fully transfer) | `a3/conformal.json` |
+| Warm-up, paired replay (primary test 2) | to test | **No overall gain**: fitted vs distorted cell −0.12 mm (−0.40 to +0.19), 16 of 24 runs, p = 0.62; D5 and combined better (6/6 each), D3 worse (0/7) | `a4/paired_tests.json` |
+| Calibration across days (paired replay) | −50 to −84 mm vs ±14 mm (not paired) | Calibrated model better than the 20 Nov nominal in **24 of 24 runs**: median \|twin − depth\| −36.5 mm (E3, p = 7.6e-6), −52.1 mm (20 Nov runs) | `a4/` |
+| D3 failure | cause open | Hand height is informed on the still hold but trades off with stretch (correlation −0.62 in D3, +0.04 in E1): the staged fit, not a missing signal | `a4/d3_sensitivity.json` |
+| Stretch fits | 7 of 8 within ×0.034–0.041 | same; CV 7.4 % without D3 | `a5/` |
+| Guard layers (A6) | – | CBF only: spans to −2.7/−3.3 cm of rest, clearance p5 −0.9 cm; both: −7.7/−8.5 cm, +5.6 cm; guard only: −9.3 cm, −11.1 cm. Wrist force change uninformative (12–13 N p95 everywhere, gate H5 open) | `a6/` |
+| Timing (A8) | frame p95 11–17 ms | frame p95 15.5 ms (10.9–18.1), CBF 5.8 ms p95; hand state age 137 ms, depth age 144–153 ms, estimator 245 ms (p95 405) | `a8/` |
+
+Claims affected: §1 item 3 and §5.2 (failures from latency when the person moved fast) are replaced by the approach
+rate and the joint CBF-infeasibility + twin-error mechanism; §1 item 6 and §5.3 (guard 24 %, conflict 19 %) are
+corrected above; §5.7 grip missing 29 % is idle time, not motion; §1 item 8 (warm-up) is now tested: no overall gain,
+calibration across days a large gain.
 
 ### 5.1 E3: the CBF cut contact, at natural speed it did not prevent it
 
