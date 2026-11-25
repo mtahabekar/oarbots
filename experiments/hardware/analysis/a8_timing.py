@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""A8. Prediction and timing (docs/fabric-analysis-procedure.md §8 A8). `fabric_run.sh paper a8 <step>`:
+
+  timing     per closed-loop run: twin frame time p50/p95, CBF time p95, lag, skipped and stale-grip frames (status log),
+             CBF controller and QP time (CBF log); the latency chain per stage: depth observation age per camera (bag
+             receive - capture stamp), glove observation and fused hand-state age, estimator received - measurement, the
+             twin's delay, the CBF period, and the measured hand-to-robot follow lag (M16): timing.csv, latency_chain.json
+  prediction GPU: scripts/hw/prediction_eval.py (fabric_run.sh prediction-eval) on every closed-loop run without
+             <run>/prediction_eval.json, then prediction.csv (error at 0.1, 0.33, 1 s)
+"""
+import argparse
+import csv
+import json
+import subprocess
+import sys
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog  # noqa: E402
+import hwdata  # noqa: E402
+import metrics  # noqa: E402
+from provenance import write_provenance  # noqa: E402
+
+OUT = catalog.RESULTS / 'a8'
+
+
+def ages(run):
+    """Receive - stamp (s) of glove observations per camera and of fused hand states (one bag pass, cached)."""
+    cache = hwdata.cache_dir(run) / 'ages.npz'
+    if cache.exists():
+        return dict(np.load(cache))
+    topics = ('/nuc/fabric/gloves', '/oarbot_blue/azure_kinect/fabric/gloves', '/oarbot_silver/azure_kinect/fabric/gloves',
+              '/fabric/hand_states')
+    acc = {t: [] for t in topics}
+    for topic, m, ts in hwdata.bag_reader(run, topics):
+        if topic == '/fabric/hand_states' and not m.hands:
+            continue
+        if topic.endswith('gloves') and not m.hands:
+            continue
+        acc[topic].append(ts - hwdata.stamp(m.header))
+    out = {'gloves_nuc': np.array(acc[topics[0]]), 'gloves_blue': np.array(acc[topics[1]]),
+           'gloves_silver': np.array(acc[topics[2]]), 'hands': np.array(acc[topics[3]])}
+    np.savez(cache, **out)
+    return out
+
+
+def q(x, p):
+    x = np.asarray(x, float)
+    x = x[np.isfinite(x)]
+    return float(np.percentile(x, p)) if len(x) else np.nan
+
+
+def timing_one(rid):
+    run = catalog.BY_ID[rid]
+    s = hwdata.status_log(run)
+    c = hwdata.cbf(run)
+    on = np.nan_to_num(hwdata.status_log(run, keys=('commands_enabled',))['commands_enabled']) > .5
+    b = hwdata.bag(run)
+    a = ages(run)
+    row = dict(run=run.id, label=run.label,
+               frame_ms_p50=q(s['frame_ms_p50'][on], 50), frame_ms_p95=q(s['frame_ms_p95'][on], 50),
+               frame_ms_p95_max=q(s['frame_ms_p95'][on], 100), cbf_ms_p95=q(s['cbf_ms_p95'][on], 50),
+               lag_ms=1e3 * q(s['lag_sec'][on], 50), skipped_frames=q(s['skipped_frames'], 100),
+               stale_grip_frames=q(s['stale_grip_frames'], 100),
+               controller_ms_p50=q(c['controller_ms'][c['enabled']], 50), controller_ms_p95=q(c['controller_ms'][c['enabled']], 95),
+               qp_ms_p95=q(c['qp_ms'][c['enabled']], 95))
+    for cam in ('nuc', 'blue', 'silver'):
+        age = b[f'obs_{cam}_v'] - b[f'obs_{cam}_t']
+        row[f'depth_age_{cam}_ms_p50'] = 1e3 * q(age, 50)
+        row[f'depth_age_{cam}_ms_p95'] = 1e3 * q(age, 95)
+        row[f'glove_age_{cam}_ms_p50'] = 1e3 * q(a[f'gloves_{cam}'], 50)
+    row['hand_state_age_ms_p50'] = 1e3 * q(a['hands'], 50)
+    row['hand_state_age_ms_p95'] = 1e3 * q(a['hands'], 95)
+    est = hwdata.data_file(run, 'estimate.npz', required=False)
+    if est is not None:
+        e = np.load(est)
+        use = ~e['predicted']
+        lat = (e['received_ns'][use] - e['measurement_ns'][use]) / 1e6
+        row['estimator_latency_ms_p50'] = q(lat, 50)
+        row['estimator_latency_ms_p95'] = q(lat, 95)
+    g, speed, vel = metrics.corner_speeds(run)
+    w = hwdata.in_intervals(g + hwdata.delay_sec(run), hwdata.deadman_intervals(run))
+    lag = metrics.follow_lag(g[w], vel[w]) if w.sum() > 300 else [np.nan, np.nan]
+    row.update(follow_lag_blue_s=lag[0], follow_lag_silver_s=lag[1], twin_delay_s=hwdata.delay_sec(run),
+               cbf_period_ms=1e3 * float(np.median(np.diff(c['t'][c['enabled']]))) if c['enabled'].sum() > 2 else np.nan)
+    return row
+
+
+def timing(a):
+    runs = catalog.closed_loop()
+    with ProcessPoolExecutor(a.workers) as pool:
+        rows = list(pool.map(timing_one, [r.id for r in runs]))
+    write_csv(OUT / 'timing.csv', rows)
+    med = lambda k: float(np.nanmedian([r.get(k, np.nan) for r in rows]))   # noqa: E731
+    rng = lambda k: [float(np.nanmin([r.get(k, np.nan) for r in rows])), float(np.nanmax([r.get(k, np.nan) for r in rows]))]  # noqa: E731
+    chain = {k: dict(median=med(k), range=rng(k)) for k in rows[0] if k not in ('run', 'label')}
+    (OUT / 'latency_chain.json').write_text(json.dumps(chain, indent=1, default=float))
+    for k, v in chain.items():
+        print(f"{k:28s} median {v['median']:8.2f}  range {v['range'][0]:.2f} .. {v['range'][1]:.2f}")
+    figure(chain)
+    write_provenance(OUT, step='a8 timing', runs=runs)
+
+
+def figure(chain):
+    sys.path.insert(0, str(catalog.REPO / 'experiments/sim_eval/analysis'))
+    import plotstyle as ps
+    import matplotlib.pyplot as plt
+    ps.setup()
+    stages = [('glove → hand state', chain['hand_state_age_ms_p50']['median']),
+              ('depth (overhead) age', chain['depth_age_nuc_ms_p50']['median']),
+              ('estimator latency', chain.get('estimator_latency_ms_p50', {}).get('median', np.nan)),
+              ('twin delay', 1e3 * chain['twin_delay_s']['median']),
+              ('CBF period', chain['cbf_period_ms']['median']),
+              ('CBF compute p95', chain['controller_ms_p95']['median']),
+              ('hand → robot follow lag (measured)', 1e3 * np.nanmean([chain['follow_lag_blue_s']['median'],
+                                                                         chain['follow_lag_silver_s']['median']]))]
+    fig, ax = plt.subplots(figsize=(ps.SINGLE_COLUMN, 2.2))
+    y = np.arange(len(stages))[::-1]
+    ax.barh(y, [s[1] for s in stages], color=[ps.SERIES[0]] * 6 + [ps.SERIES[1]], height=.6)
+    for yi, (name, v) in zip(y, stages):
+        ax.text(v + 8, yi, f'{v:.0f} ms', va='center', fontsize=6, color=ps.INK2)
+    ax.set_yticks(y, [s[0] for s in stages])
+    ax.set_xlabel('ms (run medians)')
+    fig.tight_layout()
+    for ext in ('pdf', 'png'):
+        fig.savefig(OUT / f'latency_chain.{ext}', dpi=200)
+
+
+def prediction(a):
+    runs = catalog.closed_loop()
+    for r in runs:
+        if (r.folder / 'prediction_eval.json').exists() and not a.force:
+            continue
+        cmd = [str(catalog.REPO / 'scripts/hw/fabric_run.sh'), 'prediction-eval', str(r.folder)]
+        print('$', ' '.join(cmd), flush=True)
+        subprocess.run(cmd, check=False)
+    rows = []
+    for r in runs:
+        p = r.folder / 'prediction_eval.json'
+        if p.exists():
+            d = json.loads(p.read_text())
+            rows.append(dict(run=r.id, label=r.label, **{k: v for k, v in flatten(d).items() if not isinstance(v, (list, dict))}))
+    write_csv(OUT / 'prediction.csv', rows)
+    write_provenance(OUT, step='a8 prediction', runs=runs)
+
+
+def flatten(d, p=''):
+    out = {}
+    for k, v in d.items():
+        if isinstance(v, dict):
+            out.update(flatten(v, f'{p}{k}.'))
+        else:
+            out[p + k] = v
+    return out
+
+
+def write_csv(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not rows:
+        return
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    with open(path, 'w', newline='') as f:
+        w = csv.DictWriter(f, keys)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument('step', choices=['timing', 'prediction'])
+    ap.add_argument('--workers', type=int, default=5)
+    ap.add_argument('--force', action='store_true')
+    a = ap.parse_args()
+    dict(timing=timing, prediction=prediction)[a.step](a)
+
+
+if __name__ == '__main__':
+    main()

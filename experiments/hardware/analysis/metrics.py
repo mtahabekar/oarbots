@@ -19,7 +19,7 @@ import hwdata
 
 GATE_M = .15          # twin_audit.py: depth points within this of the twin surface are scored
 FRAMES_VERSION = 3
-UPDATES_VERSION = 4
+UPDATES_VERSION = 6
 
 
 @dataclass(frozen=True)
@@ -234,7 +234,12 @@ def updates(run, p=P, refresh=False):
     d_guard = c['final'] - c['cbf_out']
     m5 = np.nan_to_num(np.linalg.norm(d_cbf, axis=2)).max(1) > p.v_act
     m6 = (c['status'] > 0) & (np.nan_to_num(c['slack_soft']) > 0)
-    m7 = np.nan_to_num(np.linalg.norm(d_guard, axis=2)).max(1) > p.v_act
+    # M7: the stretch guard's own change (its logged change_mps). Any change after the CBF (M7_post) also includes the
+    # 0.15 m/s speed cap applied after it (2026-11-25: 40-60 % of post-CBF changes in guard-on runs, all in guard-off runs).
+    m7_post = np.nan_to_num(np.linalg.norm(d_guard, axis=2)).max(1) > p.v_act
+    m7 = np.nan_to_num(c['g_change']) > p.v_act
+    _, _, cap = hwdata.boxes(run)
+    m24 = np.nan_to_num(np.linalg.norm(c['cbf_out'], axis=2)).max(1) > cap + 1e-3    # the CBF asked for more than the cap
     m8 = c['g_status'] == 1
     m9 = m5 & m7 & (np.nan_to_num((d_cbf * d_guard).sum(axis=(1, 2))) < 0)
     # M10, M11: robot grip at the time the command reached the bridge (twin time t + delay = wall time of sending)
@@ -242,6 +247,7 @@ def updates(run, p=P, refresh=False):
     grip = interp_rows(ct, cq[:, :2], t + delay)        # (N, 2, 3)
     (bx, gain, _) = hwdata.boxes(run)
     wall = np.zeros((n, len(FACES)), bool)
+    wall_cbf = np.zeros((n, len(FACES)), bool)     # M10c: the wall clips a face the CBF's own correction pushes toward
     at_face = np.zeros((n, len(FACES)), bool)
     for ri, rname in enumerate(('blue', 'silver')):
         lo, hi = bx[rname]
@@ -256,6 +262,9 @@ def updates(run, p=P, refresh=False):
                 wall[:, fi_lo] = (v < 0) & (-v > gain * np.maximum(room_lo, 0) + p.v_act)
                 at_face[:, fi_hi] = room_hi < p.d_face
                 at_face[:, fi_lo] = room_lo < p.d_face
+            dc = np.nan_to_num(d_cbf[:, ri, ai])
+            wall_cbf[:, fi_hi] = wall[:, fi_hi] & (dc > p.v_act / 2)
+            wall_cbf[:, fi_lo] = wall[:, fi_lo] & (dc < -p.v_act / 2)
     # M12: twin spans at the reach clamp (robot-hand pairs)
     rest = hwdata.rest_lengths(run)
     twin_grips = interp_rows(ct, cq, t)
@@ -280,7 +289,7 @@ def updates(run, p=P, refresh=False):
     m3c = np.where(fok, fr['m3c_0.15'][fi], np.nan)
     out = dict(
         t=t, commanded=hwdata.commanded(run, c), window=hwdata.window_on(run, c), missing=c['missing'],
-        m5=m5, m6=m6, m7=m7, m8=m8, m9=m9, m10=wall.any(1), m10_faces=wall, m11=at_face.any(1), m11_faces=at_face,
+        m5=m5, m6=m6, m7=m7, m7_post=m7_post, m24=m24, m8=m8, m9=m9, m10=wall.any(1), m10_faces=wall, m10c=wall_cbf.any(1), m10c_faces=wall_cbf, m11=at_face.any(1), m11_faces=at_face,
         m12=m12, m12_pairs=m12_pairs, status=c['status'], slack_soft=c['slack_soft'], twin_clear=c['clear'],
         d_cbf=np.nan_to_num(np.linalg.norm(d_cbf, axis=2)), d_guard=np.nan_to_num(np.linalg.norm(d_guard, axis=2)),
         final_speed=np.nan_to_num(np.linalg.norm(c['final'], axis=2)), grip=grip,
@@ -310,6 +319,7 @@ def run_summary(run, p=P):
     return dict(
         run=run.id, label=run.label, updates=nc, seconds=round(nc / 15., 1),
         cbf_active=share(u['m5']), no_solution=share(u['m6']), guard_active=share(u['m7']),
+        post_cbf_change=share(u['m7_post']), speed_capped=share(u['m24']),
         guard_limited=share(u['m8']), conflict=share(u['m9']), wall_clip=share(u['m10']), at_face=share(u['m11']),
         span_full=share(u['m12']), no_solution_limited=share(u['m6'] & (u['m7'] | u['m8'] | u['m10'])),
         grip_missing=float(u['missing'][wo].mean()) if wo.any() else np.nan,

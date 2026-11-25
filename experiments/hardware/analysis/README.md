@@ -13,6 +13,10 @@ Scripts for [docs/fabric-analysis-procedure.md](../../../docs/fabric-analysis-pr
 | `a1_contact.py` | A1: `extract`, `sheet`, `silver`, `score` |
 | `a4_warmup.py` | A4: `params`, `insample`, `asrun`, `replay` (GPU), `sensitivity` (GPU), `report` |
 | `a5_fits.py` | A5: `gripcheck` (GPU), `table` (`refit` optional) |
+| `a2_attribution.py` | A2: `tables`, `episodes`, `speed` |
+| `a3_drift.py` | A3: `series`, `drift`, `gap`, `conformal` |
+| `a6_guard.py` | A6: `run` |
+| `a8_timing.py` | A8: `timing`, `prediction` (GPU) |
 | `provenance.py` | `provenance.json` writer |
 
 ## Log
@@ -59,3 +63,41 @@ mean particle distance 12–95 mm. Cause: the live twin was corrected toward the
 integral up to 5 m/s²); the mismatch follows the live twin−estimate disagreement (Spearman 0.83) and correction force
 (0.66), not obstacle contact (−0.35). The free-run replays are therefore a model-only comparison (what the fit
 changes); the corrected replay (A7 step 1) is the check that should reproduce the live twin.
+
+**A2 (attribution).** Run shares reproduce the first pass where the definitions match (CBF active 66.2 %, 57.6–78.7;
+no solution with guard or wall 24.1 %, 8.9–50.3, in 38 of 38 CBF-on runs; wall clip 71.7 / 66.2 %; robot p95
+14.7 cm/s; follow lag 0.5 s). Corrections to the first pass:
+- M7 as defined (any change after the CBF) also counts the 0.15 m/s speed cap applied after the CBF: 40–60 % of it in
+  guard-on runs and all of it in guard-off runs. M7 is now the guard's own logged change (`change_mps`); the old one is
+  `m7_post`, and M24 marks the CBF asking for more than the cap. Guard active E3 CBF on / off: 13.4 % / 5.6 % (first
+  pass 24 / 83 %, nearly all speed cap); conflict 9.0 % (4.7–17.0; first pass 19 %); CBF above the cap 22.5 % (9.8–43.5).
+- Grip missing (M17) is 0.5 % (0–3.6 %) of the deadman window; the first pass's 29 % (2–62 %) is reproduced exactly
+  over all enabled time, i.e. mostly the idle tail after the last release.
+- Span at full length (M12) is 0–5 % of commanded updates; the first pass's 27–35 % was over all updates.
+- Twin contact (M21): 12 of 38 CBF-on runs during commanded updates, 24 of 38 over all updates.
+Episodes (CBF-on runs, real clearance below the 9.5 cm margin or M2, merge 0.5 s, tau 0.7 s, activity share 0.25):
+301; strict classes (guard opposing the CBF, wall clipping the CBF's own correction): no solution 216, avoidable twin
+error 37, avoidable latency and speed 26, reach-limited 15, unexplained 6, input loss 1 (sensitivity at shares 0.1
+and 0.5 in episodes_share_sensitivity.csv). Contact episodes (29): 25 no solution; in all 29 the twin's own clearance
+fell below the margin (median minimum 4.0 cm): the twin saw every contact coming, the CBF relaxed, and the guard or a
+wall opposed it. The A2 step-4 offline re-solve is not possible: the CBF log keeps no rows (`total_rows` 0).
+Speed: losing the margin does not rise with hand speed (41 % of frames below 5 cm/s, 12 % at 55–60 cm/s; the person
+is slow when pulling the sheet down onto the box). It rises with the twin clearance's approach rate: 11–14 % when not
+approaching, 31 % at 5–10 cm/s, 39 % at 10–20 cm/s; logistic 50 % at 17 cm/s, near the 15 cm/s robot cap.
+
+**A3 (drift, gap).** Primary test (3): real − twin clearance against twin − depth, run medians: first-pass definition
+r = 0.77 (CI 0.64–0.88), n = 48 (first pass 0.71, 49 runs); this script's commanded frames r = 0.84 (0.72–0.93),
+slope 1.6 mm per mm, n = 47; against the contact-region residual M3c r = 0.55; per frame r = 0.53 (run bootstrap
+0.44–0.61). theta_drift (p95 of |M3| in the first 60 s after each fit) = 45 mm (24 mm from the E3 fit alone); drift
+episodes > 1 s in 36 of 47 runs (median 9.5 % of the window); disconnected corners rare (Blue 14, Silver 3 runs at
+1 s). Split-conformal margin from E3 box_1 frames: +11.7 cm on the twin's clearance; coverage box_2 86 %, E4 88 %,
+E5 96 %; conditioning on M3c does not help (box_2 66 %). Per-run refit (step 3) not yet run (GPU).
+
+**A6 (guard).** Raw robot-hand spans (bag hands, TF robots) agree with the twin's to 0.0 mm (−0.1 to +0.5) where the
+twin did not clamp. CBF only (E4 guard off, 3 runs): span p95 −2.7/−3.3 cm from rest (inside the 3.5 cm slack), real
+clearance p5 −0.9 cm, 17 M2 frames; both (35): −7.7/−8.5 cm, +5.6 cm, 0; guard only (E3 CBF off, 9): −9.3 cm,
+−11.1 cm, 147. Wrist force change p95 is 12–13 N in every layer: not informative while gate H5 is open.
+
+**A8 (timing).** Twin frame p50 4.8 ms, p95 15.5 ms (10.9–18.1; budget 16.7); CBF compute p95 5.8 ms, QP 0.8 ms;
+hand state age 137 ms (p95 176); depth age 144–153 ms; estimator latency 245 ms (p95 405); twin delay 150 ms; CBF
+period 67 ms; hand-to-robot follow lag 0.47–0.53 s. tau = lag + hand-state age = 0.64 s (0.7 used).

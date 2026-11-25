@@ -1,0 +1,47 @@
+{
+ "train": "E3 box_1 (CBF on and off)",
+ "train_frames": 11221,
+ "margin_add_m": 0.11723287999866891,
+ "note": "twin clearance - margin_add covers 95 % of real clearance (frame level; frames are not exchangeable within a run, so coverage is checked on other obstacles and days)",
+ "coverage E3 box_2": {
+  "frames": 6512,
+  "coverage": 0.8627149877149877
+ },
+ "coverage E4": {
+  "frames": 3062,
+  "coverage": 0.8768778576094056
+ },
+ "coverage E5": {
+  "frames": 14153,
+  "coverage": 0.9576061612379001
+ },
+ "conditional_on_M3c": [
+  {
+   "m3c_lo_mm": -144.40984724737825,
+   "m3c_hi_mm": -68.44632793099642,
+   "frames": 1195,
+   "margin_add_m": 0.13377657664804224
+  },
+  {
+   "m3c_lo_mm": -68.44632793099642,
+   "m3c_hi_mm": -42.52104184884935,
+   "frames": 1195,
+   "margin_add_m": 0.12073914374679477
+  },
+  {
+   "m3c_lo_mm": -42.52104184884935,
+   "m3c_hi_mm": -19.68458894547375,
+   "frames": 1195,
+   "margin_add_m": 0.11238533112603996
+  },
+  {
+   "m3c_lo_mm": -19.68458894547375,
+   "m3c_hi_mm": 138.4296387544003,
+   "frames": 1195,
+   "margin_add_m": 0.09474800873213488
+  }
+ ],
+ "conditional coverage E3 box_2": 0.656043295249549,
+ "conditional coverage E4": 0.9159613059250302,
+ "conditional coverage E5": 0.9789629996287588
+}

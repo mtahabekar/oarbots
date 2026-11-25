@@ -1,0 +1,314 @@
+{
+ "E5 all: F vs D (rms_tanh50_mm)": {
+  "n": 24,
+  "metric": "rms_tanh50_mm",
+  "compare": "F - D",
+  "median_diff": -0.11999999999999744,
+  "ci95": [
+   -0.40000000000000213,
+   0.1850000000000005
+  ],
+  "improved": 16,
+  "wilcoxon_p": 0.6230943202972412,
+  "note": ""
+ },
+ "E5 all: F vs R (rms_tanh50_mm)": {
+  "n": 24,
+  "metric": "rms_tanh50_mm",
+  "compare": "F - R",
+  "median_diff": 0.6499999999999986,
+  "ci95": [
+   0.3000000000000007,
+   1.5700000000000003
+  ],
+  "improved": 5,
+  "wilcoxon_p": 0.0004944801330566406,
+  "note": ""
+ },
+ "E5 D1: F vs D (rms_tanh50_mm)": {
+  "n": 5,
+  "metric": "rms_tanh50_mm",
+  "compare": "F - D",
+  "median_diff": -0.09999999999999787,
+  "ci95": [
+   -0.14000000000000057,
+   0.00999999999999801
+  ],
+  "improved": 4,
+  "wilcoxon_p": 0.125,
+  "note": ""
+ },
+ "E5 D5: F vs D (rms_tanh50_mm)": {
+  "n": 6,
+  "metric": "rms_tanh50_mm",
+  "compare": "F - D",
+  "median_diff": -0.5,
+  "ci95": [
+   -1.1449999999999996,
+   -0.11500000000000021
+  ],
+  "improved": 6,
+  "wilcoxon_p": 0.03125,
+  "note": ""
+ },
+ "E5 D3: F vs D (rms_tanh50_mm)": {
+  "n": 7,
+  "metric": "rms_tanh50_mm",
+  "compare": "F - D",
+  "median_diff": 0.9400000000000013,
+  "ci95": [
+   0.5399999999999991,
+   2.25
+  ],
+  "improved": 0,
+  "wilcoxon_p": 0.015625,
+  "note": ""
+ },
+ "E5 combined: F vs D (rms_tanh50_mm)": {
+  "n": 6,
+  "metric": "rms_tanh50_mm",
+  "compare": "F - D",
+  "median_diff": -0.4250000000000025,
+  "ci95": [
+   -0.9249999999999989,
+   -0.11499999999999844
+  ],
+  "improved": 6,
+  "wilcoxon_p": 0.03125,
+  "note": ""
+ },
+ "E3: fitted vs nominal_20nov (rms_tanh50_mm)": {
+  "n": 1,
+  "metric": "rms_tanh50_mm",
+  "compare": "fitted - nominal_20nov",
+  "median_diff": -11.040000000000003,
+  "ci95": [
+   null,
+   null
+  ],
+  "improved": 1,
+  "wilcoxon_p": null,
+  "note": ""
+ },
+ "20 Nov: fitted vs nominal_20nov (rms_tanh50_mm)": {
+  "n": 0,
+  "metric": "rms_tanh50_mm",
+  "compare": "fitted - nominal_20nov",
+  "median_diff": null,
+  "ci95": [
+   null,
+   null
+  ],
+  "improved": 0,
+  "wilcoxon_p": null,
+  "note": ""
+ },
+ "E5 all: F vs D (median_mm)": {
+  "n": 24,
+  "metric": "median_mm",
+  "compare": "F - D",
+  "median_diff": 0.16499999999999992,
+  "ci95": [
+   -1.2699999999999996,
+   2.26
+  ],
+  "improved": 11,
+  "wilcoxon_p": 0.4389305114746094,
+  "note": "median_mm compared as |median|"
+ },
+ "E5 all: F vs R (median_mm)": {
+  "n": 24,
+  "metric": "median_mm",
+  "compare": "F - R",
+  "median_diff": 2.6750000000000007,
+  "ci95": [
+   1.0899999999999999,
+   4.48
+  ],
+  "improved": 6,
+  "wilcoxon_p": 0.0012379884719848633,
+  "note": "median_mm compared as |median|"
+ },
+ "E5 D1: F vs D (median_mm)": {
+  "n": 5,
+  "metric": "median_mm",
+  "compare": "F - D",
+  "median_diff": 0.15000000000000013,
+  "ci95": [
+   -1.2699999999999996,
+   0.81
+  ],
+  "improved": 2,
+  "wilcoxon_p": 0.8125,
+  "note": "median_mm compared as |median|"
+ },
+ "E5 D5: F vs D (median_mm)": {
+  "n": 6,
+  "metric": "median_mm",
+  "compare": "F - D",
+  "median_diff": 3.24,
+  "ci95": [
+   -4.165,
+   8.1
+  ],
+  "improved": 2,
+  "wilcoxon_p": 0.4375,
+  "note": "median_mm compared as |median|"
+ },
+ "E5 D3: F vs D (median_mm)": {
+  "n": 7,
+  "metric": "median_mm",
+  "compare": "F - D",
+  "median_diff": 3.4000000000000004,
+  "ci95": [
+   -0.6000000000000014,
+   7.400000000000002
+  ],
+  "improved": 2,
+  "wilcoxon_p": 0.15625,
+  "note": "median_mm compared as |median|"
+ },
+ "E5 combined: F vs D (median_mm)": {
+  "n": 6,
+  "metric": "median_mm",
+  "compare": "F - D",
+  "median_diff": -1.9250000000000003,
+  "ci95": [
+   -2.2750000000000004,
+   0.23000000000000065
+  ],
+  "improved": 5,
+  "wilcoxon_p": 0.09375,
+  "note": "median_mm compared as |median|"
+ },
+ "E3: fitted vs nominal_20nov (median_mm)": {
+  "n": 1,
+  "metric": "median_mm",
+  "compare": "fitted - nominal_20nov",
+  "median_diff": -41.94,
+  "ci95": [
+   null,
+   null
+  ],
+  "improved": 1,
+  "wilcoxon_p": null,
+  "note": "median_mm compared as |median|"
+ },
+ "20 Nov: fitted vs nominal_20nov (median_mm)": {
+  "n": 0,
+  "metric": "median_mm",
+  "compare": "fitted - nominal_20nov",
+  "median_diff": null,
+  "ci95": [
+   null,
+   null
+  ],
+  "improved": 0,
+  "wilcoxon_p": null,
+  "note": "median_mm compared as |median|"
+ },
+ "E5 all: F vs D (p95_abs_mm)": {
+  "n": 24,
+  "metric": "p95_abs_mm",
+  "compare": "F - D",
+  "median_diff": -1.1099999999999994,
+  "ci95": [
+   -1.4649999999999963,
+   0.24500000000000455
+  ],
+  "improved": 16,
+  "wilcoxon_p": 0.47316575050354004,
+  "note": ""
+ },
+ "E5 all: F vs R (p95_abs_mm)": {
+  "n": 24,
+  "metric": "p95_abs_mm",
+  "compare": "F - R",
+  "median_diff": 2.335000000000001,
+  "ci95": [
+   0.010000000000005116,
+   8.630000000000003
+  ],
+  "improved": 7,
+  "wilcoxon_p": 0.008714795112609863,
+  "note": ""
+ },
+ "E5 D1: F vs D (p95_abs_mm)": {
+  "n": 5,
+  "metric": "p95_abs_mm",
+  "compare": "F - D",
+  "median_diff": -0.6500000000000057,
+  "ci95": [
+   -1.6799999999999926,
+   -0.480000000000004
+  ],
+  "improved": 5,
+  "wilcoxon_p": 0.0625,
+  "note": ""
+ },
+ "E5 D5: F vs D (p95_abs_mm)": {
+  "n": 6,
+  "metric": "p95_abs_mm",
+  "compare": "F - D",
+  "median_diff": -5.11999999999999,
+  "ci95": [
+   -8.670000000000009,
+   -1.70000000000001
+  ],
+  "improved": 6,
+  "wilcoxon_p": 0.03125,
+  "note": ""
+ },
+ "E5 D3: F vs D (p95_abs_mm)": {
+  "n": 7,
+  "metric": "p95_abs_mm",
+  "compare": "F - D",
+  "median_diff": 10.129999999999995,
+  "ci95": [
+   1.5700000000000074,
+   15.010000000000005
+  ],
+  "improved": 0,
+  "wilcoxon_p": 0.015625,
+  "note": ""
+ },
+ "E5 combined: F vs D (p95_abs_mm)": {
+  "n": 6,
+  "metric": "p95_abs_mm",
+  "compare": "F - D",
+  "median_diff": -1.3199999999999932,
+  "ci95": [
+   -4.215000000000003,
+   -0.375
+  ],
+  "improved": 5,
+  "wilcoxon_p": 0.0625,
+  "note": ""
+ },
+ "E3: fitted vs nominal_20nov (p95_abs_mm)": {
+  "n": 1,
+  "metric": "p95_abs_mm",
+  "compare": "fitted - nominal_20nov",
+  "median_diff": -68.50999999999999,
+  "ci95": [
+   null,
+   null
+  ],
+  "improved": 1,
+  "wilcoxon_p": null,
+  "note": ""
+ },
+ "20 Nov: fitted vs nominal_20nov (p95_abs_mm)": {
+  "n": 0,
+  "metric": "p95_abs_mm",
+  "compare": "fitted - nominal_20nov",
+  "median_diff": null,
+  "ci95": [
+   null,
+   null
+  ],
+  "improved": 0,
+  "wilcoxon_p": null,
+  "note": ""
+ }
+}

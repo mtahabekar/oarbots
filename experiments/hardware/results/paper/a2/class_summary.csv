@@ -1,0 +1,37 @@
+group,runs,commanded_s,cls,episodes,duration_s,share_of_episodes,share_of_commanded_time,with_contact
+E3 box_1 CBF on,5,619.5,input_loss,0,0,0.0,0.0,0
+E3 box_1 CBF on,5,619.5,no_solution,44,105.92,0.846,0.171,7
+E3 box_1 CBF on,5,619.5,reach_limited,7,5.0,0.135,0.0081,0
+E3 box_1 CBF on,5,619.5,avoidable_latency_speed,0,0,0.0,0.0,0
+E3 box_1 CBF on,5,619.5,avoidable_twin_error,1,0.8,0.019,0.0013,0
+E3 box_1 CBF on,5,619.5,unexplained,0,0,0.0,0.0,0
+E3 box_2 CBF on,4,338.2,input_loss,0,0,0.0,0.0,0
+E3 box_2 CBF on,4,338.2,no_solution,14,48.88,0.737,0.1445,2
+E3 box_2 CBF on,4,338.2,reach_limited,2,8.2,0.105,0.0243,0
+E3 box_2 CBF on,4,338.2,avoidable_latency_speed,2,2.6,0.105,0.0077,0
+E3 box_2 CBF on,4,338.2,avoidable_twin_error,1,4.0,0.053,0.0118,0
+E3 box_2 CBF on,4,338.2,unexplained,0,0,0.0,0.0,0
+E4 guard on,2,141.5,input_loss,0,0,0.0,0.0,0
+E4 guard on,2,141.5,no_solution,14,66.16,0.778,0.4674,6
+E4 guard on,2,141.5,reach_limited,3,3.8,0.167,0.0269,0
+E4 guard on,2,141.5,avoidable_latency_speed,0,0,0.0,0.0,0
+E4 guard on,2,141.5,avoidable_twin_error,1,0.0,0.056,0.0,0
+E4 guard on,2,141.5,unexplained,0,0,0.0,0.0,0
+E4 guard off,3,200.4,input_loss,0,0,0.0,0.0,0
+E4 guard off,3,200.4,no_solution,11,67.28,0.611,0.3357,5
+E4 guard off,3,200.4,reach_limited,4,4.84,0.222,0.0241,0
+E4 guard off,3,200.4,avoidable_latency_speed,1,1.2,0.056,0.006,0
+E4 guard off,3,200.4,avoidable_twin_error,2,2.8,0.111,0.014,0
+E4 guard off,3,200.4,unexplained,0,0,0.0,0.0,0
+E5,24,1590.7,input_loss,1,0.6,0.005,0.0004,0
+E5,24,1590.7,no_solution,146,271.87,0.753,0.1709,6
+E5,24,1590.7,reach_limited,29,37.31,0.149,0.0235,1
+E5,24,1590.7,avoidable_latency_speed,10,25.62,0.052,0.0161,1
+E5,24,1590.7,avoidable_twin_error,6,3.83,0.031,0.0024,0
+E5,24,1590.7,unexplained,2,8.0,0.01,0.005,1
+all CBF on,38,2890.3,input_loss,1,0.6,0.003,0.0002,0
+all CBF on,38,2890.3,no_solution,229,560.12,0.761,0.1938,26
+all CBF on,38,2890.3,reach_limited,45,59.16,0.15,0.0205,1
+all CBF on,38,2890.3,avoidable_latency_speed,13,29.42,0.043,0.0102,1
+all CBF on,38,2890.3,avoidable_twin_error,11,11.43,0.037,0.004,0
+all CBF on,38,2890.3,unexplained,2,8.0,0.007,0.0028,1
