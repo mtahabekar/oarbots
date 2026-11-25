@@ -1,0 +1,28 @@
+{
+ "step": "a5 table",
+ "date": "2026-11-25T00:46:49-05:00",
+ "commit": "87c3f00437628cf15b8b915ba099a502d261c8b7",
+ "analysis_code_dirty": true,
+ "dirty_files": [
+  "M scripts/hw/fabric_run.sh",
+  " M scripts/hw/twin_audit.py",
+  "?? experiments/hardware/analysis/"
+ ],
+ "catalogue_hash": "f2a73e3cc44f",
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a5_fits.py table",
+ "params": {
+  "nominal_stretch": 30000.0
+ },
+ "runs": [],
+ "inputs": {
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_135705/fit_apply/result.json": "bf5a701574571bce8099f5cf119dbdf10145f2f81f65933d47ce8db3ed834264",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_155730/fit_apply/result.json": "9add8454fe7726ef4981cbe5186bfd11f625da738fe0ad2c9a2f9e9e02e7c87f",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_221450/fit_apply/result.json": "91613fd2205cfb8e4e5504c6d3cfb01ddaedd80ecf0c2824a0f983695d84715a",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_225425/fit_apply/result.json": "8e6b541d56c757825289b4e6d714159ee7fba24721426c6fff9f4ef6ffa6ec60",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_233926/fit_apply/result.json": "2a5c5bb3d02cca0e361cbee51c672da25ed3d4e517c2eff4fdbe9cf81f4f6d5c",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-22_fabric_run/warmup_1_1_004604/fit_apply/result.json": "1492aafc3d36ff4a9b6735e926ecb562c8c18dbc02623db440c30908d6f167d3",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_10_0.1_113825/static_fit_8x6_point/result.json": "fa5b60670b1d0f35708e930cbacefadee6c844c98b429a98150a4247c8fdfe14",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_10_10_121921/static_fit_8x6_point/result.json": "6b050b08cef7212aa11910c06b81077fa343251a56895fa989e2cab199d83b43",
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_155730/fit_apply/cell_before/twin.yaml": "ea81321f5eb371860ae0112c5f6667339072087d53f45bc6faf06396d0080681"
+ }
+}

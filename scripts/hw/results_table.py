@@ -121,7 +121,7 @@ def main():
         if day < a.since:
             continue
         row = dict(day=day, run=run.name, kind=run.name.split('_')[0])
-        cond = dict(line.split('=', 1) for line in (run / 'condition.txt').read_text().split() if '=' in line) \
+        cond = dict(line.strip().split('=', 1) for line in (run / 'condition.txt').read_text().splitlines() if '=' in line) \
             if (run / 'condition.txt').exists() else {}
         row.update(twin_variant=cond.get('TWIN'), cbf=cond.get('CBF'), guard=cond.get('GUARD'), distort=cond.get('DISTORT'),
                    obstacle_name=_obstacle_name(run),

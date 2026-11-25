@@ -1,0 +1,19 @@
+{
+ "step": "a1 score",
+ "date": "2026-11-25T00:52:25-05:00",
+ "commit": "87c3f00437628cf15b8b915ba099a502d261c8b7",
+ "analysis_code_dirty": true,
+ "dirty_files": [
+  "M scripts/hw/fabric_run.sh",
+  " M scripts/hw/twin_audit.py",
+  "?? experiments/hardware/analysis/"
+ ],
+ "catalogue_hash": "f2a73e3cc44f",
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a1_contact.py score",
+ "params": {},
+ "runs": [],
+ "inputs": {
+  "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/results/paper/a1/labels.csv": "f389a7db4f8c1858636dae93d494470a6cfe51d7f6d9715ce5dfb5ae526da2a5",
+  "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/paper/a1/key.csv": "9258b00face4d5a82ee4ab832a4c6c658056c2da01b1845d6fa5b4d8f372a670"
+ }
+}

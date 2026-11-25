@@ -78,6 +78,8 @@
 #                                       estimator replayed without one camera, scored on that camera's depth, against
 #                                       the same replay with all cameras (scripts/hw/estimator_withheld.py)
 #   fabric_run.sh results [--since YYYY-MM-DD]   every audited run in one table for the paper
+#   fabric_run.sh paper verify|reaudit|catalog|a1..a8 [options]   RA-L analyses (docs/fabric-analysis-procedure.md):
+#                                       experiments/hardware/analysis/, outputs in experiments/hardware/results/paper/
 #                                       (experiments/hardware/results/runs.csv; scripts/hw/results_table.py)
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
@@ -679,6 +681,16 @@ PY
         fenced ~/venvs/fabric_ros/bin/python "$here/estimator_withheld.py" "$@" ;;
     prediction-eval) offline_env; fenced ~/venvs/fabric_ros/bin/python "$here/prediction_eval.py" "$@" ;;
     results) offline_env; ~/venvs/fabric_ros/bin/python "$here/results_table.py" "$@" ;;
+    paper)   # RA-L analyses (docs/fabric-analysis-procedure.md): experiments/hardware/analysis/, outputs in
+             # experiments/hardware/results/paper/<step>/ with provenance.json
+        offline_env; ana="$repo/experiments/hardware/analysis"; step="${1:?paper verify|reaudit|catalog|a1..a8 [options]}"; shift
+        mountpoint -q /media/taha/ExtermeLinux || echo "WARNING: /media/taha/ExtermeLinux is not mounted (working files go there)" >&2
+        case "$step" in
+            verify|reaudit|catalog) ~/venvs/fabric_ros/bin/python "$ana/housekeeping.py" "$step" "$@" ;;
+            *) script="$(ls "$ana/${step}"_*.py 2>/dev/null | head -1)"
+               [ -n "$script" ] || { echo "no analysis script $ana/${step}_*.py" >&2; exit 2; }
+               ~/venvs/fabric_ros/bin/python "$script" "$@" ;;
+        esac ;;
     bases) python3 "$here/base_check.py" "${1:-10}" ;;
     review) ros_env; python3 "$here/run_review.py" "${1:?review <run_dir>}" ;;
     audit) offline_env; ~/venvs/fabric_ros/bin/python "$here/twin_audit.py" "${1:?audit <run_dir>}" "${@:2}" ;;

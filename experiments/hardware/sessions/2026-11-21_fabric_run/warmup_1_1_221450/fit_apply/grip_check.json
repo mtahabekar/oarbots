@@ -1,0 +1,40 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_221450",
+ "config": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/warmup_1_1_221450/fit_apply/cell_before/twin.yaml",
+ "mesh": [
+  28,
+  28
+ ],
+ "solver": [
+  8,
+  6
+ ],
+ "fitted_cm": {
+  "down_blue": -0.1,
+  "in_blue": 0.1,
+  "side_blue": 0.0,
+  "down_silver": 0.3,
+  "in_silver": 0.0,
+  "side_silver": 0.1,
+  "down_right": 0.1,
+  "in_right": 0.0,
+  "side_right": 0.2,
+  "down_left": 0.2,
+  "in_left": -0.1,
+  "side_left": 0.1
+ },
+ "windows": {
+  "still:3": {
+   "recorded (0)": 14.0,
+   "fitted": 12.02,
+   "hands only": 13.01,
+   "robots only": 13.95
+  },
+  "hands:60": {
+   "recorded (0)": 31.72,
+   "fitted": 30.81,
+   "hands only": 30.93,
+   "robots only": 31.07
+  }
+ }
+}

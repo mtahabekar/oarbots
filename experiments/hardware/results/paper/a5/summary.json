@@ -1,0 +1,50 @@
+{
+ "all": {
+  "n": 8,
+  "median_x_nominal": 0.0362,
+  "min": 0.0337,
+  "max": 0.132,
+  "cv": 0.701,
+  "log10_sd": 0.2,
+  "within_x0034_x0041": 7
+ },
+ "without_D3": {
+  "n": 7,
+  "median_x_nominal": 0.036,
+  "min": 0.0337,
+  "max": 0.041,
+  "cv": 0.074,
+  "log10_sd": 0.031,
+  "within_x0034_x0041": 7
+ },
+ "without_D3_reason": "the D3 warm-up (hands +3 cm) fitted stretch x3.2 instead of the hand heights: hand height and stretch trade off on the still hold (A4 step 6 tests this)",
+ "from_undistorted_only": {
+  "n": 4,
+  "median_x_nominal": 0.0352,
+  "min": 0.0337,
+  "max": 0.041,
+  "cv": 0.094,
+  "log10_sd": 0.04,
+  "within_x0034_x0041": 4
+ },
+ "grip_cost_improvement_mm": {
+  "median": 1.81
+ },
+ "bend_verdicts": {
+  "warmup_1_1_135705": null,
+  "warmup_1_1_155730": "upper bound only",
+  "warmup_1_1_221450": "IDENTIFIED",
+  "warmup_1_1_225425": "IDENTIFIED",
+  "warmup_1_1_233926": "not identifiable",
+  "warmup_1_1_004604": "lower bound only",
+  "warmup_10_0.1_113825": null,
+  "warmup_10_10_121921": null
+ },
+ "fit_seconds": {
+  "median": 52.95,
+  "range": [
+   37.0,
+   58.5
+  ]
+ }
+}

@@ -83,6 +83,14 @@
   }
  },
  "estimate_edge_strain_p95": 0.291,
+ "clearance_all_frames": {
+  "frames": 1117,
+  "twin_min_m": 0.029,
+  "real_p5_m": 0.02,
+  "real_min_m": -0.281,
+  "real_minus_twin_median_m": -0.117,
+  "real_minus_twin_p5_m": -0.182
+ },
  "clearance_commands_on": {
   "frames": 908,
   "twin_min_m": 0.029,
@@ -93,6 +101,20 @@
   "frames_real_below_zero": 12,
   "frames_with_depth_inside_prism": 11,
   "note": "real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact"
+ },
+ "clearance_moving": {
+  "seconds": 122.0,
+  "frames": 907,
+  "twin_min_m": 0.029,
+  "real_p5_m": 0.015,
+  "real_min_m": -0.281,
+  "real_minus_twin_median_m": -0.115,
+  "real_minus_twin_p5_m": -0.184,
+  "frames_real_below_zero": 12,
+  "frames_real_within_margin": 232,
+  "margin_m": 0.095,
+  "frames_with_depth_inside_prism": 11,
+  "note": "deadman on and commands on (auto_start.log, 1 s resolution)"
  },
  "estimate_clearance_commands_on": {
   "p5_m": 0.025,

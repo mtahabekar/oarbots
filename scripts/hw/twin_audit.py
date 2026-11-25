@@ -240,8 +240,12 @@ def main():
             mv = on & np.array([any(a <= t <= b for a, b in moving) for t in real[:, 3]])
             if mv.any():
                 gap = real[mv, 0] - real[mv, 1]
+                # Each interval clipped to the depth recording at both ends (2026-11-25: an interval past the recording's
+                # end counted negative, e.g. live_164441 -82.8 s).
+                lo, hi = real[:, 3].min(), real[:, 3].max()
+                seconds = sum(max(0., min(b, hi) - max(a, lo)) for a, b in moving)
                 result['clearance_moving'] = dict(
-                    seconds=round(float(sum(min(b, real[:, 3].max()) - a for a, b in moving)), 1), frames=int(mv.sum()),
+                    seconds=round(float(seconds), 1), frames=int(mv.sum()),
                     twin_min_m=round(float(real[mv, 1].min()), 3), real_p5_m=round(float(np.percentile(real[mv, 0], 5)), 3),
                     real_min_m=round(float(real[mv, 0].min()), 3), real_minus_twin_median_m=round(float(np.median(gap)), 3),
                     real_minus_twin_p5_m=round(float(np.percentile(gap, 5)), 3),

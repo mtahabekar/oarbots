@@ -102,6 +102,20 @@
   "frames_with_depth_inside_prism": 0,
   "note": "real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact"
  },
+ "clearance_moving": {
+  "seconds": 96.6,
+  "frames": 488,
+  "twin_min_m": 0.401,
+  "real_p5_m": 0.09,
+  "real_min_m": 0.085,
+  "real_minus_twin_median_m": -0.091,
+  "real_minus_twin_p5_m": -0.392,
+  "frames_real_below_zero": 0,
+  "frames_real_within_margin": 52,
+  "margin_m": 0.095,
+  "frames_with_depth_inside_prism": 0,
+  "note": "deadman on and commands on (auto_start.log, 1 s resolution)"
+ },
  "estimate_clearance_commands_on": {
   "p5_m": 0.296,
   "minus_twin_median_m": -0.051
