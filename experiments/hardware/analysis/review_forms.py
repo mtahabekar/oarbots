@@ -15,6 +15,8 @@
             exclusion_ledger.csv     the catalogue's exclusions (whole-record, with their reasons)
           Refuses to overwrite a form that already exists (reviewer entries are kept): use --force only on a fresh copy.
   status  counts of reviewed / seeded / unreviewed rows per form
+  resolve fill what the logs and the lab log settle: exclusion ledger, calibration cases, run inventory (re-runnable;
+          rows a person reviewed are never touched; see resolve())
 """
 import argparse
 import csv
@@ -163,13 +165,124 @@ def status(a):
         from collections import Counter
         print(f'{f}: {len(rows)} rows; ' + ', '.join(f'{k or "blank"} {v}' for k, v in Counter(r.get(col, '') for r in rows).items()))
 
+# ------------------------------------------------------------------------------------------------ resolve
+LEDGER = {   # recording -> (decision, evidence from the lab log or the run's own records)
+    '2026-11-21_fabric_run_live_161421': ('exclude (primary); included in the sensitivity analysis',
+                                          'lab log 2026-11-21 line 452: "Excluded: live_161421 (88 s)" (before the '
+                                          'protocol settled)'),
+    '2026-11-21_fabric_run_live_162228': ('exclude', 'lab log 2026-11-21 lines 452-453: "live_162228 (restarted)"'),
+    '2026-11-21_fabric_run_live_183749': ('exclude from efficacy estimates; kept in the coverage as idle',
+                                          'lab log 2026-11-21 line 455: "(183749: no motion)"'),
+    '2026-11-21_fabric_run_live_202451': ('include (exclusion lifted 2026-11-26)',
+                                          "review.txt's 96 % grip missing is the twin's enabled time, which ran 29 min "
+                                          'after the deadman release (auto_start.log 20:26-20:55); lab log 2026-11-21 '
+                                          'lines 476 and 480 list it as a kept D1 run'),
+    '2026-11-21_fabric_run_warmup_1_1_221008': ('exclude', 'lab log 2026-11-21 line 479: "warmup_1_1_221008 incomplete '
+                                                'attempt"'),
+    '2026-11-21_fabric_run_live_133341': ('exclude from the closed-loop analyses (shadow run, commands off)',
+                                          'lab log 2026-11-21 line 271: "Shadow run with the fitted stretch (live_133341; '
+                                          'commands off)"'),
+    '2026-11-20_fabric_run_live_113618': ('exclude from efficacy estimates; kept in the coverage',
+                                          'not in the 2026-11-20 lab log; recording of 12 s'),
+}
+ROBUSTNESS = {'D3': 'robustness case: hand grip height is a boundary-calibration error, not a material direction '
+                    '(protocol §7)',
+              'combined': 'robustness case: several unknowns at once (protocol §7)'}
+
+
+def windows():
+    """recording_id -> (commanded window s, input-degraded s) from results/paper/coverage/condition_time.csv."""
+    p = catalog.RESULTS / 'coverage/condition_time.csv'
+    out = {}
+    if not p.exists():
+        return out
+    for r in csv.DictReader(open(p)):
+        w, d = out.get(r['recording_id'], (0., 0.))
+        sec = float(r['seconds'] or 0)
+        if r['condition'] not in ('outside_twin_log', 'deadman_released', 'commands_disabled'):
+            w += sec
+        if r['condition'] == 'input_degraded':
+            d += sec
+        out[r['recording_id']] = (w, d)
+    return out
+
+
+def machine(value):
+    return value in ('', SEED) or value.startswith('log_')
+
+
+def resolve(a):
+    """Fill what the logs and the lab log settle (re-runnable; rows a person reviewed are never touched):
+    exclusion ledger (decision + evidence + exposure from the coverage), calibration cases (eligibility by the rule
+    fixed before looking, protocol §7; D3 and combined as robustness cases; fit outcome from a4/directional.json),
+    run inventory (inclusion from the catalogue and the ledger; the 17 development recordings outside the paper's
+    scope; commanded window from the coverage)."""
+    today, win = date.today().isoformat(), windows()
+    by_rec = {f'{r.day}_fabric_run_{r.name}': r for r in catalog.RUNS}
+    led, lkeys = read(OUT / 'exclusion_ledger.csv')
+    if not any(r['recording_id'] == '2026-11-21_fabric_run_live_202451' for r in led):
+        led.append(dict.fromkeys(lkeys, '') | dict(recording_id='2026-11-21_fabric_run_live_202451', reviewer=SEED))
+    for r in led:
+        if not machine(r['reviewer']) or r['recording_id'] not in LEDGER:
+            continue
+        decision, evidence = LEDGER[r['recording_id']]
+        w, d = win.get(r['recording_id'], (float('nan'), float('nan')))
+        r.update(decision=decision, affected_analysis=r['affected_analysis'] or 'all (whole record)',
+                 evidence=f'{evidence}; coverage: commanded window {w:.0f} s, input degraded {d:.0f} s',
+                 reason_code=r['reason_code'] or 'catalogue', reviewer=f'log_derived {today} (lab log + protocol §6)',
+                 review_date=today)
+    write(OUT / 'exclusion_ledger.csv', led, lkeys)
+
+    cal, ckeys = read(OUT / 'calibration_case_review.csv')
+    dj = json.loads((catalog.RESULTS / 'a4/directional.json').read_text())
+    for r in cal:
+        d = dj.get(r['case'])
+        if not machine(r['reviewer']) or not d:
+            continue
+        rm = lambda k: 'n/a' if d.get(k) is None else f"{d[k]:.0%}"  # noqa: E731
+        if r['case'] in ROBUSTNESS:
+            r.update(directional_eligibility='robustness_case', exclusion_reason=ROBUSTNESS[r['case']])
+        else:
+            r.update(directional_eligibility='eligible' if d['eligible'] else 'not_eligible',
+                     exclusion_reason='' if d['eligible'] else 'the distortion was not visible on the paired runs '
+                                                              f"(D worse than R in {d['rms_tanh50_mm_D_worse_runs']} of {d['runs']})")
+        r.update(prefit_mismatch_evidence=f"E5 motion replays: D worse than R in {d['rms_tanh50_mm_D_worse_runs']}/"
+                                          f"{d['runs']} runs (robust RMS D-R {d['rms_tanh50_mm_D_minus_R']:+.2f} mm, p95 "
+                                          f"{d['p95_abs_mm_D_minus_R']:+.2f} mm, bias R/D/F {d['signed_bias_R_D_F_mm']} mm)",
+                 informative_window='held-out E5 runs after the warm-up (paired replays D, F, R)',
+                 fit_outcome=f"mismatch removed: RMS {rm('rms_tanh50_mm_mismatch_removed')}, p95 "
+                             f"{rm('p95_abs_mm_mismatch_removed')}, |bias| {rm('abs_median_mm_mismatch_removed')}",
+                 reviewer=f'log_derived {today} (a4/directional.json; rule fixed before looking, protocol §7)')
+    write(OUT / 'calibration_case_review.csv', cal, ckeys)
+
+    inv, ikeys = read(OUT / 'run_inventory.csv')
+    ledger = {r['recording_id']: r['decision'] for r in led}
+    for r in inv:
+        if not machine(r['inventory_status']):
+            continue
+        run = by_rec.get(r['recording_id'])
+        w, d = win.get(r['recording_id'], (None, None))
+        if run is None:
+            dec = 'outside_paper_scope'
+            ev = ('not in the frozen catalogue: development recording of 18-20 Nov morning, before the paper twin '
+                  'configuration (21 Nov); used by no analysis')
+        else:
+            dec = ledger.get(r['recording_id'], 'exclude' if run.excluded else 'include')
+            ev = f"catalogue ({run.experiment}{', ' + run.excluded if run.excluded else ''}); ledger" \
+                 if r['recording_id'] in ledger else f'catalogue ({run.experiment})'
+        r.update(inventory_status=f'log_derived {today}', inclusion_decision=dec, decision_evidence=ev,
+                 canonical_recording_id=r['recording_id'],
+                 meaningful_activity_review='' if w is None else f'commanded window {w:.0f} s (input degraded {d:.0f} s)')
+    write(OUT / 'run_inventory.csv', inv, ikeys)
+    status(a)
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['seed', 'status'])
+    ap.add_argument('step', choices=['seed', 'status', 'resolve'])
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
-    dict(seed=seed, status=status)[a.step](a)
+    dict(seed=seed, status=status, resolve=resolve)[a.step](a)
 
 
 if __name__ == '__main__':

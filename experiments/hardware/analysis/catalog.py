@@ -124,8 +124,10 @@ RUNS = (
     + [Run(D21, f'live_{n}', 'E4', 'e4_box_1', guard=False, fit=E1FIT) for n in ('185038', '191632', '192103')]
     + [Run(D21, f'live_{n}', 'E4', 'e4_box_1', guard=True, fit=E1FIT) for n in ('185508', '190001')]
     # E5 warm-up from a distorted twin: CBF and guard on
-    + _e5('D1', [(D21, '202451'), (D21, '220106'), (D21, '220422')], [(D21, '222651'), (D21, '223035'), (D21, '223427')],
-          {'202451': 'a grip measurement missing 96 % of the time'})
+    # live_202451 kept (26 Nov): the 25 Nov exclusion "a grip measurement missing 96 % of the time" came from
+    # review.txt's share of the twin's enabled time, which ran 29 min after the deadman release (20:26-20:55); in its
+    # 63 s of motion the grips were present (input degraded 5 %), and the lab log lists it as a kept D1 run.
+    + _e5('D1', [(D21, '202451'), (D21, '220106'), (D21, '220422')], [(D21, '222651'), (D21, '223035'), (D21, '223427')])
     + _e5('D5', [(D21, '224137'), (D21, '224554'), (D21, '224903')], [(D21, '230247'), (D21, '230601'), (D21, '230900')])
     + _e5('D3', [(D21, '232813'), (D21, '233127'), (D21, '233540')],
           [(D21, '235519'), (D22, '000946'), (D22, '001300'), (D22, '001638')])
