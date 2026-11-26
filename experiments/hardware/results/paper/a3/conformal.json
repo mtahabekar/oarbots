@@ -1,19 +1,41 @@
 {
+ "method": "empirical_frame_quantile",
+ "formal_conformal_guarantee": false,
  "train": "E3 box_1 (CBF on and off)",
+ "train_runs": 10,
  "train_frames": 11221,
  "margin_add_m": 0.11723287999866891,
- "note": "twin clearance - margin_add covers 95 % of real clearance (frame level; frames are not exchangeable within a run, so coverage is checked on other obstacles and days)",
+ "note": "Empirical offset only: no distribution-free or closed-loop guarantee. Frames are dependent within a run and obstacles differ between train and test; coverage on other obstacles and days is exploratory. Frame coverage weights long runs more; run coverage = every frame of the run covered.",
+ "run_level_split_conformal": {
+  "scores": "max (twin - real clearance) per training run",
+  "calibration_runs": 10,
+  "rank_needed": 11,
+  "bound_95_m": null,
+  "finite": false,
+  "runs_needed_for_finite_bound": 19,
+  "rank_90": 10,
+  "bound_90_illustrative_m": 0.25332323515744004
+ },
  "coverage E3 box_2": {
   "frames": 6512,
-  "coverage": 0.8627149877149877
+  "frame_coverage": 0.8627149877149877,
+  "runs": 8,
+  "runs_fully_covered": 1,
+  "run_coverage_median": 0.8853524524256231
  },
  "coverage E4": {
   "frames": 3062,
-  "coverage": 0.8768778576094056
+  "frame_coverage": 0.8768778576094056,
+  "runs": 5,
+  "runs_fully_covered": 0,
+  "run_coverage_median": 0.8685064935064936
  },
  "coverage E5": {
   "frames": 14153,
-  "coverage": 0.9576061612379001
+  "frame_coverage": 0.9576061612379001,
+  "runs": 24,
+  "runs_fully_covered": 10,
+  "run_coverage_median": 0.9931162720940309
  },
  "conditional_on_M3c": [
   {

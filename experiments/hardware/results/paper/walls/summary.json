@@ -1,0 +1,85 @@
+{
+ "episodes": 29,
+ "contact_frames": 478,
+ "rule": "shares over the CBF updates nearest the M2 contact frames; threshold 0.5; d_face 0.01 m; precedence wall_blocking > span_limited > at_wall_only > speed_associated > unresolved",
+ "groups": {
+  "wall_blocking": {
+   "episodes": 21,
+   "contact_frames": 321,
+   "runs": [
+    "11-21/live_164006",
+    "11-21/live_170719",
+    "11-21/live_171907",
+    "11-21/live_182231",
+    "11-21/live_185038",
+    "11-21/live_185508",
+    "11-21/live_190001",
+    "11-21/live_191632",
+    "11-21/live_192103",
+    "11-21/live_222651",
+    "11-21/live_230247",
+    "11-22/live_000946",
+    "11-22/live_005524"
+   ]
+  },
+  "span_limited": {
+   "episodes": 2,
+   "contact_frames": 81,
+   "runs": [
+    "11-21/live_164006",
+    "11-21/live_182231"
+   ]
+  },
+  "at_wall_only": {
+   "episodes": 2,
+   "contact_frames": 11,
+   "runs": [
+    "11-21/live_223427",
+    "11-22/live_005849"
+   ]
+  },
+  "speed_associated": {
+   "episodes": 3,
+   "contact_frames": 63,
+   "runs": [
+    "11-21/live_190001",
+    "11-21/live_230247",
+    "11-22/live_005849"
+   ]
+  },
+  "unresolved": {
+   "episodes": 1,
+   "contact_frames": 2,
+   "runs": [
+    "11-21/live_222651"
+   ]
+  }
+ },
+ "robot_at_a_face_in_any_contact_update": 26,
+ "twin_error_at_contact_cm": {
+  "median": 11.7,
+  "min": 4.0,
+  "max": 39.5,
+  "above_margin": 20,
+  "positive": 29
+ },
+ "a2_strict_by_group": {
+  "wall_blocking": {
+   "no_solution": 21
+  },
+  "span_limited": {
+   "no_solution": 2
+  },
+  "at_wall_only": {
+   "no_solution": 1,
+   "unexplained": 1
+  },
+  "speed_associated": {
+   "no_solution": 1,
+   "avoidable_latency_speed": 2
+  },
+  "unresolved": {
+   "unexplained": 1
+  }
+ }
+}

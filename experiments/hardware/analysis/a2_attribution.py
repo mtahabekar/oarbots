@@ -7,7 +7,8 @@
              0.02 m/s and d_face 0.005, 0.01, 0.02 m; firstpass_check.csv against the 24 Nov values
   episodes   episodes of lost clearance (real clearance from depth below the margin, or contact) per §6.4, their
              signals over [start - tau, end], and the §7 class (primary, in order) with all applicable labels:
-             episodes.csv, class_summary.csv (counts, durations and share of commanded time per class and condition)
+             episodes.csv, class_summary.csv (counts, durations and share of commanded time per class and condition,
+             for both class columns: primary_strict = the quoted counts, primary = the loose rule; publication names)
   speed      speed-clearance curve: real clearance against the hand speed over the preceding tau, logistic fit of
              "below the margin" on speed, the speed at 50 % with a run-level bootstrap; speed_clearance.pdf
   timeline   one representative episode per class: twin and real clearance, CBF/guard/wall bands, hand speed
@@ -35,6 +36,13 @@ OUT = catalog.RESULTS / 'a2'
 FIRSTPASS = catalog.WORK.parent / 'firstpass_2026-11-24'
 CLASS_ORDER = ['input_loss', 'no_solution', 'reach_limited', 'avoidable_latency_speed', 'avoidable_twin_error',
                'unexplained']
+# Names for publication tables (audit of 25 Nov): the classes are associations in the logs, not causes or proofs.
+# Strict no_solution (relaxation while the guard opposed the CBF or a wall clipped its correction) is evidence level
+# 'log_consistent' of docs/fabric-moment-review-protocol.md: it does not rule out another feasible command.
+PUBLICATION_NAME = dict(input_loss='input loss associated', no_solution='relaxation with another limit',
+                        reach_limited='workspace clipping associated',
+                        avoidable_latency_speed='speed or acceleration associated',
+                        avoidable_twin_error='measured/twin clearance disagreement', unexplained='unexplained')
 SHARE = .25          # a signal "acts" in an episode window when it holds in at least this share of its updates
 SHARE_SENS = (.1, .25, .5)
 
@@ -270,20 +278,22 @@ def episodes(a):
               'E5': lambda r: r['experiment'] == 'E5', 'all CBF on': lambda r: True}
     summ = []
     commanded_s = {r.id: float(metrics.updates(r)['commanded'].sum() / 15.) for r in runs}
-    for gname, f in groups.items():
-        sel = [r for r in main if f(r)]
-        gruns = [r for r in runs if f(dict(experiment=r.experiment, obstacle=r.obstacle, guard=r.guard))]
-        tot = sum(commanded_s[r.id] for r in gruns)
-        for c in CLASS_ORDER:
-            cs = [r for r in sel if r['primary'] == c]
-            summ.append(dict(group=gname, runs=len(gruns), commanded_s=round(tot, 1), cls=c, episodes=len(cs),
-                             duration_s=round(sum(r['duration_s'] for r in cs), 2),
-                             share_of_episodes=round(len(cs) / max(len(sel), 1), 3),
-                             share_of_commanded_time=round(sum(r['duration_s'] for r in cs) / max(tot, 1e-9), 4),
-                             with_contact=sum(r['contact_m2'] > 0 for r in cs)))
+    for column in ('primary_strict', 'primary'):          # strict = the counts the plan quotes (216/37/26/15/6/1)
+        for gname, f in groups.items():
+            sel = [r for r in main if f(r)]
+            gruns = [r for r in runs if f(dict(experiment=r.experiment, obstacle=r.obstacle, guard=r.guard))]
+            tot = sum(commanded_s[r.id] for r in gruns)
+            for c in CLASS_ORDER:
+                cs = [r for r in sel if r[column] == c]
+                summ.append(dict(classification_column=column, group=gname, runs=len(gruns), commanded_s=round(tot, 1),
+                                 cls=c, publication_name=PUBLICATION_NAME[c], episodes=len(cs),
+                                 duration_s=round(sum(r['duration_s'] for r in cs), 2),
+                                 share_of_episodes=round(len(cs) / max(len(sel), 1), 3),
+                                 share_of_commanded_time=round(sum(r['duration_s'] for r in cs) / max(tot, 1e-9), 4),
+                                 with_contact=sum(r['contact_m2'] > 0 for r in cs)))
     write_csv(OUT / 'class_summary.csv', summ)
     for s in summ:
-        if s['group'] == 'all CBF on' or s['episodes']:
+        if s['classification_column'] == 'primary_strict' and (s['group'] == 'all CBF on' or s['episodes']):
             print(f"{s['group']:18s} {s['cls']:26s} {s['episodes']:4d} episodes, {s['duration_s']:7.1f} s "
                   f"({100 * s['share_of_commanded_time']:.1f} % of commanded time), {s['with_contact']} with M2 contact")
     from collections import Counter

@@ -1,0 +1,1362 @@
+--- /dev/null
++++ b/docs/fabric-paper-audit-claims-2026-11-25.md
+@@ -0,0 +1,93 @@
++# Paper claims after the operator's experimental clarification
++
++**Revision 2 - 25 November 2026**
++
++This revision incorporates the operator's description of infeasible human pulls,
++competing span/workspace constraints and intentional guard-off slips. It replaces
++the previous whole-run failure framing and the all-distortions calibration
++interpretation. The original numerical outputs remain available as historical
++descriptors; no moment-level labels or success rates have yet been reverified.
++
++## Recommended title
++
++**Human-Robot Collaborative Sheet Manipulation with Material Calibration,
++Obstacle Avoidance, and Stretch Limitation**
++
++Use "effective material calibration" in the methods: the fitted coefficients
++depend on the solver, mesh, boundary model and excitation. This is not a claim
++to recover an independently measured material modulus.
++
++## Three contributions for the revised evaluation
++
++1. **An integrated collaborative 2D deformable-object manipulation system.**
++   RGB-D state estimation and a corrected physics twin support a human-led sheet
++   carried by two robot arms, with effective stretch/bending calibration,
++   predictive obstacle avoidance and geometric span protection. Specify the
++   actual module rates and latency. Shear identification is outside scope.
++2. **Time-resolved evaluation of obstacle avoidance and stretch limitation.**
++   Evaluate the complete recording inventory by the conditions present at each
++   timestamp: module configuration/activity, applied calibration, tracking,
++   human motion, intact/slipped grasps, robot workspace/speed/rate authority,
++   competing constraints and evidence of feasibility. Separate intentional
++   ablations and supported infeasible episodes from nominal full-system control.
++   A CBF-on contact alone is not a CBF algorithm failure.
++3. **Directional calibration evaluation in observable deformation regimes.**
++   Test an overly extensible twin against the nearly inextensible reference and
++   a twin that resists bending too strongly against resolvable reference
++   deformation. Compare identical inputs and held-out informative intervals.
++   Report nuisance-boundary errors, combined distortions and uninformative
++   stiffness/compliance plateaus separately, rather than pooling them into a
++   material-recovery verdict.
++
++These are the proposed claims and required evaluation structure. The existing
++hardware data can supply evidence for them after the operator's interval review;
++this document does not assert that every directional fit or nominal interval has
++already passed its acceptance test.
++
++## Supporting results and their interpretation
++
++| Evidence | Appropriate interpretation | Required qualification |
++| --- | --- | --- |
++| Existing E3 on/off records | Evidence of reduced obstacle-proxy exposure with filtering | Old 4/9 vs 9/9 counts are whole-record descriptors, not algorithm-failure rates |
++| Human pull with supported lack of admissible robot response | Infeasible boundary input or authority limitation | State constraints and evidence level; do not infer global physical impossibility from relaxation alone |
++| Clearance command opposed by span protection | Constraint competition / selected protection priority | Do not label the guard ineffective just because avoiding stretch costs clearance |
++| Guard-off pull followed by confirmed slip | Intended ablation demonstrating loss of grasp without protection | Mark slip time; separate post-slip intervals from four-grip controller/model metrics |
++| D1 overly stretchy start | Primary directional stretch-calibration candidate | Establish pre-fit informative mismatch; retain eligible failed fits |
++| D5 overly stiff-bending start | Primary directional bending-calibration candidate | More bending deformation generally requires less bending stiffness |
++| D3 hand-height / combined starts | Boundary-calibration and joint-robustness evidence | Separate from isolated material-parameter identification |
++| Already inextensible / mesh-limited bend response | Non-identifiable or bounded regime | Retain as scope/negative controls; do not invent unique coefficient recovery |
++| Visual correction and depth residual monitoring | Supporting shape-consistency results | Fixed-support residuals, replay validity and withheld observations still matter |
++
++## Defensible abstract draft
++
++We present a system for human-robot collaborative manipulation of two-dimensional
++deformable sheets that combines RGB-D estimation, a perception-corrected physics
++twin, effective material calibration, predictive obstacle avoidance and geometric
++stretch limitation. Because a human controls part of the sheet boundary, the
++robot's ability to satisfy clearance and span constraints depends on the
++instantaneous boundary motion and available actuation. Our evaluation therefore
++separates nominal manipulation, competing constraints, authority-limited or
++assessed infeasible inputs, tracking degradation and intentional ablation
++intervals within the recorded hardware experiments. Material calibration is
++evaluated directionally, from twins that are more extensible or more resistant
++to bending than the reference, while nuisance calibration errors and
++resolution-limited regimes are reported separately. The hardware recordings,
++paired offline replay and controlled simulation studies support evaluation of
++the integrated system and characterize its operating envelope.
++
++**Draft status:** add reviewed numerical outcomes after the interval ledger and
++directional eligibility decisions are frozen. Do not replace this sentence with
++an unverified contact-free, successful-fit or certified-safety percentage.
++
++## Submission conditions
++
++Complete the time/condition review in `moment_review_protocol.md`, document
++recording exclusions, confirm relevant slip/contact events, and recompute the
++conditional metrics. Confirm directional pre-fit mismatch and score the same
++informative intervals before/after fitting. Keep unknown causes, contradictory
++valid observations and the limits of the force/depth references visible.
++
++A supported infeasible episode is not a CBF algorithm failure. An erroneous
++record may be excluded with evidence. A valid adverse episode cannot be excluded
++solely because it conflicts with the paper's claim. Existing data do not establish
++generality across untested operators/materials or a formal whole-sheet guarantee.
+--- /dev/null
++++ b/docs/fabric-paper-audit-protocol-2026-11-25.md
+@@ -0,0 +1,154 @@
++# Binding analysis corrections - 25 November 2026
++
++**Revision 2:** Follow [the moment-level review protocol](moment_review_protocol.md)
++first. It incorporates the operator's account of infeasible human pulls,
++protection-priority trade-offs and intentional guard-off slips. Cover all
++recorded time; evaluate conditions per moment/episode. Recording/session/fit
++clusters remain the units for uncertainty, not whole-run efficacy labels.
++Directional material identification concerns overly extensible and overly
++stiff-bending twins; shear identification is outside scope. Invalid intervals
++need an evidence-based exclusion ledger. Historical outputs remain available.
++
++## Measurement and sampling
++
++- M1 is the third-smallest signed distance of visible, quality-gated depth
++  samples to a fitted collision capsule, conditional on at least 50 points.
++  Call it **observed capsule clearance**. It is not whole-sheet minimum clearance
++  or distance to the actual prism. Missing/occluded surfaces can be closer.
++- M2 is a depth-in-prism proxy. Specify the minimum point count, depth density,
++  prism calibration, table/base plane and tolerance. Verify robustness to erosion,
++  dilation, top-height error, time offsets and persistent-event definitions.
++  Top-surface contact may yield M2=0; sensor/segmentation errors may yield M2>0.
++  Do not call the count a rigorous lower bound without a no-false-positive case.
++- Keep physical contact, depth proxy, virtual twin contact, excessive residual,
++  large endpoint separation and missing input as separate endpoints. An excessive
++  residual is not itself contact, stretch, or a disconnected grasp.
++- Use deadman-enabled exposure, including stopped commands, as the operational
++  denominator. Also report the nonzero-command subset. Integrate durations using
++  timestamps and split gaps; update counts divided by 15 Hz are an approximation.
++  Report coverage and exclusion rates by condition and camera.
++- Recompute every downstream result after changing M7. A6 currently retains
++  the old speed-cap-contaminated value in all 47 run rows.
++
++## A1: independent review
++
++Keep Claude's annotations as provisional. Obtain human labels on anonymized
++clips where possible, with an uncertainty option and an explicit visibility
++criterion. A still image at 5 Hz cannot resolve every possible contact.
++Provide a second rater/adjudication if feasible. Keep condition and depth flags
++hidden, record frame/clip offsets and uncertainty by obstacle.
++The intentionally sampled flagged/control frames do not identify population
++recall, specificity, predictive value or contact prevalence without sampling
++weights and representative labels. Decidable-only agreement has selection bias.
++
++## A2: conditions, feasibility and module responsibility
++
++A contact with CBF enabled is not automatically an algorithm failure. Use the
++complete multi-axis time labels and graded feasibility evidence specified in
++`moment_review_protocol.md`. A supported inability to avoid contact under human
++boundary motion, span constraints and available authority belongs in its own
++operating-envelope stratum. Deliberate guard-off slip is an ablation outcome;
++separate the slip onset and detached-grasp time before scoring four-grip control.
++The legacy labels below may seed review but are not final event diagnoses.
++
++Replace causal names in publication tables as follows:
++
++| Historical class | Publication description |
++| --- | --- |
++| no_solution | relaxation with another limit |
++| reach_limited | workspace clipping associated |
++| avoidable_latency_speed | speed or acceleration associated |
++| avoidable_twin_error | measured/twin clearance disagreement |
++| input_loss | input loss associated |
++| unexplained | unexplained |
++
++Retain overlapping labels and the original class for reproducibility. Explicitly
++select `primary_strict` when reproducing the 216/37/26/15/6/1 counts; the old
++`class_summary.csv` actually uses `primary` and counts 229/11/13/45/2/1.
++Co-occurring relaxation and limits do not prove no feasible trajectory exists.
++Re-solving an instantaneous linearized QP could establish only local model
++infeasibility, not global physical impossibility. Full matrices and actuation
++constraints are absent from the historical log; acknowledge what cannot be
++reconstructed. Avoid excluding difficult episodes from overall failure totals.
++Centered differentiation/median filtering includes future samples: these are
++retrospective descriptors, not deployable early-warning predictors. Compare
++causal lagged features at predeclared warning horizons on held-out runs.
++
++## A3: monitor validity and margin
++
++M3 and M4 share the same geometry and depth source; correlation is partly
++structural. Report cross-camera, within-condition and within-fit checks, and
++temporal holdout prediction before claiming an online detector. The audit's
++cross-camera association remains strong but does not remove shared calibration
++or establish warning performance. Define false alarms, missed events and lead time.
++
++The historical 11.7 cm number is an **empirical frame-quantile offset**. It is
++not a split-conformal guarantee. Correlated frames, obstacle distribution shift,
++and choosing covariates/bins on the evaluation data invalidate that reading.
++Use held-out runs for exploratory validation; distinguish equal-run frame
++coverage from complete-run coverage. A standard 95% split-conformal bound using
++one maximum-error score per run needs at least 19 exchangeable calibration runs
++for any finite nonrandomized bound. Box_1 supplies ten, or five if restricted to
++CBF-on. Use the infinity order statistic when the rank exceeds sample size.
++Do not simply cap the rank or interpolate it. Even adequate sample size would
++not establish exchangeability between obstacles or closed-loop safety.
++
++## A4-A7: replay and identifiability
++
++- The material-identification primary cases are the informative directions:
++  a twin more extensible than the reference, and a twin too resistant to bending.
++  Confirm mismatch before fitting; judge shape/extension recovery and held-out
++  useful motion. More bending deformation usually corresponds to less bending
++  stiffness. D3 hand-height and combined distortions are separate robustness
++  questions; stiff-stretch/compliant-bend plateaus are controls; shear is not a
++  claimed identified parameter. Eligible failed fits stay in the results.
++- E5 has four fitted distortion cases and 24 test trajectories. Report each
++  fit separately, then trajectory consistency conditional on that fit. Do not
++  promote trajectory-level p-values to evidence of repeated fit reliability.
++- A4 old/new comparison changes grips, numerics/contact and several coefficients.
++  It establishes a configuration-bundle effect. Isolate factors on the same
++  recordings for claims about which factor causes improvement.
++- Signed median bias can cancel opposing errors. The robust tanh-50-mm RMS is
++  bounded by 50 mm. A hypothesis-specific 150 mm gate drops the worst points and
++  changes the scoring set. Report common independently selected samples, ungated
++  distance errors, p95, support rejection and visibility. Use triangle distances
++  or quantify nearest-vertex/normal approximation at each mesh resolution.
++- Replay differences (corrected-vs-live mean particle discrepancy median 8.5 mm,
++  maximum 30 mm) do not meet the planned few-mm reproduction check. Equal scalar
++  scores or p>0.05 do not prove replay equivalence. Preserve complete internal
++  state, time phases, correction integrator, resets and all deadman intervals.
++- Local sensitivity/Fisher rank with independent point noise is not structural
++  or global identifiability. Profile the joint hand-height/stretch objective,
++  test multiple starts, use correlated noise and validate on held-out motion.
++- Hardware spans do not establish local fabric strain or force. Do not claim
++  a pull bound while F/T sign, scale, baseline and inertial effects are unverified.
++  E4 both-on n=2 should be compared with E4 guard-off n=3, with task caveats;
++  pooling E3/E5 into both-on is not a factorial layer comparison. Within E4,
++  further separate intact-grasp, slip, post-slip and recovery conditions rather
++  than evaluating each recording as one homogeneous trial.
++
++## A8: conditional rollouts and runtime
++
++Label the old prediction test **recorded-future-grip conditional replay**.
++For prospective prediction compare held grips and a velocity extrapolation
++computed only at the prediction origin; use no future measured robot or hand
++motion. Report origin availability, horizon, delay and capture/receipt times.
++The live corrected future state is a future-measurement reference, not a causal
++baseline. Use identical still/motion windows and scoring support.
++Timing percentiles do not prove a hard 60 Hz deadline. Report missed-deadline
++and skipped-frame rates, wall-clock real-time factor and separate CBF frequency.
++
++## Statistical reporting and provenance
++
++All current hypotheses were chosen after inspection. Describe them as
++post-hoc/exploratory, with effect sizes. Keep obstacle strata and temporal/session
++dependence visible. Non-significant hand-speed differences do not demonstrate
++equivalent task difficulty or absence of confounding. Use tie-aware exact
++permutation calculations, not the no-ties exact Mann-Whitney distribution.
++Record inclusion sensitivity, endpoint definitions, multiplicity and uncertain
++labels. A single session does not create independent operators or sheets.
++
++Hash analysis source contents, each input table/cache, configs, raw manifests,
++parameters and output versions. A git SHA plus `dirty=true` cannot reproduce the
++executed source. Give each step its own provenance file instead of overwriting
++one folder-level record. Do not mistake a manifest hash for re-verifying raw bytes.
+--- /dev/null
++++ b/docs/moment_review_protocol.md
+@@ -0,0 +1,211 @@
++# Time-resolved hardware and simulation review
++
++**Revision 2 - 25 November 2026, following the operator's experimental clarification**
++
++This protocol supersedes whole-run success/failure interpretations in the first
++audit. A recording is a container of changing conditions, not a single trial
++state. Evaluate the system at each supported timestamp, group related moments
++into episodes for interpretation, and retain recording/session clusters for
++statistical uncertainty. This does not make consecutive frames independent trials.
++
++## 1. Paper objective and experimental interpretation
++
++The proposed contribution is a system for collaborative manipulation of a 2D
++deformable sheet, integrating effective material calibration, obstacle avoidance
++and geometric stretch limitation. A human provides boundary motion that the
++robots do not control. Successful robot behavior must therefore be evaluated
++under the available authority and active constraints at that moment.
++
++The operator reports two important mechanisms:
++
++1. Some CBF-on contacts occurred when the human imposed boundary motion that the
++   robots could not counter within the available workspace/span constraints.
++2. Guard-off tests intentionally exposed excessive pulling and eventual release
++   of a corner from a gripper. These are ablation outcomes demonstrating the
++   intended role of stretch protection, rather than normal full-system trials.
++
++Use this first-hand account to guide review and annotate the relevant intervals.
++Do not manufacture exact event times or assume that every CBF-on contact has
++the same mechanism. Link each numerical assignment to a log, image/clip,
++operator annotation or reconstructed constraint check, with an evidence level.
++
++## 2. Cover the entire recording inventory
++
++Start from every recording directory, including development recordings, short
++starts, calibration, nominal operation, ablations, tracking dropouts, recovery,
++idle tails and recordings not present in the frozen 73-entry catalogue.
++`review/run_inventory.csv` inventories the 90 top-level data directories found
++under `/home/taha/fabric_hw_data` during this revision. This is an inventory,
++not a declaration that all 90 are usable independent transport tests.
++
++For every recording, partition the recorded interval into reviewed intervals
++whose union covers its timestamp support. Mark gaps or unreviewable periods
++explicitly. The initial `review/interval_review.csv` contains one **unreviewed**
++coverage row per recording; split those rows as the review proceeds. A blank
++value means unknown, never disabled/healthy/no contact. Keep both absolute time
++and time relative to the bag start. Distinguish capture time, model state time,
++command issue time and arm response time during alignment.
++
++Avoid double counting duplicated streams or overlapping recordings of the same
++physical episode. Record the canonical recording or duplicate-of relation. The
++union of recording time is not automatically a sum of independent trial time.
++
++## 3. Use multiple condition axes at every moment
++
++| Axis | Required labels or signals | Review requirement |
++| --- | --- | --- |
++| Data integrity | valid / unusable / unknown; missing, corrupt or misaligned channels | Distinguish corrupt records from genuine runtime faults |
++| Activity | setup, idle, warm-up, transport, deliberate stress/ablation, recovery | Determine from logs/video; a run name alone is insufficient |
++| Grasp topology | four corners held, slip onset, detached corner, regrasp, unknown | Split at confirmed slip; later four-grip cloth metrics are inapplicable until restored |
++| Calibration state | reference/nominal, distorted, fitted; fit ID and application time | “No warm-up in this run” does not imply uncalibrated if an earlier fit is still active |
++| Module configuration | CBF/guard/correction/estimator enabled or disabled | Use actual runtime transitions; retain intended configuration separately |
++| Command authority | commands enabled, deadman, stop, deliberate zero command | Distinguish safety stop, missing-input stop and operator release |
++| CBF behavior | not evaluated, evaluated without intervention, intervening, relaxed/infeasible local constraints, numerical solver failure | Enabled is not the same as active; relaxation is not a numerical failure |
++| Stretch limitation | disabled, enabled inactive, changing command, constraint binding, unable to satisfy span limits | Distinguish guard projection from subsequent speed caps |
++| Tracking | each hand valid, age/visibility, coasted, lost, jump, unknown | Use raw hand observations and timestamps before twin reach clamping |
++| Human motion | speed, acceleration, approach direction, model-bound exceedance | Fast motion alone does not prove unavoidability; retain continuous values |
++| Robot authority | workspace/box face, joint limit, speed/rate cap, command delivery | Distinguish a MoveIt-checked box from an actual joint/workspace infeasibility certificate |
++| Outcomes | observed clearance, contact proxy, confirmed contact, span excess, slip, tracking loss | Keep measurement and interpretation separate |
++
++Preserve all concurrent flags. One interval may simultaneously contain a human
++pull, a binding span constraint, workspace clipping, CBF relaxation and contact.
++If a primary category is needed for a plot, publish the precedence rule and show
++the overlapping labels too. Never silently assign all mixed cases to one module.
++
++## 4. Distinguish events from responsibility
++
++| Situation | Evaluation category | What it does and does not establish |
++| --- | --- | --- |
++| Human-imposed motion cannot be countered while respecting current workspace and span constraints | Infeasible under stated constraints, with evidence level | A contact need not be an algorithmic CBF failure; state the constraints and evidence |
++| CBF requests clearance motion but the span guard restricts it | Competing clearance/span constraints | A legitimate protection-priority trade-off; may be feasible through a different joint command, so establish feasibility separately |
++| Robot at a limiting face, joint/rate or speed cap | Authority-limited interval | Report whether the applied command was limited, and by which constraint |
++| Missing/coasted/jumping hands | Input-degraded interval | Assess tracking/stop behavior separately from healthy-input control |
++| Guard intentionally disabled, excessive pulling followed by slip | Guard-off ablation with grasp-loss event | Relevant positive evidence for the guard's role when confirmed; not a full-system CBF failure |
++| Contact with valid inputs, intact grasps and no established limiting mechanism | Unresolved or candidate model/control shortfall | Investigate; do not discard or automatically call it unavoidable |
++| Numerical QP failure | Solver failure | A distinct computational event, not synonymous with “constraints infeasible” |
++| Record corrupt or protocol/channel identity unrecoverable | Invalid for specified analyses | Exclude only the affected interval/metric unless the whole record is unusable |
++
++**Evidence levels for “no solution”:**
++
++- `verified_for_stated_model`: a reproducible joint feasibility check with the
++  relevant clearance, span, workspace, speed/rate and boundary-motion constraints;
++  its certificate applies to that model, horizon and uncertainty assumptions.
++- `verified_geometric_necessity`: a necessary-condition argument showing why
++  the stated boundary positions and allowed robot/grasp region cannot satisfy
++  the specified geometry; retain the derivation and tolerances.
++- `operator_assessed`: first-hand account with annotated footage/observations.
++- `log_consistent`: relaxation and limiting signals support the explanation,
++  but alternative feasible commands have not been ruled out.
++- `unknown`: insufficient evidence.
++
++Do not silently turn `operator_assessed` or `log_consistent` into a mathematical
++proof. Conversely, do not count a properly supported infeasible episode as a
++CBF algorithm failure. Report such intervals as operating-envelope/authority
++limitations and retain their observed outcomes in the overall time accounting.
++
++## 5. Guard-off slip review
++
++For each intentional guard-off test, annotate:
++
++1. Module/fit configuration and start of meaningful manipulation.
++2. Intact-grasp interval, raw grip spans, CBF intervention and applied arm motion.
++3. First reliable evidence of slip, with a timing uncertainty interval.
++4. Detached-grasp interval, stopping/recovery behavior and any later regrasp.
++
++Evaluate avoidance/span behavior only against the assumptions actually satisfied
++in each interval. Once a robot loses a material corner, its tool pose no longer
++specifies that cloth boundary. Do not keep treating it as a pinned corner when
++scoring four-grip model accuracy or normal controller performance. Preserve the
++slip event itself as an ablation outcome; it is not a reason to erase the test.
++The operator's report establishes experimental intent; video/log review should
++locate the event before quantifying the causal sequence.
++
++## 6. Exclusion policy
++
++Use a separate ledger recording recording ID, start/end, affected metric,
++reason, evidence, reviewer, review date and keep/exclude decision.
++
++- Exclude corrupt/truncated files only where required channels cannot be recovered.
++- Mark wrong configuration or an unfinished start as unusable for its intended
++  comparison if the actual condition cannot be established. A known deliberate
++  disabled-module condition remains a valid ablation.
++- Ignore zero meaningful-task exposure in efficacy estimates, while counting it
++  as setup/idle in the inventory. Define any minimum exposure threshold by the
++  task and metric before using outcomes to select records; report sensitivity.
++- A short recording that captures a meaningful slip or limiting event can still
++  support that event analysis. Shortness alone is not a universal invalidity rule.
++- Genuine tracking loss, limits and infeasibility are operating conditions,
++  not recording errors. They leave the relevant normal-condition denominator
++  but remain in their own strata and total coverage accounting.
++- Do not discard an otherwise valid adverse result because it conflicts with a
++  desired contribution. Revise a claim if valid evidence contradicts it.
++
++Prefer interval-level exclusions over discarding usable parts of a recording.
++Freeze this ledger before recomputing performance. Keep a sensitivity analysis
++including review-disputed intervals. Preserve all original records.
++
++## 7. Directional material calibration; shear outside scope
++
++Evaluate **effective stretch and bending parameters at a fixed solver/mesh**.
++The task is to correct visible deformation mismatch in the informative
++direction, rather than recover every parameter from every possible start.
++
++| Parameter/test | Eligible starting state, established before fitting | Expected corrective direction | Primary check |
++| --- | --- | --- | --- |
++| Stretch | Twin visibly more extensible than the nearly inextensible reference under the same boundary motion | Increase effective stretch stiffness / reduce compliance | Reduce extension and geometric discrepancy on held-out informative motion without adverse span/clearance behavior |
++| Bending | Twin too resistant to bending, with less sag/curvature than the reference in a resolvable excitation | Increase bending deformation, usually by **decreasing bending stiffness** | Recover the reference shape/curvature and held-out geometric behavior within the discretization/measurement floor |
++| Already stiff/inextensible stretch regime | Stretch response indistinguishable at the chosen excitation and noise | Report a bound or non-identifiable plateau | Useful negative/control condition, not a primary recovery failure |
++| Already very compliant bending regime | Further compliance produces no mesh-resolvable difference | Report resolution/sensitivity limit | Useful negative/control condition, not a primary recovery failure |
++| Hand-height distortion | Boundary calibration error, not a material-only distortion | Separate nuisance/robustness analysis | Do not pool into isolated material-recovery success/failure |
++| Combined distortion | Multiple unknowns changed | Separate joint-robustness case | Do not attribute outcome solely to stretch or bend |
++
++“Bend more” describes deformation. A larger bending-stiffness coefficient normally
++resists bending. Verify the solver parameter convention in the configuration
++before assigning an expected coefficient direction. This revision does not
++assert a universal identifiability theorem from finite mesh resolution alone;
++eligibility requires a measurable pre-fit mismatch in the actual test.
++
++The existing case definitions make D1 (`stretch=0.8`) a candidate overly
++stretchy-twin test and D5 (`bend=30`) a candidate overly stiff-bending test.
++Confirm their pre-fit deformation before including them in the directional
++primary analysis. D3 and combined stay in separate nuisance/robustness tables.
++Shear is removed from the paper's identification claims and primary metrics;
++retain its existing fixed setting/configuration for reproducibility.
++
++Use raw recorded boundary observations, hold solver/mesh/camera settings fixed,
++and compare before/after on the same informative intervals. Select eligibility
++from distortion intent plus pre-fit deformation/sensitivity, **not** from whether
++the fit eventually succeeds. An eligible directional fit that fails remains a
++failure case. Nearly inextensible material often identifies an effective lower
++stiffness bound or geometry-equivalent range rather than a unique material modulus.
++
++For each fit, report pre-fit mismatch, coefficient/shape change, calibration
++cost, held-out error, uncertainty/resolution floor and resulting controller
++behavior. Different trajectories using the same fitted coefficients do not
++constitute independent repeated fits. The former all-E5 pooled test does not
++answer this directional material-calibration question.
++
++## 8. Outputs and statistical reporting
++
++Produce a complete aligned time table, its reviewed intervals, event records,
++the exclusion ledger and a feature dictionary with units and age limits.
++Report time-weighted exposure and outcomes within the relevant states:
++
++- nominal valid four-grip transport, separated by fit/module configuration;
++- feasible-and-authorized operation where feasibility is established;
++- assessed/verified infeasible human-boundary inputs;
++- clearance/span conflicts and workspace/speed/rate limits;
++- degraded tracking, deliberate ablation, slip/post-slip, warm-up and idle;
++- invalid/unreviewable time and unobserved gaps.
++
++Show conditional controller performance **and** the prevalence of each operating
++condition. These answer different questions. Do not label all contact as CBF
++failure, or all constrained contact as proven unavoidable. Preserve uncertain
++labels and mixed mechanisms. Keep time/episode evaluation separate from the
++recording/session/fit units used for confidence intervals; pool moments for
++description but use clustered/block resampling, not independent-frame tests.
++
++Old run-level counts and A2 class counts remain historical descriptors until
++this review is complete. This revision adds the review framework and templates;
++it does not retroactively supply reviewed timestamps, confirmed slip events,
++directional fit success rates, or a new CBF-failure rate.
+--- a/docs/fabric-ral-paper-plan.md
++++ b/docs/fabric-ral-paper-plan.md
+@@ -1,4 +1,19 @@
+ # RA-L paper plan after the hardware tests
++
++> **Independent audit, 25 November 2026:** This is a post-hoc study, not a
++> preregistered or safety-certified evaluation. The current claims and submission
++> conditions are in [the audited claims](fabric-paper-audit-claims-2026-11-25.md).
++> The measurement and statistical corrections in [the audit protocol](fabric-paper-audit-protocol-2026-11-25.md)
++> override conflicting text below. Sections 5.1-5.7 retain historical first-pass
++> interpretations only. Section 5.0 is scripted output, not final validated truth.
++> A6's guard-activity outputs are stale; class_summary uses a different class
++> column from the strict counts quoted in the narrative. See the audit outputs.
++> **Operator-context revision:** Evaluate all recorded time by the conditions
++> present at each moment. CBF-on contact is not automatically a CBF algorithm
++> failure. See [the time-resolved protocol](moment_review_protocol.md) for
++> infeasibility evidence, intentional guard-off slips, data exclusions and
++> directional stretch/bend calibration. Shear identification is outside scope.
++
+ 
+ **Date:** 24 November 2026. **Submission:** RA-L special issue *Robot Manipulation of Deformable Objects*,
+ 1 December 2026.
+@@ -26,45 +41,35 @@
+ 
+ ---
+ 
+-## 1. Summary
+-
+-*25 November: the scripted analyses replace the first-pass numbers; see §5.0 for the final values and the claims they
+-change (items 3, 6 and 8 below in particular).*
+-
+-1. **The paper becomes a hardware study of the twin–reality gap and what it means for safety.** The
+-   16 November plan led with "what makes a cloth twin useful". The hardware data support a narrower and stronger
+-   story: how far the twin is from the real sheet, what closes the gap, how the gap can be seen online, and how
+-   it limits a twin-based safety filter in natural human–robot collaboration.
+-2. **The CBF cut contact with real obstacles, but did not prevent it at natural speed.** Sheet depth entered the
+-   obstacle in 4 of 9 CBF-on runs and in 9 of 9 CBF-off runs *(first pass)*.
+-3. **The failures come from twin error and from latency when the person moved faster than the loop reacts.** The
+-   person moved naturally, as in a real two-person collaboration: hand speed p95 was 33 cm/s, the robots were
+-   capped at 15 cm/s and followed about 0.5 s behind *(first pass)*. The Isaac validation used leaders at
+-   0.1 m/s or less. The failures therefore measure the speed limit of the current implementation; raising it
+-   is future work.
+-4. **Calibration closes the gap, but it drifts.** The still-hold grip-and-stretch fit took the twin from
+-   50–84 mm above the real sheet (20 November) to within ±14 mm right after the fit (21 November). Within
+-   10–50 minutes the twin was again 20–80 mm above.
+-5. **The gap is observable online.** Across 49 closed-loop runs the real-minus-twin clearance follows the twin's
+-   depth residual (r = 0.71) *(first pass)*.
+-6. **The CBF and the stretch guard often pushed against each other.** In CBF-on obstacle runs the CBF changed
+-   the command in a median 66 % of updates, the guard in 24 %, and both at once in opposite directions in 19 %
+-   *(first pass)*. Moments with no solution occur in almost every run: the person pulls the sheet down onto the
+-   obstacle, so clearance needs a longer span than the slack limit or the arms' reach allows. In all 40 CBF-on
+-   runs the CBF relaxed its clearance while the guard or a workspace wall was also limiting, in a median 24 % of
+-   commanded updates (10–52 %). There the outcome is set by the priority between the layers (today the guard
+-   wins, so the sheet touches), not by perception or prediction. Such moments are identified from the logged
+-   signals (§8.1, A2b) and evaluated apart from avoidable failures. The weights between stretch resistance and
+-   obstacle avoidance can be adjusted to move the system either way; they have not been tuned on this setup.
+-7. **The arms' workspace limits caused some failures.** The bridges hold each grip inside a box around the
+-   grasp (30 × 24 × 42 cm), and the CBF does not know the boxes. In CBF-on obstacle runs at least one arm's
+-   command was clipped at its box wall in a median 69 % of commanded updates *(first pass)*. When safety needed a
+-   robot to go further, no allowed motion could provide it.
+-8. **The warm-up must be judged by the twin's error against depth, not only by recovered parameters.** In the
+-   closed-loop runs before and after each warm-up, the error did not improve measurably *(first pass)*. Paired
+-   offline replays (A4) are the test.
+-9. **All remaining evidence comes from recorded data, offline replays and re-runs of the simulation studies.**
+-   No further lab time is planned before submission.
++## 1. Current summary
++
++## Three contributions for the revised evaluation
++
++1. **An integrated collaborative 2D deformable-object manipulation system.**
++   RGB-D state estimation and a corrected physics twin support a human-led sheet
++   carried by two robot arms, with effective stretch/bending calibration,
++   predictive obstacle avoidance and geometric span protection. Specify the
++   actual module rates and latency. Shear identification is outside scope.
++2. **Time-resolved evaluation of obstacle avoidance and stretch limitation.**
++   Evaluate the complete recording inventory by the conditions present at each
++   timestamp: module configuration/activity, applied calibration, tracking,
++   human motion, intact/slipped grasps, robot workspace/speed/rate authority,
++   competing constraints and evidence of feasibility. Separate intentional
++   ablations and supported infeasible episodes from nominal full-system control.
++   A CBF-on contact alone is not a CBF algorithm failure.
++3. **Directional calibration evaluation in observable deformation regimes.**
++   Test an overly extensible twin against the nearly inextensible reference and
++   a twin that resists bending too strongly against resolvable reference
++   deformation. Compare identical inputs and held-out informative intervals.
++   Report nuisance-boundary errors, combined distortions and uninformative
++   stiffness/compliance plateaus separately, rather than pooling them into a
++   material-recovery verdict.
++
++These are the proposed claims and required evaluation structure. The existing
++hardware data can supply evidence for them after the operator's interval review;
++this document does not assert that every directional fit or nominal interval has
++already passed its acceptance test.
++
+ 
+ ---
+ 
+@@ -93,7 +98,7 @@
+ | Collaborative deformable transport with a CBF | [Aksoy & Wen, ICRA 2024](https://arxiv.org/abs/2401.16560); [RPI dissertation 2025](https://core.ac.uk/outputs/664599530) | PBD prediction of the object and its obstacle distance; CBF for clearance and overstretch. Simulation. | Real arms, real sensing, a human leader, an identified and corrected twin, clearance measured on the real sheet |
+ | Human–robot sheet handling | [Kruse, Radke & Wen, ICRA 2015](https://doi.org/10.1109/ICRA.2015.7139725); Makris et al., CIRP Annals 2022 ([doi](https://doi.org/10.1016/j.cirp.2022.04.048)); [Nicola et al. 2023](https://arxiv.org/abs/2301.05609); [Ojanen et al., RO-MAN 2026](https://arxiv.org/abs/2606.11818) | Force + vision tension control; model-based co-manipulation planning; depth-learned deformation state; carbon-ply co-manipulation with wrist tracking | A dense physics twin of the whole sheet in the loop, judged against depth |
+ | Cloth co-transport with learned prediction | [Forouhar et al. 2026](https://arxiv.org/abs/2610.06641); [Behnia et al. 2026](https://arxiv.org/abs/2609.10308) | Physics-residual dynamics with whole-body planning; real-time full-shape estimation under partial observability | Physics twin with measured calibration; safety evaluated on hardware against an independent depth reference |
+-| Robust deformable MPC | [CORD-SLS, Li et al. 2026](https://arxiv.org/abs/2606.14188) | Parallel simulation and robust MPC with certificates | Our guarantee holds only on the twin; we measure how far it transfers to the real sheet |
++| Robust deformable MPC | [CORD-SLS, Li et al. 2026](https://arxiv.org/abs/2606.14188) | Parallel simulation and robust MPC with certificates | No formal whole-mesh guarantee is established; we measure predicted-versus-observed clearance |
+ | Physics-in-the-loop tracking and twins | [Schulman et al. 2013](https://rll.berkeley.edu/tracking/paper.pdf); [PEGS](https://arxiv.org/abs/2406.10788); [GaussTwin](https://arxiv.org/abs/2603.05108); [PhysTwin](https://arxiv.org/abs/2503.17973); [Cloth-Splatting](https://arxiv.org/abs/2501.01715); [DeformGS](https://arxiv.org/abs/2312.00583) | Simulators corrected by vision; visual forces; video-to-twin | Hardware closed loop with a human; quantified twin–reality gap and its drift |
+ | Cloth identification | [DiffCP](https://arxiv.org/abs/2311.05141); [DiffCloud](https://arxiv.org/abs/2204.03139); [DiffCloth](https://arxiv.org/abs/2106.05306); [Antonova et al.](https://arxiv.org/abs/2112.05068); [Ru et al.](https://arxiv.org/abs/2503.16310); [Blanco-Mulero et al., RA-L 2024](https://doi.org/10.1109/LRA.2024.3360814) | Differentiable or Bayesian real-to-sim; sim-to-real gap benchmarks | Non-differentiable Style3D; a 40–75 s in-cell fit; tests from deliberately wrong twins; error against raw depth on held-out runs |
+ | Simulator-in-the-loop cloth control | [Liu et al. 2026](https://arxiv.org/abs/2606.24552); [Tian et al.](https://arxiv.org/abs/2503.11999) | Simulator rollouts or learned dynamics for planning on real cloth | Safety filter rather than task planner; human partner |
+@@ -104,9 +109,12 @@
+ | Solvers | [Vertex Block Descent](https://arxiv.org/abs/2403.06321); [Newton](https://newton-physics.github.io/newton/stable/guide/overview.html) | Convergent GPU cloth solver; the physics engine we use | Style3D non-convergence and coupled worlds are findings of ours |
+ | Survey | Longhini et al., Annu. Rev. Control Robot. Auton. Syst. 2025 ([doi](https://doi.org/10.1146/annurev-control-022723-033252)) | Review of robotic cloth manipulation | Positioning |
+ 
+-No paper found combines a perception-corrected physics twin of a hanging sheet, carried by a person and two
+-robots, with a CBF on real hardware and clearance measured on the real sheet. That is the opening. Reviewers will
+-expect the identification and the safety result to be validated as carefully as the single-topic papers above.
++A particular system combination is not sufficient novelty by itself. Related work
++must also include Aksoy & Wen's 2025/26 real-DLO planning/control extension,
++Anatoliotakis et al. (2025) on digital-twin cloth manipulation, Bonci et al.
++(2024) on deformation-constrained co-transport, and Li et al. (2026) on online
++deformable safety filtering. Explain a specific experimental or methodological
++advance over the direct predecessors; do not claim that the literature is complete.
+ 
+ ---
+ 
+@@ -174,7 +182,7 @@
+ log and definitions in `experiments/hardware/analysis/README.md`. Frozen catalogue: 47 closed-loop runs kept, 38 with
+ the CBF on (the first pass also used the two excluded E3 runs). Windows use the bag's deadman edges.
+ 
+-| Quantity | First pass | Scripted (final) | Output |
++| Quantity | First pass | Scripted (post-hoc; audit caveats apply) | Output |
+ | --- | --- | --- | --- |
+ | E3 contact runs (depth inside the box), CBF on / off | 4 of 9 / 9 of 9 | same; Fisher p = 0.029; frames inside 0 (0–79) / 147 (67–245), p = 0.0001; real clearance p5 +3.1 / −11.1 cm, Hodges–Lehmann +20.9 cm (12.2–33.2), p = 0.0008; hand speed equal (p = 0.34) | `stats/` |
+ | Is depth inside the box contact? (A1) | to check | Specific: decidable flagged frames are contact in 34 of 35 (provisional labels, to be repeated by a person); Silver's unused wrist camera sees depth inside in 23 of 39 flagged, 0 of 23 controls. Not sensitive: a sheet resting on the box top is not "inside" (4 of 7 low-box controls look like contact): counts are lower bounds | `a1/` |
+@@ -209,6 +217,8 @@
+ corrected above; §5.7 grip missing 29 % is idle time, not motion; §1 item 8 (warm-up) is now tested: no overall gain,
+ calibration across days a large gain.
+ 
++> **Historical first-pass material below:** superseded by the audited claims and protocol.
++
+ ### 5.1 E3: the CBF cut contact, at natural speed it did not prevent it
+ 
+ "Depth inside the box" counts frames, with commands on and the deadman pressed, in which sheet depth points fall
+@@ -402,48 +412,32 @@
+ 
+ ## 6. What is true, what is not yet proven, and which claims were wrong
+ 
+-### 6.1 Supported by our experiments
+-
+-| Statement | Evidence | Strength |
+-| --- | --- | --- |
+-| The full loop runs live on two Jaco2 arms with a human leader: twin at 60 Hz, CBF at 15 Hz | 49 closed-loop runs on 21–22 Nov; frame p95 11–17 ms | Strong |
+-| The twin-based CBF reduces contact with real obstacles | E3: 4/9 vs 9/9 runs, p < 0.001 per run | Strong, pending the image check (A1) |
+-| The CBF prevents contact in simulation at leader speeds ≤ 0.1 m/s | Isaac S4/S5: contact in every no-CBF run; 7–8 cm from the box with the CBF | Strong (simulation) |
+-| The measured-grip stretch guard bounds pull | Isaac: 59–1146 N p95 without it, 4–7 N with it | Strong (simulation); hardware descriptive |
+-| The twin–reality gap is set by solver convergence, grip model and effective stretch, not by bend or shear | 20 Nov factorial and replays: bend/shear move the twin 2–14 mm against a 97 mm gap; point grips 27.7 mm vs 3 cm patch 35.3 mm and 6 cm patch 42.6 mm; stretch fit took −50…−84 mm to ±14 mm | Strong (one sheet) |
+-| A 40–75 s still-hold fit gives a repeatable effective stretch | 7 of 8 fits within ×0.034–×0.041 | Strong (one sheet, one solver setting) |
+-| Bending is identifiable only on the stiff side at this mesh | D5 corrected; soft side flat in every fit | Moderate |
+-| The gap drifts within a session | Twin − depth +2 mm after the fit, −20 to −80 mm within 10–50 min | Moderate (one session) |
+-| The clearance gap is observable from the depth residual | r = 0.71, 49 runs | Moderate (first pass; pooled) |
+-| The robots lag the human by about 0.5 s and saturate at 15 cm/s; the person moved at p95 33 cm/s | `twin.npz`, 49 runs | Moderate (first pass) |
+-| The CBF and the stretch guard act often and pull against each other | CBF changed the command in 58–89 % of updates; the guard opposed it in 11–45 % (§5.3) | Moderate (first pass) |
+-| Alone, the CBF keeps clearance by stretching the sheet; alone, the guard keeps slack and lets the sheet touch | Span at full length 35 % (CBF only) vs 9 % (guard only) of commanded time; depth inside the box median 17 vs 147 frames per run (§5.3) | Moderate (first pass; CBF-only n = 3) |
+-| The arms spent much of the commanded time at their workspace walls, and the CBF plans without them | Outward command clipped in a median 64–69 % of updates in E3 (§5.4); no workspace terms in the twin or CBF code | Moderate (first pass) |
+-| Self-contact makes the twin irreproducible | Identical runs 21–44 mm apart with it, 0.2 mm without | Strong |
+-| Style3D's batched worlds are coupled | One world 10× softer moved its neighbour 50 mm | Strong |
+-| Calibration matters more than visual correction | Isaac: true coefficients −52 %, correction −15 %; perfect observer adds nothing | Strong (simulation) |
+-| Vision halves the observer's error | Isaac S1b | Strong (simulation) |
+-| Online adaptation is inert | Isaac: 0–4 moves in 62 updates | Strong (simulation) |
+-
+-### 6.2 Not yet proven
+-
+-| Statement | What is missing | Analysis |
+-| --- | --- | --- |
+-| The sheet touched the box in the flagged runs | Image confirmation of the depth proxy | A1 |
+-| Twin error and latency, not limited authority, caused the CBF-on contacts | Per-frame attribution | A2 |
+-| The loop is safe below a measurable leader speed | A speed–clearance relation (hardware per frame; simulation speed sweep) | A2, R3 |
+-| Which contacts and over-stretches had no solution and which were avoidable | Episode classification from the logged signals (CBF relaxed, guard limit, workspace wall, contact evidence) | A2b |
+-| The guard kept the real spans within the sheet's slack, and no corner was pulled out of a gripper | Spans from the bag's raw grips; grip-loss detection; wrist force | A2b, A6 |
+-| Which contacts happened because the needed robot motion lay outside the workspace box | Per-frame attribution with the faces hit; offline re-solve of the CBF with the box faces as constraints | A2, A2b |
+-| A CBF that knows the workspace, or a larger workspace, would have avoided those contacts | Counterfactual | R7 |
+-| Retuned weights between slack and clearance give a better trade-off | Not tried on this setup | R6 |
+-| The warm-up improves the twin on later runs | Paired replay of the same runs through distorted and fitted twins | A4 |
+-| Hand height is identifiable from the warm-up | D3 and combined did not recover it; the fit used the same two cameras (Blue wrist, overhead) as every other fit, so the cause is open | A4, R2 |
+-| A depth-calibrated margin or an online refit would have prevented contact | Counterfactual | A3, R3, R4 |
+-| Visual correction improves the twin on hardware | Free-run vs corrected replay on raw depth | A7 |
+-| The estimator is accurate against an independent reference | One withheld-camera replay (MAD 12.7 mm, coverage 91 %), most frames flagged degraded | A7 |
+-| The guard bounds pull on the real sheet | Force analysis; F/T gates H5/H6 never closed | A6 |
+-| Generality to carbon, other fabrics, other operators, more obstacles | Not tested | Limitation |
++### 6.1 Current evidence boundary
++
++Use the contribution/claim table in the audited claims. The retained E3 runs
++show fewer depth-in-prism proxy events (4/9 versus 9/9; Fisher p=0.029), not a
++verified contact-free success rate. The single-session interleaving is not a
++randomized causal experiment. These are whole-record descriptors, not CBF
++algorithm failure rates. Review human boundary motion, module activity, intact
++grasps, span protection and robot authority at each moment before assigning
++mechanisms. The directional material-calibration question uses overly
++extensible and overly stiff-bending twins, with D3/combined cases separate;
++the old all-E5 pooled test does not decide that claim. Shear is outside scope.
++The filter's own source describes a linearized coarse prediction, not a
++whole-mesh safety certificate. Post-filter guard, norm caps and bridge clipping
++further change its output. Do not assert a guarantee even on the full twin.
++
++### 6.2 Remaining evidence
++
++Independent contact review or proxy-only framing; common-support ungated
++residuals; replay fidelity; causal-input prediction baselines; selected
++hardware-era simulation comparisons; nuisance-factor and inclusion sensitivity;
++source verification and a precise advance over the direct predecessors.
++Review and document recording/interval exclusions; distinguish operator-assessed,
++log-consistent and verified-model/geometric infeasibility. Intentional guard-off
++slip is an ablation outcome; post-slip time is not four-grip control. Do not
++assume exclusive causality without timestamped evidence. No additional hardware
++is assumed for this reanalysis.
+ 
+ ### 6.3 Claims in our earlier documents that the data contradict or that are superseded
+ 
+@@ -466,43 +460,56 @@
+ 
+ ## 7. Claims and contributions for the paper
+ 
+-**Framing (decided 25 November): gap-centred.** **Working title:** *Closing the Twin–Reality Gap for Human–Robot Fabric Transport: Calibration, Online
+-Monitoring and Measured Safety on Real Hardware.*
+-
+-**Contributions.**
+-
+-1. **System.** A live perception–twin–CBF loop for human-led four-corner sheet transport on two Jaco2 arms, with
+-   a measured-grip stretch guard that bounds pull without trusting model tension.
+-2. **Safety measured on the real sheet.** Clearance audited from depth, independent of the twin, over 18
+-   interleaved CBF-on and CBF-off runs on two real obstacles at natural human speed. Each close approach is
+-   attributed to twin error, latency or speed, workspace limits, limited authority, or lost input, and cases
+-   where clearance and the slack limit cannot both hold are separated from avoidable failures.
+-3. **The twin–reality gap and its calibration.** What sets the gap; a 40–75 s still-hold fit that closes it;
+-   tests from deliberately wrong twins, judged both by recovered parameters and by the twin's error against
+-   depth before and after.
+-4. **The gap is observable online.** The depth residual predicts the clearance error, which gives a measured
+-   margin and a trigger for refitting.
+-5. **Supporting simulation.** The Isaac decomposition (calibration outweighs correction; the guard is necessary),
+-   re-run with the hardware-era settings, plus a leader-speed sweep that maps the operating envelope.
+-
+-**Claims and their status.**
+-
+-| Claim in the paper | Evidence | Status |
++## Recommended title
++
++**Human-Robot Collaborative Sheet Manipulation with Material Calibration,
++Obstacle Avoidance, and Stretch Limitation**
++
++Use "effective material calibration" in the methods: the fitted coefficients
++depend on the solver, mesh, boundary model and excitation. This is not a claim
++to recover an independently measured material modulus.
++
++## Three contributions for the revised evaluation
++
++1. **An integrated collaborative 2D deformable-object manipulation system.**
++   RGB-D state estimation and a corrected physics twin support a human-led sheet
++   carried by two robot arms, with effective stretch/bending calibration,
++   predictive obstacle avoidance and geometric span protection. Specify the
++   actual module rates and latency. Shear identification is outside scope.
++2. **Time-resolved evaluation of obstacle avoidance and stretch limitation.**
++   Evaluate the complete recording inventory by the conditions present at each
++   timestamp: module configuration/activity, applied calibration, tracking,
++   human motion, intact/slipped grasps, robot workspace/speed/rate authority,
++   competing constraints and evidence of feasibility. Separate intentional
++   ablations and supported infeasible episodes from nominal full-system control.
++   A CBF-on contact alone is not a CBF algorithm failure.
++3. **Directional calibration evaluation in observable deformation regimes.**
++   Test an overly extensible twin against the nearly inextensible reference and
++   a twin that resists bending too strongly against resolvable reference
++   deformation. Compare identical inputs and held-out informative intervals.
++   Report nuisance-boundary errors, combined distortions and uninformative
++   stiffness/compliance plateaus separately, rather than pooling them into a
++   material-recovery verdict.
++
++These are the proposed claims and required evaluation structure. The existing
++hardware data can supply evidence for them after the operator's interval review;
++this document does not assert that every directional fit or nominal interval has
++already passed its acceptance test.
++
++## Supporting results and their interpretation
++
++| Evidence | Appropriate interpretation | Required qualification |
+ | --- | --- | --- |
+-| C1 The loop runs live with a human at 60 Hz | Timing logs | Ready (A8) |
+-| C2 The CBF reduces contact with real obstacles | E3 | Ready after A1 |
+-| C3 Remaining failures come from twin error and latency at natural speed, and from the arms' workspace limits; the loop's safe speed is measurable | E3 logs, speeds, wall clipping | Needs A2, R3, R7 |
+-| C4 Numerics, grip model and effective stretch set the gap; a short fit closes it | 20–21 Nov | Ready (A5) |
+-| C5 The warm-up corrects stretch and a stiff bend, and lowers twin error on later runs | E5 | Parameters ready; error claim needs A4 |
+-| C6 The gap is observable online and sets a measured margin | 49 runs | Needs A3 |
+-| C7 The guard is necessary for bounded pull | Isaac; E4 | Ready from simulation; hardware descriptive (A6) |
+-| C8 Visual correction helps | Isaac | Secondary; hardware needs A7 |
+-| C9 Clearance and slack conflict when the person pulls the sheet onto the obstacle. Alone, the CBF stretches the sheet and the guard lets it touch; together, the priority decides | E3 CBF off, E4 guard off, both-on runs; CBF and guard logs | First pass ready; needs A2b, A6; the weight trade-off needs R6 |
+-
+-Do not claim: a safety guarantee on the real sheet; material identification (the fitted values are effective
+-values for one solver setting and one mesh); bend or shear identification; online adaptation; generality beyond
+-one sheet, one operator and two obstacles; that contacts in no-solution episodes are failures of perception or
+-prediction; that the current weights between slack and clearance are tuned.
++| Existing E3 on/off records | Evidence of reduced obstacle-proxy exposure with filtering | Old 4/9 vs 9/9 counts are whole-record descriptors, not algorithm-failure rates |
++| Human pull with supported lack of admissible robot response | Infeasible boundary input or authority limitation | State constraints and evidence level; do not infer global physical impossibility from relaxation alone |
++| Clearance command opposed by span protection | Constraint competition / selected protection priority | Do not label the guard ineffective just because avoiding stretch costs clearance |
++| Guard-off pull followed by confirmed slip | Intended ablation demonstrating loss of grasp without protection | Mark slip time; separate post-slip intervals from four-grip controller/model metrics |
++| D1 overly stretchy start | Primary directional stretch-calibration candidate | Establish pre-fit informative mismatch; retain eligible failed fits |
++| D5 overly stiff-bending start | Primary directional bending-calibration candidate | More bending deformation generally requires less bending stiffness |
++| D3 hand-height / combined starts | Boundary-calibration and joint-robustness evidence | Separate from isolated material-parameter identification |
++| Already inextensible / mesh-limited bend response | Non-identifiable or bounded regime | Retain as scope/negative controls; do not invent unique coefficient recovery |
++| Visual correction and depth residual monitoring | Supporting shape-consistency results | Fixed-support residuals, replay validity and withheld observations still matter |
++
+ 
+ ---
+ 
+@@ -841,3 +848,22 @@
+ - Mathiowetz et al. 1985, pinch strength norms. [PubMed 3970660](https://pubmed.ncbi.nlm.nih.gov/3970660/)
+ - Assistive-Robotics (lab stack) at eefd049. [GitHub](https://github.com/rpiRobotics/Assistive-Robotics/tree/eefd0498486e6b0c6376941c4b115892d5b9c689)
+ - ROS REP-103, REP-105, Jazzy QoS, Fast DDS transports: [REP-103](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst), [REP-105](https://github.com/ros-infrastructure/rep/blob/master/rep-0105.rst), [QoS](https://github.com/ros2/ros2_documentation/blob/jazzy/source/Concepts/Intermediate/About-Quality-of-Service-Settings.rst), [Fast DDS](https://fast-dds.docs.eprosima.com/en/stable/fastdds/env_vars/env_vars.html#fastdds-builtin-transports)
++
++### 13.10 Mandatory additions from the independent audit
++
++- Aksoy & Wen, *Planning and Control for Deformable Linear Object Manipulation*,
++  [arXiv:2503.04007](https://arxiv.org/abs/2503.04007). Direct lab predecessor:
++  real-to-sim identification, simulation-based local CBF control and real DLO tests.
++- Anatoliotakis, Koustoumpardis & Moustakas, *A Framework for Digital Twin-based
++  Robotic Cloth Manipulation*, 2025, [doi:10.1007/s10846-025-02317-1](https://doi.org/10.1007/s10846-025-02317-1).
++- Bonci et al., *Human-Robot Co-Transport of Flexible Materials Using Deformation
++  Constraints*, ETFA 2024, [doi:10.1109/ETFA61755.2024.10711132](https://doi.org/10.1109/ETFA61755.2024.10711132).
++- J. Li et al., *Online Safety Filter for Deformable Object Manipulation with
++  Horizon Agnostic Neural Operators*, [arXiv:2605.01069](https://arxiv.org/abs/2605.01069).
++  Its reported tasks are fluids in simulation, not a validated cloth-hardware baseline.
++- Kruse, Radke & Wen, *Human-Robot Collaborative Handling of Highly Deformable
++  Materials*, ACC 2017, [author page](https://john-wen.com/publications/human-robot-collaborative-handling-highly-deformable-materials).
++
++The source inventory in the audit package records 133 original URLs, including
++retrieval failures. A reachable URL is not verification of every claim; unresolved
++items must not support final claims without a verified primary source.
+--- a/docs/fabric-analysis-procedure.md
++++ b/docs/fabric-analysis-procedure.md
+@@ -1,4 +1,9 @@
+ # Analysis procedure for the RA-L paper
++
++> **Audit override (25 November):** Read [the corrected protocol](fabric-paper-audit-protocol-2026-11-25.md) first.
++> The protocol was written after inspecting results; all existing analyses are post-hoc.
++> Apply moment-level condition/feasibility labels, directional calibration and documented exclusions.
++> CBF-on contact is not itself CBF algorithm failure; formal safety guarantees remain outside scope.
+ 
+ **Read this before any analysis work.** It is the reference for every analysis prompt: where the data are, what
+ each field means, the conventions, the metric definitions, the classification rules, and the step-by-step
+@@ -352,28 +357,41 @@
+ 
+ ---
+ 
+-## 7. Episode classification (decided 25 November)
+-
+-Moments with no solution occur in almost every run, so the evaluation classifies **episodes, not runs**. Each
+-episode in which clearance or slack was lost gets one primary class, applied in this order, and all applicable
+-labels are also kept:
+-
+-| Order | Class | Rule (signals within [start − τ, end]) |
+-| --- | --- | --- |
+-| 1 | Input loss | Commands zero for a missing grip (M17) over at least half the window |
+-| 2 | No solution | CBF reported no solution (M6) **and** the stretch guard (M7 or M8) or a workspace wall (M10) was also limiting |
+-| 3 | Reach-limited | A wall clipped an outward command (M10), the guard not limiting |
+-| 4 | Avoidable: latency and speed | CBF reported no solution (M6) with no guard or wall limit, and hand speed above the robots' 0.15 m/s cap or hand acceleration above the CBF's 0.3 m/s² bound |
+-| 5 | Avoidable: twin error | The CBF was feasible and the twin's clearance stayed at or above the margin while the real sheet came inside it (M1 < margin or contact) |
+-| 6 | Unexplained | None of the above; inspect individually |
+-
+-Evidence of contact for an episode: M2 (depth inside the prism), M21 (the twin's sheet touching the obstacle), or
+-an excessive M3c or M22 residual in the contact region. Evidence of over-stretch: M13 > 0 beyond the grip error,
+-with M20 rising; a disconnected corner: M19. Report counts and durations per class, per condition and per
+-obstacle, and the share of each run's commanded time spent in each.
+-
+-Single-layer baselines: guard-off runs (E4) show the CBF alone (it keeps clearance by stretching); CBF-off runs
+-(E3) show the guard alone (it keeps slack and the sheet touches). Report them beside the both-on runs.
++## 7. Episode descriptions
++
++## A2: conditions, feasibility and module responsibility
++
++A contact with CBF enabled is not automatically an algorithm failure. Use the
++complete multi-axis time labels and graded feasibility evidence specified in
++`moment_review_protocol.md`. A supported inability to avoid contact under human
++boundary motion, span constraints and available authority belongs in its own
++operating-envelope stratum. Deliberate guard-off slip is an ablation outcome;
++separate the slip onset and detached-grasp time before scoring four-grip control.
++The legacy labels below may seed review but are not final event diagnoses.
++
++Replace causal names in publication tables as follows:
++
++| Historical class | Publication description |
++| --- | --- |
++| no_solution | relaxation with another limit |
++| reach_limited | workspace clipping associated |
++| avoidable_latency_speed | speed or acceleration associated |
++| avoidable_twin_error | measured/twin clearance disagreement |
++| input_loss | input loss associated |
++| unexplained | unexplained |
++
++Retain overlapping labels and the original class for reproducibility. Explicitly
++select `primary_strict` when reproducing the 216/37/26/15/6/1 counts; the old
++`class_summary.csv` actually uses `primary` and counts 229/11/13/45/2/1.
++Co-occurring relaxation and limits do not prove no feasible trajectory exists.
++Re-solving an instantaneous linearized QP could establish only local model
++infeasibility, not global physical impossibility. Full matrices and actuation
++constraints are absent from the historical log; acknowledge what cannot be
++reconstructed. Avoid excluding difficult episodes from overall failure totals.
++Centered differentiation/median filtering includes future samples: these are
++retrospective descriptors, not deployable early-warning predictors. Compare
++causal lagged features at predeclared warning horizons on held-out runs.
++
+ 
+ ---
+ 
+@@ -409,9 +427,8 @@
+      limited, conflict, wall clip with face, at a face, grip missing); hand speed p50/p95 and share above
+      0.15 m/s; robot speed p95; follow lag. Pair `01` reported separately.
+   3. Build episodes (§6.4) and classify them (§7).
+-  4. Offline re-solve: for each episode's updates, solve the CBF QP again with the box faces as hard constraints
+-     (and separately with the pair limits as hard constraints). Infeasible inside the boxes → reach-limited
+-     confirmed; feasible → a workspace-aware CBF would have found a motion.
++  4. Offline re-solve: for each episode's updates, only if the full historical matrices and bounds can be reconstructed, solve the local CBF QP again with the box faces as hard constraints
++     (and separately with the pair limits as hard constraints). Infeasibility concerns that local model only; feasibility is not proof that a physical contact would have been avoided. Historical matrices are not logged, so this test is currently unavailable.
+   5. Speed–clearance curve: real clearance (M1) against hand speed over the preceding τ, all CBF-on runs; fit the
+      speed at which M1 first falls below the margin (logistic fit of "below margin" on speed); compare with the
+      first-order estimate (margin − twin error) / latency ≈ 8 cm/s.
+@@ -433,7 +450,7 @@
+      still segment before it), grips only, stretch fixed; replay the run (`identify --mode evaluate` with the
+      refitted grips) and re-audit. Compare M3 and M4 before and after.
+   4. Regress M4 (per-frame and per-run) on M3 and M3c; report r, slope, intercept, with a run-level bootstrap.
+-  5. Split-conformal margin: on box_1 runs, the 95th percentile of (twin clearance − real clearance); test the
++  5. Empirical frame-quantile offset (no conformal guarantee): on box_1 runs, the 95th percentile of (twin clearance − real clearance); test the
+      coverage on box_2 runs and E5 runs. Repeat with M3c as a covariate (conditional margin).
+ - **Outputs:** `a3/residual_timeseries_<run>.npz`, `a3/drift_episodes.csv`, `a3/refit.csv`,
+   `a3/gap_vs_residual.pdf`, `a3/conformal.csv`.
+@@ -550,21 +567,22 @@
+ 
+ ---
+ 
+-## 10. Statistics
+-
+-- **Between conditions (independent runs):** exact Mann–Whitney U on per-run metrics; Fisher's exact test on the
+-  number of runs with contact; Hodges–Lehmann shift with a 95 % interval. Report per obstacle and pooled.
+-- **Paired designs (replays of the same run):** Wilcoxon signed-rank on per-run differences; median difference
+-  with a bootstrap 95 % interval over runs; "runs improved" count.
+-- **Within-run time series:** moving-block bootstrap with 2 s blocks for intervals on per-run statistics.
+-- **Correlations:** Pearson and Spearman on run-level values with a bootstrap interval over runs; per-frame
+-  correlations only as supporting, with block bootstrap.
+-- **Multiple comparisons:** the primary tests are fixed in advance: (1) contact CBF on vs off (E3), (2) paired
+-  warm-up replay (A4 step 4), (3) gap vs residual (A3 step 4). Everything else is descriptive.
+-- **Reporting:** n per cell; median and range for n < 10; never a p-value without the effect size.
+-- **Confounds to state:** interleaving and drift over the session; motion length change at 18:18; one operator;
+-  the person's motion was natural and not scripted, so conditions differ in motion too (report hand speed per
+-  condition).
++## 10. Statistical reporting
++
++## Statistical reporting and provenance
++
++All current hypotheses were chosen after inspection. Describe them as
++post-hoc/exploratory, with effect sizes. Keep obstacle strata and temporal/session
++dependence visible. Non-significant hand-speed differences do not demonstrate
++equivalent task difficulty or absence of confounding. Use tie-aware exact
++permutation calculations, not the no-ties exact Mann-Whitney distribution.
++Record inclusion sensitivity, endpoint definitions, multiplicity and uncertain
++labels. A single session does not create independent operators or sheets.
++
++Hash analysis source contents, each input table/cache, configs, raw manifests,
++parameters and output versions. A git SHA plus `dirty=true` cannot reproduce the
++executed source. Give each step its own provenance file instead of overwriting
++one folder-level record. Do not mistake a manifest hash for re-verifying raw bytes.
+ 
+ ---
+ 
+@@ -632,3 +650,150 @@
+ | Grip missing, E3 | median 29 % (2–62 %) | M17 |
+ | Twin frame p95 | 11–17 ms | M23 |
+ | Stretch fits | 7 of 8 within ×0.034–×0.041 of 30 000; D3 ×0.13 | A5 |
++
++
++## 14. Current binding corrections
++
++## Measurement and sampling
++
++- M1 is the third-smallest signed distance of visible, quality-gated depth
++  samples to a fitted collision capsule, conditional on at least 50 points.
++  Call it **observed capsule clearance**. It is not whole-sheet minimum clearance
++  or distance to the actual prism. Missing/occluded surfaces can be closer.
++- M2 is a depth-in-prism proxy. Specify the minimum point count, depth density,
++  prism calibration, table/base plane and tolerance. Verify robustness to erosion,
++  dilation, top-height error, time offsets and persistent-event definitions.
++  Top-surface contact may yield M2=0; sensor/segmentation errors may yield M2>0.
++  Do not call the count a rigorous lower bound without a no-false-positive case.
++- Keep physical contact, depth proxy, virtual twin contact, excessive residual,
++  large endpoint separation and missing input as separate endpoints. An excessive
++  residual is not itself contact, stretch, or a disconnected grasp.
++- Use deadman-enabled exposure, including stopped commands, as the operational
++  denominator. Also report the nonzero-command subset. Integrate durations using
++  timestamps and split gaps; update counts divided by 15 Hz are an approximation.
++  Report coverage and exclusion rates by condition and camera.
++- Recompute every downstream result after changing M7. A6 currently retains
++  the old speed-cap-contaminated value in all 47 run rows.
++
++## A1: independent review
++
++Keep Claude's annotations as provisional. Obtain human labels on anonymized
++clips where possible, with an uncertainty option and an explicit visibility
++criterion. A still image at 5 Hz cannot resolve every possible contact.
++Provide a second rater/adjudication if feasible. Keep condition and depth flags
++hidden, record frame/clip offsets and uncertainty by obstacle.
++The intentionally sampled flagged/control frames do not identify population
++recall, specificity, predictive value or contact prevalence without sampling
++weights and representative labels. Decidable-only agreement has selection bias.
++
++## A2: conditions, feasibility and module responsibility
++
++A contact with CBF enabled is not automatically an algorithm failure. Use the
++complete multi-axis time labels and graded feasibility evidence specified in
++`moment_review_protocol.md`. A supported inability to avoid contact under human
++boundary motion, span constraints and available authority belongs in its own
++operating-envelope stratum. Deliberate guard-off slip is an ablation outcome;
++separate the slip onset and detached-grasp time before scoring four-grip control.
++The legacy labels below may seed review but are not final event diagnoses.
++
++Replace causal names in publication tables as follows:
++
++| Historical class | Publication description |
++| --- | --- |
++| no_solution | relaxation with another limit |
++| reach_limited | workspace clipping associated |
++| avoidable_latency_speed | speed or acceleration associated |
++| avoidable_twin_error | measured/twin clearance disagreement |
++| input_loss | input loss associated |
++| unexplained | unexplained |
++
++Retain overlapping labels and the original class for reproducibility. Explicitly
++select `primary_strict` when reproducing the 216/37/26/15/6/1 counts; the old
++`class_summary.csv` actually uses `primary` and counts 229/11/13/45/2/1.
++Co-occurring relaxation and limits do not prove no feasible trajectory exists.
++Re-solving an instantaneous linearized QP could establish only local model
++infeasibility, not global physical impossibility. Full matrices and actuation
++constraints are absent from the historical log; acknowledge what cannot be
++reconstructed. Avoid excluding difficult episodes from overall failure totals.
++Centered differentiation/median filtering includes future samples: these are
++retrospective descriptors, not deployable early-warning predictors. Compare
++causal lagged features at predeclared warning horizons on held-out runs.
++
++## A3: monitor validity and margin
++
++M3 and M4 share the same geometry and depth source; correlation is partly
++structural. Report cross-camera, within-condition and within-fit checks, and
++temporal holdout prediction before claiming an online detector. The audit's
++cross-camera association remains strong but does not remove shared calibration
++or establish warning performance. Define false alarms, missed events and lead time.
++
++The historical 11.7 cm number is an **empirical frame-quantile offset**. It is
++not a split-conformal guarantee. Correlated frames, obstacle distribution shift,
++and choosing covariates/bins on the evaluation data invalidate that reading.
++Use held-out runs for exploratory validation; distinguish equal-run frame
++coverage from complete-run coverage. A standard 95% split-conformal bound using
++one maximum-error score per run needs at least 19 exchangeable calibration runs
++for any finite nonrandomized bound. Box_1 supplies ten, or five if restricted to
++CBF-on. Use the infinity order statistic when the rank exceeds sample size.
++Do not simply cap the rank or interpolate it. Even adequate sample size would
++not establish exchangeability between obstacles or closed-loop safety.
++
++## A4-A7: replay and identifiability
++
++- The material-identification primary cases are the informative directions:
++  a twin more extensible than the reference, and a twin too resistant to bending.
++  Confirm mismatch before fitting; judge shape/extension recovery and held-out
++  useful motion. More bending deformation usually corresponds to less bending
++  stiffness. D3 hand-height and combined distortions are separate robustness
++  questions; stiff-stretch/compliant-bend plateaus are controls; shear is not a
++  claimed identified parameter. Eligible failed fits stay in the results.
++- E5 has four fitted distortion cases and 24 test trajectories. Report each
++  fit separately, then trajectory consistency conditional on that fit. Do not
++  promote trajectory-level p-values to evidence of repeated fit reliability.
++- A4 old/new comparison changes grips, numerics/contact and several coefficients.
++  It establishes a configuration-bundle effect. Isolate factors on the same
++  recordings for claims about which factor causes improvement.
++- Signed median bias can cancel opposing errors. The robust tanh-50-mm RMS is
++  bounded by 50 mm. A hypothesis-specific 150 mm gate drops the worst points and
++  changes the scoring set. Report common independently selected samples, ungated
++  distance errors, p95, support rejection and visibility. Use triangle distances
++  or quantify nearest-vertex/normal approximation at each mesh resolution.
++- Replay differences (corrected-vs-live mean particle discrepancy median 8.5 mm,
++  maximum 30 mm) do not meet the planned few-mm reproduction check. Equal scalar
++  scores or p>0.05 do not prove replay equivalence. Preserve complete internal
++  state, time phases, correction integrator, resets and all deadman intervals.
++- Local sensitivity/Fisher rank with independent point noise is not structural
++  or global identifiability. Profile the joint hand-height/stretch objective,
++  test multiple starts, use correlated noise and validate on held-out motion.
++- Hardware spans do not establish local fabric strain or force. Do not claim
++  a pull bound while F/T sign, scale, baseline and inertial effects are unverified.
++  E4 both-on n=2 should be compared with E4 guard-off n=3, with task caveats;
++  pooling E3/E5 into both-on is not a factorial layer comparison. Within E4,
++  further separate intact-grasp, slip, post-slip and recovery conditions rather
++  than evaluating each recording as one homogeneous trial.
++
++## A8: conditional rollouts and runtime
++
++Label the old prediction test **recorded-future-grip conditional replay**.
++For prospective prediction compare held grips and a velocity extrapolation
++computed only at the prediction origin; use no future measured robot or hand
++motion. Report origin availability, horizon, delay and capture/receipt times.
++The live corrected future state is a future-measurement reference, not a causal
++baseline. Use identical still/motion windows and scoring support.
++Timing percentiles do not prove a hard 60 Hz deadline. Report missed-deadline
++and skipped-frame rates, wall-clock real-time factor and separate CBF frequency.
++
++## Statistical reporting and provenance
++
++All current hypotheses were chosen after inspection. Describe them as
++post-hoc/exploratory, with effect sizes. Keep obstacle strata and temporal/session
++dependence visible. Non-significant hand-speed differences do not demonstrate
++equivalent task difficulty or absence of confounding. Use tie-aware exact
++permutation calculations, not the no-ties exact Mann-Whitney distribution.
++Record inclusion sensitivity, endpoint definitions, multiplicity and uncertain
++labels. A single session does not create independent operators or sheets.
++
++Hash analysis source contents, each input table/cache, configs, raw manifests,
++parameters and output versions. A git SHA plus `dirty=true` cannot reproduce the
++executed source. Give each step its own provenance file instead of overwriting
++one folder-level record. Do not mistake a manifest hash for re-verifying raw bytes.
+--- a/docs/fabric-sim-evaluation-report.md
++++ b/docs/fabric-sim-evaluation-report.md
+@@ -1,4 +1,7 @@
+ # Simulation evaluation of the perception–simulation–control loop
++
++> **Historical document:** For the post-hardware paper use the [audited claims](fabric-paper-audit-claims-2026-11-25.md) and [corrected protocol](fabric-paper-audit-protocol-2026-11-25.md). Simulation findings here do not establish hardware safety or general material identification.
++
+ 
+ Study run 15–16 November 2026 in Isaac Sim, with the Isaac cell standing in for the real system.
+ The test procedures are in [experiments/sim_eval/README.md](../experiments/sim_eval/README.md), the code
+--- a/docs/fabric-state-estimation-research.md
++++ b/docs/fabric-state-estimation-research.md
+@@ -1,4 +1,7 @@
+ > Repository findings below were first written against the pre-hardening snapshot (`a6eb6fa`) and are annotated with the post-hardening status reported in [the platform audit](platform-audit.md). That audit holds the authoritative list of fixes, changed interfaces, and hardware acceptance gates.
++
++> **Historical document:** For the post-hardware paper use the [audited claims](fabric-paper-audit-claims-2026-11-25.md) and [corrected protocol](fabric-paper-audit-protocol-2026-11-25.md). Simulation findings here do not establish hardware safety or general material identification.
++
+ 
+ > For implementation progress after this proposal, current evidence, and a critical review of the plan, see the [10 November 2026 progress report](fabric-state-estimation-progress-report.md).
+ 
+--- a/docs/fabric-state-estimation-progress-report.md
++++ b/docs/fabric-state-estimation-progress-report.md
+@@ -1,4 +1,7 @@
+ # Fabric state estimation: progress, technical review, and next steps
++
++> **Historical document:** For the post-hardware paper use the [audited claims](fabric-paper-audit-claims-2026-11-25.md) and [corrected protocol](fabric-paper-audit-protocol-2026-11-25.md). Simulation findings here do not establish hardware safety or general material identification.
++
+ 
+ **Assessment date:** 10 November 2026, America/New_York.
+ 
+--- a/docs/fabric-learning-methods-report.md
++++ b/docs/fabric-learning-methods-report.md
+@@ -1,4 +1,7 @@
+ # Learning methods for fabric perception, state estimation, identification, and control
++
++> **Historical document:** For the post-hardware paper use the [audited claims](fabric-paper-audit-claims-2026-11-25.md) and [corrected protocol](fabric-paper-audit-protocol-2026-11-25.md). Simulation findings here do not establish hardware safety or general material identification.
++
+ 
+ **Date:** 10 November 2026, America/New_York.
+ 
+--- a/experiments/hardware/analysis/README.md
++++ b/experiments/hardware/analysis/README.md
+@@ -167,3 +167,10 @@
+ 
+ - A1 second (human) labeller on `results/paper/a1/labels.csv`.
+ - R1–R7 simulation re-runs (not started).
++
++
++## Independent scientific audit - 25 November 2026
++
++Read `docs/fabric-paper-audit-claims-2026-11-25.md` and `docs/fabric-paper-audit-protocol-2026-11-25.md`. Historical outputs require regeneration after the attached code corrections. A6 retained stale M7 values in all 47 rows; the disabled-guard value becomes zero. The A2 aggregate previously summarized primary, while the paper quoted primary_strict. E5 has four fitted cases and 24 replay trajectories. Future-grip prediction is conditional replay. The frame quantile is empirical, not a conformal guarantee.
++
++Operator-context revision: follow `docs/moment_review_protocol.md`. Review all recorded time, including intentional guard-off slip, post-slip intervals, human-imposed infeasibility, workspace/span/speed restrictions and tracking state. Use D1/D5 as candidate directional material-calibration cases after pre-fit checks; D3/combined are separate robustness cases. No shear identification claim. Do not reassign old counts before the review.
+--- a/experiments/hardware/analysis/stats_primary.py
++++ b/experiments/hardware/analysis/stats_primary.py
+@@ -4,14 +4,14 @@
+ 
+ Per run (commanded window, bag deadman edges): M2 frames (depth inside the prism), whether any M2 frame (contact run),
+ real clearance p5 and min, frames below the margin (share). Fisher's exact test on contact runs; exact Mann-Whitney U on
+-the per-run metrics with the Hodges-Lehmann shift (on - off) and its 95 % interval (exact, from the pairwise
+-differences). Also hand speed per condition (confound: natural motion, not scripted). Writes
++the per-run metrics with the Hodges-Lehmann shift (on - off) and its 95 % interval (percentile bootstrap over runs). Also hand speed per condition (confound: natural motion, not scripted). Writes
+ results/paper/stats/primary_contact.csv and .json.
+ """
+ import csv
+ import json
+ import sys
+-from itertools import product
++from itertools import product, combinations
++from scipy.stats import rankdata
+ from pathlib import Path
+ 
+ import numpy as np
+@@ -42,29 +42,22 @@
+ 
+ 
+ def hodges_lehmann(x, y, alpha=.05):
+-    """Shift x - y: median of all pairwise differences; exact CI from the Mann-Whitney critical value."""
+-    d = np.sort([a - b for a, b in product(x, y)])
+-    n, m = len(x), len(y)
+-    # k = the smallest u with P(U <= u) > alpha/2 under H0; exact distribution of U by recursion
+-    from functools import lru_cache
++    """Descriptive shift and percentile bootstrap CI; not an exact small-n interval."""
++    x, y = np.asarray(x, float), np.asarray(y, float)
++    rng = np.random.default_rng(20261125)
++    bx = rng.choice(x, (10000, len(x)))
++    by = rng.choice(y, (10000, len(y)))
++    shifts = np.median((bx[:, :, None]-by[:, None, :]).reshape(10000, -1), axis=1)
++    return float(np.median(x[:, None]-y)), [float(v) for v in np.quantile(shifts, [alpha/2, 1-alpha/2])]
+ 
+-    @lru_cache(None)
+-    def count(i, j, u):
+-        if u < 0:
+-            return 0
+-        if i == 0 or j == 0:
+-            return 1 if u == 0 else 0
+-        return count(i - 1, j, u - j) + count(i, j - 1, u)
+-    from math import comb
+-    total = comb(n + m, n)
+-    cdf, k = 0., 0
+-    for u in range(n * m + 1):
+-        cdf += count(n, m, u) / total
+-        if cdf > alpha / 2:
+-            k = u
+-            break
+-    lo, hi = (d[k], d[len(d) - 1 - k]) if k < len(d) else (np.nan, np.nan)
+-    return float(np.median(d)), [float(lo), float(hi)]
++
++def tie_aware_rank_p(x, y):
++    """Exhaustive run-label permutation with average ranks for ties."""
++    ranks = 2*rankdata(np.r_[x, y])
++    observed = ranks[:len(x)].sum()
++    center = len(x)*(len(x)+len(y)+1)
++    scores = [ranks[list(ids)].sum() for ids in combinations(range(len(ranks)), len(x))]
++    return float(np.mean(np.abs(np.asarray(scores)-center) >= abs(observed-center)-1e-9))
+ 
+ 
+ def compare(rows, key):
+@@ -72,11 +65,11 @@
+     off = [r[key] for r in rows if r['cbf'] == 'off']
+     if len(on) < 2 or len(off) < 2:
+         return None
+-    u = mannwhitneyu(on, off, alternative='two-sided', method='exact')
++    u = mannwhitneyu(on, off, alternative='two-sided', method='asymptotic')
+     hl, ci = hodges_lehmann(on, off)
+     return dict(n_on=len(on), n_off=len(off), median_on=float(np.median(on)), median_off=float(np.median(off)),
+                 range_on=[float(min(on)), float(max(on))], range_off=[float(min(off)), float(max(off))],
+-                mann_whitney_U=float(u.statistic), p=float(u.pvalue), hodges_lehmann_on_minus_off=hl, hl_ci95=ci)
++                mann_whitney_U=float(u.statistic), p=tie_aware_rank_p(on, off), inference='exploratory association; exchangeability unestablished', hodges_lehmann_on_minus_off=hl, hl_ci95=ci, hl_ci_method='percentile bootstrap; small-n exploratory')
+ 
+ 
+ def main():
+--- a/experiments/hardware/analysis/a2_attribution.py
++++ b/experiments/hardware/analysis/a2_attribution.py
+@@ -275,8 +275,8 @@
+         gruns = [r for r in runs if f(dict(experiment=r.experiment, obstacle=r.obstacle, guard=r.guard))]
+         tot = sum(commanded_s[r.id] for r in gruns)
+         for c in CLASS_ORDER:
+-            cs = [r for r in sel if r['primary'] == c]
+-            summ.append(dict(group=gname, runs=len(gruns), commanded_s=round(tot, 1), cls=c, episodes=len(cs),
++            cs = [r for r in sel if r['primary_strict'] == c]
++            summ.append(dict(group=gname, runs=len(gruns), commanded_s=round(tot, 1), cls=c, classification_column='primary_strict', evidence='association_only_not_physical_infeasibility', episodes=len(cs),
+                              duration_s=round(sum(r['duration_s'] for r in cs), 2),
+                              share_of_episodes=round(len(cs) / max(len(sel), 1), 3),
+                              share_of_commanded_time=round(sum(r['duration_s'] for r in cs) / max(tot, 1e-9), 4),
+--- a/experiments/hardware/analysis/a1_contact.py
++++ b/experiments/hardware/analysis/a1_contact.py
+@@ -297,8 +297,8 @@
+     fp = sum(m['stratum'] == 'flagged' and m['visual'] == 'no_contact' for m in decided)
+     fn = sum(m['stratum'] == 'control' and m['visual'] == 'contact' for m in decided)
+     tn = sum(m['stratum'] == 'control' and m['visual'] == 'no_contact' for m in decided)
+-    summary = dict(labelled=len(merged), decided=len(decided), tp=tp, fp=fp, fn=fn, tn=tn,
+-                   precision=tp / max(tp + fp, 1), recall=tp / max(tp + fn, 1),
++    summary = dict(population_accuracy_estimable=False, sampling='case-control flagged/control selection; decidable subset', labels_provisional=all('claude' in m['labeller'].lower() for m in merged), labelled=len(merged), decided=len(decided), tp=tp, fp=fp, fn=fn, tn=tn,
++                   decidable_sample_precision=tp / max(tp + fp, 1), decidable_sample_recall=tp / max(tp + fn, 1),
+                    agreement=(tp + tn) / max(len(decided), 1),
+                    labellers=sorted({m['labeller'] for m in merged}))
+     by_run = {}
+--- a/experiments/hardware/analysis/provenance.py
++++ b/experiments/hardware/analysis/provenance.py
+@@ -2,6 +2,7 @@
+ analysis parameters, input checksums, date."""
+ import hashlib
+ import json
++import re
+ import subprocess
+ import sys
+ from datetime import datetime
+@@ -36,5 +37,17 @@
+         catalogue_hash=catalog.catalogue_hash(), command=' '.join(sys.argv),
+         params=params or {}, runs=[r.id if hasattr(r, 'id') else str(r) for r in runs],
+         inputs={str(p): file_digest(p) for p in inputs if Path(p).exists()})
++    # Preserve a per-step record; retain the legacy latest-record location.
++    code = list((catalog.REPO / 'experiments/hardware/analysis').glob('*.py'))
++    code += list((catalog.REPO / 'scripts/hw').glob('*.py'))
++    code += list((catalog.REPO / 'src/fabric_twin/fabric_twin').glob('*.py'))
++    record['source_sha256'] = {str(p.relative_to(catalog.REPO)): file_digest(p) for p in sorted(code)}
++    record['raw_bytes_reverified_by_this_call'] = False
++    record['run_configuration_sha256'] = {
++        str(p.relative_to(catalog.REPO)): file_digest(p)
++        for r in runs if hasattr(r, 'folder') for p in sorted((r.folder / 'cell').glob('*.yaml'))}
++    step_file = 'provenance_' + re.sub(r'[^a-zA-Z0-9]+', '_', step).strip('_') + '.json'
++    record['step_manifest'] = step_file
++    (out_dir / step_file).write_text(json.dumps(record, indent=1))
+     (out_dir / 'provenance.json').write_text(json.dumps(record, indent=1))
+     return record
+--- a/experiments/hardware/analysis/a3_drift.py
++++ b/experiments/hardware/analysis/a3_drift.py
+@@ -11,7 +11,7 @@
+   gap        the primary test (3): M4 (real - twin clearance, run median) against M3 and M3c (run medians), Pearson and
+              Spearman with a run-level bootstrap; the first-pass set (49 runs) and the frozen catalogue; per-frame
+              correlation with a 2 s block bootstrap as support; gap_vs_residual.pdf
+-  conformal  split-conformal margin: the 95th percentile of (twin - real clearance) on box_1 frames, coverage on box_2
++  conformal  empirical frame-quantile offset (no conformal guarantee): the 95th percentile of (twin - real clearance) on box_1 frames, coverage on box_2
+              and E5 (and E4); conditional on M3c (bins)
+ """
+ import argparse
+@@ -272,8 +272,8 @@
+     gt, ct = gaps(train)
+     n = len(gt)
+     q = float(np.quantile(gt, min(1., np.ceil((n + 1) * .95) / n)))
+-    res = dict(train='E3 box_1 (CBF on and off)', train_frames=n, margin_add_m=q,
+-               note='twin clearance - margin_add covers 95 % of real clearance (frame level; frames are not exchangeable '
++    res = dict(method='empirical_frame_quantile', formal_conformal_guarantee=False, calibration_runs=len(train), finite_95pct_run_max_split_conformal_possible=len(train) >= 19, train='E3 box_1 (CBF on and off)', train_frames=n, margin_add_m=q,
++               note='Empirical offset only. No distribution-free or closed-loop guarantee. Frames are not exchangeable '
+                     'within a run, so coverage is checked on other obstacles and days)')
+     for name, runs in tests.items():
+         g, c = gaps(runs)
+--- a/scripts/hw/prediction_eval.py
++++ b/scripts/hw/prediction_eval.py
+@@ -3,7 +3,7 @@
+ 
+ For start times through a run (every --every s): take the live twin's recorded state (twin.npz), rebuild the twin with
+ the run's own configuration and obstacle (cell/twin.yaml, cell/obstacle.yaml), switch off the depth correction, and
+-free-run it on the recorded grips (60 Hz) for each horizon. Score against the raw depth captured at that moment
++free-run it on the selected boundary inputs (60 Hz; recorded mode knows future grips) for each horizon. Score against the raw depth captured at that moment
+ (twin.depth.npz, within 40 ms), per camera. Two baselines on the same points:
+   hold  the state at the start compared with the later depth (no dynamics);
+   live  the live twin's own recorded state at the later time (corrected by the estimator, what the CBF saw).
+@@ -51,6 +51,28 @@
+     return dataclasses.replace(spec, obstacle=box)
+ 
+ 
++def origin_grips(c_ns, corners, origin_ns, target_ns, mode):
++    """Input baseline using only samples at/before the origin unless mode is recorded.
++
++    Holding/extrapolating all four grips is causal at the delayed twin timestamp,
++    not an end-to-end wall-clock forecast with sensor/estimator latency removed.
++    """
++    if mode == 'recorded':
++        j = int(np.argmin(np.abs(c_ns-target_ns)))
++        return corners[j]
++    i = int(np.searchsorted(c_ns, origin_ns, side='right'))-1
++    if i < 0:
++        raise ValueError('No boundary sample available at prediction origin')
++    if mode == 'hold' or i == 0:
++        return corners[i].copy()
++    if mode != 'constant_velocity':
++        raise ValueError('Unknown future grip mode')
++    j = max(0, int(np.searchsorted(c_ns, origin_ns-int(.2e9), side='right'))-1)
++    dt = (int(c_ns[i])-int(c_ns[j]))/1e9
++    velocity = (corners[i]-corners[j])/dt if dt > 0 else np.zeros_like(corners[i])
++    return corners[i]+velocity*((int(target_ns)-int(origin_ns))/1e9)
++
++
+ def evaluate(run, a):
+     from fabric_twin.cloth import TwinCloth
+     from fabric_twin.identify import signed_residuals
+@@ -87,7 +109,7 @@
+         cloth.set_state(pos[i], vel[i])
+         predicted, k = {}, 0
+         for j in frames:
+-            cloth.step(corners[j])
++            cloth.step(origin_grips(c_ns, corners, t0, int(c_ns[j]), a.future_grips))
+             while k < len(horizons) and c_ns[j] >= t0+horizons[k]*1e9:
+                 predicted[horizons[k]] = cloth.state()[0].copy()
+                 k += 1
+@@ -113,7 +135,7 @@
+                 out[h][method][str(cam)] = stats(np.concatenate(rs))
+             if residuals[h][method]:
+                 out[h][method]['all'] = stats(np.concatenate([np.concatenate(rs) for rs in residuals[h][method].values()]))
+-    return dict(run=str(run), config=str(config), mesh=[spec.cells_x, spec.cells_y], solver=[spec.substeps, spec.iterations],
++    return dict(run=str(run), config=str(config), future_grips=a.future_grips, uses_recorded_future_inputs=a.future_grips == 'recorded', live_is_future_measurement_reference=True, window_policy='entire_recording_not_deadman_gated', mesh=[spec.cells_x, spec.cells_y], solver=[spec.substeps, spec.iterations],
+                 stretch=list(spec.stretch), starts=used, every_s=a.every, horizons_s=horizons,
+                 results={str(h): out[h] for h in horizons})
+ 
+@@ -125,8 +147,11 @@
+     ap.add_argument('--every', type=float, default=1., help='seconds between start times')
+     ap.add_argument('--points', type=int, default=256, help='depth points per frame (sampled)')
+     ap.add_argument('--config', help="a twin.yaml for the sheet model (default: the run's own)")
++    ap.add_argument('--future-grips', choices=['recorded', 'hold', 'constant_velocity'], default='recorded', help='recorded is oracle boundary-input replay; other modes use samples at the origin only')
+     ap.add_argument('--tag', default='', help='output name suffix, e.g. nominal')
+     a = ap.parse_args()
++    if a.future_grips != 'recorded' and not a.tag:
++        a.tag = a.future_grips
+     for run in a.runs:
+         run = run.resolve()
+         r = evaluate(run, a)

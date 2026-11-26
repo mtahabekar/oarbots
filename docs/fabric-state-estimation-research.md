@@ -1,3 +1,5 @@
+> **Historical document (25 November 2026).** For the paper use [the plan](fabric-ral-paper-plan.md), [the analysis procedure](fabric-analysis-procedure.md) and [the audit response](fabric-paper-audit-response-2026-11-25.md). Its proposals predate the hardware results.
+
 > Repository findings below were first written against the pre-hardening snapshot (`a6eb6fa`) and are annotated with the post-hardening status reported in [the platform audit](platform-audit.md). That audit holds the authoritative list of fixes, changed interfaces, and hardware acceptance gates.
 
 > For implementation progress after this proposal, current evidence, and a critical review of the plan, see the [10 November 2026 progress report](fabric-state-estimation-progress-report.md).

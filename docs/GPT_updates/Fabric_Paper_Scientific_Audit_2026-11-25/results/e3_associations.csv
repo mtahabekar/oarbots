@@ -1,0 +1,20 @@
+group,endpoint,n_on,n_off,events_on,events_off,risk_on,risk_off,risk_difference_on_minus_off,relative_risk,fisher_p,median_on,median_off,median_on_minus_off,rank_biserial_on_minus_off,tie_aware_permutation_p,allocations,p,doubled_rank_sum,assumption
+pooled,any_depth_in_prism_proxy,9,9,4,9,0.4444444444444444,1.0,-0.5555555555555556,0.4444444444444444,0.029411764705882356,,,,,,,,,
+pooled,m2_frames,9,9,,,,,,,,0.0,147.0,-147.0,-0.9753086419753086,8.227067050596462e-05,48620,,,
+pooled,m2_share,9,9,,,,,,,,0.0,0.14299610894941633,-0.14299610894941633,-0.9506172839506173,0.00016454134101192923,48620,,,
+pooled,real_p5_cm,9,9,,,,,,,,3.067372622489928,-11.139218368895117,14.206590991385045,0.8765432098765431,0.0007815713698066639,48620,,,
+pooled,hand_p95_cms,9,9,,,,,,,,25.535491683495735,27.065230089119964,-1.5297384056242294,-0.28395061728395066,0.34010695187165774,48620,,,
+box_1,any_depth_in_prism_proxy,5,5,3,5,0.6,1.0,-0.4,0.6,0.4444444444444445,,,,,,,,,
+box_1,m2_frames,5,5,,,,,,,,10.0,161.0,-151.0,-1.0,0.007936507936507936,252,,,
+box_1,m2_share,5,5,,,,,,,,0.008012820512820512,0.15924826904055392,-0.1512354485277334,-1.0,0.007936507936507936,252,,,
+box_1,real_p5_cm,5,5,,,,,,,,2.65556269168854,-10.595536398516634,13.251099090205173,1.0,0.007936507936507936,252,,,
+box_1,hand_p95_cms,5,5,,,,,,,,25.52189931096625,26.072013635785733,-0.5501143248194822,-0.36,0.42063492063492064,252,,,
+box_2,any_depth_in_prism_proxy,4,4,1,4,0.25,1.0,-0.75,0.25,0.14285714285714285,,,,,,,,,
+box_2,m2_frames,4,4,,,,,,,,0.0,101.0,-101.0,-0.875,0.05714285714285714,70,,,
+box_2,m2_share,4,4,,,,,,,,0.0,0.11212146392164926,-0.11212146392164926,-0.75,0.08571428571428572,70,,,
+box_2,real_p5_cm,4,4,,,,,,,,6.81167866528034,-29.976406990805003,36.78808565608534,1.0,0.02857142857142857,70,,,
+box_2,hand_p95_cms,4,4,,,,,,,,26.375240540481947,29.04429351832008,-2.6690529778381347,-0.375,0.4857142857142857,70,,,
+stratified_by_obstacle,m2_frames,,,,,,,,,,,,,,,17640,0.0003401360544217687,52,exchangeable labels within each stratum; exploratory for this observational session
+stratified_by_obstacle,m2_share,,,,,,,,,,,,,,,17640,0.0007936507936507937,54,exchangeable labels within each stratum; exploratory for this observational session
+stratified_by_obstacle,real_p5_cm,,,,,,,,,,,,,,,17640,0.00011337868480725624,132,exchangeable labels within each stratum; exploratory for this observational session
+stratified_by_obstacle,hand_p95_cms,,,,,,,,,,,,,,,17640,0.24285714285714285,76,exchangeable labels within each stratum; exploratory for this observational session

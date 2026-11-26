@@ -1,0 +1,181 @@
+{
+ "baseline_reproduces_stats_primary": {
+  "contact_on": true,
+  "contact_off": true,
+  "frames_on": true,
+  "frames_off": true,
+  "p5_on": true,
+  "p5_off": true
+ },
+ "baseline": {
+  "perturbation": "baseline",
+  "value": 0.0,
+  "contact_runs_on": "4/9",
+  "contact_runs_off": "9/9",
+  "fisher_p": 0.0294,
+  "frames_median_on": 0.0,
+  "frames_median_off": 147.0,
+  "frames_p": 8e-05,
+  "p5_median_on_cm": 3.07,
+  "p5_median_off_cm": -11.14,
+  "p5_p": 0.00078,
+  "p5_hl_cm": 20.89,
+  "p5_hl_ci95": [
+   12.1,
+   33.59
+  ]
+ },
+ "envelope": {
+  "perturbations": 29,
+  "fisher_p_range": [
+   0.009,
+   0.4706
+  ],
+  "fisher_p_above_005": [
+   "prism_top 0.01",
+   "prism_top 0.02",
+   "depth_z -0.02",
+   "depth_z -0.01",
+   "m2_points 1"
+  ],
+  "contact_runs_on_range": [
+   "3/9",
+   "4/9",
+   "6/9",
+   "7/9"
+  ],
+  "contact_runs_off_range": [
+   "9/9"
+  ],
+  "frames_p_max": 0.00049,
+  "p5_p_max": 0.00078,
+  "p5_hl_range_cm": [
+   19.12,
+   21.89
+  ],
+  "direction_preserved_all": true
+ },
+ "grid": [
+  [
+   "baseline",
+   0.0
+  ],
+  [
+   "obstacle_dx",
+   -0.02
+  ],
+  [
+   "obstacle_dx",
+   -0.01
+  ],
+  [
+   "obstacle_dx",
+   0.01
+  ],
+  [
+   "obstacle_dx",
+   0.02
+  ],
+  [
+   "obstacle_dy",
+   -0.02
+  ],
+  [
+   "obstacle_dy",
+   -0.01
+  ],
+  [
+   "obstacle_dy",
+   0.01
+  ],
+  [
+   "obstacle_dy",
+   0.02
+  ],
+  [
+   "prism_top",
+   -0.02
+  ],
+  [
+   "prism_top",
+   -0.01
+  ],
+  [
+   "prism_top",
+   0.01
+  ],
+  [
+   "prism_top",
+   0.02
+  ],
+  [
+   "footprint_offset",
+   -0.01
+  ],
+  [
+   "footprint_offset",
+   0.01
+  ],
+  [
+   "capsule_radius",
+   -0.01
+  ],
+  [
+   "capsule_radius",
+   0.01
+  ],
+  [
+   "depth_z",
+   -0.02
+  ],
+  [
+   "depth_z",
+   -0.01
+  ],
+  [
+   "depth_z",
+   0.01
+  ],
+  [
+   "depth_z",
+   0.02
+  ],
+  [
+   "m2_points",
+   1
+  ],
+  [
+   "m2_points",
+   5
+  ],
+  [
+   "m2_points",
+   10
+  ],
+  [
+   "m2_persistence",
+   2
+  ],
+  [
+   "m2_persistence",
+   3
+  ],
+  [
+   "time_offset",
+   -0.25
+  ],
+  [
+   "time_offset",
+   -0.1
+  ],
+  [
+   "time_offset",
+   0.1
+  ],
+  [
+   "time_offset",
+   0.25
+  ]
+ ],
+ "note": "Post hoc robustness check of an exploratory association; perturbation sizes fixed before running."
+}

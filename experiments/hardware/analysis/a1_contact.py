@@ -297,8 +297,8 @@ def score(a):
     fp = sum(m['stratum'] == 'flagged' and m['visual'] == 'no_contact' for m in decided)
     fn = sum(m['stratum'] == 'control' and m['visual'] == 'contact' for m in decided)
     tn = sum(m['stratum'] == 'control' and m['visual'] == 'no_contact' for m in decided)
-    summary = dict(labelled=len(merged), decided=len(decided), tp=tp, fp=fp, fn=fn, tn=tn,
-                   precision=tp / max(tp + fp, 1), recall=tp / max(tp + fn, 1),
+    summary = dict(population_accuracy_estimable=False, sampling='case-control flagged/control selection; decidable subset', labels_provisional=all('claude' in m['labeller'].lower() for m in merged), labelled=len(merged), decided=len(decided), tp=tp, fp=fp, fn=fn, tn=tn,
+                   decidable_sample_precision=tp / max(tp + fp, 1), decidable_sample_recall=tp / max(tp + fn, 1),
                    agreement=(tp + tn) / max(len(decided), 1),
                    labellers=sorted({m['labeller'] for m in merged}))
     by_run = {}

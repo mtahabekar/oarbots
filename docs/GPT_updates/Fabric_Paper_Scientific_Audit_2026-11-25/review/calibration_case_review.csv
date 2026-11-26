@@ -1,0 +1,5 @@
+case,distortion,warmup,intended_analysis,expected_response,prefit_mismatch_evidence,informative_window_start,informative_window_end,prefit_sensitivity_or_resolution,directional_eligibility,exclusion_reason,fit_outcome,reviewer
+D1,stretch=0.8,warmup_1_1_221450,directional_stretch_candidate,less_extension; higher_effective_stretch_stiffness,,,,,pending_review,,not_reclassified,
+D5,bend=30,warmup_1_1_225425,directional_bend_candidate,more_bending_deformation; lower_bending_stiffness,,,,,pending_review,,not_reclassified,
+D3,hands=0.03,warmup_1_1_233926,boundary_calibration_robustness,evaluate_grip_height_error_separately,,,,,pending_review,,not_reclassified,
+combined,stretch=0.8 bend=30 hands=0.03,warmup_1_1_004604,joint_robustness,separate_material_and_boundary_errors,,,,,pending_review,,not_reclassified,

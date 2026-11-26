@@ -1,5 +1,7 @@
 # Learning methods for fabric perception, state estimation, identification, and control
 
+> **Historical document (25 November 2026).** For the paper use [the plan](fabric-ral-paper-plan.md), [the analysis procedure](fabric-analysis-procedure.md) and [the audit response](fabric-paper-audit-response-2026-11-25.md). Its evidence predates the hardware results.
+
 **Date:** 10 November 2026, America/New_York.
 
 **Scope:** a separate implementation and training reference for learning-based methods already exposed by the code, proposed in the [research document](fabric-state-estimation-research.md), or useful extensions of the OARbot fabric project. Read alongside the [progress report](fabric-state-estimation-progress-report.md), which audits the non-learning implementation and existing experiment results.

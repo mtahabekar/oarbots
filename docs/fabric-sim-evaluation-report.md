@@ -1,5 +1,7 @@
 # Simulation evaluation of the perception–simulation–control loop
 
+> **Historical document (25 November 2026).** For the paper use [the plan](fabric-ral-paper-plan.md), [the analysis procedure](fabric-analysis-procedure.md) and [the audit response](fabric-paper-audit-response-2026-11-25.md). Simulation findings here do not establish hardware safety or material identification; the re-runs on the clean bench are in `experiments/sim_eval/rerun/`.
+
 Study run 15–16 November 2026 in Isaac Sim, with the Isaac cell standing in for the real system.
 The test procedures are in [experiments/sim_eval/README.md](../experiments/sim_eval/README.md), the code
 in [experiments/sim_eval/](../experiments/sim_eval/), and the figures (PDF for the paper, PNG here) in

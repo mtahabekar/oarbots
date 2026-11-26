@@ -31,10 +31,19 @@ def _spec(config, override):
     return dataclasses.replace(spec, **{k: (int(v) if k in ints else float(v)) for k, v in override.items()})
 
 
-def _init(config, override, run, window, point_grips=True):
+def _init(config, override, run, window, point_grips=True, start_from='sag'):
     import identify_replay as ir
-    _state.update(spec=_spec(config, override), window=ir.load(Path(run), window, 1, 128, 1.), forwards={},
-                  point=point_grips)
+    w = ir.load(Path(run), window, 1, 128, 1.)
+    start = None
+    if start_from == 'twin':
+        # 2026-11-25: begin from the live (estimator-corrected) twin's state at the window's start, not a settled sag
+        # shape (fabric_twin.identify.Forward `start`)
+        z = np.load(ir.data_file(Path(run), 'twin.npz'))
+        k = int(np.argmin(np.abs(z['times_ns'] - w.frame_ns[0])))
+        if abs(int(z['times_ns'][k]) - int(w.frame_ns[0])) > 5e8:
+            raise SystemExit(f'no twin state within 0.5 s of the window start ({run})')
+        start = (z['uv'].astype(float), z['positions'][k].astype(float))
+    _state.update(spec=_spec(config, override), window=w, forwards={}, point=point_grips, start=start)
 
 
 def _raw(task):
@@ -43,7 +52,7 @@ def _raw(task):
     names, fixed, theta = task
     key = (tuple(names), tuple(sorted(fixed.items())))
     if key not in _state['forwards']:
-        f = Forward(_state['spec'], _state['window'], names, point_grips=_state['point'])
+        f = Forward(_state['spec'], _state['window'], names, point_grips=_state['point'], start=_state['start'])
         f.set_fixed(**fixed)
         _state['forwards'] = {key: f}          # one model per worker (memory)
     return _state['forwards'][key].raw(np.asarray(theta, float)[None])[0]
@@ -55,7 +64,7 @@ def fit_run(run, a, override, workers):
     from fabric_twin.static_fit import corner_weights, levenberg_marquardt
     window = ir.load(Path(run), a.window, 1, 128, 1.)
     pool = mp.get_context('spawn').Pool(workers, initializer=_init,
-                                        initargs=(a.config, override, str(run), a.window, not a.patch_grips))
+                                        initargs=(a.config, override, str(run), a.window, not a.patch_grips, a.start_from))
     out = {}
     try:
         def stage(names, fixed, weights, theta0, steps, label):
@@ -70,7 +79,15 @@ def fit_run(run, a, override, workers):
                   f'{res.seconds:.0f} s, {res.stop_reason}', flush=True)
             return res
         previous = Path(run) / a.tag / 'result.json'
-        if a.reuse_grips and previous.exists():
+        if a.no_grips:
+            # 2026-11-25 (simulation re-runs): grips held at their measurements, stretch and bending only. On simulated
+            # data the measured grips are within 1 mm of the plant's corners, and stage 1 trades model error for
+            # 4-12 cm grip offsets (experiments/sim_eval/rerun/README.md, R1).
+            from fabric_twin.static_fit import FitResult
+            g = FitResult(GRIPS, np.zeros(len(GRIPS)), np.zeros(len(GRIPS)), float('nan'), float('nan'), 0, 0, 0., True,
+                          'skipped (--no-grips)', [])
+            print('  stage 1 grips skipped (--no-grips): measured grips held', flush=True)
+        elif a.reuse_grips and previous.exists():
             from fabric_twin.static_fit import FitResult
             d = json.loads(previous.read_text())['grips']
             g = FitResult(d['names'], np.array([d['values'][n] for n in d['names']]), np.array([d['sd'][n] for n in d['names']]),
@@ -100,7 +117,7 @@ def fit_run(run, a, override, workers):
             fixed_b = dict(g.values(), stretch=float(m.theta[0]))
             print(f'  stage 3 bending (grips, stretch held) on {a.bend_window}: parallel line search', flush=True)
             bpool = mp.get_context('spawn').Pool(workers, initializer=_init,
-                                                 initargs=(a.config, override, str(run), a.bend_window, not a.patch_grips))
+                                                 initargs=(a.config, override, str(run), a.bend_window, not a.patch_grips, a.start_from))
             try:
                 b = line_search_1d(lambda thetas: bpool.map(_raw, [(['bend'], fixed_b, t) for t in thetas], chunksize=1),
                                    a.bend_range[0], a.bend_range[1], points=workers, name='bend',
@@ -138,7 +155,7 @@ def fit_run(run, a, override, workers):
                         start_minus_best_mm=round(float(start_cost-best), 2), verdict=verdict, window=a.bend_window,
                         bend_scale=float(10**value), consistent_log10=[float(low), float(high)],
                         bounded_below=left is not None, bounded_above=right is not None)
-        out = dict(run=str(run), window=a.window, override=override, grips=g.as_dict(), stretch=m.as_dict(),
+        out = dict(run=str(run), window=a.window, start_from=a.start_from, no_grips=a.no_grips, override=override, grips=g.as_dict(), stretch=m.as_dict(),
                    stretch_scale=float(10**m.theta[0]), bend=bend,
                    seconds=round(g.seconds+m.seconds+(bend['seconds'] if bend else 0.), 1))
     finally:
@@ -164,6 +181,9 @@ def main():
                     help='identified only if the 1 mm range is bounded on both sides and at most 2x this many decades wide')
     ap.add_argument('--max-iterations', type=int, default=8)
     ap.add_argument('--reuse-grips', action='store_true', help="take stage 1 from the run's static_fit/result.json")
+    ap.add_argument('--no-grips', action='store_true', help='skip stage 1: grips held at their measurements')
+    ap.add_argument('--start-from', choices=('sag', 'twin'), default='sag',
+                    help="each hypothesis starts from a settled sag shape (default) or the live twin's state at the window start")
     ap.add_argument('--patch-grips', action='store_true',
                     help="square patch grips (nodes within patch_m of the corner; e.g. --override patch_m=0.06 = 3 x 3 nodes "
                          "on 28 x 28) instead of one particle per corner")

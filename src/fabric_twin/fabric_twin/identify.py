@@ -273,6 +273,24 @@ class SheetBatch:
             self._advance()
         self.targets = self.targets+command*self.spec.frame_dt
 
+    def set_positions(self, uv, positions):
+        """Every world's sheet at `positions` (P, 3) world, given at material coordinates `uv` (P, 2) of the same mesh
+        (nearest node), at rest; the grip patches stay where `place` put them."""
+        uv, positions = np.asarray(uv, float), np.asarray(positions, float)
+        nx, ny = self.spec.cells_x, self.spec.cells_y
+        key = lambda a: np.rint(a[:, 0]*nx).astype(int)*(ny+1)+np.rint(a[:, 1]*ny).astype(int)   # noqa: E731
+        lookup = {k: i for i, k in enumerate(key(uv))}
+        try:
+            order = np.array([lookup[k] for k in key(self.uv)])
+        except KeyError:
+            raise ValueError('start state is not on this mesh') from None
+        q = self.to_twin(np.broadcast_to(positions[order], (self.worlds, len(order), 3)))
+        q[:, self.patch_local] = self.targets[:, self.patch_corner]+self.patch_offsets[None]
+        q = q+self.shift
+        for state in (self.state, self.scratch):
+            state.particle_q.assign(q.reshape(-1, 3).astype(np.float32))
+            state.particle_qd.zero_()
+
     def positions(self):
         """(N, count, 3) world positions."""
         q = self.state.particle_q.numpy().astype(float).reshape(self.worlds, self.count, 3)
@@ -362,12 +380,18 @@ class Forward:
     """Maps parameter vectors (N, p) to transformed residuals (N, M) on one window, by free-running N worlds."""
 
     def __init__(self, spec, window, names, scale_m=.1, settle_frames=120, sag_m=.03, worlds=None, independent=True,
-                 point_grips=False):
+                 point_grips=False, start=None):
+        """`start` (uv (P, 2), positions (P, 3) world): begin every hypothesis from this sheet state (e.g. the live,
+        estimator-corrected twin at the window's start) instead of the bilinear sag shape settled for `settle_frames`
+        (2026-11-25: from the sag shape a 2 s settle has not converged, and the fit then favours whatever stretch
+        settles fastest; from the plant's own state the true coefficients score 0.8 mm. See experiments/sim_eval/
+        rerun/README.md, R2). With a start state, `settle_frames` is not used."""
         unknown = [n for n in names if n not in PARAMETERS]
         if unknown:
             raise ValueError(f'Unknown parameters {unknown}; choose from {sorted(PARAMETERS)}')
         self.spec, self.window, self.names = spec, window, list(names)
         self.scale, self.settle, self.sag = float(scale_m), int(settle_frames), float(sag_m)
+        self.start = start
         self.batch, self.runs, self.seconds = None, 0, 0.
         self.worlds, self.independent = worlds, bool(independent)
         # point_grips: one pinned particle per corner (at the corner, or inset) instead of the spec's square patch.
@@ -453,8 +477,11 @@ class Forward:
         begun = time.perf_counter()
         first = self.grips(theta, 0, spans)
         batch.place(first, self.sag)
-        for _ in range(self.settle):
-            batch.step(first)
+        if self.start is not None:
+            batch.set_positions(*self.start)
+        else:
+            for _ in range(self.settle):
+                batch.step(first)
         window = self.window
         out = [[] for _ in range(len(theta))]
         d = 0

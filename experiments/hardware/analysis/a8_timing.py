@@ -6,7 +6,8 @@
              receive - capture stamp), glove observation and fused hand-state age, estimator received - measurement, the
              twin's delay, the CBF period, and the measured hand-to-robot follow lag (M16): timing.csv, latency_chain.json
   prediction GPU: scripts/hw/prediction_eval.py (fabric_run.sh prediction-eval) on every closed-loop run without
-             <run>/prediction_eval.json, then prediction.csv (error at 0.1, 0.33, 1 s)
+             its output, then prediction[_<tag>].csv (error at 0.1, 0.33, 1 s). --future-grips recorded (oracle
+             input, the first run) | hold | constant_velocity (causal); --commanded: deadman-on windows only
 """
 import argparse
 import csv
@@ -130,29 +131,46 @@ def figure(chain):
 
 
 def prediction(a):
+    """Prediction error at 0.1 / 0.33 / 1 s. --future-grips recorded (default) is the oracle-input conditional replay
+    (the twin is driven by the grips measured later); hold and constant_velocity use only the grips up to the start
+    (causal at the twin's delayed time). --commanded keeps only starts whose horizon lies in a deadman-on window (the
+    first run used starts over the whole recording, idle time included). Outputs prediction[_<tag>].csv and
+    prediction_summary[_<tag>].json, tag = <mode>[_cmd]."""
     runs = catalog.closed_loop()
+    tag = ('' if a.future_grips == 'recorded' else a.future_grips) + ('_cmd' if a.commanded else '')
+    tag = tag.lstrip('_')
+    name = 'prediction_eval' + (f'_{tag}' if tag else '') + '.json'
     for r in runs:
-        if (r.folder / 'prediction_eval.json').exists() and not a.force:
+        if (r.folder / name).exists() and not a.force:
             continue
-        cmd = [str(catalog.REPO / 'scripts/hw/fabric_run.sh'), 'prediction-eval', str(r.folder)]
+        cmd = [str(catalog.REPO / 'scripts/hw/fabric_run.sh'), 'prediction-eval', str(r.folder),
+               '--future-grips', a.future_grips]
+        if tag:
+            cmd += ['--tag', tag]
+        if a.commanded:
+            cmd += ['--intervals'] + [f'{lo:.3f}:{hi:.3f}' for lo, hi in hwdata.deadman_intervals(r)]
         print('$', ' '.join(cmd), flush=True)
         subprocess.run(cmd, check=False)
     from scipy.stats import wilcoxon
     rows = []
     for r in runs:
-        p = r.folder / 'prediction_eval.json'
+        p = r.folder / name
         if not p.exists():
             continue
         d = json.loads(p.read_text())
-        row = dict(run=r.id, label=r.label, starts=d.get('starts'))
+        row = dict(run=r.id, label=r.label, starts=d.get('starts'), future_grips=d.get('future_grips', 'recorded'),
+                   window=d.get('window_policy', 'entire_recording_not_deadman_gated'))
         for h, res in d['results'].items():
             for m, cams in res.items():
-                s = cams.get('all') or {}
+                s = (cams or {}).get('all') or {}
                 for k in ('median_mm', 'p95_abs_mm', 'rms_tanh50_mm'):
                     row[f'{h}s_{m}_{k}'] = s.get(k)
         rows.append(row)
-    write_csv(OUT / 'prediction.csv', rows)
-    summary = {}
+    suffix = f'_{tag}' if tag else ''
+    write_csv(OUT / f'prediction{suffix}.csv', rows)
+    summary = dict(future_grips=a.future_grips, commanded_only=a.commanded,
+                   meaning='oracle-input conditional replay' if a.future_grips == 'recorded'
+                   else 'causal boundary input (samples up to the start only)')
     for h in ('0.1', '0.33', '1.0'):
         for m in ('model', 'hold', 'live'):
             x = [r.get(f'{h}s_{m}_rms_tanh50_mm') for r in rows]
@@ -164,10 +182,11 @@ def prediction(a):
             if len(dd) >= 3:
                 summary[f'{h} s {a_} - {b_}'] = dict(n=len(dd), median=float(np.median(dd)), better=int((dd < 0).sum()),
                                                      p=float(wilcoxon(dd).pvalue))
-    (OUT / 'prediction_summary.json').write_text(json.dumps(summary, indent=1))
+    (OUT / f'prediction_summary{suffix}.json').write_text(json.dumps(summary, indent=1))
     for k, v in summary.items():
         print(f'{k:42s} {v}')
-    write_provenance(OUT, step='a8 prediction', runs=runs)
+    write_provenance(OUT, step=f'a8 prediction {tag or "recorded"}', params=dict(future_grips=a.future_grips,
+                     commanded=a.commanded), runs=runs)
 
 
 def flatten(d, p=''):
@@ -196,6 +215,8 @@ def main():
     ap.add_argument('step', choices=['timing', 'prediction'])
     ap.add_argument('--workers', type=int, default=5)
     ap.add_argument('--force', action='store_true')
+    ap.add_argument('--future-grips', choices=['recorded', 'hold', 'constant_velocity'], default='recorded')
+    ap.add_argument('--commanded', action='store_true', help='starts inside deadman-on windows only')
     a = ap.parse_args()
     dict(timing=timing, prediction=prediction)[a.step](a)
 

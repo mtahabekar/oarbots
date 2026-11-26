@@ -18,6 +18,7 @@ Values are log10 scales for stretch/shear/bend and metres for hand_down/hand_in/
 import argparse
 import dataclasses
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -54,10 +55,19 @@ def load(run, window, depth_every, points, skip):
     twin, depth = np.load(data_file(run, 'twin.npz')), np.load(data_file(run, 'twin.depth.npz'))
     corners_ns, corners = twin['corners_ns'], twin['corners']
     offsets = np.r_[0, np.cumsum(depth['counts'])]
+    stamps = depth['stamps_ns']
+    # FIT_CAMERAS="0,2": score only these cameras' depth frames (2026-11-25, simulation re-run R2: the hardware fitted on
+    # Blue's wrist and the overhead; the simulated cell records 0 Blue wrist, 1 Silver wrist, 2 overhead). Unset: all.
+    keep = None
+    if os.environ.get('FIT_CAMERAS') and 'camera' in depth.files:
+        keep = np.isin(depth['camera'], [int(c) for c in os.environ['FIT_CAMERAS'].split(',')])
     # Read each array once: np.load on an .npz decompresses the whole array at every depth['points'] access, and
     # each slice then keeps its own full copy alive (12.8 GB per worker on a 5 min run, 2026-11-21 OOM).
     all_points = depth['points']
     points_list = [all_points[a:b] for a, b in zip(offsets[:-1], offsets[1:])]
+    if keep is not None:
+        points_list = [p for p, k in zip(points_list, keep) if k]
+        stamps = stamps[keep]
     if window.startswith('hands'):
         # hands[:SECONDS]: the warm-up's person cues (holds labelled "hands ..." and what follows them), from the move
         # into the first one to the end of the warm-up, at most SECONDS long: the motion that can show bending
@@ -74,7 +84,7 @@ def load(run, window, depth_every, points, skip):
         if ':' in window:
             finish = min(finish, begin+float(window.split(':')[1]))
         start, end = int(found[-1]['start_ns']+begin*1e9), int(found[-1]['start_ns']+finish*1e9)
-        return make_window(corners_ns, corners, depth['stamps_ns'], points_list, start, end, depth_every, points, skip)
+        return make_window(corners_ns, corners, stamps, points_list, start, end, depth_every, points, skip)
     if window.startswith('still'):
         # still[:PRE]: the person's still hold before a warm-up's motion: PRE s (default 8) before its start to the end
         # of its settle hold. The grips are held at their median there (the gloves jitter 1-2 cm around a still hand):
@@ -88,7 +98,7 @@ def load(run, window, depth_every, points, skip):
         sel = (corners_ns >= start) & (corners_ns <= end)
         corners = np.array(corners, float, copy=True)
         corners[sel] = np.median(corners[sel], axis=0)
-        return make_window(corners_ns, corners, depth['stamps_ns'], points_list, start, end, depth_every, points, skip)
+        return make_window(corners_ns, corners, stamps, points_list, start, end, depth_every, points, skip)
     if window.startswith('held:'):
         # held:A:B: seconds A to B from the first grip record with the grips held at their median there, like `still`, for
         # a still segment found elsewhere (2026-11-25, A3 per-run refit on each live run's last still hold before motion)
@@ -97,7 +107,7 @@ def load(run, window, depth_every, points, skip):
         sel = (corners_ns >= start) & (corners_ns <= end)
         corners = np.array(corners, float, copy=True)
         corners[sel] = np.median(corners[sel], axis=0)
-        return make_window(corners_ns, corners, depth['stamps_ns'], points_list, start, end, depth_every, points, skip)
+        return make_window(corners_ns, corners, stamps, points_list, start, end, depth_every, points, skip)
     if window.startswith('warmup'):
         found = warmup_windows(run)
         if not found:
@@ -107,7 +117,7 @@ def load(run, window, depth_every, points, skip):
     else:
         a, b = (float(x) for x in window.split(':'))
         start, end = int(corners_ns[0] + a * 1e9), int(corners_ns[0] + b * 1e9)
-    return make_window(corners_ns, corners, depth['stamps_ns'], points_list, start, end, depth_every, points, skip)
+    return make_window(corners_ns, corners, stamps, points_list, start, end, depth_every, points, skip)
 
 
 def values(text, names):

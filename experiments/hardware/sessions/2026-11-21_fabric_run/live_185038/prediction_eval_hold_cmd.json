@@ -1,0 +1,159 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/live_185038",
+ "config": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-21_fabric_run/live_185038/cell/twin.yaml",
+ "future_grips": "hold",
+ "uses_recorded_future_inputs": false,
+ "live_is_future_measurement_reference": true,
+ "window_policy": "intervals",
+ "intervals": [
+  "1795305086.688:1795305155.687"
+ ],
+ "mesh": [
+  28,
+  28
+ ],
+ "solver": [
+  8,
+  6
+ ],
+ "stretch": [
+  1230.9,
+  1230.9,
+  6000
+ ],
+ "starts": 68,
+ "every_s": 1.0,
+ "horizons_s": [
+  0.1,
+  0.33,
+  1.0
+ ],
+ "results": {
+  "0.1": {
+   "model": {},
+   "hold": {},
+   "live": {}
+  },
+  "0.33": {
+   "model": {
+    "0": {
+     "points": 4029,
+     "median_mm": -50.0,
+     "mad_mm": 40.8,
+     "p95_abs_mm": 134.2,
+     "rms_tanh50_mm": 37.1
+    },
+    "all": {
+     "points": 4029,
+     "median_mm": -50.0,
+     "mad_mm": 40.8,
+     "p95_abs_mm": 134.2,
+     "rms_tanh50_mm": 37.1
+    }
+   },
+   "hold": {
+    "0": {
+     "points": 3943,
+     "median_mm": -50.6,
+     "mad_mm": 40.2,
+     "p95_abs_mm": 132.7,
+     "rms_tanh50_mm": 37.1
+    },
+    "all": {
+     "points": 3943,
+     "median_mm": -50.6,
+     "mad_mm": 40.2,
+     "p95_abs_mm": 132.7,
+     "rms_tanh50_mm": 37.1
+    }
+   },
+   "live": {
+    "0": {
+     "points": 3996,
+     "median_mm": -48.6,
+     "mad_mm": 40.2,
+     "p95_abs_mm": 133.7,
+     "rms_tanh50_mm": 36.7
+    },
+    "all": {
+     "points": 3996,
+     "median_mm": -48.6,
+     "mad_mm": 40.2,
+     "p95_abs_mm": 133.7,
+     "rms_tanh50_mm": 36.7
+    }
+   }
+  },
+  "1.0": {
+   "model": {
+    "1": {
+     "points": 14380,
+     "median_mm": -44.6,
+     "mad_mm": 39.9,
+     "p95_abs_mm": 130.4,
+     "rms_tanh50_mm": 36.7
+    },
+    "0": {
+     "points": 4262,
+     "median_mm": -44.5,
+     "mad_mm": 39.3,
+     "p95_abs_mm": 128.3,
+     "rms_tanh50_mm": 36.6
+    },
+    "all": {
+     "points": 18642,
+     "median_mm": -44.6,
+     "mad_mm": 39.8,
+     "p95_abs_mm": 130.0,
+     "rms_tanh50_mm": 36.7
+    }
+   },
+   "hold": {
+    "1": {
+     "points": 14031,
+     "median_mm": -47.0,
+     "mad_mm": 40.3,
+     "p95_abs_mm": 131.5,
+     "rms_tanh50_mm": 37.0
+    },
+    "0": {
+     "points": 4160,
+     "median_mm": -47.5,
+     "mad_mm": 39.7,
+     "p95_abs_mm": 130.1,
+     "rms_tanh50_mm": 36.9
+    },
+    "all": {
+     "points": 18191,
+     "median_mm": -47.1,
+     "mad_mm": 40.2,
+     "p95_abs_mm": 131.3,
+     "rms_tanh50_mm": 37.0
+    }
+   },
+   "live": {
+    "1": {
+     "points": 14704,
+     "median_mm": -51.7,
+     "mad_mm": 39.6,
+     "p95_abs_mm": 131.8,
+     "rms_tanh50_mm": 37.3
+    },
+    "0": {
+     "points": 4296,
+     "median_mm": -44.1,
+     "mad_mm": 39.3,
+     "p95_abs_mm": 131.4,
+     "rms_tanh50_mm": 35.8
+    },
+    "all": {
+     "points": 19000,
+     "median_mm": -50.0,
+     "mad_mm": 39.7,
+     "p95_abs_mm": 131.6,
+     "rms_tanh50_mm": 37.0
+    }
+   }
+  }
+ }
+}

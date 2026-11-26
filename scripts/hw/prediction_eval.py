@@ -3,7 +3,10 @@
 
 For start times through a run (every --every s): take the live twin's recorded state (twin.npz), rebuild the twin with
 the run's own configuration and obstacle (cell/twin.yaml, cell/obstacle.yaml), switch off the depth correction, and
-free-run it on the recorded grips (60 Hz) for each horizon. Score against the raw depth captured at that moment
+free-run it on the selected boundary inputs (60 Hz) for each horizon. Boundary inputs (--future-grips): recorded = the
+grips actually measured later (oracle input: a conditional replay, not a forecast); hold = all four grips frozen at the
+last sample at the start; constant_velocity = extrapolated from the 0.2 s before the start (both use no sample after the
+start; causal at the twin's delayed time, not a wall-clock forecast). Score against the raw depth captured at that moment
 (twin.depth.npz, within 40 ms), per camera. Two baselines on the same points:
   hold  the state at the start compared with the later depth (no dynamics);
   live  the live twin's own recorded state at the later time (corrected by the estimator, what the CBF saw).
@@ -51,6 +54,28 @@ def obstacle_for(run, spec):
     return dataclasses.replace(spec, obstacle=box)
 
 
+def origin_grips(c_ns, corners, origin_ns, target_ns, mode):
+    """Input baseline using only samples at/before the origin unless mode is recorded.
+
+    Holding/extrapolating all four grips is causal at the delayed twin timestamp,
+    not an end-to-end wall-clock forecast with sensor/estimator latency removed.
+    """
+    if mode == 'recorded':
+        j = int(np.argmin(np.abs(c_ns-target_ns)))
+        return corners[j]
+    i = int(np.searchsorted(c_ns, origin_ns, side='right'))-1
+    if i < 0:
+        raise ValueError('No boundary sample available at prediction origin')
+    if mode == 'hold' or i == 0:
+        return corners[i].copy()
+    if mode != 'constant_velocity':
+        raise ValueError('Unknown future grip mode')
+    j = max(0, int(np.searchsorted(c_ns, origin_ns-int(.2e9), side='right'))-1)
+    dt = (int(c_ns[i])-int(c_ns[j]))/1e9
+    velocity = (corners[i]-corners[j])/dt if dt > 0 else np.zeros_like(corners[i])
+    return corners[i]+velocity*((int(target_ns)-int(origin_ns))/1e9)
+
+
 def evaluate(run, a):
     from fabric_twin.cloth import TwinCloth
     from fabric_twin.identify import signed_residuals
@@ -73,6 +98,9 @@ def evaluate(run, a):
     out = {h: {m: {} for m in ('model', 'hold', 'live')} for h in horizons}
     residuals = {h: {m: {} for m in ('model', 'hold', 'live')} for h in horizons}
     starts = np.arange(t_ns[0]+2e9, t_ns[-1]-horizons[-1]*1e9-.2e9, a.every*1e9)
+    if a.intervals:            # only starts whose whole horizon lies inside one of the given (wall s) intervals
+        iv = [tuple(float(x)*1e9 for x in w.split(':')) for w in a.intervals]
+        starts = np.array([t for t in starts if any(lo <= t and t+horizons[-1]*1e9 <= hi for lo, hi in iv)])
     used = 0
     for t0 in starts:
         i = int(np.searchsorted(t_ns, t0, side='right'))-1
@@ -83,11 +111,11 @@ def evaluate(run, a):
         if len(frames) < horizons[-1]*50:          # grips missing in this stretch
             continue
         cloth.set_external(np.zeros((cloth.count, 3)))
-        cloth.targets = cloth.to_twin(corners[frames[0]])
+        cloth.targets = cloth.to_twin(origin_grips(c_ns, corners, t0, int(c_ns[frames[0]]), a.future_grips))
         cloth.set_state(pos[i], vel[i])
         predicted, k = {}, 0
         for j in frames:
-            cloth.step(corners[j])
+            cloth.step(origin_grips(c_ns, corners, t0, int(c_ns[j]), a.future_grips))
             while k < len(horizons) and c_ns[j] >= t0+horizons[k]*1e9:
                 predicted[horizons[k]] = cloth.state()[0].copy()
                 k += 1
@@ -113,7 +141,8 @@ def evaluate(run, a):
                 out[h][method][str(cam)] = stats(np.concatenate(rs))
             if residuals[h][method]:
                 out[h][method]['all'] = stats(np.concatenate([np.concatenate(rs) for rs in residuals[h][method].values()]))
-    return dict(run=str(run), config=str(config), mesh=[spec.cells_x, spec.cells_y], solver=[spec.substeps, spec.iterations],
+    return dict(run=str(run), config=str(config), future_grips=a.future_grips, uses_recorded_future_inputs=a.future_grips == 'recorded', live_is_future_measurement_reference=True, window_policy='intervals' if a.intervals else 'entire_recording_not_deadman_gated',
+                intervals=a.intervals or [], mesh=[spec.cells_x, spec.cells_y], solver=[spec.substeps, spec.iterations],
                 stretch=list(spec.stretch), starts=used, every_s=a.every, horizons_s=horizons,
                 results={str(h): out[h] for h in horizons})
 
@@ -125,8 +154,13 @@ def main():
     ap.add_argument('--every', type=float, default=1., help='seconds between start times')
     ap.add_argument('--points', type=int, default=256, help='depth points per frame (sampled)')
     ap.add_argument('--config', help="a twin.yaml for the sheet model (default: the run's own)")
+    ap.add_argument('--future-grips', choices=['recorded', 'hold', 'constant_velocity'], default='recorded', help='recorded is oracle boundary-input replay; other modes use samples at the origin only')
+    ap.add_argument('--intervals', nargs='*', help='only start where the whole horizon lies inside one of these wall-time '
+                    'intervals, "t0:t1" in epoch seconds (e.g. the deadman-on windows)')
     ap.add_argument('--tag', default='', help='output name suffix, e.g. nominal')
     a = ap.parse_args()
+    if a.future_grips != 'recorded' and not a.tag:
+        a.tag = a.future_grips
     for run in a.runs:
         run = run.resolve()
         r = evaluate(run, a)

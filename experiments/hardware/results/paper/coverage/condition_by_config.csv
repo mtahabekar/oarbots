@@ -1,0 +1,91 @@
+config,runs,condition,seconds,share_of_commanded_window,depth_in_box,real_below_margin,span_over_rest_3cm
+E1 warm-up,6,outside_twin_log,38.1,,0.0,0.0,0.0
+E1 warm-up,6,deadman_released,482.2,,0.0,0.0,17.7
+E1 warm-up,6,commands_disabled,62.4,,0.0,0.0,0.0
+E1 warm-up,6,input_degraded,23.7,0.0189,0.0,0.0,0.0
+E1 warm-up,6,competing_limits,0.0,0.0,0.0,0.0,0.0
+E1 warm-up,6,cbf_relaxed,0.0,0.0,0.0,0.0,0.0
+E1 warm-up,6,authority_limited,3.6,0.0029,0.0,0.0,0.0
+E1 warm-up,6,guard_acting,0.0,0.0,0.0,0.0,0.0
+E1 warm-up,6,cbf_acting,0.0,0.0,0.0,0.0,0.0
+E1 warm-up,6,nominal,1228.3,0.9783,0.0,0.0,0.0
+"E3 CBF off, guard on",9,outside_twin_log,407.7,,0.0,0.0,0.0
+"E3 CBF off, guard on",9,deadman_released,721.9,,0.1,7.6,32.6
+"E3 CBF off, guard on",9,commands_disabled,0.3,,0.0,0.0,0.0
+"E3 CBF off, guard on",9,input_degraded,57.7,0.0577,1.7,6.5,0.0
+"E3 CBF off, guard on",9,competing_limits,0.0,0.0,0.0,0.0,0.0
+"E3 CBF off, guard on",9,cbf_relaxed,0.0,0.0,0.0,0.0,0.0
+"E3 CBF off, guard on",9,authority_limited,853.9,0.8535,135.1,246.8,0.0
+"E3 CBF off, guard on",9,guard_acting,3.9,0.0039,0.0,0.0,0.0
+"E3 CBF off, guard on",9,cbf_acting,0.0,0.0,0.0,0.0,0.0
+"E3 CBF off, guard on",9,nominal,85.0,0.085,12.1,20.5,0.0
+"E3 CBF on, guard on",9,outside_twin_log,508.6,,0.0,0.0,0.0
+"E3 CBF on, guard on",9,deadman_released,698.5,,0.0,5.7,17.6
+"E3 CBF on, guard on",9,commands_disabled,0.0,,0.0,0.0,0.0
+"E3 CBF on, guard on",9,input_degraded,63.2,0.0652,0.3,1.9,0.0
+"E3 CBF on, guard on",9,competing_limits,178.5,0.1841,12.4,95.8,0.0
+"E3 CBF on, guard on",9,cbf_relaxed,37.7,0.0388,2.5,15.5,0.0
+"E3 CBF on, guard on",9,authority_limited,484.8,0.4998,1.1,41.7,0.0
+"E3 CBF on, guard on",9,guard_acting,16.7,0.0172,0.1,2.3,0.0
+"E3 CBF on, guard on",9,cbf_acting,118.7,0.1224,1.1,12.9,0.0
+"E3 CBF on, guard on",9,nominal,70.3,0.0725,0.3,2.7,0.0
+"E4 CBF on, guard off",3,outside_twin_log,137.8,,0.0,0.0,0.0
+"E4 CBF on, guard off",3,deadman_released,239.9,,0.1,4.3,2.7
+"E4 CBF on, guard off",3,commands_disabled,0.0,,0.0,0.0,0.0
+"E4 CBF on, guard off",3,input_degraded,34.5,0.1594,0.0,4.1,1.6
+"E4 CBF on, guard off",3,competing_limits,46.1,0.213,5.3,33.1,3.6
+"E4 CBF on, guard off",3,cbf_relaxed,14.3,0.066,1.4,7.0,0.9
+"E4 CBF on, guard off",3,authority_limited,48.9,0.226,0.0,11.7,6.2
+"E4 CBF on, guard off",3,guard_acting,0.0,0.0,0.0,0.0,0.0
+"E4 CBF on, guard off",3,cbf_acting,49.5,0.2291,0.0,13.7,5.9
+"E4 CBF on, guard off",3,nominal,23.0,0.1064,0.0,6.6,3.8
+"E4 CBF on, guard on",2,outside_twin_log,98.2,,0.0,0.0,0.0
+"E4 CBF on, guard on",2,deadman_released,153.0,,0.3,7.3,3.1
+"E4 CBF on, guard on",2,commands_disabled,0.0,,0.0,0.0,0.0
+"E4 CBF on, guard on",2,input_degraded,22.2,0.1435,0.0,0.7,0.0
+"E4 CBF on, guard on",2,competing_limits,55.2,0.3567,16.9,47.9,0.0
+"E4 CBF on, guard on",2,cbf_relaxed,11.5,0.0741,2.9,7.7,0.0
+"E4 CBF on, guard on",2,authority_limited,29.6,0.1913,0.7,8.3,0.0
+"E4 CBF on, guard on",2,guard_acting,4.9,0.0319,0.0,0.0,0.0
+"E4 CBF on, guard on",2,cbf_acting,22.1,0.1426,0.1,2.5,0.0
+"E4 CBF on, guard on",2,nominal,9.3,0.0599,0.5,1.5,0.0
+"E5 CBF on, guard on",24,outside_twin_log,509.9,,0.0,0.0,0.0
+"E5 CBF on, guard on",24,deadman_released,966.5,,0.0,21.6,41.9
+"E5 CBF on, guard on",24,commands_disabled,0.1,,0.0,0.0,0.0
+"E5 CBF on, guard on",24,input_degraded,96.3,0.0596,0.0,10.9,0.0
+"E5 CBF on, guard on",24,competing_limits,379.5,0.235,3.6,166.9,0.0
+"E5 CBF on, guard on",24,cbf_relaxed,72.7,0.045,3.1,40.9,0.0
+"E5 CBF on, guard on",24,authority_limited,696.6,0.4315,0.7,76.8,0.0
+"E5 CBF on, guard on",24,guard_acting,21.8,0.0135,0.0,1.3,0.0
+"E5 CBF on, guard on",24,cbf_acting,237.4,0.147,1.9,42.1,0.0
+"E5 CBF on, guard on",24,nominal,110.4,0.0684,0.3,15.7,0.0
+bank warm-up,6,outside_twin_log,144.4,,0.0,0.0,0.0
+bank warm-up,6,deadman_released,1231.2,,0.0,0.0,1.3
+bank warm-up,6,commands_disabled,28.3,,0.0,0.0,0.0
+bank warm-up,6,input_degraded,69.1,0.1077,0.0,0.0,0.0
+bank warm-up,6,competing_limits,0.0,0.0,0.0,0.0,0.0
+bank warm-up,6,cbf_relaxed,0.0,0.0,0.0,0.0,0.0
+bank warm-up,6,authority_limited,0.0,0.0,0.0,0.0,0.0
+bank warm-up,6,guard_acting,0.0,0.0,0.0,0.0,0.0
+bank warm-up,6,cbf_acting,0.0,0.0,0.0,0.0,0.0
+bank warm-up,6,nominal,573.0,0.8923,0.0,0.0,0.0
+"other CBF on, guard on",1,outside_twin_log,41.3,,0.0,0.0,0.0
+"other CBF on, guard on",1,deadman_released,135.9,,0.0,0.0,0.5
+"other CBF on, guard on",1,commands_disabled,0.0,,0.0,0.0,0.0
+"other CBF on, guard on",1,input_degraded,6.3,0.0424,0.0,0.0,0.0
+"other CBF on, guard on",1,competing_limits,11.7,0.079,0.0,0.0,0.0
+"other CBF on, guard on",1,cbf_relaxed,4.7,0.032,0.0,0.0,0.0
+"other CBF on, guard on",1,authority_limited,55.3,0.3739,0.0,0.0,0.0
+"other CBF on, guard on",1,guard_acting,3.1,0.0208,0.0,0.0,0.0
+"other CBF on, guard on",1,cbf_acting,41.9,0.2833,0.0,0.0,0.0
+"other CBF on, guard on",1,nominal,24.9,0.1687,0.0,0.0,0.0
+"pre CBF on, guard on",6,outside_twin_log,215.3,,0.0,0.0,0.0
+"pre CBF on, guard on",6,deadman_released,367.9,,8.5,23.5,11.5
+"pre CBF on, guard on",6,commands_disabled,8.8,,0.0,0.0,0.0
+"pre CBF on, guard on",6,input_degraded,55.8,0.1409,0.0,1.5,0.0
+"pre CBF on, guard on",6,competing_limits,59.8,0.151,3.3,40.7,0.0
+"pre CBF on, guard on",6,cbf_relaxed,18.9,0.0476,0.5,11.9,0.0
+"pre CBF on, guard on",6,authority_limited,120.9,0.3054,0.0,10.7,0.0
+"pre CBF on, guard on",6,guard_acting,6.7,0.0168,0.0,1.0,0.0
+"pre CBF on, guard on",6,cbf_acting,78.3,0.1976,0.2,9.9,0.0
+"pre CBF on, guard on",6,nominal,55.7,0.1406,0.0,3.3,0.0

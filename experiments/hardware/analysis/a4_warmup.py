@@ -16,6 +16,15 @@
   sensitivity  step 6, GPU: local identifiability of hand height and stretch on the still hold of warmup_1_1_233926
                (D3) and warmup_1_1_155730 (E1), point grips, Blue wrist + overhead depth (the fit's cameras)
   report       paired differences per run, Wilcoxon signed-rank over runs, bootstrap interval; paired_replay.csv/.pdf
+  directional  directional calibration review (audit of 25 Nov, docs/fabric-moment-review-protocol.md §7), CPU, from
+               paired_replay.csv, parameters.csv and each warm-up's line-search tables: role of each distortion
+               (material stretch / material bending / boundary nuisance / joint robustness); pre-fit mismatch D - R
+               on the E5 motion runs and eligibility (the distorted cell scores worse than the reference in every
+               paired run on robust RMS: a threshold-free sign criterion, fixed before looking at F); the share of
+               the mismatch the fit removed (D - F) / (D - R); the still-hold cost at the start, the fitted and the
+               reference value of the distorted parameter (does the fit's own objective point at the reference?).
+               The four fits are four identification attempts; the 5-7 runs per fit are trajectories of one fit.
+               directional.csv, directional.json
 
 Cells: R = <distortion folder>/cell_before, D = <warm-up>/fit_apply/cell_before (the distorted cell the fit saw),
 F = <distortion folder>/cell_at_restore. Grip offsets, in the fit's own terms (down/in/side per corner, m; down = -z):
@@ -419,6 +428,78 @@ def report(a):
     write_provenance(OUT, step='a4 report', inputs=sorted((WORK / 'replay').glob('*.json')))
 
 
+ROLE = dict(D1=('material: stretch', 'stretch', 'twin more extensible than the reference (x0.8 effective stretch)'),
+            D5=('material: bending', 'bend', 'twin stiffer in bending than the reference (x30): too little sag'),
+            D3=('boundary nuisance: hand height', None, 'grip heights 3 cm off; separate robustness question'),
+            combined=('joint robustness', None, 'stretch x0.8, bending x30 and hands 3 cm together'))
+
+
+def _hold_cost(table, x):
+    """Linear interpolation of a line-search table {log10 offset from the start: cost mm} at x."""
+    k = np.array(sorted(float(v) for v in table))
+    c = np.array([table[min(table, key=lambda q: abs(float(q) - v))] for v in k])
+    return float(np.interp(x, k, c)) if k[0] <= x <= k[-1] else None
+
+
+def directional(a):
+    rows = list(csv.DictReader(open(OUT / 'paired_replay.csv')))
+    par = {r['distortion']: r for r in csv.DictReader(open(OUT / 'parameters.csv'))}
+    by = {}
+    for r in rows:
+        if r['experiment'] == 'E5':
+            by.setdefault(r['distortion'], {}).setdefault(r['run'], {})[r['hypothesis']] = r
+    out, summary = [], {}
+    for d, (role, param, meaning) in ROLE.items():
+        runs = by.get(d, {})
+        res = dict(distortion=d, spec=catalog.DISTORTIONS[d]['spec'], role=role, meaning=meaning, fits=1, runs=len(runs))
+        for k in ('rms_tanh50_mm', 'p95_abs_mm', 'median_mm'):
+            dr = np.array([float(v['D'][k]) - float(v['R'][k]) for v in runs.values()])
+            fd = np.array([float(v['F'][k]) - float(v['D'][k]) for v in runs.values()])
+            fr = np.array([float(v['F'][k]) - float(v['R'][k]) for v in runs.values()])
+            if k == 'median_mm':      # signed bias: compare magnitudes
+                dr = np.array([abs(float(v['D'][k])) - abs(float(v['R'][k])) for v in runs.values()])
+                fd = np.array([abs(float(v['F'][k])) - abs(float(v['D'][k])) for v in runs.values()])
+                fr = np.array([abs(float(v['F'][k])) - abs(float(v['R'][k])) for v in runs.values()])
+                k = 'abs_median_mm'
+            res[f'{k}_D_minus_R'] = round(float(np.median(dr)), 2)
+            res[f'{k}_D_worse_runs'] = int((dr > 0).sum())
+            res[f'{k}_F_minus_D'] = round(float(np.median(fd)), 2)
+            res[f'{k}_F_minus_R'] = round(float(np.median(fr)), 2)
+            res[f'{k}_mismatch_removed'] = round(float(-np.median(fd) / np.median(dr)), 2) if np.median(dr) > 0 else None
+        res['signed_bias_R_D_F_mm'] = [round(float(np.median([float(v[h]['median_mm']) for v in runs.values()])), 2)
+                                       for h in ('R', 'D', 'F')]
+        res['eligible'] = bool(runs) and res['rms_tanh50_mm_D_worse_runs'] == len(runs)
+        res['eligibility_rule'] = 'D worse than R on robust RMS in every paired E5 run'
+        if param:
+            w = catalog.BY_NAME[catalog.DISTORTIONS[d]['warmup']]
+            fit = json.loads((w.folder / 'fit_apply/result.json').read_text())
+            stage = fit.get(param, {})
+            table = next((h['table'] for h in stage.get('history', []) if 'table' in h), None)
+            key_r, key_d = (('stretch_R', 'stretch_D') if param == 'stretch' else ('bend_R', 'bend_D'))
+            x_ref = math.log10(float(par[d][key_r]) / float(par[d][key_d]))
+            x_fit = float(stage.get('values', {}).get(param, np.nan))
+            res.update(hold_param=param, hold_ref_log10_from_start=round(x_ref, 3), hold_fit_log10_from_start=round(x_fit, 3),
+                       hold_cost_start_mm=round(float(stage.get('start_cost_mm', np.nan)), 2),
+                       hold_cost_fit_mm=round(float(stage.get('cost_mm', np.nan)), 2),
+                       hold_cost_ref_mm=round(_hold_cost(table, x_ref), 2) if table and _hold_cost(table, x_ref) else None,
+                       hold_verdict=stage.get('verdict'), hold_interval_log10_from_start=stage.get('consistent_log10'))
+            res['hold_objective_points_at_reference'] = (res['hold_cost_ref_mm'] is not None
+                                                        and res['hold_cost_ref_mm'] < res['hold_cost_start_mm'])
+        out.append(res)
+        summary[d] = res
+    write_csv(OUT / 'directional.csv', out)
+    (OUT / 'directional.json').write_text(json.dumps(summary, indent=1))
+    for r in out:
+        print(f"{r['distortion']:8s} {r['role']:32s} eligible {r['eligible']!s:5s} (D worse in {r['rms_tanh50_mm_D_worse_runs']}"
+              f"/{r['runs']}; D-R RMS {r['rms_tanh50_mm_D_minus_R']:+.2f}, p95 {r['p95_abs_mm_D_minus_R']:+.2f}, "
+              f"|bias| {r['abs_median_mm_D_minus_R']:+.2f} mm)  removed: RMS {r['rms_tanh50_mm_mismatch_removed']}, "
+              f"p95 {r['p95_abs_mm_mismatch_removed']}, |bias| {r['abs_median_mm_mismatch_removed']}; bias R/D/F "
+              f"{r['signed_bias_R_D_F_mm']}" + (f"; hold cost start/fit/ref {r['hold_cost_start_mm']}/{r['hold_cost_fit_mm']}/"
+                                                f"{r['hold_cost_ref_mm']} mm ({r['hold_verdict']})" if r.get('hold_param') else ''))
+    write_provenance(OUT, step='a4 directional', inputs=[OUT / 'paired_replay.csv', OUT / 'parameters.csv'],
+                     runs=[catalog.BY_NAME[i['warmup']] for i in catalog.DISTORTIONS.values()])
+
+
 def figure(rows):
     sys.path.insert(0, str(catalog.REPO / 'experiments/sim_eval/analysis'))
     import plotstyle as ps
@@ -462,7 +543,7 @@ def write_csv(path, rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['params', 'insample', 'asrun', 'replay', 'sensitivity', 'report'])
+    ap.add_argument('step', choices=['params', 'insample', 'asrun', 'replay', 'sensitivity', 'report', 'directional'])
     ap.add_argument('--which', choices=['all', 'e5', 'days'], default='all')
     ap.add_argument('--runs', nargs='*', help='only runs whose id contains one of these')
     ap.add_argument('--workers', type=int, default=3)
@@ -470,7 +551,8 @@ def main():
     ap.add_argument('--points', type=int, default=64)
     ap.add_argument('--noise-mm', type=float, default=20.)
     a = ap.parse_args()
-    dict(params=params, insample=insample, asrun=asrun, replay=replay, sensitivity=sensitivity, report=report)[a.step](a)
+    dict(params=params, insample=insample, asrun=asrun, replay=replay, sensitivity=sensitivity, report=report,
+         directional=directional)[a.step](a)
 
 
 if __name__ == '__main__':

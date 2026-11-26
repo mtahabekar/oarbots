@@ -7,9 +7,18 @@
      Check: bag spans agree with twin.npz spans whenever the twin did not clamp.
   2. Wrist force change (M20): |calibrated force - its median over the 2 s before the bridge armed|, per robot (relative
      only: gate H5 open, absolute forces unverified).
-  3. Layers: CBF only (E4 guard off), both (E4 guard on, E3 CBF on, E5), guard only (E3 CBF off): M13, M20, M2, M5, M10.
+  3. Layers: CBF only (E4 guard off), both (E4 guard on, E3 CBF on, E5), guard only (E3 CBF off): M13, M20, M2, M5, M7,
+     M10. The within-experiment comparison is E4 guard off (3) vs E4 guard on (2): same obstacle and session hour. The
+     pooled rows (both = 35 runs of E3/E4/E5; guard only = E3 CBF off on other obstacles) are historical and
+     confounded by experiment, obstacle and task (audit of 25 Nov).
   4. Over-stretch episodes: a robot-hand span beyond rest + delta for at least 0.5 s (delta 1, 2, 3 cm: grip error).
-Outputs: spans.csv, force.csv, layers.csv, layers.pdf.
+  5. Grasp-slip candidates, every pair including the robot-robot edge 01 (TF only, no glove noise): a span beyond rest
+     + SLIP_DELTA for at least 0.5 s. The woven sheet stretches about 2 cm over 84 cm at a strong pull (lab log
+     2026-11-17) and the grip points are calibrated to about 1 cm, so a longer span cannot be spanned by an intact
+     four-corner grasp: a corner moved in or out of its gripper (or a hand let go). Onset is the first 30 Hz sample of
+     the episode (median filter 0.23 s: about +-0.2 s). Evidence level for the moment review: geometric (from logs);
+     whether the corner left the gripper entirely needs the video. The guard-on and E3 runs are the specificity check.
+Outputs: spans.csv, layers.csv, layers.pdf, slip_candidates.csv.
 """
 import argparse
 import csv
@@ -28,6 +37,8 @@ from provenance import write_provenance  # noqa: E402
 
 OUT = catalog.RESULTS / 'a6'
 DELTAS = (.01, .02, .03)
+SLIP_DELTA = .03      # m beyond rest: material stretch at a strong pull (~2 cm) + grip-point calibration (~1 cm)
+SLIP_MIN_S = .5
 
 
 def layer(r):
@@ -105,6 +116,23 @@ def run_one(rid):
         eps = [(s, e) for s, e in runs_of(grid, bad, metrics.P.merge_gap) if e - s >= .5]
         row[f'overstretch_{int(100 * d)}cm_episodes'] = len(eps)
         row[f'overstretch_{int(100 * d)}cm_seconds'] = round(sum(e - s for s, e in eps), 2)
+    t_on = iv[0][0] if len(iv) else grid[0]
+    slips = []
+    for k, pr in enumerate(hwdata.PAIRS):
+        x = spans[:, k] - rest[pr]
+        bad = win & np.isfinite(x) & (x > SLIP_DELTA)
+        for s0, e0 in runs_of(grid, bad, metrics.P.merge_gap):
+            if e0 - s0 < SLIP_MIN_S:
+                continue
+            seg = (grid >= s0) & (grid <= e0)
+            slips.append(dict(run=run.id, label=run.label, layer=layer(run), pair=pr, onset_wall_s=round(float(s0), 3),
+                              onset_after_first_deadman_s=round(float(s0 - t_on), 2), duration_s=round(float(e0 - s0), 2),
+                              peak_excess_cm=round(100 * float(np.nanmax(x[seg])), 2), delta_cm=100 * SLIP_DELTA,
+                              evidence='geometric: span beyond rest + material stretch + grip calibration'))
+    row['slip_candidate_episodes'] = len(slips)
+    row['slip_first_onset_after_first_deadman_s'] = min((d['onset_after_first_deadman_s'] for d in slips), default=np.nan)
+    row['slip_pairs'] = '|'.join(sorted({d['pair'] for d in slips}))
+    row['_slips'] = slips
     fc = force_change(run)
     for robot, v in fc.items():
         if v is None:
@@ -118,9 +146,20 @@ def run_one(rid):
     u = metrics.updates(run)
     fr = metrics.frames(run)
     cm = u['commanded']
-    row.update(m5=float(u['m5'][cm].mean()), m7=float(u['m7'][cm].mean()), m10=float(u['m10'][cm].mean()),
+    row.update(m5=float(u['m5'][cm].mean()), m7=float(u['m7'][cm].mean()), m7_post=float(u['m7_post'][cm].mean()),
+               m10=float(u['m10'][cm].mean()),
                m2_frames=int((np.nan_to_num(fr['inside_n'][fr['window']]) >= 3).sum()),
                real_p5_cm=100 * float(np.nanpercentile(fr['real_clear'][fr['window']], 5)))
+    # before / after the first slip candidate (the first exceedance is the latest possible slip onset)
+    if slips:
+        t_slip = min(d['onset_wall_s'] for d in slips)
+        ft = fr['t'] if 't' in fr else None
+        if ft is not None:
+            for name, sel in (('pre_slip', fr['window'] & (ft < t_slip)), ('post_slip', fr['window'] & (ft >= t_slip))):
+                rc = fr['real_clear'][sel]
+                row[f'{name}_frames'] = int(np.isfinite(rc).sum())
+                row[f'{name}_m2_frames'] = int((np.nan_to_num(fr['inside_n'][sel]) >= 3).sum())
+                row[f'{name}_real_p5_cm'] = 100 * float(np.nanpercentile(rc, 5)) if np.isfinite(rc).any() else np.nan
     return row
 
 
@@ -143,28 +182,41 @@ def run(a):
     runs = catalog.closed_loop()
     with ProcessPoolExecutor(a.workers) as pool:
         rows = list(pool.map(run_one, [r.id for r in runs]))
+    slips = [d for r in rows for d in r.pop('_slips')]
     write_csv(OUT / 'spans.csv', rows)
+    write_csv(OUT / 'slip_candidates.csv', slips)
     summ = []
-    for lay in ('CBF only', 'both', 'guard only'):
-        sel = [r for r in rows if r['layer'] == lay]
-        if not sel:
-            continue
-        m = lambda k: float(np.nanmedian([r[k] for r in sel]))   # noqa: E731
-        hand_above_rest = [np.nanmax([r[f'{p}_above_rest'] for p in ('02', '13', '03', '12')]) for r in sel]
-        summ.append(dict(layer=lay, runs=len(sel),
-                         hand_pair_above_rest_share=float(np.median(hand_above_rest)),
-                         excess_p95_02_cm=m('02_excess_p95_cm'), excess_p95_13_cm=m('13_excess_p95_cm'),
-                         overstretch_2cm_s=m('overstretch_2cm_seconds'), force_blue_p95_n=m('force_blue_p95_n'),
-                         force_silver_p95_n=m('force_silver_p95_n'), m2_frames=m('m2_frames'), real_p5_cm=m('real_p5_cm'),
-                         cbf_active=m('m5'), guard_active=m('m7'), wall_clip=m('m10')))
+    e4 = {r.id for r in runs if r.experiment == 'E4'}
+    comparisons = (('E4 within experiment', lambda r: r['run'] in e4, ('CBF only', 'both')),
+                   ('pooled (historical, confounded)', lambda r: True, ('CBF only', 'both', 'guard only')))
+    for comp, keep, layers_ in comparisons:
+        for lay in layers_:
+            sel = [r for r in rows if r['layer'] == lay and keep(r)]
+            if not sel:
+                continue
+            m = lambda k: float(np.nanmedian([r[k] for r in sel]))   # noqa: E731
+            hand_above_rest = [np.nanmax([r[f'{p}_above_rest'] for p in ('02', '13', '03', '12')]) for r in sel]
+            summ.append(dict(comparison=comp, layer=lay, runs=len(sel),
+                             hand_pair_above_rest_share=float(np.median(hand_above_rest)),
+                             excess_p95_01_cm=m('01_excess_p95_cm'), excess_max_01_cm=m('01_excess_max_cm'),
+                             excess_p95_02_cm=m('02_excess_p95_cm'), excess_p95_13_cm=m('13_excess_p95_cm'),
+                             overstretch_2cm_s=m('overstretch_2cm_seconds'),
+                             runs_with_slip_candidate=sum(r['slip_candidate_episodes'] > 0 for r in sel),
+                             force_blue_p95_n=m('force_blue_p95_n'), force_silver_p95_n=m('force_silver_p95_n'),
+                             m2_frames=m('m2_frames'), real_p5_cm=m('real_p5_cm'), cbf_active=m('m5'),
+                             guard_active=m('m7'), post_cbf_change=m('m7_post'), wall_clip=m('m10')))
     write_csv(OUT / 'layers.csv', summ)
     for s in summ:
         print(json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in s.items()}))
+    print(f'grasp-slip candidates (span > rest + {100 * SLIP_DELTA:.0f} cm for >= {SLIP_MIN_S} s): {len(slips)} episodes')
+    for d in slips:
+        print(f"   {d['run']:20s} {d['label']:22s} pair {d['pair']} onset +{d['onset_after_first_deadman_s']:6.1f} s, "
+              f"{d['duration_s']:5.2f} s, peak +{d['peak_excess_cm']:.1f} cm")
     agree = [r[f'{p}_bag_minus_twin_mm_p50'] for r in rows for p in ('02', '13')]
     print(f'bag vs twin spans where the twin did not clamp (pairs 02, 13): median {np.nanmedian(agree):+.1f} mm, '
           f'range {np.nanmin(agree):+.1f} .. {np.nanmax(agree):+.1f} mm')
     figure(rows)
-    write_provenance(OUT, step='a6 run', params=dict(deltas=DELTAS, v_jump=metrics.P.v_jump, w_med=metrics.P.w_med_sec),
+    write_provenance(OUT, step='a6 run', params=dict(deltas=DELTAS, slip_delta=SLIP_DELTA, slip_min_s=SLIP_MIN_S, v_jump=metrics.P.v_jump, w_med=metrics.P.w_med_sec),
                      runs=runs)
 
 

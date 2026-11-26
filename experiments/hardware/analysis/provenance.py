@@ -2,6 +2,7 @@
 analysis parameters, input checksums, date."""
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime
@@ -36,5 +37,17 @@ def write_provenance(out_dir, *, step, params=None, inputs=(), runs=()):
         catalogue_hash=catalog.catalogue_hash(), command=' '.join(sys.argv),
         params=params or {}, runs=[r.id if hasattr(r, 'id') else str(r) for r in runs],
         inputs={str(p): file_digest(p) for p in inputs if Path(p).exists()})
+    # Preserve a per-step record; retain the legacy latest-record location.
+    code = list((catalog.REPO / 'experiments/hardware/analysis').glob('*.py'))
+    code += list((catalog.REPO / 'scripts/hw').glob('*.py'))
+    code += list((catalog.REPO / 'src/fabric_twin/fabric_twin').glob('*.py'))
+    record['source_sha256'] = {str(p.relative_to(catalog.REPO)): file_digest(p) for p in sorted(code)}
+    record['raw_bytes_reverified_by_this_call'] = False
+    record['run_configuration_sha256'] = {
+        str(p.relative_to(catalog.REPO)): file_digest(p)
+        for r in runs if hasattr(r, 'folder') for p in sorted((r.folder / 'cell').glob('*.yaml'))}
+    step_file = 'provenance_' + re.sub(r'[^a-zA-Z0-9]+', '_', step).strip('_') + '.json'
+    record['step_manifest'] = step_file
+    (out_dir / step_file).write_text(json.dumps(record, indent=1))
     (out_dir / 'provenance.json').write_text(json.dumps(record, indent=1))
     return record

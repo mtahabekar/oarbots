@@ -1,12 +1,15 @@
 {
+ "population_accuracy_estimable": false,
+ "sampling": "case-control flagged/control selection; decidable subset",
+ "labels_provisional": true,
  "labelled": 255,
  "decided": 51,
  "tp": 34,
  "fp": 1,
  "fn": 12,
  "tn": 4,
- "precision": 0.9714285714285714,
- "recall": 0.7391304347826086,
+ "decidable_sample_precision": 0.9714285714285714,
+ "decidable_sample_recall": 0.7391304347826086,
  "agreement": 0.7450980392156863,
  "labellers": [
   "claude-visual-blind-provisional"

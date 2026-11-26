@@ -1,0 +1,67 @@
+run,experiment,label,excluded,cat_cbf,cat_guard,cat_distortion,cat_phase,cat_fit,cond_TWIN,cond_CBF,cond_GUARD,cond_NO_OBSTACLE,cond_DISTORT,yaml_header,yaml_cbf,yaml_guard,stretch,bend,hand_z_left,hand_z_right,runtime_window_updates,runtime_guard_enabled,runtime_guard_disabled,runtime_guard_not_run,runtime_cbf_changing,lab_log,mismatches,phase_by_time
+11-21/live_162658,E3,E3 box_1 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1859,0.998,0.0,0.002,0.577,451:CBF on,,
+11-21/live_164006,E3,E3 box_1 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1893,0.98,0.0,0.02,0.669,447:before; 451:CBF on,,
+11-21/live_164441,E3,E3 box_1 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1925,0.962,0.0,0.038,0.66,451:CBF on; 461:-,,
+11-21/live_170719,E3,E3 box_1 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1879,0.987,0.0,0.013,0.687,451:CBF on,,
+11-21/live_171907,E3,E3 box_1 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1879,0.998,0.0,0.002,0.642,451:CBF on,,
+11-21/live_161421,E3,E3 box_1 CBF on,E3 box_1: 88 s of motion (before the protocol settled),True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1300,0.916,0.0,0.084,0.614,451:Excluded,,
+11-21/live_162228,E3,E3 box_1 CBF on,E3 box_1: restarted,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,0,,,,,451:Excluded,,
+11-21/live_163150,E3,E3 box_1 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1860,0.994,0.0,0.006,0.0,451:CBF off,,
+11-21/live_163601,E3,E3 box_1 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1844,0.995,0.0,0.005,0.0,451:CBF off,,
+11-21/live_165026,E3,E3 box_1 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1849,0.998,0.0,0.002,0.0,451:CBF off,,
+11-21/live_170120,E3,E3 box_1 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1867,0.995,0.0,0.005,0.0,451:CBF off,,
+11-21/live_172652,E3,E3 box_1 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1843,0.99,0.0,0.01,0.0,451:CBF off,,
+11-21/live_175723,E3,E3 box_2 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1907,0.99,0.0,0.01,0.612,454:CBF on,,
+11-21/live_181815,E3,E3 box_2 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1042,0.993,0.0,0.007,0.763,454:CBF on,,
+11-21/live_182231,E3,E3 box_2 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1172,1.0,0.0,0.0,0.787,454:CBF on,,
+11-21/live_183921,E3,E3 box_2 CBF on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,993,0.986,0.0,0.014,0.73,454:CBF on,,
+11-21/live_183749,E3,E3 box_2 CBF on,no motion,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,0,,,,,454:no motion,,
+11-21/live_180443,E3,E3 box_2 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1864,0.984,0.0,0.016,0.0,454:CBF off,,
+11-21/live_181141,E3,E3 box_2 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1839,0.992,0.0,0.008,0.0,454:CBF off,,
+11-21/live_182728,E3,E3 box_2 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1031,0.997,0.0,0.003,0.0,454:CBF off,,
+11-21/live_183403,E3,E3 box_2 CBF off,,False,True,none,,warmup_1_1_155730,fitted,off,on,0,none,"CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; stretch guard on)",off,on,1230.9,1.4e-05,-0.0809,-0.0873,1011,0.972,0.0,0.028,0.0,454:CBF off,,
+11-21/live_185038,E4,E4 guard off,,True,False,none,,warmup_1_1_155730,fitted,on,off,0,none,"GUARD=off: stretch guard disabled (CBF on; the deadman, force stop and workspace box unchanged)",on,off,1230.9,1.4e-05,-0.0809,-0.0873,1035,0.0,1.0,0.0,0.657,457:GUARD=off,,
+11-21/live_191632,E4,E4 guard off,,True,False,none,,warmup_1_1_155730,fitted,on,off,0,none,"GUARD=off: stretch guard disabled (CBF on; the deadman, force stop and workspace box unchanged)",on,off,1230.9,1.4e-05,-0.0809,-0.0873,1023,0.0,1.0,0.0,0.816,457:GUARD=off,,
+11-21/live_192103,E4,E4 guard off,,True,False,none,,warmup_1_1_155730,fitted,on,off,0,none,"GUARD=off: stretch guard disabled (CBF on; the deadman, force stop and workspace box unchanged)",on,off,1230.9,1.4e-05,-0.0809,-0.0873,1185,0.0,1.0,0.0,0.765,457:GUARD=off,,
+11-21/live_185508,E4,E4 guard on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,1353,0.941,0.0,0.059,0.812,457:guard on,,
+11-21/live_190001,E4,E4 guard on,,True,True,none,,warmup_1_1_155730,fitted,on,on,0,none,,on,on,1230.9,1.4e-05,-0.0809,-0.0873,968,0.88,0.0,0.12,0.879,457:guard on,,
+11-21/live_202451,E5,E5 D1 before,a grip measurement missing 96 % of the time,True,True,D1,before,warmup_1_1_155730,fitted,on,on,0,stretch=0.8,,on,on,984.7,1.4e-05,-0.0809,-0.0873,960,1.0,0.0,0.0,0.829,476:deleted; 478:deleted; 480:Before,,before
+11-21/live_220106,E5,E5 D1 before,,True,True,D1,before,warmup_1_1_155730,fitted,on,on,0,stretch=0.8,,on,on,984.7,1.4e-05,-0.0809,-0.0873,1001,1.0,0.0,0.0,0.666,478:deleted; 480:Before,,before
+11-21/live_220422,E5,E5 D1 before,,True,True,D1,before,warmup_1_1_155730,fitted,on,on,0,stretch=0.8,,on,on,984.7,1.4e-05,-0.0809,-0.0873,980,0.976,0.0,0.024,0.748,478:deleted; 480:Before,,before
+11-21/live_222651,E5,E5 D1 after,,True,True,D1,after,warmup_1_1_221450,fitted,on,on,0,stretch=0.8,,on,on,1046.6,7.66e-06,-0.0833,-0.0888,999,0.98,0.0,0.02,0.682,480:after,,after
+11-21/live_223035,E5,E5 D1 after,,True,True,D1,after,warmup_1_1_221450,fitted,on,on,0,stretch=0.8,,on,on,1046.6,7.66e-06,-0.0833,-0.0888,989,0.993,0.0,0.007,0.778,480:after,,after
+11-21/live_223427,E5,E5 D1 after,,True,True,D1,after,warmup_1_1_221450,fitted,on,on,0,stretch=0.8,,on,on,1046.6,7.66e-06,-0.0833,-0.0888,992,0.957,0.0,0.043,0.784,480:after,,after
+11-21/live_224137,E5,E5 D5 before,,True,True,D5,before,warmup_1_1_155730,fitted,on,on,0,bend=30,,on,on,1230.9,0.00042,-0.0809,-0.0873,998,0.949,0.0,0.051,0.739,482:-,,before
+11-21/live_224554,E5,E5 D5 before,,True,True,D5,before,warmup_1_1_155730,fitted,on,on,0,bend=30,,on,on,1230.9,0.00042,-0.0809,-0.0873,1035,0.973,0.0,0.027,0.814,483:-,,before
+11-21/live_224903,E5,E5 D5 before,,True,True,D5,before,warmup_1_1_155730,fitted,on,on,0,bend=30,,on,on,1230.9,0.00042,-0.0809,-0.0873,1039,0.969,0.0,0.031,0.809,483:-,,before
+11-21/live_230247,E5,E5 D5 after,,True,True,D5,after,warmup_1_1_225425,fitted,on,on,0,bend=30,,on,on,1080.5,7.86e-06,-0.0933,-0.0845,994,1.0,0.0,0.0,0.701,485:after,,after
+11-21/live_230601,E5,E5 D5 after,,True,True,D5,after,warmup_1_1_225425,fitted,on,on,0,bend=30,,on,on,1080.5,7.86e-06,-0.0933,-0.0845,1070,0.983,0.0,0.017,0.791,485:after,,after
+11-21/live_230900,E5,E5 D5 after,,True,True,D5,after,warmup_1_1_225425,fitted,on,on,0,bend=30,,on,on,1080.5,7.86e-06,-0.0933,-0.0845,1094,0.983,0.0,0.017,0.721,485:after,,after
+11-21/live_232813,E5,E5 D3 before,,True,True,D3,before,warmup_1_1_155730,fitted,on,on,0,hands=0.03,,on,on,1230.9,1.4e-05,-0.0509,-0.0573,943,0.962,0.0,0.038,0.653,489:before; 490:before,,before
+11-21/live_233127,E5,E5 D3 before,,True,True,D3,before,warmup_1_1_155730,fitted,on,on,0,hands=0.03,,on,on,1230.9,1.4e-05,-0.0509,-0.0573,978,0.993,0.0,0.007,0.666,489:before; 490:before,,before
+11-21/live_233540,E5,E5 D3 before,,True,True,D3,before,warmup_1_1_155730,fitted,on,on,0,hands=0.03,,on,on,1230.9,1.4e-05,-0.0509,-0.0573,1015,1.0,0.0,0.0,0.715,489:before; 490:before,,before
+11-21/live_235519,E5,E5 D3 after,,True,True,D3,after,warmup_1_1_233926,fitted,on,on,0,hands=0.03,,on,on,3959.0,1.4e-05,-0.0522,-0.0564,1015,1.0,0.0,0.0,0.749,491:after; 492:-; 493:after,,after
+11-22/live_000946,E5,E5 D3 after,,True,True,D3,after,warmup_1_1_233926,fitted,on,on,0,hands=0.03,,on,on,3959.0,1.4e-05,-0.0522,-0.0564,1028,0.991,0.0,0.009,0.789,493:after,,after
+11-22/live_001300,E5,E5 D3 after,,True,True,D3,after,warmup_1_1_233926,fitted,on,on,0,hands=0.03,,on,on,3959.0,1.4e-05,-0.0522,-0.0564,963,0.993,0.0,0.007,0.717,493:after,,after
+11-22/live_001638,E5,E5 D3 after,,True,True,D3,after,warmup_1_1_233926,fitted,on,on,0,hands=0.03,,on,on,3959.0,1.4e-05,-0.0522,-0.0564,1005,1.0,0.0,0.0,0.789,493:after,,after
+11-22/live_003324,E5,E5 combined before,,True,True,combined,before,warmup_1_1_155730,fitted,on,on,0,stretch=0.8 bend=30 hands=0.03,,on,on,984.7,0.00042,-0.0509,-0.0573,993,0.996,0.0,0.004,0.695,496:no motion; 498:before,,before
+11-22/live_003919,E5,E5 combined before,,True,True,combined,before,warmup_1_1_155730,fitted,on,on,0,stretch=0.8 bend=30 hands=0.03,,on,on,984.7,0.00042,-0.0509,-0.0573,1057,0.979,0.0,0.021,0.701,498:before,,before
+11-22/live_004225,E5,E5 combined before,,True,True,combined,before,warmup_1_1_155730,fitted,on,on,0,stretch=0.8 bend=30 hands=0.03,,on,on,984.7,0.00042,-0.0509,-0.0573,993,1.0,0.0,0.0,0.754,498:before,,before
+11-22/live_005524,E5,E5 combined after,,True,True,combined,after,warmup_1_1_004604,fitted,on,on,0,stretch=0.8 bend=30 hands=0.03,,on,on,1166.8,0.00042,-0.0554,-0.0557,996,0.997,0.0,0.003,0.746,499:after,,after
+11-22/live_005849,E5,E5 combined after,,True,True,combined,after,warmup_1_1_004604,fitted,on,on,0,stretch=0.8 bend=30 hands=0.03,,on,on,1166.8,0.00042,-0.0554,-0.0557,980,0.985,0.0,0.015,0.782,499:after,,after
+11-22/live_010204,E5,E5 combined after,,True,True,combined,after,warmup_1_1_004604,fitted,on,on,0,stretch=0.8 bend=30 hands=0.03,,on,on,1166.8,0.00042,-0.0554,-0.0557,1060,1.0,0.0,0.0,0.77,499:after,,after
+11-21/warmup_1_1_135705,E1,E1,,True,False,none,,,,,,,,,off,off,1020.0,1.4e-05,-0.043,-0.043,3136,0.0,1.0,0.0,0.0,322:-; 383:-; 402:-,,
+11-21/warmup_1_1_155730,E1,E1,,True,False,none,,warmup_1_1_155730,fitted,on,off,0,none,,off,off,1094.9,1.4e-05,-0.0615,-0.05,3110,0.0,1.0,0.0,0.0,436:-,,
+11-21/warmup_1_1_221450,E1,E1,,True,False,D1,,warmup_1_1_155730,fitted,on,off,0,stretch=0.8,,off,off,984.7,1.4e-05,-0.0809,-0.0873,3191,0.0,1.0,0.0,0.0,479:-,,
+11-21/warmup_1_1_225425,E1,E1,,True,False,D5,,warmup_1_1_155730,fitted,on,off,0,bend=30,,off,off,1230.9,0.00042,-0.0809,-0.0873,3173,0.0,1.0,0.0,0.0,484:-,,
+11-21/warmup_1_1_233926,E1,E1,,True,False,D3,,warmup_1_1_155730,fitted,on,off,0,hands=0.03,,off,off,1230.9,1.4e-05,-0.0509,-0.0573,3087,0.0,1.0,0.0,0.0,489:before; 490:before,,
+11-22/warmup_1_1_004604,E1,E1,,True,False,combined,,warmup_1_1_155730,fitted,on,off,0,stretch=0.8 bend=30 hands=0.03,,off,off,984.7,0.00042,-0.0509,-0.0573,3136,0.0,1.0,0.0,0.0,498:before,,
+11-21/warmup_1_1_221008,E1,E1,incomplete warm-up,True,False,D1,,,fitted,on,off,0,stretch=0.8,,off,off,984.7,1.4e-05,-0.0809,-0.0873,46,0.0,1.0,0.0,0.0,479:-,,
+11-21/warmup_10_0.1_101135,bank,bank,,True,True,none,,,,,,,,,off,off,30000.0,1.4e-05,-0.043,-0.043,0,,,,,157:-,,
+11-21/warmup_10_0.1_101502,bank,bank,,True,True,none,,,,,,,,,off,off,30000.0,1.4e-05,-0.043,-0.043,1892,0.0,1.0,0.0,0.0,161:-,,
+11-21/warmup_10_0.1_101831,bank,bank,,True,True,none,,,,,,,,,off,off,30000.0,1.4e-05,-0.043,-0.043,1415,0.0,1.0,0.0,0.0,161:-,,
+11-21/warmup_10_0.1_113825,bank,bank,,True,True,none,,,,,,,,,off,off,30000.0,1.4e-05,-0.043,-0.043,3128,0.0,1.0,0.0,0.0,205:-; 214:-; 219:-,,
+11-21/warmup_10_10_115349,bank,bank,,True,True,none,,,,,,,,,off,off,30000.0,1.4e-05,-0.043,-0.043,22,0.0,1.0,0.0,0.0,215:-,,
+11-21/warmup_10_10_121921,bank,bank,,True,True,none,,,,,,,,,off,off,30000.0,1.4e-05,-0.043,-0.043,3175,0.0,1.0,0.0,0.0,219:-,,
+11-21/live_133341,other,other,shadow (commands off): fitted stretch check,False,True,none,,,,,,,,,on,on,1140.0,1.4e-05,-0.043,-0.043,0,,,,,271:-,,
+11-21/live_140423,other,other,,True,True,none,,warmup_1_1_135705,,,,,,,on,on,1094.9,1.4e-05,-0.0615,-0.05,2217,0.999,0.0,0.001,0.654,328:-; 346:-; 358:-; 363:-; 415:deleted; 422:-,,

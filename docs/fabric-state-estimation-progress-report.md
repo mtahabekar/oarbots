@@ -1,5 +1,7 @@
 # Fabric state estimation: progress, technical review, and next steps
 
+> **Historical document (25 November 2026).** For the paper use [the plan](fabric-ral-paper-plan.md), [the analysis procedure](fabric-analysis-procedure.md) and [the audit response](fabric-paper-audit-response-2026-11-25.md). Its evidence predates the hardware results.
+
 **Assessment date:** 10 November 2026, America/New_York.
 
 **Code reviewed:** `oarbots` commit `b7821acce0e6ddbde252092c5f3fa251d66f7f13`; the working tree was clean before this report.

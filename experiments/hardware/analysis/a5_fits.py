@@ -6,6 +6,12 @@
              stretch, bending) against the E1 reference cell, writing <run>/a5_refit/result.json; nothing is applied.
   gripcheck  GPU: grip-check (held-out hand-cue error of the fitted grips) on every fit-apply warm-up without one, each
              against the cell the fit saw (<run>/fit_apply/cell_before/twin.yaml)
+  refit-twinstart  GPU: the six fit-apply warm-ups refitted as fit-apply ran them but with --start-from twin
+  starttest  CPU, after experiments/hardware/analysis/queue_audit_gpu.sh: the six fit-apply warm-ups refitted with
+             `static-fit --start-from twin` (<run>/refit_twinstart/result.json; same cell, numerics, ranges and stages as
+             fit-apply, nothing applied) against their recorded sag-start fits. The simulation re-run R2 (25 Nov) found the
+             sag start biases stretch soft (truth x1 -> x0.2-0.4) and leaves stretch only a lower bound from a twin start;
+             this checks whether the hardware stretch values (x0.034-0.041) carry the same bias. starttest.csv
   table      fits.csv (stretch absolute and x nominal 30000, grip offsets per corner, bending verdict and bounds, cost
              start -> fitted, fit time, held-out check) and the spread across fits (median, range, coefficient of
              variation; all, then without D3 with the reason); fits.pdf
@@ -176,12 +182,80 @@ def figure(rows):
         fig.savefig(OUT / f'fits.{ext}', dpi=200)
 
 
+FIT_APPLY = ['warmup_1_1_135705', 'warmup_1_1_155730'] + [d['warmup'] for d in catalog.DISTORTIONS.values()]
+
+
+def write_csv(path, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not rows:
+        return
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    with open(path, 'w', newline='') as f:
+        w = csv.DictWriter(f, keys)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def refit_twinstart(a):
+    """GPU: each fit-apply warm-up refitted exactly as fit-apply ran it (its own cell_before/twin.yaml and numerics,
+    grips + stretch + bending, the same stretch range) but with --start-from twin; writes <run>/refit_twinstart/."""
+    for w in FIT_APPLY:
+        run = catalog.BY_NAME[w]
+        cell = run.folder / 'fit_apply/cell_before/twin.yaml'
+        if (run.folder / 'refit_twinstart/result.json').exists() and not a.force:
+            print(f'{run.id}: refit_twinstart exists (--force to redo)')
+            continue
+        cx, cy, ss, it, _, _ = sheet_numerics(cell)
+        distorted = w in [d['warmup'] for d in catalog.DISTORTIONS.values()]
+        cmd = [str(FABRIC_RUN), 'static-fit', str(run.folder), '--config', str(cell), '--override', f'cells_x={cx}',
+               f'cells_y={cy}', f'substeps={ss}', f'iterations={it}', '--tag', 'refit_twinstart', '--bend',
+               '--stretch-range', '-2.5', '1.5' if distorted else '0.5', '--start-from', 'twin']
+        print('$', ' '.join(cmd), flush=True)
+        subprocess.run(cmd, check=False)
+
+
+def starttest(a):
+    rows = []
+    for w in FIT_APPLY:
+        run = catalog.BY_NAME[w]
+        sag, tw = run.folder / 'fit_apply/result.json', run.folder / 'refit_twinstart/result.json'
+        if not sag.exists() or not tw.exists():
+            print(f'{w}: missing {"sag" if not sag.exists() else "twin-start"} fit')
+            continue
+        r = dict(warmup=w, distortion=next((d for d, i in catalog.DISTORTIONS.items() if i['warmup'] == w), 'E1'))
+        for name, f in (('sag', sag), ('twin', tw)):
+            d = json.loads(f.read_text())
+            st, be = d.get('stretch', {}), d.get('bend', {})
+            r[f'{name}_stretch_log10'] = round(float(st.get('values', {}).get('stretch', np.nan)), 3)
+            r[f'{name}_stretch_cost_mm'] = round(float(st.get('cost_mm', np.nan)), 2)
+            r[f'{name}_stretch_start_cost_mm'] = round(float(st.get('start_cost_mm', np.nan)), 2)
+            table = next((h['table'] for h in st.get('history', []) if 'table' in h), None)
+            if table:      # flatness: range of log10 values within 1 mm of the best cost
+                best = min(table.values())
+                near = [float(k) for k, v in table.items() if v <= best + 1.]
+                r[f'{name}_stretch_within_1mm_log10'] = [round(min(near), 3), round(max(near), 3)]
+            r[f'{name}_bend_verdict'] = be.get('verdict')
+            r[f'{name}_bend_log10'] = round(float(be.get('values', {}).get('bend', np.nan)), 3)
+            r[f'{name}_bend_interval_log10'] = be.get('consistent_log10')
+            r[f'{name}_grip_cost_mm'] = round(float(d.get('grips', {}).get('cost_mm', np.nan)), 2)
+        r['stretch_twin_minus_sag_log10'] = round(r['twin_stretch_log10'] - r['sag_stretch_log10'], 3)
+        rows.append(r)
+    write_csv(OUT / 'starttest.csv', rows)
+    for r in rows:
+        print(f"{r['warmup']:22s} {r['distortion']:8s} stretch log10 sag {r['sag_stretch_log10']:+.3f} twin "
+              f"{r['twin_stretch_log10']:+.3f} (within 1 mm: sag {r.get('sag_stretch_within_1mm_log10')}, twin "
+              f"{r.get('twin_stretch_within_1mm_log10')}); bend sag {r['sag_bend_verdict']} {r['sag_bend_log10']:+.3f}, "
+              f"twin {r['twin_bend_verdict']} {r['twin_bend_log10']:+.3f}")
+    write_provenance(OUT, step='a5 starttest', runs=[catalog.BY_NAME[w] for w in FIT_APPLY])
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['refit', 'gripcheck', 'table'])
+    ap.add_argument('step', choices=['refit', 'gripcheck', 'table', 'refit-twinstart', 'starttest'])
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
-    dict(refit=refit, gripcheck=gripcheck, table=table)[a.step](a)
+    dict(refit=refit, gripcheck=gripcheck, table=table, starttest=starttest)[a.step.replace('-', '_')](a) \
+        if a.step != 'refit-twinstart' else refit_twinstart(a)
 
 
 if __name__ == '__main__':

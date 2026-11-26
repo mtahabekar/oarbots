@@ -1,0 +1,114 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-22_fabric_run/live_003919",
+ "config": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-22_fabric_run/live_003919/cell/twin.yaml",
+ "future_grips": "recorded",
+ "uses_recorded_future_inputs": true,
+ "live_is_future_measurement_reference": true,
+ "window_policy": "intervals",
+ "intervals": [
+  "1795325982.177:1795326052.657"
+ ],
+ "mesh": [
+  28,
+  28
+ ],
+ "solver": [
+  8,
+  6
+ ],
+ "stretch": [
+  984.7,
+  984.7,
+  6000
+ ],
+ "starts": 70,
+ "every_s": 1.0,
+ "horizons_s": [
+  0.1,
+  0.33,
+  1.0
+ ],
+ "results": {
+  "0.1": {
+   "model": {},
+   "hold": {},
+   "live": {}
+  },
+  "0.33": {
+   "model": {},
+   "hold": {},
+   "live": {}
+  },
+  "1.0": {
+   "model": {
+    "1": {
+     "points": 16570,
+     "median_mm": -9.8,
+     "mad_mm": 28.1,
+     "p95_abs_mm": 78.9,
+     "rms_tanh50_mm": 28.8
+    },
+    "0": {
+     "points": 8179,
+     "median_mm": -12.1,
+     "mad_mm": 30.4,
+     "p95_abs_mm": 82.6,
+     "rms_tanh50_mm": 29.9
+    },
+    "all": {
+     "points": 24749,
+     "median_mm": -10.6,
+     "mad_mm": 28.8,
+     "p95_abs_mm": 80.0,
+     "rms_tanh50_mm": 29.2
+    }
+   },
+   "hold": {
+    "1": {
+     "points": 16390,
+     "median_mm": -14.0,
+     "mad_mm": 35.5,
+     "p95_abs_mm": 106.7,
+     "rms_tanh50_mm": 32.8
+    },
+    "0": {
+     "points": 8059,
+     "median_mm": -12.0,
+     "mad_mm": 38.4,
+     "p95_abs_mm": 114.2,
+     "rms_tanh50_mm": 33.6
+    },
+    "all": {
+     "points": 24449,
+     "median_mm": -13.4,
+     "mad_mm": 36.5,
+     "p95_abs_mm": 109.6,
+     "rms_tanh50_mm": 33.1
+    }
+   },
+   "live": {
+    "1": {
+     "points": 16577,
+     "median_mm": -8.9,
+     "mad_mm": 26.6,
+     "p95_abs_mm": 75.3,
+     "rms_tanh50_mm": 28.0
+    },
+    "0": {
+     "points": 8184,
+     "median_mm": -11.0,
+     "mad_mm": 28.7,
+     "p95_abs_mm": 79.5,
+     "rms_tanh50_mm": 29.2
+    },
+    "all": {
+     "points": 24761,
+     "median_mm": -9.6,
+     "mad_mm": 27.3,
+     "p95_abs_mm": 76.6,
+     "rms_tanh50_mm": 28.4
+    }
+   }
+  }
+ }
+}

@@ -9,10 +9,12 @@
              corners (M19: the residual near one robot corner beyond theta while the rest is not), T_drift 1, 2, 5 s,
              r_corner 0.10/0.15/0.20 m: drift_episodes.csv
   gap        the primary test (3): M4 (real - twin clearance, run median) against M3 and M3c (run medians), Pearson and
-             Spearman with a run-level bootstrap; the first-pass set (49 runs) and the frozen catalogue; per-frame
-             correlation with a 2 s block bootstrap as support; gap_vs_residual.pdf
-  conformal  split-conformal margin: the 95th percentile of (twin - real clearance) on box_1 frames, coverage on box_2
-             and E5 (and E4); conditional on M3c (bins)
+             Spearman with a run-level bootstrap; the first-pass set (49 runs) and the frozen catalogue; cross-camera
+             (residual from one camera, gap from the other); per-frame correlation with a run bootstrap as support;
+             gap_vs_residual.pdf
+  conformal  empirical frame-quantile offset (no conformal guarantee): the 95th percentile of (twin - real clearance)
+             on box_1 frames; frame and whole-run coverage on box_2, E4 and E5; run-level split-conformal check (one
+             max score per run: finite 95 % bound needs >= 19 runs); conditional on M3c (bins)
 """
 import argparse
 import csv
@@ -198,6 +200,25 @@ def gap(a):
                          m4=100 * np.nanmedian(ft['real'] - ft['twin'])))
     out['run_medians_M4_vs_M3'] = dict(corr_boot([q['m3'] for q in rows], [q['m4'] for q in rows]), x='M3 mm', y='M4 cm')
     out['run_medians_M4_vs_M3c'] = dict(corr_boot([q['m3c'] for q in rows], [q['m4'] for q in rows]), x='M3c mm', y='M4 cm')
+    # (2b) cross-camera: residual from one camera's frames, clearance gap from the other camera's frames (audit of
+    # 25 Nov). Removes the shared depth frame, not the shared world registration, obstacle model or twin state.
+    xc = []
+    for r in catalog.closed_loop():
+        ft = frame_table(r)
+        row = dict(run=r.id, experiment=r.experiment)
+        for cam in (0, 1):
+            k = ft['cam'] == cam
+            row[f'm3_cam{cam}'] = 1e3 * np.nanmedian(ft['m3'][k]) if k.any() else np.nan
+            row[f'm4_cam{cam}'] = 100 * np.nanmedian((ft['real'] - ft['twin'])[k]) if k.any() else np.nan
+        xc.append(row)
+    for a_, b_ in ((0, 1), (1, 0)):
+        for name, sel in (('all', xc), ('E3', [q for q in xc if q['experiment'] == 'E3'])):
+            pts = [(q[f'm3_cam{a_}'], q[f'm4_cam{b_}']) for q in sel
+                   if np.isfinite(q[f'm3_cam{a_}']) and np.isfinite(q[f'm4_cam{b_}'])]
+            if len(pts) >= 5:
+                out[f'cross_camera_M3cam{a_}_vs_M4cam{b_}_{name}'] = dict(corr_boot(*map(list, zip(*pts))),
+                                                                       x=f'M3 camera {a_} mm', y=f'M4 camera {b_} cm')
+    write_csv(OUT / 'gap_cross_camera.csv', xc)
     # (3) per frame, pooled, with a run-level bootstrap (supporting)
     X, Y, C, R = [], [], [], []
     for k, r in enumerate(catalog.closed_loop()):
@@ -257,13 +278,18 @@ def figure_gap(rows):
 
 # ------------------------------------------------------------------------------------------------ conformal
 def conformal(a):
-    def gaps(runs):
+    """Empirical frame-quantile offset (the historical "split-conformal margin"), its frame and run coverage, and the
+    run-level split-conformal check. Frames within a run are dependent and obstacles differ, so the frame quantile is
+    an empirical offset with no conformal or closed-loop guarantee (audit of 25 Nov)."""
+    def gaps(runs, per_run=False):
         g, c = [], []
         for r in runs:
             ft = frame_table(r)
             ok = np.isfinite(ft['real']) & np.isfinite(ft['twin'])
             g.append((ft['twin'] - ft['real'])[ok])
             c.append(ft['m3c'][ok])
+        if per_run:
+            return g
         return (np.concatenate(g), np.concatenate(c)) if g else (np.zeros(0), np.zeros(0))
     train = [r for r in catalog.closed_loop() if r.experiment == 'E3' and r.obstacle == 'box_1']
     tests = {'E3 box_2': [r for r in catalog.closed_loop() if r.experiment == 'E3' and r.obstacle == 'box_2'],
@@ -272,12 +298,28 @@ def conformal(a):
     gt, ct = gaps(train)
     n = len(gt)
     q = float(np.quantile(gt, min(1., np.ceil((n + 1) * .95) / n)))
-    res = dict(train='E3 box_1 (CBF on and off)', train_frames=n, margin_add_m=q,
-               note='twin clearance - margin_add covers 95 % of real clearance (frame level; frames are not exchangeable '
-                    'within a run, so coverage is checked on other obstacles and days)')
+    # run-level split conformal: one score per run (its maximum gap); the 95 % bound is the ceil((n+1)*0.95)-th
+    # smallest score, infinite when that rank exceeds n (n < 19)
+    run_max = np.sort([float(g.max()) for g in gaps(train, per_run=True) if len(g)])
+    rank = int(np.ceil((len(run_max) + 1) * .95))
+    res = dict(method='empirical_frame_quantile', formal_conformal_guarantee=False, train='E3 box_1 (CBF on and off)',
+               train_runs=len(train), train_frames=n, margin_add_m=q,
+               note='Empirical offset only: no distribution-free or closed-loop guarantee. Frames are dependent within a '
+                    'run and obstacles differ between train and test; coverage on other obstacles and days is '
+                    'exploratory. Frame coverage weights long runs more; run coverage = every frame of the run covered.',
+               run_level_split_conformal=dict(scores='max (twin - real clearance) per training run',
+                                              calibration_runs=len(run_max), rank_needed=rank,
+                                              bound_95_m=float(run_max[rank - 1]) if rank <= len(run_max) else None,
+                                              finite=rank <= len(run_max), runs_needed_for_finite_bound=19,
+                                              rank_90=int(np.ceil((len(run_max) + 1) * .90)),
+                                              bound_90_illustrative_m=float(run_max[int(np.ceil((len(run_max) + 1) * .90)) - 1])
+                                              if int(np.ceil((len(run_max) + 1) * .90)) <= len(run_max) else None))
     for name, runs in tests.items():
         g, c = gaps(runs)
-        res[f'coverage {name}'] = dict(frames=int(len(g)), coverage=float((g <= q).mean()))
+        per = [x for x in gaps(runs, per_run=True) if len(x)]
+        res[f'coverage {name}'] = dict(frames=int(len(g)), frame_coverage=float((g <= q).mean()), runs=len(per),
+                                       runs_fully_covered=int(sum((x <= q).all() for x in per)),
+                                       run_coverage_median=float(np.median([(x <= q).mean() for x in per])))
     # conditional on M3c: quantile per M3c bin (training), coverage on test with the bin's quantile
     edges = np.nanpercentile(ct, [0, 25, 50, 75, 100])
     cond = []

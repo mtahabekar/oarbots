@@ -1,0 +1,20 @@
+{
+ "runs": 73,
+ "failed": [],
+ "intervals": 19693,
+ "hand_age_s": 0.3,
+ "span_delta_m": 0.03,
+ "merge_s": 0.2,
+ "max_dt_s": 0.2,
+ "precedence": [
+  "deadman_released",
+  "commands_disabled",
+  "input_degraded",
+  "competing_limits",
+  "cbf_relaxed",
+  "authority_limited",
+  "guard_acting",
+  "cbf_acting",
+  "nominal"
+ ]
+}

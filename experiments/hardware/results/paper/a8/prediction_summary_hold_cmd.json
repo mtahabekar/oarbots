@@ -1,0 +1,50 @@
+{
+ "future_grips": "hold",
+ "commanded_only": true,
+ "meaning": "causal boundary input (samples up to the start only)",
+ "0.1 s model rms_tanh50 (median over runs)": 33.05,
+ "0.1 s hold rms_tanh50 (median over runs)": 33.150000000000006,
+ "0.1 s live rms_tanh50 (median over runs)": 32.95,
+ "0.1 s model - hold": {
+  "n": 32,
+  "median": -0.10000000000000142,
+  "better": 21,
+  "p": 7.766271463229877e-05
+ },
+ "0.1 s model - live": {
+  "n": 32,
+  "median": 0.04999999999999716,
+  "better": 2,
+  "p": 0.009568117462226152
+ },
+ "0.33 s model rms_tanh50 (median over runs)": 32.05,
+ "0.33 s hold rms_tanh50 (median over runs)": 32.5,
+ "0.33 s live rms_tanh50 (median over runs)": 31.85,
+ "0.33 s model - hold": {
+  "n": 34,
+  "median": -0.5,
+  "better": 28,
+  "p": 2.7848564545751286e-06
+ },
+ "0.33 s model - live": {
+  "n": 34,
+  "median": 0.3500000000000014,
+  "better": 6,
+  "p": 4.5709311962127686e-06
+ },
+ "1.0 s model rms_tanh50 (median over runs)": 33.9,
+ "1.0 s hold rms_tanh50 (median over runs)": 34.3,
+ "1.0 s live rms_tanh50 (median over runs)": 30.5,
+ "1.0 s model - hold": {
+  "n": 39,
+  "median": -0.4000000000000057,
+  "better": 37,
+  "p": 3.2014213502407074e-10
+ },
+ "1.0 s model - live": {
+  "n": 39,
+  "median": 2.5,
+  "better": 2,
+  "p": 2.546585164964199e-10
+ }
+}
