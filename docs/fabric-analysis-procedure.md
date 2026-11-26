@@ -213,7 +213,7 @@ The fit reads `twin.npz` and `twin.depth.npz`, so it uses **Blue's wrist and the
 | `clearance_moving.seconds` bug | Wrong durations | Recompute from intervals clipped to the recording |
 | Deadman intervals at 1 s resolution | Window edges ±1 s | Use `/tablet_gui/deadman` from the bag for exact windows |
 | Silver's wrist camera dropped from 16:55 and was out from 00:08 | Fewer glove detections; **no effect on depth, estimator or fits** (Silver was never in them) | Record per run which cameras were up (perception logs) |
-| live_202451: grip missing 96 % of the time | Not a valid run | Exclude |
+| live_202451: "grip missing 96 % of the time" (review.txt) | The 96 % is the twin's enabled time, which ran 29 min after the deadman release; in its 63 s of motion the grips were present (5 % degraded) | **Kept** (26 Nov; excluded 25 Nov in error). Judge input loss on the commanded window, never on enabled time |
 | Blue's gripper reports open while closed | RViz only | None |
 | Blue's F/T hosted on Silver's laptop; gate H5 not closed | Absolute forces unverified | Relative changes only; state it |
 | No bridge or guard output in the bag | Wall clipping must be recomputed | §6.1 M10; cross-check with bridge diagnostics |
@@ -276,7 +276,7 @@ All on 2026-11-21 unless marked 22 Nov. Twin "fitted" = the cell after the 15:57
 
 | Distortion | Folder (`sessions/...`) | Before warm-up | Warm-up | After warm-up |
 | --- | --- | --- | --- | --- |
-| D1 stretch ×0.8 | `2026-11-21_distort/215852_stretch-0.8` | live_220106, 220422 (live_202451 excluded) | warmup_1_1_221450 (221008 incomplete) | live_222651, 223035, 223427 |
+| D1 stretch ×0.8 | `2026-11-21_distort/215852_stretch-0.8` | live_202451, 220106, 220422 (202451 kept since 26 Nov) | warmup_1_1_221450 (221008 incomplete) | live_222651, 223035, 223427 |
 | D5 bend ×30 | `2026-11-21_distort/223817_bend-30` | live_224137, 224554, 224903 | warmup_1_1_225425 | live_230247, 230601, 230900 |
 | D3 hands +3 cm | `2026-11-21_distort/231710_hands-0.03` | live_232813, 233127, 233540 | warmup_1_1_233926 | live_235519, 22 Nov live_000946, 001300, 001638 |
 | Combined | `2026-11-22_distort/001928_stretch-0.8_bend-30_hands-0.03` | 22 Nov live_003324, 003919, 004225 | 22 Nov warmup_1_1_004604 | 22 Nov live_005524, 005849, 010204 |
@@ -443,8 +443,9 @@ Each analysis lists: purpose, inputs, steps, outputs, checks. Outputs go to
   the same anonymised crops (blank form `human_contact_review.csv` in the audit package; keep the key hidden), with a
   visibility criterion and "cannot tell". Flagged and control frames were sampled by design (case-control) and only
   decidable frames enter the agreement, so `summary.json` reports `decidable_sample_precision`/`_recall`, not
-  population accuracy. A 5 Hz still cannot resolve every contact. Without independent labels, the paper reports the
-  depth proxy only.
+  population accuracy. A 5 Hz still cannot resolve every contact. **Decided 25 Nov evening (operator): the paper
+  reports depth only** (M2, depth inside the obstacle prism); the visual labels and their accuracy figures are not
+  used, and no person labels the crops.
 
 ### A1b. Robustness of the E3 contact result (`paper perturb run`)
 

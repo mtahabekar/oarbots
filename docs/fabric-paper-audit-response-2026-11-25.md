@@ -101,7 +101,7 @@ and, where possible, recomputed. Scripts and numbers: `experiments/hardware/anal
 
 | Priority | Work | Who |
 | --- | --- | --- |
-| P0 | Moment review: ~~contact intervals~~ (done 25 Nov evening from the walls, `paper walls`), ~~slip corner and time~~ (operator: Blue side, not located), exclusions, calibration cases | Operator, on the seeded forms |
+| P0 | ~~Moment review~~ **Done 25-26 Nov:** contact intervals from the walls (`paper walls`), guard-off runs (operator: Blue side, not located), coverage of every recording from the logs (`paper coverage`), configuration against the lab records (`paper config`, 0 mismatches), exclusions and calibration cases (`paper review resolve`); live_202451 kept (its exclusion counted idle time) and the analyses re-run | – |
 | P0 | ~~Independent contact labels, or report the depth proxy only~~ **Decided:** depth only | – |
 | P0 | ~~Perturb prism/capsule registration, prism top, time offset and the M2 count threshold~~ **Done** (`paper perturb`): frames and clearance robust in all 29 perturbations; the run-level count is not (6/9 vs 9/9 at prism top +1 cm) | – |
 | P0 | ~~Ungated residuals on common depth points~~ **Done for the live twin** (`paper support`): the gate drops 11 % of points, robust RMS +3.3 mm without it, gap correlation unchanged (0.83); E5 hypotheses gated equally, the nominal favoured across days. Replay comparisons need replays that keep states | GPU |
