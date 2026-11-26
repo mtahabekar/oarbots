@@ -8,6 +8,14 @@
   prediction GPU: scripts/hw/prediction_eval.py (fabric_run.sh prediction-eval) on every closed-loop run without
              its output, then prediction[_<tag>].csv (error at 0.1, 0.33, 1 s). --future-grips recorded (oracle
              input, the first run) | hold | constant_velocity (causal); --commanded: deadman-on windows only
+  deadline   did the twin keep its 60 Hz schedule in the commanded window? Per-frame compute times are not logged (the
+             status log keeps a rolling p95 of the last 600 frames every 0.5 s), so two measures: (i) lateness of each
+             recorded twin state (15 Hz): recorder receive time - state stamp - the configured delay. On schedule it
+             lies in [0, one frame) + compute + transport, because the twin steps until it is within one frame of
+             (now - delay); beyond two frames (33.3 ms) the twin was at least one whole frame behind; (ii) the share of
+             status records whose rolling frame-time p95 exceeds the 16.7 ms budget (more than 5 % of the last 10 s of
+             frames over budget), and stall skips (> 0.5 s behind, counted by the node) inside the window:
+             deadline.csv, deadline.json
 """
 import argparse
 import csv
@@ -189,6 +197,54 @@ def prediction(a):
                      commanded=a.commanded), runs=runs)
 
 
+FRAME_DT = 1 / 60.   # fabric_twin cloth.TwinSpec.frame_dt (not overridden in any run's twin.yaml)
+
+
+def deadline_one(rid):
+    run = catalog.BY_ID[rid]
+    tw = hwdata.twin(run)
+    d = hwdata.delay_sec(run)
+    stamp = tw['times_ns'] / 1e9
+    late = (tw['received_ns'] - tw['times_ns']) / 1e9 - d
+    dm = hwdata.deadman_intervals(run)
+    w = hwdata.in_intervals(stamp + d, dm)        # commanded window at the send time (stamp + delay), as A2/coverage
+    s = hwdata.status_log(run)
+    ws = hwdata.in_intervals(s['t'], dm)
+    sk = s['skipped_frames'][ws]
+    x = late[w]
+    return dict(run=run.id, label=run.label, states=int(w.sum()),
+                late_ms_p50=1e3 * q(x, 50), late_ms_p95=1e3 * q(x, 95), late_ms_p99=1e3 * q(x, 99),
+                late_ms_max=1e3 * q(x, 100),
+                share_late_over_1_frame=float(np.mean(x > FRAME_DT)) if len(x) else np.nan,
+                share_late_over_2_frames=float(np.mean(x > 2 * FRAME_DT)) if len(x) else np.nan,
+                status_records=int(ws.sum()),
+                share_rolling_p95_over_budget=float(np.nanmean(s['frame_ms_p95'][ws] > 1e3 * FRAME_DT)) if ws.sum() else np.nan,
+                stall_skipped_frames=float(np.nanmax(sk) - np.nanmin(sk)) if np.isfinite(sk).sum() > 1 else np.nan)
+
+
+def deadline(a):
+    runs = catalog.closed_loop()
+    with ProcessPoolExecutor(a.workers) as pool:
+        rows = list(pool.map(deadline_one, [r.id for r in runs]))
+    write_csv(OUT / 'deadline.csv', rows)
+    keys = [k for k in rows[0] if k not in ('run', 'label')]
+    summ = dict(meaning='lateness = recorder receive - twin state stamp - configured delay, commanded window; on '
+                        'schedule it lies in [0, one frame) + compute + transport; over two frames (33.3 ms) the twin '
+                        'was at least one whole frame behind. Rolling p95 over budget = more than 5 % of the last '
+                        '600 frames above 16.7 ms',
+                frame_ms=1e3 * FRAME_DT, runs=len(rows),
+                **{k: dict(median=float(np.nanmedian([r[k] for r in rows])),
+                           range=[float(np.nanmin([r[k] for r in rows])), float(np.nanmax([r[k] for r in rows]))])
+                   for k in keys},
+                pooled_share_late_over_2_frames=float(sum(r['share_late_over_2_frames'] * r['states'] for r in rows
+                                                          if r['states']) / max(sum(r['states'] for r in rows), 1)),
+                runs_with_stall_skips=int(sum((r['stall_skipped_frames'] or 0) > 0 for r in rows
+                                              if np.isfinite(r['stall_skipped_frames']))))
+    (OUT / 'deadline.json').write_text(json.dumps(summ, indent=1, default=float))
+    print(json.dumps(summ, indent=1, default=float))
+    write_provenance(OUT, step='a8 deadline', params=dict(frame_dt=FRAME_DT), runs=runs)
+
+
 def flatten(d, p=''):
     out = {}
     for k, v in d.items():
@@ -212,13 +268,13 @@ def write_csv(path, rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['timing', 'prediction'])
+    ap.add_argument('step', choices=['timing', 'prediction', 'deadline'])
     ap.add_argument('--workers', type=int, default=5)
     ap.add_argument('--force', action='store_true')
     ap.add_argument('--future-grips', choices=['recorded', 'hold', 'constant_velocity'], default='recorded')
     ap.add_argument('--commanded', action='store_true', help='starts inside deadman-on windows only')
     a = ap.parse_args()
-    dict(timing=timing, prediction=prediction)[a.step](a)
+    dict(timing=timing, prediction=prediction, deadline=deadline)[a.step](a)
 
 
 if __name__ == '__main__':

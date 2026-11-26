@@ -1,0 +1,189 @@
+{
+ "meaning": "run-median twin - depth (M3, mm; negative = twin above the sheet) against minutes since the fit the twin used; a negative Spearman = the twin moves above the sheet as the fit ages",
+ "caveat": "within a block, time since the fit and run order coincide; the stratified test removes differences between blocks (obstacle, condition, fit), not order effects inside a block",
+ "blocks": {
+  "warmup_1_1_004604: E5": {
+   "runs": 3,
+   "minutes": [
+    3.3,
+    9.6
+   ],
+   "m3_median_mm": [
+    -4.6,
+    -19.3,
+    -12.8
+   ],
+   "spearman": -0.5,
+   "p": 1.0
+  },
+  "warmup_1_1_155730: E3 box_1": {
+   "runs": 10,
+   "minutes": [
+    23.6,
+    83.0
+   ],
+   "m3_median_mm": [
+    4.0,
+    -5.8,
+    -32.9,
+    -27.2,
+    -8.0,
+    -3.7,
+    -10.6,
+    -39.1,
+    -31.1,
+    -45.0
+   ],
+   "spearman": -0.661,
+   "p": 0.0438
+  },
+  "warmup_1_1_155730: E3 box_2": {
+   "runs": 8,
+   "minutes": [
+    115.3,
+    155.2
+   ],
+   "m3_median_mm": [
+    -8.8,
+    -41.1,
+    -23.6,
+    -42.5,
+    -50.6,
+    -37.8,
+    -29.3,
+    -3.8
+   ],
+   "spearman": 0.119,
+   "p": 0.795
+  },
+  "warmup_1_1_155730: E4": {
+   "runs": 5,
+   "minutes": [
+    166.6,
+    196.9
+   ],
+   "m3_median_mm": [
+    -47.4,
+    -34.1,
+    -25.8,
+    -44.0,
+    -43.1
+   ],
+   "spearman": 0.2,
+   "p": 0.781
+  },
+  "warmup_1_1_221450: E5": {
+   "runs": 3,
+   "minutes": [
+    4.5,
+    11.8
+   ],
+   "m3_median_mm": [
+    -21.7,
+    -4.0,
+    -38.9
+   ],
+   "spearman": -0.5,
+   "p": 1.0
+  },
+  "warmup_1_1_225425: E5": {
+   "runs": 3,
+   "minutes": [
+    2.0,
+    8.0
+   ],
+   "m3_median_mm": [
+    -28.3,
+    0.1,
+    -6.9
+   ],
+   "spearman": 0.5,
+   "p": 1.0
+  },
+  "warmup_1_1_233926: E5": {
+   "runs": 4,
+   "minutes": [
+    10.1,
+    30.8
+   ],
+   "m3_median_mm": [
+    -18.8,
+    -63.8,
+    -15.1,
+    -29.9
+   ],
+   "spearman": 0.0,
+   "p": 1.0
+  }
+ },
+ "E1 fit, E3 + E4 pooled": {
+  "n": 23,
+  "groups": 1,
+  "spearman": -0.518,
+  "p": 0.0126,
+  "permutations": 100000
+ },
+ "E1 fit, E3 + E4 stratified by block": {
+  "n": 23,
+  "groups": 3,
+  "spearman": -0.202,
+  "p": 0.376,
+  "permutations": 100000
+ },
+ "E5 after-runs stratified by fit": {
+  "n": 13,
+  "groups": 4,
+  "spearman": -0.115,
+  "p": 0.758,
+  "permutations": 100000
+ },
+ "runs within 10 min of their fit": {
+  "runs": 8,
+  "m3_median_mm_range": [
+   -28.3,
+   0.1
+  ],
+  "list": [
+   {
+    "run": "11-21/live_230247",
+    "minutes": 2.0,
+    "m3_median_mm": -28.3
+   },
+   {
+    "run": "11-22/live_005524",
+    "minutes": 3.3,
+    "m3_median_mm": -4.6
+   },
+   {
+    "run": "11-21/live_222651",
+    "minutes": 4.5,
+    "m3_median_mm": -21.7
+   },
+   {
+    "run": "11-21/live_230601",
+    "minutes": 5.1,
+    "m3_median_mm": 0.1
+   },
+   {
+    "run": "11-22/live_005849",
+    "minutes": 6.4,
+    "m3_median_mm": -19.3
+   },
+   {
+    "run": "11-21/live_223035",
+    "minutes": 7.9,
+    "m3_median_mm": -4.0
+   },
+   {
+    "run": "11-21/live_230900",
+    "minutes": 8.0,
+    "m3_median_mm": -6.9
+   },
+   {
+    "run": "11-22/live_010204",
+    "minutes": 9.6,
+    "m3_median_mm": -12.8
+   }
+  ]
+ }
+}

@@ -25,6 +25,18 @@ What was accepted, what was not, and the re-run numbers: [audit response](fabric
 Moment-level review: [fabric-moment-review-protocol.md](fabric-moment-review-protocol.md). All hardware tests here
 are post hoc and exploratory; §1, §5.0, §6 and §7 are current, §5.1–5.7 are the first pass kept for the record.
 
+**Check of 26 November.** Every number in §1, §5.0, §6 and §7 was compared with the output files in
+`experiments/hardware/results/paper/` and `experiments/sim_eval/results_rerun/`. Corrections:
+- The CBF did not hold the 9.5 cm margin on hardware.
+- D5's bending correction is 0.5 mm of robust RMS.
+- The simulation warm-up fit lands at nearly the same twin error from any start, so it can worsen a twin that is
+  already right.
+- The first-pass drift figures and the 50 % approach-rate point are withdrawn. Scripted (`paper a3 trend`), the
+  twin's error does not grow with the age of the fit once the obstacle blocks are separated.
+- R3 tests the margin, not contact: its CBF-off carries did not touch either.
+- Three §5.0 values are updated to the 48-run outputs.
+- The twin's missed frames are now measured (`paper a8 deadline`).
+
 Related repository documents: [research proposal](fabric-state-estimation-research.md),
 [progress report](fabric-state-estimation-progress-report.md), [learning methods report](fabric-learning-methods-report.md),
 [hardware demo plan](fabric-hardware-demo-plan.md), [hardware test guide](fabric-hardware-test-guide.md),
@@ -36,19 +48,23 @@ lab logs in `experiments/hardware/sessions/2026-11-1*_lab_log.md` and `2026-11-2
 
 ## 1. Summary
 
-*Rewritten 25 November after the scripted analyses (§5.0) and the audit. The 24 November summary is in git history
-(commit 4d9397e).*
+*Rewritten 25 November after the scripted analyses (§5.0) and the audit; corrected 26 November against the output
+files. The 24 November summary is in git history (commit 4d9397e).*
 
 1. **The paper presents a system and evaluates its operating envelope on hardware** (framing of the operator's
    Revision 2, 25 Nov): human–robot collaborative manipulation of a sheet with RGB-D estimation, a depth-corrected
    physics twin, effective calibration, CBF obstacle avoidance and a geometric stretch guard. Each moment is judged
    under the conditions present (modules, grasp, tracking, limits, twin error, feasibility evidence). The twin–reality
    gap stays the main measured limitation inside that story.
-2. **Avoidance reduced depth-in-box exposure.** E3 runs with depth inside the box: CBF on 4 of 9, off 9 of 9 (Fisher
-   p = 0.029); frames inside 0 vs 147 per run (permutation p = 0.00008, stratified by obstacle 0.0003); observed
-   clearance p5 +3.1 vs −11.1 cm (Hodges–Lehmann +20.9 cm, 12.1–33.6). Reported as depth inside the obstacle prism (decided 25
-   Nov evening), not visually confirmed contact. Over 29 measurement perturbations the frames and clearance results hold (p ≤ 0.0008, shift
-   19–22 cm); the run count does not (6/9 vs 9/9 with the prism top 1 cm higher): lead with exposure and clearance.
+2. **Avoidance reduced depth-in-box exposure; it did not hold the margin.** E3 frames with depth inside the box: 0 vs
+   147 per run (permutation p = 0.00008, stratified by obstacle 0.0003); observed clearance p5 +3.1 vs −11.1 cm
+   (Hodges–Lehmann +20.9 cm, 12.1–33.6). Per obstacle, clearance p5 differs on both boxes (p = 0.008, 0.029), frames
+   on box_1 (p = 0.008) and not quite on box_2 (p = 0.057, 4 + 4 runs). Over 29 measurement perturbations the frames
+   and clearance results hold (p ≤ 0.0008, shift 19–22 cm). Runs with depth inside the box, 4 of 9 vs 9 of 9 (Fisher
+   p = 0.029), swing from 3/9 to 7/9 under the same perturbations: report them, do not lead with them. Every CBF-on
+   run spent time below the 9.5 cm margin (2–53 % of its frames). The median was 20 % vs 29 % with the CBF off
+   (pooled p = 0.09, stratified 0.025): lower on box_1 (20 vs 32 %, p = 0.008), not on box_2 (13 vs 16 %, p = 0.89).
+   Reported as depth inside the obstacle prism (decided 25 Nov evening), not visually confirmed contact.
 3. **CBF-on contact had two concurrent causes.** At the contact frames of 21 of 29 episodes (321 of 478 frames) a
    robot was at a face of its MoveIt-swept workspace box and the wall blocked the correction the CBF computed; in 2
    the guard limited it, in 2 a robot was at a wall that did not block the correction, in 3 the robots were clear of
@@ -64,13 +80,26 @@ lab logs in `experiments/hardware/sessions/2026-11-1*_lab_log.md` and `2026-11-2
 5. **Calibration closes most of the gap; the short warm-up helps only where a mismatch is visible.** Across days the
    calibrated twin beat the 20 Nov nominal in 24 of 24 runs (median |twin − depth| −36.5 mm), a bundle of grip
    model, stretch and self-contact. Directional review of E5: the bending distortion was visible and the fit removed
-   59 % of its RMS and 98 % of its p95 mismatch (overshooting the bias); the ×0.8 stretch distortion was not visible
+   59 % of its robust-RMS and 98 % of its p95 mismatch. In absolute terms that is 0.5 of 0.85 mm robust RMS on errors
+   near 31 mm (6 of 6 runs, p = 0.031, the smallest a 6-run test can give) and 5.1 of 5.2 mm p95. The fitted twin
+   stays 0.4 mm worse than the reference, its |median| error grew by 3.2 mm, and its bias overshot. The ×0.8 stretch
+   distortion was not visible
    (no eligible stretch case); hand height failed; combined partly. Refitted from the live twin's state, the still
    hold bounds stretch only to about a decade (still far below nominal): the repeatable ×0.034–0.041 comes from the
    fit's sag start.
-6. **The gap is visible online and drifts.** Real-minus-twin clearance follows the twin's depth residual (r = 0.84
-   run medians; 0.82–0.84 with the two from different cameras); not yet a tested warning signal. The 11.7 cm offset
-   from box_1 frames is empirical (it covers 1 of 8 box_2 runs completely), not a conformal guarantee.
+6. **The gap is visible online and varies from run to run.** Real-minus-twin clearance follows the twin's depth
+   residual (r = 0.84 run medians; 0.82–0.84 with the two from different cameras); not yet a tested warning signal.
+   The twin's run-median error on fitted twins ranges from +4 to −64 mm and is already 0 to −28 mm within 10 min of a
+   fit (8 runs). It is not shown to grow with the age of the fit (`a3/trend.json`):
+   - Pooled over the 23 E3/E4 runs on one fit, Spearman −0.52 (p = 0.013).
+   - Within the three obstacle blocks only −0.20 (p = 0.38). The pooled trend is the later blocks (box_2, E4) sitting
+     lower than box_1's first runs, and obstacle and run order cannot be separated from the fit's age.
+   - Only box_1's first hour shows a trend (−0.66, p = 0.04, one of seven blocks). E5 runs after their fits: −0.12
+     (p = 0.76).
+
+   The first pass's "+2 mm after the fit, −20 to −80 mm within 10–50 min" is withdrawn. The 11.7 cm offset from box_1
+   frames is empirical, not a conformal guarantee, and rarely covers a whole run elsewhere (box_2 1 of 8, E4 0 of 5,
+   E5 11 of 25).
 7. **Visual correction gives a small gain in replay** (robust RMS −1.2 mm, 46 of 48 runs; withheld camera 20 of 21),
    conditional on a replay that does not fully reproduce the live twin. Prediction: with causal grip inputs the twin
    beats holding the sheet still by at most 0.5 mm (held grips; constant-velocity grips are worse at 1 s); the
@@ -78,11 +107,14 @@ lab logs in `experiments/hardware/sessions/2026-11-1*_lab_log.md` and `2026-11-2
 8. **Simulation on a clean bench supports two mechanisms** (exact hands and calibration, no arm limits, violations
    only on purpose). From a twin one decade wrong in the identifiable direction (stretch coefficient ×0.1, bending
    ×10 of the hidden truth), the warm-up's stretch and bending fit lowered the held-out error in all 24
-   dataset–case pairs (38–83 % of the mismatch on the twin's own mesh); the values it returns are biased, so it
-   corrects the twin rather than identifying the material (R2d). On pulls where clearance and slack cannot both
-   hold, the guard's priority kept every grip pair short of its rest length in all 14 runs with the guard in charge,
-   while without it the sheet was stretched 21–75 %; at the deepest pull the loop kept the sheet off the box (3 of 3,
-   0.5–2.8 cm) but not the 9.5 cm margin (R6).
+   dataset–case pairs (38–83 % of the mismatch on the twin's own mesh). The fit lands at nearly the same held-out
+   error whatever the start: started from a correct twin (R2), the matched mesh with material A went from 0.16 to
+   4.25 mm (worse) and the fine plant from 3.65 to 2.77 mm (better). The 24 of 24 gain holds because a one-decade error
+   (3.3–8.5 mm) exceeds the fit's own floor (1.0–4.2 mm). The values it returns are biased, so it moves the twin to an
+   effective point rather than identifying the material (R2d). On pulls where clearance and slack cannot both hold,
+   the guard's priority kept every grip pair short of its rest length in all 14 runs with the guard in charge, while
+   without it the sheet was stretched 21–75 %. At the deepest pull the loop kept the sheet off the box only narrowly
+   (3 of 3, 0.5–2.8 cm; 4 of 6 single-parameter changes touched it) and not the 9.5 cm margin (R6).
 9. **All remaining evidence comes from recorded data, offline replays and simulation re-runs.** No more lab time.
 
 ---
@@ -212,37 +244,37 @@ audit (25 Nov afternoon); all tests are post hoc. Rows still waiting for the mom
 
 | Quantity | First pass | Scripted (post hoc) | Output |
 | --- | --- | --- | --- |
-| E3 contact runs (depth inside the box), CBF on / off | 4 of 9 / 9 of 9 | same; Fisher p = 0.029 (4 of 10 vs 9 of 9, p = 0.011, with the excluded live_161421 added); frames inside 0 (0–79) / 147 (67–245), permutation p = 0.00008 (stratified by obstacle 0.0003); observed clearance p5 +3.1 / −11.1 cm, Hodges–Lehmann +20.9 cm (Moses 12.1–33.6), difference of medians +14.2 cm, p = 0.0008 (stratified 0.0001); hand speed p95 25.5 / 27.1 cm/s (p = 0.34; not evidence of equal difficulty) | `stats/` |
+| E3 contact runs (depth inside the box), CBF on / off | 4 of 9 / 9 of 9 | same; Fisher p = 0.029 (4 of 10 vs 9 of 9, p = 0.011, with the excluded live_161421 added); frames inside 0 (0–79) / 147 (67–245), permutation p = 0.00008 (stratified by obstacle 0.0003); observed clearance p5 +3.1 / −11.1 cm, Hodges–Lehmann +20.9 cm (Moses 12.1–33.6), difference of medians +14.2 cm, p = 0.0008 (stratified 0.0001); per obstacle frames box_1 p = 0.008, box_2 p = 0.057, clearance p5 p = 0.008 / 0.029; time below the 9.5 cm margin 20 / 29 % of frames (p = 0.09, stratified 0.025; box_1 20 / 32 %, p = 0.008; box_2 13 / 16 %, p = 0.89), every CBF-on run below it for 2–53 % of its frames; hand speed p95 25.5 / 27.1 cm/s (p = 0.34; not evidence of equal difficulty) | `stats/` |
 | Robustness of the E3 result (A1b) | – | 29 perturbations (registration ±1–2 cm, prism top ±1–2 cm, footprint, capsule radius, depth z ±1–2 cm, M2 threshold 1–10, persistence, time offset): direction always holds; frames inside p ≤ 0.0005, clearance p5 p ≤ 0.0008, HL 19.1–21.9 cm. Run counts swing 3/9–7/9 vs 9/9 (Fisher p 0.009–0.47) | `perturb/perturbation.json` |
 | Twin − depth without the 0.15 m gate (support check) | – | The gate drops 11 % of sheet points (Blue wrist 17 %, overhead 5 %). Ungated triangle distance: robust RMS +3.3 mm, median −1.6 mm vs gated; p95 97 → 304 mm (far points, mostly Blue's wrist camera; identity unverified). Gap vs residual r = 0.83 ungated (0.85 gated). The gate treats D/F/R equally and favours the nominal model across days (calibration gain conservative) | `support/support.json` |
 | Is depth inside the box contact? (A1) | to check | **Decided 25 Nov evening: report depth only** (depth inside the obstacle prism, M2), no visual labels; Claude's provisional labels and their accuracy figures are dropped. Independent depth check: Silver's wrist camera (never used by the estimator or twin) sees depth inside in 23 of 39 flagged frames, 0 of 23 controls. A sheet resting on the box top is not "inside" the prism, so M2 does not count it | `a1/` |
 | CBF active, E3 CBF on | 66 % (58–77) | 66.2 % (57.6–78.7) | `a2/aggregate.json` |
 | Guard active, E3 CBF on / off | 24 % / 83 % | **13.4 % / 5.6 %**: the first pass counted the 0.15 m/s speed cap applied after the CBF as guard action (all of it with the CBF off). A6 had kept the old value until 25 Nov afternoon: guard off now 0 % (was 28 %), "both" 11.6 % (was 24.7 %) | `a2/`, `a6/` |
 | CBF–guard conflict, E3 CBF on | 19 % | **9.0 %** (4.7–17.0) | `a2/` |
-| CBF asked for more than the 15 cm/s cap | – | 22.5 % of updates (9.8–43.5) | `a2/` |
-| No solution while guard or wall limiting, CBF-on runs | 24 % (10–52), 40 of 40 | 24.1 % (8.9–50.3), 38 of 38 | `a2/` |
+| CBF asked for more than the 15 cm/s cap | – | 22.7 % of updates (9.8–43.5), 39 CBF-on runs | `a2/` |
+| No solution while guard or wall limiting, CBF-on runs | 24 % (10–52), 40 of 40 | 24.2 % (8.9–50.3), 39 of 39 | `a2/` |
 | Wall clip, E3 CBF on / off | 69 % / 64 % | 71.7 % / 66.2 % (grip taken when the command reaches the bridge) | `a2/` |
 | Grip missing | 29 % (2–62) | **0.5 % (0–3.6) of the motion**; 29 % reproduces over all enabled time, i.e. the idle tail after the last release | `a2/` |
 | Span at full length (twin clamp) | 35 / 27 / 9 % | **0–5 % of commanded updates**; the first pass counted all updates | `a2/` |
-| Hand speed p95 | 33 cm/s (24–40) | 26.3 cm/s (20.5–35.1) with the procedure's 0.23 s median filter | `a2/` |
+| Hand speed p95 | 33 cm/s (24–40) | 26.6 cm/s (20.5–36.5), 48 runs, with the procedure's 0.23 s median filter | `a2/` |
 | Robot speed p95; follow lag | 14.8 cm/s; 0.50 s | 14.7 cm/s; 0.5 s (0.47–0.53) | `a2/`, `a8/` |
-| What predicts losing the margin | hand speed (first-order 8 cm/s) | **Not hand speed** (below-margin share falls from 41 % to 12 % as hand speed rises). The twin clearance's approach rate does: 11–14 % when not approaching, 31 % at 5–10 cm/s, 39 % at 10–20 cm/s, 50 % at 17 cm/s (near the 15 cm/s cap) | `a2/speed_clearance.json` |
+| What predicts losing the margin | hand speed (first-order 8 cm/s) | **Not hand speed** (below-margin share falls from 41 % to 12 % as hand speed rises). The twin clearance's approach rate does: 11–14 % when not approaching, 31 % at 5–10 cm/s, 39 % at 10–20 cm/s, levelling at 38–41 % up to 30 cm/s (23 frames above). The logistic fit's 50 % point (17.5 cm/s) is an extrapolation, not a measured threshold. The approach rate is the twin clearance's own rate of change, so this describes the episodes rather than explaining them | `a2/speed_clearance.json` |
 | Lost-clearance episodes, CBF on (strict classes, log associations) | – | 309: relaxation with another limit 223, measured/twin clearance disagreement 38, speed or acceleration associated 26, workspace clipping 15, unexplained 6, input loss 1 (301 and 216 / 37 before live_202451 was kept). (`class_summary.csv` held the loose column, 229/11/13/45/2/1, until 25 Nov afternoon; it now holds both) | `a2/class_summary.csv` |
 | Contact episodes | – | 29: 25 "no solution"; in all 29 the twin's own clearance fell below the margin; at the contact frames the twin still saw 6.0 cm (−0.3 to 11.8) and the real sheet was 11.6 cm further in (4–39): both the CBF's infeasibility and the twin's error were needed | `a2/`, `a2/timeline_*.pdf` |
 | Gap vs residual (primary test 3) | r = 0.71, slope 1.3, 49 runs | r = 0.77 (0.64–0.88) with the first-pass definition, n = 48; **r = 0.84 (0.73–0.93), slope 1.6**, n = 48 with commanded frames; residual and gap from different cameras r = 0.82 / 0.84 (E3: 0.88 / 0.93). Shared registration and twin state remain; not a warning test | `a3/gap_vs_residual.json` |
-| Drift | 20–80 mm within 10–50 min | theta_drift 45 mm; drift episodes > 1 s in 36 of 48 runs; disconnected corners rare | `a3/` |
+| Drift | 20–80 mm within 10–50 min | theta_drift 45 mm; drift episodes > 1 s in 36 of 48 runs; disconnected corners rare. Run-median error against minutes since the fit (Spearman, 100 000 permutations): all 23 E3/E4 runs on the E1 fit −0.52 (p = 0.013); stratified by block (box_1, box_2, E4) −0.20 (p = 0.38); box_1 −0.66 (p = 0.044), box_2 +0.12, E4 +0.20; E5 after-runs stratified by fit −0.12 (p = 0.76). Runs within 10 min of their fit: 0 to −28 mm (8 runs). Growth with the fit's age is not established; the first-pass figures are not reproduced | `a3/trend.json` |
 | Per-run grip refit (A3 step 3) | – | 19 of 48 runs had a 3 s still hold before motion; the refit lowered that hold's error 11.7 → 8.7 mm but not the run's error (robust RMS −0.15 mm, p = 0.09; p95 p = 0.86): the drift is not a start-of-run grip error | `a3/refit_tests.json` |
 | Depth-calibrated margin | – | Empirical frame-quantile offset from box_1: +11.7 cm (not conformal: frames are dependent, obstacles differ). Frame coverage box_2 86 %, E4 88 %, E5 96 %; whole runs covered: box_2 1 of 8, E4 0 of 5, E5 10 of 24. Run-level split conformal needs ≥ 19 runs for a finite 95 % bound (box_1 has 10) | `a3/conformal.json` |
 | Warm-up, paired replay (primary test 2) | to test | Pooled: fitted vs distorted −0.10 mm (−0.40 to +0.41), 16 of 25 runs, p = 0.75. Pooling four questions; superseded by the directional review below | `a4/paired_tests.json` |
-| Warm-up, directional review (4 fits) | – | Eligible = distorted worse than reference in every run. **D5 bending ×30: eligible (6/6)**, fit removed 59 % of the RMS and 98 % of the p95 mismatch, bias −1.1 (R) / +3.5 (D) / −6.7 mm (F, overshoot). **D1 stretch ×0.8: not eligible** (1/5; on the still hold the reference costs 37.0 mm vs 35.8 at the start). D3 hands: worse after the fit; combined: 24 % of the RMS mismatch, bending moved the wrong way (not applied). D1's and D5's bending fits both end near ×0.55 of the strip value | `a4/directional.json` |
+| Warm-up, directional review (4 fits) | – | Eligible = distorted worse than reference in every run. **D5 bending ×30: eligible (6/6)**, fit removed 59 % of the RMS and 98 % of the p95 mismatch. In absolute terms: robust RMS D − R +0.85 mm, F − D −0.5 mm (6 of 6, p = 0.031, the 6-run minimum) on errors near 31 mm, F − R still +0.43 mm; p95 D − R +5.2 mm, F − D −5.1 mm; \|median\| F − D +3.2 mm (worse). Bias −1.1 (R) / +3.5 (D) / −6.7 mm (F, overshoot). **D1 stretch ×0.8: not eligible** (1/5; on the still hold the reference costs 37.0 mm vs 35.8 at the start). D3 hands: worse after the fit; combined: 24 % of the RMS mismatch, bending moved the wrong way (not applied). D1's and D5's bending fits both end near ×0.55 of the strip value | `a4/directional.json` |
 | Calibration across days (paired replay) | −50 to −84 mm vs ±14 mm (not paired) | Calibrated model better than the 20 Nov nominal in **24 of 24 runs**: median \|twin − depth\| −36.5 mm (E3, p = 7.6e-6), −52.1 mm (20 Nov runs) | `a4/` |
 | D3 failure | cause open | Hand height is informed on the still hold but trades off with stretch (correlation −0.62 in D3, +0.04 in E1): the staged fit, not a missing signal | `a4/d3_sensitivity.json` |
 | Stretch fits | 7 of 8 within ×0.034–0.041 | same; CV 7.4 % without D3. **The repeatability comes from the sag start:** refitted from the live twin's state the hold is flat within 1 mm over about a decade in all six fit-apply warm-ups, each range still excluding the nominal 30 000 | `a5/fits.csv`, `a5/starttest.csv` |
 | Guard layers (A6) | – | **Within E4** (same obstacle and hour): guard off (3) robot–robot edge p95 +4.0 cm beyond rest (max +7.8), depth-in-box 17 frames, clearance p5 −0.9 cm; guard on (2) −1.9 cm, 91.5 frames, −7.7 cm. Pooled rows (36 "both" runs over E3/E4/E5: +5.7 cm, 0 frames) are confounded. Wrist force change uninformative (12–13 N p95 everywhere, gate H5 open) | `a6/layers.csv` |
 | Stretch limit and grip loss (A6 step 5, operator) | – | Span beyond rest + 3 cm for ≥ 0.5 s: 19 episodes, all in the 3 guard-off runs (pair 01 in all three, from 7 / 10 / 17 s); none in the other 45 runs. These are stretch-limit violations, not slip onsets: a Blue-side grip was lost once per run near the end (operator: stopped within 5–10 s; the last robot–robot exceedance came 3–10 s before the deadman release). Reported qualitatively | `a6/slip_candidates.csv`, review form |
 | Visual correction on hardware (A7) | – | Corrected vs free twin, 48 runs: robust RMS 33.2 → 31.0 mm (46 of 48, p = 1e-11), p95 111 → 99 mm, real − twin clearance −5.7 → −4.9 cm (47 runs before live_202451: 33.3 → 31.4, −6.2 → −5.2); on the withheld Silver wrist camera better in 20 of 21. The estimator alone on that camera: 17.7 mm RMS, p95 42 mm | `a7/` |
-| Prediction (A8, E2) | – | Recorded-future-grip conditional replay (oracle input, starts over the whole recording; re-run 26 Nov on all 48 runs with the leak-fixed code): 1 s 32.3 vs 35.0 mm holding still (42 of 47, p = 3e-7), 0.33 s −0.2 mm, 0.1 s none; the live corrected twin 0.5 mm better at 1 s. In deadman windows: oracle 1 s −2.7 mm (37/40); causal held grips −0.1 / −0.5 / −0.45 mm at 0.1 / 0.33 / 1 s (38 of 40 at 1 s); constant-velocity grips +0.95 mm at 1 s (worse, 5 of 40 better). No useful causal forecast beyond persistence | `a8/prediction_summary*_cmd.json` |
-| Timing (A8) | frame p95 11–17 ms | frame p95 15.4 ms (10.9–18.1), CBF 5.8 ms p95; hand state age 137 ms, depth age 144–153 ms, estimator 245 ms (p95 405) | `a8/` |
+| Prediction (A8, E2) | – | Recorded-future-grip conditional replay (oracle input, starts over the whole recording; re-run 26 Nov on all 48 runs with the leak-fixed code): 1 s 32.3 vs 35.0 mm holding still (medians of each; paired difference −1.4 mm, 42 of 47, p = 3e-7), 0.33 s −0.2 mm, 0.1 s none; the live corrected twin 0.5 mm better at 1 s. In deadman windows: oracle 1 s −2.7 mm (37/40); causal held grips −0.1 / −0.5 / −0.45 mm at 0.1 / 0.33 / 1 s (38 of 40 at 1 s); constant-velocity grips +0.95 mm at 1 s (worse, 5 of 40 better). No useful causal forecast beyond persistence | `a8/prediction_summary*_cmd.json` |
+| Timing (A8) | frame p95 11–17 ms | frame p95 15.4 ms (10.9–18.1), CBF 5.8 ms p95. Missed frames (`a8/deadline.json`; per-frame compute times are not logged): the rolling 10 s frame-time p95 exceeded 16.7 ms at some time in 20 of 48 runs (for most of the window in 7, mostly E5); the twin catches up, so its states were a whole frame or more behind schedule in 1.2 % of 60 303 commanded states (0.2–2.3 % per run; lateness beyond the delay p50 13.5 ms, p99 40 ms, max 110–173 ms); one stall (live_164006, 57 frames skipped); hand state age 137 ms, depth age 144–153 ms, estimator 245 ms (p95 405) | `a8/` |
 
 Claims affected: §1 item 3 and §5.2 (failures from latency when the person moved fast) are replaced by the approach
 rate and the joint CBF-infeasibility + twin-error mechanism; §1 item 6 and §5.3 (guard 24 %, conflict 19 %) are
@@ -454,19 +486,19 @@ guard, cap and wall change its output.*
 
 | Statement | Evidence | Strength |
 | --- | --- | --- |
-| The full loop runs live on two Jaco2 arms with a human leader: twin at a nominal 60 Hz, CBF at 15 Hz | 48 closed-loop runs on 21–22 Nov; frame p95 15.4 ms (10.9–18.1), so some frames miss 16.7 ms | Strong (deadline-miss share to report) |
-| Twin-based avoidance reduced depth-in-box exposure on real obstacles | E3: runs 4/9 vs 9/9 (Fisher p = 0.029); frames 0 vs 147 (p = 0.00008); clearance p5 +3.1 vs −11.1 cm | Moderate: one session, interleaved not randomised, depth inside the prism, not visually confirmed |
+| The full loop runs live on two Jaco2 arms with a human leader: twin at a nominal 60 Hz, CBF at 15 Hz | 48 closed-loop runs on 21–22 Nov; frame p95 15.4 ms (10.9–18.1); rolling p95 over the 16.7 ms budget at some time in 20 of 48 runs; twin states a whole frame or more behind schedule 1.2 % of the time (0.2–2.3 % per run), one 57-frame stall | Strong |
+| Twin-based avoidance reduced depth-in-box exposure on real obstacles, without holding the margin | E3: frames 0 vs 147 (p = 0.00008); clearance p5 +3.1 vs −11.1 cm (both robust to 29 perturbations); runs 4/9 vs 9/9 (Fisher p = 0.029, fragile: 3/9–7/9). Every CBF-on run 2–53 % of frames below 9.5 cm (20 vs 29 %, pooled p = 0.09; box_1 p = 0.008, box_2 p = 0.89) | Moderate: one session, interleaved not randomised, depth inside the prism, not visually confirmed; box_2 alone (4 + 4 runs) is weaker |
 | The guard keeps the grasp intact under over-pull, at a cost in clearance | E4 guard off: stretch limit violated and a Blue-side grip lost in 3/3 (operator; spans beyond rest + 3 cm in 3/3, 0/2 guard on, 0 of 45 other runs); guard on had more depth-in-box frames (91.5 vs 17) | Moderate (n = 3 + 2; grip loss operator-assessed, time not located) |
 | CBF-on contact co-occurs with competing limits and with twin error | At the contact frames the workspace wall blocked the CBF's correction in 21/29 episodes (321 of 478 frames), the guard in 2, a wall without blocking in 2, hands above the robot cap with the robots clear of the walls in 3, 1 unresolved; twin 4–39 cm (median 11.7) too far out | Moderate (limits measured from the logs; unavoidability not proven) |
-| The CBF keeps the sheet off the obstacle in simulation, and holds the margin where the pull allows it | Clean bench, hands ≤ 0.15 m/s: R3 no contact in 21 CBF-on carries (true minimum 7.4–12.9 cm), the guard alone 4.9–5.4 cm. R6: feasible 0.50 m pull 12.9 cm vs 5.4 cm without the CBF; on the 0.65 and 0.80 m pulls no contact (4.9 cm; 0.5–2.8 cm in 3 of 3) against 14.7 and 8.6 s of contact without it, but 9–17 s below the margin. 16 Nov (old plant, S4/S5): contact in every no-CBF run | Strong (simulation; plant and twin share the solver; one run per R6 setting except the system at 0.80 m) |
-| With guard priority, the stretch guard protects the sheet when clearance and slack conflict | R6 (ideal grips, material S): in all 14 runs with the guard in charge no grip pair reached its rest length (largest −1.7 to −4.7 %), true pull p95 3–28 N. With clearance priority or the guard off: 21–75 % beyond rest length, 350–3100 N p95 in the elastic plant (a real sheet would tear or slip). Giving up the guard bought clearance once (0.65 m, guard off: 8.1 vs 4.9 cm, at 36 % stretch); otherwise none (0.50 m: 11.5–11.6 vs 12.9 cm; 0.80 m clearance first: 0.3 cm) or contact (0.65 m clearance first 0.75 s; 0.80 m guard off 1.7 s). The 16 Nov pinned-grip figures (59–1146 vs 4–7 N) are superseded | Strong in simulation (elastic-plant pull, not hardware force); on hardware spans, not force or strain |
+| In simulation the CBF holds the margin where the pull allows it, and kept the sheet off the box on deeper pulls | Clean bench, hands ≤ 0.15 m/s. R3: true minimum 7.4–12.9 cm in 21 CBF-on carries against 4.9–5.4 cm with the guard alone; no contact either way, so R3 tests the margin, not contact. R6: feasible 0.50 m pull 12.9 cm vs 5.4 cm without the CBF; on the 0.65 and 0.80 m pulls no contact (4.9 cm; 0.5–2.8 cm in 3 of 3) against 14.7 and 8.6 s of contact without it (one run each), but 9–17 s below the margin. 16 Nov (old plant, S4/S5): contact in every no-CBF run | Strong for the margin (R3); moderate for contact (one CBF-off run per pull depth, 0.5 cm at the closest). Plant and twin share the solver; one run per R6 setting except the system at 0.80 m |
+| With guard priority, the stretch guard protects the sheet when clearance and slack conflict | R6 (ideal grips, material S): in all 14 runs with the guard in charge no grip pair reached its rest length (largest −1.7 to −4.7 %), true pull p95 3–28 N. With clearance priority or the guard off: 21–75 % beyond rest length (the elastic plant then reports 350–3100 N p95; these are not real-sheet forces, so report the stretch). Giving up the guard bought clearance once (0.65 m, guard off: 8.1 vs 4.9 cm, at 36 % stretch); otherwise none (0.50 m: 11.5–11.6 vs 12.9 cm; 0.80 m clearance first: 0.3 cm) or contact (0.65 m clearance first 0.75 s; 0.80 m guard off 1.7 s). The 16 Nov pinned-grip figures (59–1146 vs 4–7 N) are superseded | Strong in simulation (elastic-plant pull, not hardware force); on hardware spans, not force or strain |
 | The twin–reality gap is set by solver convergence, grip model and effective stretch, not by bend or shear | 20 Nov factorial and replays: bend/shear move the twin 2–14 mm against a 97 mm gap; point grips 27.7 mm vs 3 cm patch 35.3 mm and 6 cm patch 42.6 mm; stretch fit took −50…−84 mm to ±14 mm | Strong (one sheet) |
 | The effective stretch at this solver is far below nominal | Calibrated twin better than nominal in 24/24 runs (bundle); the still hold excludes the nominal from either start | Moderate. Its precise value is not identified: from the twin start the hold is flat over about a decade; ×0.034–0.041 is set by the sag start |
-| A twin too stiff in bending is detected and corrected by the warm-up | D5: mismatch visible in 6/6 runs, 59 % RMS / 98 % p95 removed on held-out runs, bias overshoot; D1 and D5 sag-start fits agree near ×0.55 of the strip value | Moderate: one eligible case; the fit finds it only from the sag start (twin start: upper bound only), so the evidence is the held-out motion, not identifiability |
-| A twin clearly too extensible or too stiff in bending is detected and largely corrected by the warm-up (simulation, known truth) | R2d: twin one decade wrong (stretch ×0.1, bending ×10 of the truth; alone and together), stretch and bending fitted with the grips held, R2's 8 datasets: visible in 24 of 24, held-out error lower in 24 of 24. Twin's own mesh: A 6.1–8.5 → 3.7–4.2 mm, S 4.0–5.9 → 1.0–1.1 mm (true values 0.1–0.2 mm); fine plant 3.3–6.2 → 1.1–2.8 mm, below the true-value twin (3.6 / 1.3 mm). Bending from ×10 returns to ×0.9–1.05 (A) and ×2.2–2.7 (S) of the truth; stretch moves part of the way, from ×0.1 to ×0.22 (A) and ×0.50 (S) alone, ×0.40 and ×1.5 with bending also wrong (34–83 % of the log distance) | Strong for the twin's error (simulation); the values are effective and biased by the sag start, not identification. From the twin start the fit fails once bending is wrong (stretch runs to the search edge) |
-| The gap drifts within a session | Twin − depth +2 mm after the fit, −20 to −80 mm within 10–50 min | Moderate (one session) |
+| A twin too stiff in bending is detected and partly corrected by the warm-up | D5: mismatch visible in 6/6 runs, 59 % RMS / 98 % p95 removed on held-out runs: 0.5 of 0.85 mm robust RMS on errors near 31 mm (p = 0.031, the 6-run minimum), 5.1 of 5.2 mm p95; the fitted twin stays 0.4 mm worse than the reference, its \|median\| error grew 3.2 mm, bias overshoot; D1 and D5 sag-start fits agree near ×0.55 of the strip value | Weak to moderate: one eligible case and a sub-millimetre effect; the fit finds it only from the sag start (twin start: upper bound only), so the evidence is the held-out motion, not identifiability |
+| A twin clearly too extensible or too stiff in bending is detected and largely corrected by the warm-up (simulation, known truth) | R2d: twin one decade wrong (stretch ×0.1, bending ×10 of the truth; alone and together), stretch and bending fitted with the grips held, R2's 8 datasets: visible in 24 of 24, held-out error lower in 24 of 24. Twin's own mesh: A 6.1–8.5 → 3.7–4.2 mm, S 4.0–5.9 → 1.0–1.1 mm (true values 0.1–0.2 mm); fine plant 3.3–6.2 → 1.1–2.8 mm, below the true-value twin (3.6 / 1.3 mm). Bending from ×10 returns to ×0.9–1.05 (A) and ×2.2–2.7 (S) of the truth; stretch moves part of the way, from ×0.1 to ×0.22 (A) and ×0.50 (S) alone, ×0.40 and ×1.5 with bending also wrong (34–83 % of the log distance) | Strong for the twin's error (simulation); the values are effective and biased by the sag start, not identification. The fit lands at nearly the same held-out error from any start: from a correct twin (R2) the matched mesh with material A went 0.16 → 4.25 mm (worse), the fine plant 3.65 → 2.77 mm, so it can worsen a twin that is already right. From the twin start the fit fails once bending is wrong (stretch runs to the search edge) |
+| The twin's error varies from run to run, already minutes after a fit | Run-median twin − depth on fitted twins +4 to −64 mm; 0 to −28 mm in the 8 runs within 10 min of their fit; excursions above 45 mm for > 1 s in 36 of 48 runs (`a3/trend.json`, `drift_summary.json`) | Moderate (one session). Growth with the fit's age is not established (§6.2) |
 | The clearance gap is observable from the depth residual | r = 0.84, 48 runs (run medians); 0.82–0.84 across cameras | Moderate (in-sample association; warning performance untested) |
-| The robots lag the human by about 0.5 s and saturate at 15 cm/s; the person moved at p95 26 cm/s | A2, A8, 48 runs | Strong |
+| The robots lag the human by about 0.5 s and saturate at 15 cm/s; the person moved at p95 26.6 cm/s | A2, A8, 48 runs | Strong |
 | The CBF and the stretch guard act often and sometimes oppose each other | CBF active 66 % of E3 CBF-on updates, guard 13 %, opposing 9 % (A2) | Moderate |
 | Without the guard the CBF over-stretched the sheet and kept more clearance, but not all; the guard alone kept slack and let the sheet touch | E4 guard off: stretch limit violated from 7–17 s, 3–35 depth-in-box frames, mostly before the grip loss; E3 CBF off: 147 frames | Moderate (n = 3; CBF-off on other obstacles) |
 | The arms spent much of the commanded time at their workspace walls, and the CBF plans without them | Outward command clipped in a median 66–72 % of E3 updates (A2); no workspace terms in the twin or CBF code | Moderate |
@@ -483,6 +515,9 @@ guard, cap and wall change its output.*
 | Statement | What is missing | Analysis |
 | --- | --- | --- |
 | Visually confirmed contact | Not pursued (decided 25 Nov evening): the paper reports depth inside the obstacle prism | A1 |
+| The CBF holds the 9.5 cm margin on hardware | Not supported: every CBF-on E3 run spent 2–53 % of its frames below it; less time than with the CBF off on box_1 (p = 0.008), not on box_2 (p = 0.89) | Limitation (C2) |
+| The warm-up fit cannot harm a twin that is already right | Not supported: from a correct twin on the matched mesh it raised the held-out error 0.16 → 4.25 mm (R2, material A); on hardware every fitted E5 twin stayed worse than the reference (+0.6 mm, 5 of 25 runs better) | R2, A4 |
+| The twin's error grows with the age of the fit | Not supported (`a3/trend.json`): pooled over 23 E3/E4 runs −0.52 (p = 0.013), but within the obstacle blocks −0.20 (p = 0.38); only box_1's first hour (−0.66, p = 0.04, one of seven blocks); E5 after-runs −0.12. Fit age, obstacle and run order coincide in this session | A3 (done) |
 | Which CBF-on contacts the robots could not have avoided | The wall blocked the CBF's correction in 21 of 29 (measured, `walls/`), which does not exclude another admissible motion; a feasibility check with walls and spans needs the CBF rows, which were not logged. 1 episode (2 frames) unresolved; twin error stays a concurrent cause | Moment review |
 | When the Blue-side grip was lost in each guard-off run | Not located and not needed: reported qualitatively (operator: run stopped within 5–10 s of the loss) | – |
 | The loop is safe below a measurable leader speed | Not supported: losing the margin follows the approach rate, not hand speed; a warning feature must be causal and held-out | A2 (R3 keeps the hands within the robots' cap, so it cannot test this) |
@@ -524,6 +559,10 @@ guard, cap and wall change its output.*
 | Moses interval of the Hodges–Lehmann shift (12.2–33.2 cm) | `stats_primary.py` before 25 Nov | One step too narrow (coverage 94.9 % in simulation); 12.1–33.6 cm |
 | Calibration outweighs visual correction (true coefficients −52 %, correction −15 %) | Sim report S3; this plan §6.1 (24 Nov) | Holds when the twin's grip model matches the plant (R2, R2d). With point grips on the 3 cm patch plant (R1) true coefficients change nothing: the grip model sets a 13 mm floor |
 | The guard bounds pull to 4–7 N p95, 59–1146 N without it | Sim report S4; this plan §6.1 (24 Nov) | Old pinned-grip plant. With ideal grips (R6) the guard in charge keeps every pair short of rest length (3–28 N p95); without it 21–75 % stretch |
+| Twin − depth +2 mm after the fit, −20 to −80 mm within 10–50 min | This plan §5.5, §6.1 (24–25 Nov) | Not produced by any script. Scripted (`a3/trend.json`): no trend with the fit's age within the obstacle blocks (−0.20, p = 0.38); runs within 10 min of a fit already 0 to −28 mm |
+| Losing the margin reaches 50 % at a 17 cm/s approach rate | This plan §5.0 (25 Nov) | The logistic fit's extrapolation: the measured share levels at 38–41 % from 10 to 30 cm/s (23 frames above). Report the bins |
+| R3 shows that the CBF keeps the sheet off the obstacle | This plan §6.1 (26 Nov morning) | R3's CBF-off carries did not touch either (4.9–5.4 cm): R3 shows the margin, not contact prevention. Contact without the CBF comes from R6 (one run per pull depth) and the 16 Nov study |
+| D5: the warm-up removed 59 % / 98 % of the bending mismatch (as a headline) | This plan §1, §6.1, §7 (25 Nov) | True, but 0.5 mm robust RMS on errors near 31 mm; the fitted twin stays worse than the reference. Give the absolute numbers with the percentages |
 
 ---
 
@@ -545,43 +584,48 @@ directional test, so "twin calibration" claims less. Use "effective calibration"
    (twin nominal 60 Hz with deadline misses, CBF 15 Hz, about 0.6 s from hand to robot).
 2. **Time-resolved hardware evaluation of avoidance and stretch limitation.** Each moment labelled with module state,
    grasp, tracking, human motion, robot authority, competing limits, twin error and the evidence for infeasibility.
-   Results: avoidance reduced depth-in-box exposure (E3); CBF-on contacts co-occur with competing limits (mostly a
+   Results: avoidance reduced depth-in-box exposure but did not hold the margin (E3); CBF-on contacts co-occur with competing limits (mostly a
    robot held at its workspace wall) and with twin error; the guard keeps the grasp at a cost in clearance, and
    without it the stretch limit was violated and a grip lost in every run (E4). Intentional ablations and supported infeasible intervals are reported apart from
    nominal control, never removed from the time accounting.
 3. **Calibration judged by error against depth, directionally.** The calibrated twin beats the nominal one in 24 of
    24 runs across days (bundle effect; factor split pending). From deliberately wrong twins, the warm-up's chosen
-   bending improves held-out motion after a visible bending error (D5) and the fit does not correct hand height (D3);
+   bending improves held-out motion after a visible bending error (D5, by 0.5 mm robust RMS; the fitted twin stays
+   slightly worse than the reference) and the fit does not correct hand height (D3);
    a ×0.8 stretch error is below what the warm-up can see. The still hold bounds stretch only to about a decade
    (twin-start refits): report the effective stretch as "far below nominal", not as a precise, repeatable value.
-4. **The gap is visible online** (residual vs clearance error, across cameras) and drifts within a session; the
-   offset it implies is an empirical, not certified, margin.
+4. **The gap is visible online** (residual vs clearance error, across cameras) and varies from run to run, already
+   minutes after a fit; the offset it implies is an empirical, not certified, margin that rarely covers a whole run
+   on another obstacle.
 5. **Supporting simulation on a clean bench** (exact hands and calibration, violations only on purpose; known
-   truth): the warm-up from a twin one decade wrong in the identifiable direction lowers the twin's error in every
-   case, with biased values (R2d); with guard priority the stretch guard protects the sheet on pulls where clearance
-   and slack cannot both hold, and the loop keeps the sheet off the box but not the margin (R6); a wrong twin
-   overstates its clearance at the closest approach by 1.3–1.7 cm (R3).
+   truth): the warm-up fit lands at nearly the same twin error from any start, which lowers the error of a twin one
+   decade wrong in the identifiable direction in every case (R2d) but raised it for a correct twin on the matched
+   mesh (R2), with biased values; with guard priority the stretch guard protects the sheet on pulls where clearance
+   and slack cannot both hold, and the loop narrowly keeps the sheet off the box (0.5–2.8 cm) but not the margin
+   (R6); a wrong twin overstates its clearance at the closest approach by 1.3–1.7 cm (R3).
 
 **Claims and their status.**
 
 | Claim in the paper | Evidence | Status |
 | --- | --- | --- |
-| C1 The loop runs live with a human; stated rates and latencies | Timing logs | Ready; add the deadline-miss share (A8) |
-| C2 Avoidance reduces depth-in-box exposure on real obstacles | E3, A1b | Ready as depth inside the obstacle prism (decided 25 Nov evening), robust to the measurement definitions for frames and clearance (not for the run count) |
+| C1 The loop runs live with a human; stated rates and latencies | Timing logs, `a8/deadline.json` | Ready: twin a whole frame or more behind schedule in 1.2 % of commanded states (0.2–2.3 % per run), rolling p95 over budget at some time in 20 of 48 runs, one 57-frame stall |
+| C2 Avoidance reduces depth-in-box exposure on real obstacles | E3, A1b | Ready as depth inside the obstacle prism (decided 25 Nov evening), led by frames and clearance, which are robust to the measurement definitions (the run count is not). State that the margin was not held: every CBF-on run spent 2–53 % of its frames below 9.5 cm |
 | C3 CBF-on contacts co-occur with competing limits (guard, walls) and with twin error | A2 episodes, timelines, `walls/` | Ready: per-interval limits from the logs (review form); unavoidability not proven |
-| C4 Without the guard the stretch limit is violated and the grasp lost; with it, clearance is given up when both cannot hold | E4 spans, A6, operator | Ready (grip loss qualitative) |
+| C4 Without the guard the stretch limit is violated and the grasp lost; with it, clearance is given up when both cannot hold | E4 spans, A6, operator | Ready as a description: 3 guard-off vs 2 guard-on runs, no test; grip loss qualitative (operator) |
 | C5 Calibration closes most of the gap (bundle) | A4 across days | Ready; the factor split is open |
-| C6 The warm-up corrects a visible bending error | A4 directional (D5); R2d (simulation, known truth) | Ready with one eligible hardware case, on held-out motion; report D1/D3/combined beside it and the start-state dependence of the fit (A5 starttest). Simulation: a one-decade too-extensible and/or too-stiff-in-bending twin corrected in 24 of 24 (R2d), values biased |
-| C7 The gap is visible online and sets an empirical margin | A3 | Ready as an association; no warning test, no guarantee |
+| C6 The warm-up partly corrects a visible bending error | A4 directional (D5); R2d and R2 (simulation, known truth) | Ready only narrowed. Hardware: one eligible case, on held-out motion, 0.5 mm robust RMS on errors near 31 mm (6 of 6, p = 0.031), the fitted twin still 0.4 mm worse than the reference; give the absolute numbers beside the percentages, D1/D3/combined beside it, and the start-state dependence of the fit (A5 starttest). Simulation: held-out error lower in 24 of 24 from a one-decade-wrong twin (R2d), but the fit lands at nearly the same error from any start and raised it from a correct twin on the matched mesh (R2): say it moves the twin to an effective point, not that it corrects it |
+| C7 The gap is visible online and sets an empirical margin | A3 | Ready as an association (r = 0.84); no warning test, no guarantee. The offset rarely covers a whole run elsewhere (box_2 1 of 8, E4 0 of 5, E5 11 of 25). Say the gap varies from run to run, not that it grows with the fit's age (`a3/trend.json`) |
 | C8 Visual correction helps a little | A7 | Ready as conditional replay |
-| C9 Clearance and slack conflict; the priority decides | E3, E4, A2, A6; R6 (sim) | Ready on hardware and in simulation. R6: guard priority protected the sheet in every run and kept it off the box at the deepest pull (not the margin); without it 21–75 % stretch for at most 3.2 cm more clearance; no single retuning did better (one run each). The R6 figure needs a paper version |
+| C9 Clearance and slack conflict; the priority decides | E3, E4, A2, A6; R6 (sim) | Ready on hardware and in simulation. R6: guard priority protected the sheet in every run and narrowly kept it off the box at the deepest pull (0.5–2.8 cm, not the margin; 4 of 6 single-parameter changes touched); without it 21–75 % stretch for at most 3.2 cm more clearance; no single retuning did better (one run each). Report the stretch, not the elastic plant's forces. The R6 figure needs a paper version |
 
-**Do not claim:** a safety guarantee of any kind, on the real sheet or the twin; confirmed physical contact without
-independent labels; that any CBF-on contact was proven unavoidable (at most log-consistent or operator-assessed);
+**Do not claim:** a safety guarantee of any kind, on the real sheet or the twin; that the CBF held the 9.5 cm margin
+on hardware; confirmed physical contact without independent labels; that any CBF-on contact was proven unavoidable (at most log-consistent or operator-assessed);
 that contacts in relaxation episodes owe nothing to perception or the model; material identification or a material
 modulus; a precise or repeatable stretch value (it is set by the fit's start state); stretch recovery from a
-too-extensible start on hardware (in simulation it is partial and biased, R2d); recovery of a too-stiff stretch or a
-too-soft bend (not identifiable); shear or hand-height identification; a conformal or
+too-extensible start on hardware (in simulation it is partial and biased, R2d); that the warm-up fit cannot harm a
+twin that is already right (R2); that the twin's error grows with the age of the fit; recovery of a too-stiff stretch or a too-soft bend (not identifiable); a
+margin-loss threshold in approach rate (the 50 % point is an extrapolation); contact prevention from R3 (its CBF-off
+carries did not touch either); the simulated elastic sheet's forces as real tear or slip forces; shear or hand-height identification; a conformal or
 certified margin; a useful causal forecast of the sheet (≤ 0.5 mm over persistence); a safe hand speed; a pull or force bound on hardware; online adaptation; generality beyond one
 sheet, one operator and two obstacles; that the slack–clearance weights are tuned; "first" physics twin plus CBF,
 calibrated margin or real-hardware deployment.
@@ -704,8 +748,8 @@ log: `experiments/sim_eval/rerun/README.md`; procedure §9.*
 | --- | --- | --- | --- |
 | R1 | Replay decomposition (S3) with the hardware's point grips on the 16 Nov patch-clamp datasets | Done. Not a warm-up test (the twin started near the truth). With the grip model wrong, neither fitted nor true coefficients help (13 mm floor); correction −0.3 mm | `results_rerun/r1/` |
 | R2 | Identification with known truth from a twin at the nominal (A: no error; S: stretch ×0.5, bending ×3) | Done. Bending identified from the person's cue moves; stretch only bounded below from the twin start and biased soft (×0.22) from the sag start; identification cuts the held-out error on S from 5.2 to 1.2–1.5 mm (matched mesh) | `results_rerun/r2/` |
-| R2d | The warm-up from a twin one decade wrong in the identifiable direction (stretch ×0.1, bending ×10 of the truth; alone and together), offline on R2's 8 datasets | Done 26 Nov. Visible and improved in 24 of 24; 38–83 % of the mismatch removed on the twin's own mesh; values biased (§6.1). The twin-start variant fails once bending is wrong; a faithful twin-start test would need Isaac recordings with the wrong twin running live (not run) | `results_rerun/r2d/` |
-| R3 | Closed-loop carries with the wrong (nominal), identified and true twin at 0.05–0.15 m/s; CBF off | Done. No contact with the CBF on (21 carries, true minimum 7.4–12.9 cm); the wrong twin overstates its clearance at the closest approach by 1.3–1.7 cm, the identified ~0.9 cm, the true ~0.25 cm | `results_rerun/r3/` |
+| R2d | The warm-up from a twin one decade wrong in the identifiable direction (stretch ×0.1, bending ×10 of the truth; alone and together), offline on R2's 8 datasets | Done 26 Nov. Visible and improved in 24 of 24; 38–83 % of the mismatch removed on the twin's own mesh; values biased (§6.1). The fit lands at nearly the same held-out error as from a correct twin (R2), so the gain is the distortion exceeding the fit's own floor. The twin-start variant fails once bending is wrong; a faithful twin-start test would need Isaac recordings with the wrong twin running live (not run) | `results_rerun/r2d/` |
+| R3 | Closed-loop carries with the wrong (nominal), identified and true twin at 0.05–0.15 m/s; CBF off | Done. No contact with the CBF on (21 carries, true minimum 7.4–12.9 cm), nor with it off (2 carries, 4.9–5.4 cm): R3 tests the margin, not contact; the wrong twin overstates its clearance at the closest approach by 1.3–1.7 cm, the identified ~0.9 cm, the true ~0.25 cm | `results_rerun/r3/` |
 | R6 | Controlled conflicts: descents of 0.50 m (feasible), 0.65 and 0.80 m (hands 7 cm below the box top) at 0.10 m/s; system (guard priority), clearance priority, guard off, CBF off; at 0.80 m the guard gain, slack and barrier rate one at a time; the system at 0.80 m three times | Done 25 Nov with ideal grips (the first set, in which the arms could not reach the CBF's 45–50 cm moves, is withdrawn). Guard priority protects the sheet in every run; without it 21–75 % stretch; the loop as built kept the sheet off the box at 0.80 m (3 of 3) but not the margin; no single change did better (§6.1, §6.2) | `results_rerun/r6/runs.csv`, `tradeoff.pdf` |
 | R4, R5, R7 | Real hand paths, injected-error attribution, workspace walls | Dropped with the clean bench: they reproduce setup errors the bench excludes | – |
 
@@ -836,6 +880,8 @@ on the 1 December submission after its P0 checks, not from the deadline alone.
   recordings from the logs (`paper coverage`, Table III's time per condition) and the configuration check against
   the lab records (`paper config`, 0 mismatches), done 25 Nov evening; exclusions and calibration cases open.
 - [x] A1: depth only (25 Nov evening).
+- [x] Scripted the two quick checks of 26 Nov: `paper a3 trend` (no growth with the fit's age within blocks; C7) and
+  `paper a8 deadline` (1.2 % of twin states a frame or more behind schedule; C1).
 - [ ] Submit on 1 December or later, after the P0 checks of the audit response.
 
 ---

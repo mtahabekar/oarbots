@@ -1,18 +1,16 @@
 {
- "step": "a8 prediction recorded",
- "date": "2026-11-26T00:47:03-05:00",
- "commit": "d867060658b39acb8591497d643c737644a030ac",
+ "step": "a8 deadline",
+ "date": "2026-11-26T09:22:35-05:00",
+ "commit": "8efa3bfd0d5e9f7bd040572dbdd7de2712cda178",
  "analysis_code_dirty": true,
  "dirty_files": [
-  "M experiments/hardware/analysis/README.md",
-  " M experiments/hardware/analysis/a4_warmup.py",
-  " M experiments/hardware/analysis/a7_correction.py"
+  "M experiments/hardware/analysis/a3_drift.py",
+  " M experiments/hardware/analysis/a8_timing.py"
  ],
  "catalogue_hash": "cf742c9081a1",
- "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a8_timing.py prediction --future-grips recorded --force",
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a8_timing.py deadline",
  "params": {
-  "future_grips": "recorded",
-  "commanded": false
+  "frame_dt": 0.016666666666666666
  },
  "runs": [
   "11-21/live_162658",
@@ -68,12 +66,12 @@
  "source_sha256": {
   "experiments/hardware/analysis/a1_contact.py": "834b2812c821028a2b3f998021ed90d43004504bfd57e85cb681bb4af1be7b96",
   "experiments/hardware/analysis/a2_attribution.py": "a8cc2b6de22b42034da08fd7b0c7f0d314032171c65637478fa6e59ff2a57c34",
-  "experiments/hardware/analysis/a3_drift.py": "d7cec0a8c81717c4b4ce5feeedc9832012c9c25431161b8a8124a5e46a272d6f",
+  "experiments/hardware/analysis/a3_drift.py": "3cef6adf4b1c83968e90ef77dfe81b1c714286d1c2cdac8abc9c0b4c84ba5b05",
   "experiments/hardware/analysis/a4_warmup.py": "5f100e61f27d15cc6c812aa8c7b239a16b01da770a867dc53f7165f4f0a1cd09",
   "experiments/hardware/analysis/a5_fits.py": "c0c42819cdd8d4c7bd08758e4321fee6361ec64e22f39de0eaabda884a6df510",
   "experiments/hardware/analysis/a6_guard.py": "64568ee6f01dd77d288cbc69183d7468ff68ec698ae1e440e6c73c9bfaac1cb1",
   "experiments/hardware/analysis/a7_correction.py": "ef5122fd44875e8186a30ea5c89e4f67b89508581fe37b6773517c3e382631c5",
-  "experiments/hardware/analysis/a8_timing.py": "753048d400e6688e2cbdd3a154537f0b9a1e3a42dcfca863cd5fc6351e14bd1a",
+  "experiments/hardware/analysis/a8_timing.py": "6a75399e68f82e2e230f72f4edf5b64117e89b7d2615ba8330e8748d652af0b6",
   "experiments/hardware/analysis/catalog.py": "cf742c9081a157e897100a8df048aac480169e20ae14aa9068d961f7cced6ed6",
   "experiments/hardware/analysis/config_check.py": "90c772894fe4ead4576b03898505238435c2aad2ece7daa284b8648e34cb0348",
   "experiments/hardware/analysis/coverage_timeline.py": "047deeb3d49a20954c3f00ab6847c319930c97b4677e0b67598dbc349b8bb8cf",
@@ -779,5 +777,5 @@
   "experiments/hardware/sessions/2026-11-22_fabric_run/live_010204/cell/twin.yaml": "6a9edc8eb3c797d6f5a3053712c11cff645b3516e352095bbeac8dd70451473a",
   "experiments/hardware/sessions/2026-11-22_fabric_run/live_010204/cell/warmup_grasp.yaml": "ca9212fcd0564250d63d234430bc0a09f1c651c01d05040293ccb4c424211baf"
  },
- "step_manifest": "provenance_a8_prediction_recorded.json"
+ "step_manifest": "provenance_a8_deadline.json"
 }

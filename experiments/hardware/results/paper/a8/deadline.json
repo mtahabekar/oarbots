@@ -1,0 +1,77 @@
+{
+ "meaning": "lateness = recorder receive - twin state stamp - configured delay, commanded window; on schedule it lies in [0, one frame) + compute + transport; over two frames (33.3 ms) the twin was at least one whole frame behind. Rolling p95 over budget = more than 5 % of the last 600 frames above 16.7 ms",
+ "frame_ms": 16.666666666666668,
+ "runs": 48,
+ "states": {
+  "median": 1033.0,
+  "range": [
+   943.0,
+   1925.0
+  ]
+ },
+ "late_ms_p50": {
+  "median": 13.498102500000005,
+  "range": [
+   7.299118999999993,
+   18.777782999999992
+  ]
+ },
+ "late_ms_p95": {
+  "median": 16.993535550000015,
+  "range": [
+   8.470055500000004,
+   21.438275500000003
+  ]
+ },
+ "late_ms_p99": {
+  "median": 40.10814749499982,
+  "range": [
+   13.316906430000008,
+   95.73801875000007
+  ]
+ },
+ "late_ms_max": {
+  "median": 127.12595850000002,
+  "range": [
+   109.86667299999999,
+   173.284268
+  ]
+ },
+ "share_late_over_1_frame": {
+  "median": 0.0649358594272054,
+  "range": [
+   0.006198347107438017,
+   0.9921259842519685
+  ]
+ },
+ "share_late_over_2_frames": {
+  "median": 0.012372448979591836,
+  "range": [
+   0.0019782393669634025,
+   0.022637795275590553
+  ]
+ },
+ "status_records": {
+  "median": 138.0,
+  "range": [
+   126.0,
+   264.0
+  ]
+ },
+ "share_rolling_p95_over_budget": {
+  "median": 0.0,
+  "range": [
+   0.0,
+   1.0
+  ]
+ },
+ "stall_skipped_frames": {
+  "median": 0.0,
+  "range": [
+   0.0,
+   57.0
+  ]
+ },
+ "pooled_share_late_over_2_frames": 0.012221614181715669,
+ "runs_with_stall_skips": 1
+}

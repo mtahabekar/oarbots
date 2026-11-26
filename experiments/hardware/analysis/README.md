@@ -355,11 +355,32 @@ commanded exposure (161421 excluded, in the sensitivity set; 162228 restarted; 1
 robustness cases); run inventory (66 included, 17 development recordings outside the paper's scope). Status: every
 row of every form is reviewed or log-derived.
 
+### 2026-11-26: claims checked against the outputs; two steps scripted
+
+Every number in the plan's §1, §5.0, §6 and §7 was compared with the output files; the corrections are listed at the
+top of `docs/fabric-ral-paper-plan.md` ("Check of 26 November"). Two checks that the plan needed were made into
+steps (CPU):
+
+- `paper a3 trend` (`a3/trend.json`): run-median M3 against minutes since the fit the twin used, for runs whose cell is
+  the fit itself (E5 before-runs left out: their cell was distorted on purpose). Spearman, 100 000 permutations.
+  Pooled over the 23 E3/E4 runs on the E1 fit −0.52 (p = 0.013), but stratified by block (box_1, box_2, E4; minutes
+  permuted within blocks) −0.20 (p = 0.38): the pooled trend is the later blocks sitting lower than box_1's first
+  runs. Box_1 alone −0.66 (p = 0.044, one of seven blocks), box_2 +0.12, E4 +0.20; E5 after-runs stratified by fit
+  −0.12 (p = 0.76). The 8 runs within 10 min of their fit: 0 to −28 mm. Growth of the error with the fit's age is
+  not established; fit age, obstacle and run order coincide in this session.
+- `paper a8 deadline` (`a8/deadline.csv`, `deadline.json`): per-frame compute times are not logged (the status log
+  keeps a rolling p95 of the last 600 frames every 0.5 s). Lateness of each recorded twin state (recorder receive −
+  stamp − delay) in the commanded window: p50 13.5 ms, p99 40 ms, max 110–173 ms per run; a whole frame or more
+  behind schedule (> 33.3 ms) in 1.2 % of 60 303 states (0.2–2.3 % per run). The rolling p95 exceeded 16.7 ms at
+  some time in 20 of 48 runs (for most of the window in 7, mostly E5 D3/D5/combined). One stall: live_164006 skipped
+  57 frames. The share over one frame (16.7 ms) is not a miss measure: on schedule the lateness already spans one
+  frame plus compute, and several runs sit at 17–19 ms throughout.
+
 ### Open items (next session)
 
 - Confirm (or overrule) the log-derived decisions: the 17 development recordings outside scope, the exclusion ledger.
 - Coverage limits: a fused hand coasting on stale camera data is not detected (source stamps not cached).
 - Results of the queued GPU re-runs (A8 causal prediction; A5 starttest); then the plan's §5.0 rows.
 - Not yet scripted (audit P1): one-factor split of the across-days gain; replays that keep states for common-support
-  scoring of A4/A7; deadline-miss share; held-out warning test of the residual monitor; what the gate-rejected points
+  scoring of A4/A7; held-out warning test of the residual monitor; what the gate-rejected points
   on Blue's wrist camera are (overlay a few frames).

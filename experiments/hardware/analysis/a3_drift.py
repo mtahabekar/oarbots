@@ -15,6 +15,12 @@
   conformal  empirical frame-quantile offset (no conformal guarantee): the 95th percentile of (twin - real clearance)
              on box_1 frames; frame and whole-run coverage on box_2, E4 and E5; run-level split-conformal check (one
              max score per run: finite 95 % bound needs >= 19 runs); conditional on M3c (bins)
+  trend      does the twin's error grow after a fit? Run-median M3 (from `series`) against minutes since the fit the
+             twin used, for runs whose cell is the fit itself (E3/E4 on the E1 fit, E5 after-runs; not E5 before-runs,
+             whose cell was distorted on purpose): Spearman per block (fit x obstacle / experiment) with a Monte-Carlo
+             permutation p; pooled; stratified by block (n-weighted mean of the within-block Spearman, minutes permuted
+             within blocks, so differences between blocks do not count); the runs within EARLY_MIN of their fit.
+             Within a block, time since the fit and run order coincide and cannot be separated: trend.json
 """
 import argparse
 import csv
@@ -417,6 +423,83 @@ def refit(a):
     write_provenance(OUT, step='a3 refit', params=dict(spread_m=SPREAD_M, hold_s=HOLD_S), runs=catalog.closed_loop())
 
 
+# ------------------------------------------------------------------------------------------------ trend after a fit
+TREND_PERMUTATIONS = 100000
+EARLY_MIN = 10.
+
+
+def _ranks(x):
+    from scipy.stats import rankdata
+    return rankdata(x)
+
+
+def _spearman_null(x, y, n, rng):
+    """Observed Spearman and its permutation null (x permuted, n draws), vectorised on ranks."""
+    rx, ry = _ranks(x), _ranks(y)
+    rx, ry = rx - rx.mean(), ry - ry.mean()
+    obs = float(rx @ ry / np.sqrt((rx @ rx) * (ry @ ry)))
+    perm = rng.permuted(np.tile(rx, (n, 1)), axis=1)
+    return obs, perm @ ry / np.sqrt((rx @ rx) * (ry @ ry))
+
+
+def trend_test(groups, n=TREND_PERMUTATIONS, seed=0):
+    """groups: [(minutes, m3)] with >= 3 runs each. Returns the n-weighted mean within-group Spearman and its two-sided
+    Monte-Carlo p (minutes permuted within each group)."""
+    rng = np.random.default_rng(seed)
+    gs = [(np.asarray(x, float), np.asarray(y, float)) for x, y in groups if len(x) >= 3]
+    if not gs:
+        return dict(n=0, spearman=None, p=None)
+    w = np.array([len(x) for x, _ in gs], float)
+    obs, null = 0., np.zeros(n)
+    for (x, y), wi in zip(gs, w):
+        o, nl = _spearman_null(x, y, n, rng)
+        obs += wi * o
+        null += wi * nl
+    obs, null = obs / w.sum(), null / w.sum()
+    p = (1 + np.sum(np.abs(null) >= abs(obs) - 1e-12)) / (n + 1)
+    return dict(n=int(w.sum()), groups=len(gs), spearman=round(obs, 3), p=float(f'{p:.3g}'), permutations=n)
+
+
+def trend(a):
+    path = OUT / 'run_residuals.csv'
+    if not path.exists():
+        sys.exit('run `paper a3 series` first')
+    rows = list(csv.DictReader(open(path)))
+    blocks = {}
+    for x in rows:
+        r = catalog.BY_ID[x['run']]
+        if not r.fit or (r.experiment == 'E5' and r.phase != 'after'):
+            continue          # E5 before-runs: the cell was distorted on purpose, so the fit's age says nothing
+        key = f"{r.fit}: {r.experiment}" + (f" {r.obstacle}" if r.experiment == 'E3' else '')
+        blocks.setdefault(key, []).append((float(x['minutes_since_fit']), float(x['m3_median_mm']), r.id))
+    res = dict(meaning='run-median twin - depth (M3, mm; negative = twin above the sheet) against minutes since the '
+                       'fit the twin used; a negative Spearman = the twin moves above the sheet as the fit ages',
+               caveat='within a block, time since the fit and run order coincide; the stratified test removes '
+                      'differences between blocks (obstacle, condition, fit), not order effects inside a block',
+               blocks={})
+    for key, v in sorted(blocks.items()):
+        v.sort()
+        t = trend_test([([m for m, _, _ in v], [e for _, e, _ in v])])
+        res['blocks'][key] = dict(runs=len(v), minutes=[round(v[0][0], 1), round(v[-1][0], 1)],
+                                  m3_median_mm=[round(e, 1) for _, e, _ in v], spearman=t['spearman'], p=t['p'])
+    e1 = [k for k in blocks if k.startswith(catalog.E1FIT)]
+    pooled = [p for k in e1 for p in blocks[k]]
+    res['E1 fit, E3 + E4 pooled'] = trend_test([([m for m, _, _ in pooled], [e for _, e, _ in pooled])])
+    res['E1 fit, E3 + E4 stratified by block'] = trend_test([([m for m, _, _ in blocks[k]], [e for _, e, _ in blocks[k]])
+                                                             for k in e1])
+    e5 = [k for k in blocks if not k.startswith(catalog.E1FIT)]
+    res['E5 after-runs stratified by fit'] = trend_test([([m for m, _, _ in blocks[k]], [e for _, e, _ in blocks[k]])
+                                                         for k in e5])
+    early = sorted((m, e, rid) for v in blocks.values() for m, e, rid in v if m <= EARLY_MIN)
+    res[f'runs within {EARLY_MIN:g} min of their fit'] = dict(
+        runs=len(early), m3_median_mm_range=[round(min(e for _, e, _ in early), 1), round(max(e for _, e, _ in early), 1)]
+        if early else None, list=[dict(run=rid, minutes=round(m, 1), m3_median_mm=round(e, 1)) for m, e, rid in early])
+    (OUT / 'trend.json').write_text(json.dumps(res, indent=1))
+    print(json.dumps(res, indent=1))
+    write_provenance(OUT, step='a3 trend', params=dict(permutations=TREND_PERMUTATIONS, early_min=EARLY_MIN, seed=0),
+                     runs=catalog.closed_loop())
+
+
 def write_csv(path, rows):
     path.parent.mkdir(parents=True, exist_ok=True)
     if not rows:
@@ -430,10 +513,10 @@ def write_csv(path, rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('step', choices=['series', 'drift', 'gap', 'conformal', 'refit'])
+    ap.add_argument('step', choices=['series', 'drift', 'gap', 'conformal', 'refit', 'trend'])
     ap.add_argument('--force', action='store_true')
     a = ap.parse_args()
-    dict(series=series, drift=drift, gap=gap, conformal=conformal, refit=refit)[a.step](a)
+    dict(series=series, drift=drift, gap=gap, conformal=conformal, refit=refit, trend=trend)[a.step](a)
 
 
 if __name__ == '__main__':

@@ -107,5 +107,5 @@ and, where possible, recomputed. Scripts and numbers: `experiments/hardware/anal
 | P0 | ~~Ungated residuals on common depth points~~ **Done for the live twin** (`paper support`): the gate drops 11 % of points, robust RMS +3.3 mm without it, gap correlation unchanged (0.83); E5 hypotheses gated equally, the nominal favoured across days. Replay comparisons need replays that keep states | GPU |
 | P1 | One-factor split of the across-days calibration gain (grip model, stretch, self-contact) | GPU replays to script |
 | P1 | Joint hand-height/stretch profile with several starts (D3) | GPU |
-| P1 | Held-out warning test of the residual monitor (lead time, misses, false alarms); deadline-miss share | CPU |
+| P1 | Held-out warning test of the residual monitor (lead time, misses, false alarms); ~~deadline-miss share~~ done 26 Nov (`paper a8 deadline`) | CPU |
 | – | Submission on 1 December | Decide after the P0 items, as the audit advises |
