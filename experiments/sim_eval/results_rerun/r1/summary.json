@@ -1,0 +1,210 @@
+{
+ "pairs": {
+  "est_nominal - off_nominal": {
+   "what": "correction alone",
+   "n": 14,
+   "median_mm": -0.3142754569118775,
+   "median_relative": -0.024112977763119603,
+   "better": 14,
+   "p": 0.0001220703125
+  },
+  "off_fitcoef - off_nominal": {
+   "what": "calibration alone (stretch and bending; grips held)",
+   "n": 14,
+   "median_mm": 0.3944211346123625,
+   "median_relative": 0.029435420597004436,
+   "better": 4,
+   "p": 0.42626953125
+  },
+  "est_fitcoef - off_fitcoef": {
+   "what": "correction after calibration",
+   "n": 14,
+   "median_mm": -0.5018687459506319,
+   "median_relative": -0.03671133778450897,
+   "better": 14,
+   "p": 0.0001220703125
+  },
+  "est_fitcoef - off_nominal": {
+   "what": "full loop vs grip-driven nominal",
+   "n": 14,
+   "median_mm": -0.040247509263003245,
+   "median_relative": -0.003051536765639573,
+   "better": 8,
+   "p": 0.216552734375
+  },
+  "off_true - off_nominal": {
+   "what": "perfect coefficients",
+   "n": 14,
+   "median_mm": 0.00010935837249803626,
+   "median_relative": 7.993690235408302e-06,
+   "better": 5,
+   "p": 0.2957763671875
+  },
+  "oracle_nominal - est_nominal": {
+   "what": "perfect observer",
+   "n": 14,
+   "median_mm": -0.07789437785537334,
+   "median_relative": -0.006141453975117006,
+   "better": 11,
+   "p": 0.0040283203125
+  },
+  "oracle_fitcoef - est_fitcoef": {
+   "what": "perfect observer after calibration",
+   "n": 14,
+   "median_mm": -0.23999768599998106,
+   "median_relative": -0.017922077663309832,
+   "better": 14,
+   "p": 0.0001220703125
+  },
+  "off_fitcoef - off_true": {
+   "what": "fitted vs true coefficients",
+   "n": 14,
+   "median_mm": -0.06880096765391563,
+   "median_relative": -0.005073650337364566,
+   "better": 7,
+   "p": 0.6697998046875
+  }
+ },
+ "fits": {
+  "id_fine_A_r1/fit_r1_nogrips": {
+   "true_bend": 1.0,
+   "stretch_scale": 0.657993546492174,
+   "bend_scale": 0.016099029438624433,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.247363305356131,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_fine_A_r2/fit_r1_nogrips": {
+   "true_bend": 1.0,
+   "stretch_scale": 0.6441848474565318,
+   "bend_scale": 0.01,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.239087365620035,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_fine_B_r1/fit_r1_nogrips": {
+   "true_bend": 3.0,
+   "stretch_scale": 0.6068322809727702,
+   "bend_scale": 0.01,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.33979689742773,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_fine_B_r2/fit_r1_nogrips": {
+   "true_bend": 3.0,
+   "stretch_scale": 0.6080929506083884,
+   "bend_scale": 0.01,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.4579205533238,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_fine_B_r3/fit_r1_nogrips": {
+   "true_bend": 3.0,
+   "stretch_scale": 0.6029802599183485,
+   "bend_scale": 0.011659597784703341,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.479215416718867,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_A_r1/fit_r1_nogrips": {
+   "true_bend": 1.0,
+   "stretch_scale": 0.8739590712497161,
+   "bend_scale": 0.07909970853889646,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 15.78738427585049,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_A_r2/fit_r1_nogrips": {
+   "true_bend": 1.0,
+   "stretch_scale": 0.8368353443842274,
+   "bend_scale": 0.011387247917870371,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 14.586159543514345,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_A_r3/fit_r1_nogrips": {
+   "true_bend": 1.0,
+   "stretch_scale": 1.221011421242947,
+   "bend_scale": 0.011106381471009825,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 17.00527687032574,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_B_r1/fit_r1_nogrips": {
+   "true_bend": 3.0,
+   "stretch_scale": 0.6293913987025443,
+   "bend_scale": 0.01,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.323036567355969,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_B_r2/fit_r1_nogrips": {
+   "true_bend": 3.0,
+   "stretch_scale": 0.6401244814913577,
+   "bend_scale": 0.01,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.505851770825151,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_B_r3/fit_r1_nogrips": {
+   "true_bend": 3.0,
+   "stretch_scale": 0.6306488803590097,
+   "bend_scale": 0.01,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 13.316826863749398,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_C_r1/fit_r1_nogrips": {
+   "true_bend": 0.3333333,
+   "stretch_scale": 1.3577357580163156,
+   "bend_scale": 0.016469588234225695,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 15.309213797978193,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_C_r2/fit_r1_nogrips": {
+   "true_bend": 0.3333333,
+   "stretch_scale": 1.5489503711433712,
+   "bend_scale": 0.013672809550358165,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 16.373418963180956,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  },
+  "id_matched_C_r3/fit_r1_nogrips": {
+   "true_bend": 0.3333333,
+   "stretch_scale": 1.3952301218676812,
+   "bend_scale": 0.012569890370854441,
+   "bend_identified": false,
+   "bend_verdict": "upper bound only",
+   "still_cost_mm": 15.0629238185462,
+   "grip_start_cost_mm": NaN,
+   "grip_offset_max_cm": 0.0
+  }
+ }
+}

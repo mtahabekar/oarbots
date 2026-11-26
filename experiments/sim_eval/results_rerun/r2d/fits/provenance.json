@@ -1,0 +1,115 @@
+{
+ "step": "r2d fit",
+ "date": "2026-11-25T23:49:17-05:00",
+ "oarbots_commit": "4d9397edd8f0d8adcf097bc25e9f5808b6ae4c74",
+ "oarbots_dirty": [
+  "M experiments/sim_eval/analysis/simeval.py",
+  " M experiments/sim_eval/analysis/twin_replay.py",
+  " M scripts/hw/fabric_run.sh",
+  " M scripts/hw/identify_replay.py",
+  " M scripts/hw/prediction_eval.py",
+  " M scripts/hw/static_fit.py",
+  " M src/fabric_sim_cell/launch/sim_cell.launch.py",
+  " M src/fabric_sim_cell/scripts/table_obstacle.py",
+  " M src/fabric_twin/fabric_twin/cbf.py",
+  " M src/fabric_twin/fabric_twin/identify.py",
+  " M src/fabric_twin/fabric_twin/node.py",
+  " M src/fabric_twin/fabric_twin/stretch.py",
+  "?? experiments/sim_eval/rerun/",
+  "?? experiments/sim_eval/results_rerun/"
+ ],
+ "oarbot_simulation_commit": "38d3a9893ca6ef0033110a78449a5a5ee58f258d",
+ "oarbot_simulation_dirty": [
+  "M scripts/run_oarbot_fabric.py",
+  "?? docs/",
+  "?? latex/",
+  "?? oarbot/arm_response.py",
+  "?? tools/audit_fabric_paper.py",
+  "?? tools/prepare_fabric_audit_patch.py",
+  "?? tools/prepare_fabric_moment_review.py",
+  "?? tools/test_arm_response.py",
+  "?? tools/test_paper_audit.py"
+ ],
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/sim_eval/rerun/r2d_distorted.py fit",
+ "params": {
+  "cases": {
+   "s": [
+    0.1,
+    1.0
+   ],
+   "b": [
+    1.0,
+    10.0
+   ],
+   "sb": [
+    0.1,
+    10.0
+   ]
+  },
+  "starts": {
+   "sag": [],
+   "twin": [
+    "--start-from",
+    "twin"
+   ]
+  },
+  "stretch_range": [
+   -1.0,
+   2.0
+  ],
+  "bend_range": [
+   -2.0,
+   2.0
+  ]
+ },
+ "datasets": [
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_fine_A_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_fine_A_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_fine_S_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_fine_S_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_matched_A_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_matched_A_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_matched_S_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r2/r2_matched_S_r2"
+ ],
+ "inputs": {},
+ "clean_sheet": {
+  "self_collision": false,
+  "cells_x": 28,
+  "cells_y": 28,
+  "substeps": 8,
+  "iterations": 6,
+  "linear_iterations": 3,
+  "patch_m": 0.03
+ },
+ "clean_limits": {
+  "margin_m": 0.095,
+  "max_speed_mps": 0.15,
+  "delay_sec": 0.15,
+  "edge_slack_m": 0.035,
+  "diagonal_slack_m": 0.035
+ },
+ "carbon": {
+  "stretch": [
+   30000.0,
+   30000.0,
+   6000.0
+  ],
+  "bend": [
+   0.002,
+   0.001,
+   0.0005
+  ]
+ },
+ "materials": {
+  "A": {
+   "stretch": 1.0,
+   "bend": 1.0
+  },
+  "S": {
+   "stretch": 0.5,
+   "bend": 3.0
+  }
+ },
+ "hand_speed_limit": 0.15
+}

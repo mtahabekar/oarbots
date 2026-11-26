@@ -74,7 +74,7 @@ def nodes(context):
                                      'noise_position_std_m': float(get('oracle_noise_m')), **sim}]))
     elif get('hands') == 'gloves':
         out.append(Node(package='human_hand_tracking', executable='fusion', name='hand_fusion', output='screen',
-                        remappings=hands_remap, parameters=[str(config('', 'fusion.yaml')), sim]))
+                        remappings=hands_remap, parameters=[str(config(get('fusion_config'), 'fusion.yaml')), sim]))
     else:
         raise RuntimeError("hands must be 'oracle' or 'gloves'")
     if gated:
@@ -126,6 +126,7 @@ def generate_launch_description():
         DeclareLaunchArgument('estimator_config', default_value='', description='Default: config/estimator.yaml'),
         DeclareLaunchArgument('profile', default_value='', description="'fast': live observer; 'monitor': adaptive 5-to-1 Hz fabric validation"),
         DeclareLaunchArgument('hands', default_value='oracle', description="'oracle' (labelled ideal input) or 'gloves'"),
+        DeclareLaunchArgument('fusion_config', default_value='', description='Default: config/fusion.yaml (hand fusion, gloves)'),
         DeclareLaunchArgument('oracle_position_std_m', default_value='0.005', description='Covariance the oracle states'),
         DeclareLaunchArgument('oracle_noise_m', default_value='0.0', description='Noise the oracle actually adds'),
         DeclareLaunchArgument('overhead', default_value='true'),

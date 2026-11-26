@@ -71,14 +71,33 @@ class TwinCbf:
         if previous is not None:
             self.controller.u_prev = previous.u_prev.copy()
 
-    def update(self, leader_velocity, nominal=None):
+    def velocity_bounds(self, bounds):
+        """World per-axis velocity bounds ((2, 3) lower, (2, 3) upper) in the controller's (twin) frame, (6,) each.
+        Exact when the twin frame is the world frame turned by a multiple of 90 degrees about z (the cells so far: the
+        sheet's edges along world axes); an axis that is not aligned with a world axis is left unbounded."""
+        lo_w, hi_w = (np.asarray(b, float).reshape(2, 3) for b in bounds)
+        A = self.cloth.A
+        lo, hi = np.full((2, 3), -np.inf), np.full((2, 3), np.inf)
+        for i in range(3):
+            j = int(np.argmax(np.abs(A[i])))
+            if abs(A[i, j]) < .99:
+                continue
+            if A[i, j] > 0:
+                lo[:, i], hi[:, i] = lo_w[:, j], hi_w[:, j]
+            else:
+                lo[:, i], hi[:, i] = -hi_w[:, j], -lo_w[:, j]
+        return lo.ravel(), hi.ravel()
+
+    def update(self, leader_velocity, nominal=None, bounds=None):
         """Follower velocities (2, 3) in the world frame, and the controller's diagnostics.
 
         `leader_velocity` (2, 3): the human grip velocities, world. `nominal` (2, 3): an optional
         task command for the followers, world; the default follows the leaders and restores the
-        initial follower-leader offsets.
+        initial follower-leader offsets. `bounds`: optional world per-axis velocity bounds ((2, 3) lower,
+        (2, 3) upper), e.g. the arms' workspace walls (2026-11-25, re-run R7); the QP then plans inside them.
         """
         cloth = self.cloth
+        self.controller.velocity_bounds = None if bounds is None else self.velocity_bounds(bounds)
         q, v = cloth.state_twin()
         leaders = cloth.vector_to_twin(leader_velocity)
         nominal = None if nominal is None else cloth.vector_to_twin(nominal)

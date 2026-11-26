@@ -1,0 +1,160 @@
+{
+ "step": "r2 script",
+ "date": "2026-11-25T09:50:25-05:00",
+ "oarbots_commit": "4d9397edd8f0d8adcf097bc25e9f5808b6ae4c74",
+ "oarbots_dirty": [
+  "M experiments/sim_eval/analysis/simeval.py",
+  " M experiments/sim_eval/analysis/twin_replay.py",
+  " M scripts/hw/fabric_run.sh",
+  " M scripts/hw/identify_replay.py",
+  " M scripts/hw/static_fit.py",
+  " M src/fabric_sim_cell/launch/sim_cell.launch.py",
+  " M src/fabric_sim_cell/scripts/table_obstacle.py",
+  " M src/fabric_twin/fabric_twin/cbf.py",
+  " M src/fabric_twin/fabric_twin/identify.py",
+  " M src/fabric_twin/fabric_twin/node.py",
+  " M src/fabric_twin/fabric_twin/stretch.py",
+  "?? experiments/sim_eval/rerun/",
+  "?? experiments/sim_eval/results_rerun/"
+ ],
+ "oarbot_simulation_commit": "38d3a9893ca6ef0033110a78449a5a5ee58f258d",
+ "oarbot_simulation_dirty": [
+  "M scripts/run_oarbot_fabric.py",
+  "?? docs/",
+  "?? oarbot/arm_response.py",
+  "?? tools/audit_fabric_paper.py",
+  "?? tools/prepare_fabric_audit_patch.py",
+  "?? tools/test_arm_response.py",
+  "?? tools/test_paper_audit.py"
+ ],
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/sim_eval/rerun/r2_identification.py script",
+ "params": {
+  "warmup_at_sec": 60.0,
+  "warmup_start_s": 60.166666666666664,
+  "warmup_end_s": 254.49999999999997,
+  "warmup_holds": 24,
+  "validation_window_s": [
+   256.5,
+   302.28760800518
+  ],
+  "duration_s": 305.0,
+  "person_cues": [
+   {
+    "label": "hands up 25 cm",
+    "start_s": 157.0,
+    "end_s": 162.0
+   },
+   {
+    "label": "hands down 25 cm",
+    "start_s": 176.0,
+    "end_s": 181.0
+   },
+   {
+    "label": "hands toward the robots 25 cm",
+    "start_s": 194.99999999999997,
+    "end_s": 199.99999999999997
+   },
+   {
+    "label": "hands together 20 cm each",
+    "start_s": 203.99999999999997,
+    "end_s": 208.99999999999997
+   },
+   {
+    "label": "apart",
+    "start_s": 212.99999999999997,
+    "end_s": 217.99999999999997
+   },
+   {
+    "label": "hands to your left 15 cm",
+    "start_s": 221.49999999999997,
+    "end_s": 226.49999999999997
+   },
+   {
+    "label": "hands to your right 15 cm",
+    "start_s": 231.49999999999997,
+    "end_s": 236.49999999999997
+   }
+  ],
+  "warmup": {
+   "insets_m": [
+    0.04,
+    0.08
+   ],
+   "transverse_m": 0.08,
+   "lift_m": 0.06,
+   "lateral_m": 0.08,
+   "person_moves_m": {
+    "up": 0.25,
+    "down": 0.25,
+    "toward": 0.25,
+    "together": 0.2,
+    "side": 0.15
+   },
+   "person_speed_mps": 0.1,
+   "person_reaction_sec": 2.0,
+   "speed_mps": 0.03,
+   "hold_sec": 5.0,
+   "settle_sec": 3.0
+  },
+  "gather_m": 0.02,
+  "person_peak_mps": 0.14,
+  "validation": [
+   "('hold', 2.0)",
+   "((0, 1), (0, 0, -0.15), 0.05)",
+   "('hold', 2.0)",
+   "((0,), (0, 0, -0.12), 0.05)",
+   "('hold', 2.0)",
+   "((0, 1), (0.1, 0, 0), 0.05)",
+   "('hold', 2.0)",
+   "((0,), (0, 0, 0.12), 0.05)",
+   "((1,), (0, 0, -0.12), 0.05)",
+   "('hold', 2.0)",
+   "((0, 1), (-0.1, 0, 0), 0.05)",
+   "('hold', 2.0)",
+   "((1,), (0, 0, 0.12), 0.05)",
+   "((0, 1), (0, 0, 0.15), 0.05)",
+   "('hold', 3.0)"
+  ]
+ },
+ "datasets": [],
+ "inputs": {},
+ "clean_sheet": {
+  "self_collision": false,
+  "cells_x": 28,
+  "cells_y": 28,
+  "substeps": 8,
+  "iterations": 6,
+  "linear_iterations": 3,
+  "patch_m": 0.03
+ },
+ "clean_limits": {
+  "margin_m": 0.095,
+  "max_speed_mps": 0.15,
+  "delay_sec": 0.15,
+  "edge_slack_m": 0.035,
+  "diagonal_slack_m": 0.035
+ },
+ "carbon": {
+  "stretch": [
+   30000.0,
+   30000.0,
+   6000.0
+  ],
+  "bend": [
+   0.002,
+   0.001,
+   0.0005
+  ]
+ },
+ "materials": {
+  "A": {
+   "stretch": 1.0,
+   "bend": 1.0
+  },
+  "S": {
+   "stretch": 0.5,
+   "bend": 3.0
+  }
+ },
+ "hand_speed_limit": 0.15
+}

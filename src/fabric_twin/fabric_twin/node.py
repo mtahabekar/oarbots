@@ -73,7 +73,11 @@ def load_twin_config(path):
     if unknown:
         raise ValueError(f'Unknown twin runtime settings: {sorted(unknown)}')
     runtime.update(value.get('runtime', {}))
-    cbf = dict(enabled=True, config='', period=4, max_speed_mps=.1, margin_m=None, controller='sensitivity')
+    # workspace_box [ALONG, ACROSS, DOWN, UP] (m): the arms' workspace walls as CBF velocity bounds around each robot grip
+    # where it was at the first CBF update (2026-11-25, simulation re-run R7; the bridges' boxes, bridge.yaml), gain as the
+    # bridge's workspace_gain_per_s. None: the CBF does not know the walls (the hardware runs).
+    cbf = dict(enabled=True, config='', period=4, max_speed_mps=.1, margin_m=None, controller='sensitivity',
+               workspace_box=None, workspace_gain=2.0)
     unknown = set(value.get('cbf', {}))-set(cbf)
     if unknown:
         raise ValueError(f'Unknown twin cbf settings: {sorted(unknown)}')
@@ -382,6 +386,28 @@ class FabricTwinNode(Node):
                 hands[k], velocity[k] = hand['position'], hand['velocity']
         return robots, hands, velocity
 
+    def workspace_bounds(self):
+        """World velocity bounds ((2, 3), (2, 3)) from the workspace walls (cbf.workspace_box), or None."""
+        box = self.cbf_options.get('workspace_box')
+        if not box:
+            return None
+        robots = self.measured_now()[0]
+        if not np.isfinite(robots).all():
+            return None
+        if getattr(self, 'workspace', None) is None:
+            along, across, down, up = (float(x) for x in box)
+            pair = robots[1]-robots[0]
+            a = 0 if abs(pair[0]) >= abs(pair[1]) else 1
+            half = np.zeros(3); half[a], half[1-a] = along, across
+            self.workspace = [(g-np.array([half[0], half[1], down]), g+np.array([half[0], half[1], up])) for g in robots]
+            self.get_logger().info(f'CBF workspace walls: {[(np.round(lo, 3).tolist(), np.round(hi, 3).tolist()) for lo, hi in self.workspace]}')
+        k = float(self.cbf_options['workspace_gain'])
+        lower, upper = np.zeros((2, 3)), np.zeros((2, 3))
+        for r, (lo, hi) in enumerate(self.workspace):
+            upper[r] = k*np.maximum(0., hi-robots[r])
+            lower[r] = -k*np.maximum(0., robots[r]-lo)
+        return lower, upper
+
     def guarded(self, command):
         """The CBF command after the stretch guard (priority over clearance); zero without measurements."""
         if not self.guard.spec.enabled:
@@ -519,9 +545,15 @@ class FabricTwinNode(Node):
                     self.command = np.array(nominal, copy=True)
                     self.debug = dict(status='direct_warmup', mode='warmup_direct',
                                       cbf_enabled=False, nominal_velocity=nominal.tolist(), correction=0.)
+                    self.command, self.debug['stretch_guard'] = self.guarded(self.command)
+                elif self.guard.spec.priority == 'clearance':
+                    # Clearance priority (2026-11-25, re-run R6): the guard shapes the nominal, the CBF has the last word
+                    nominal, guard = self.guarded(nominal)
+                    self.command, self.debug = self.cbf.update(self.leader_velocity, nominal, self.workspace_bounds())
+                    self.debug['stretch_guard'] = dict(guard, priority='clearance')
                 else:
-                    self.command, self.debug = self.cbf.update(self.leader_velocity, nominal)
-                self.command, self.debug['stretch_guard'] = self.guarded(self.command)
+                    self.command, self.debug = self.cbf.update(self.leader_velocity, nominal, self.workspace_bounds())
+                    self.command, self.debug['stretch_guard'] = self.guarded(self.command)
                 if self.cbf is not None:
                     self.cbf.applied(self.command, self.leader_velocity)
                     self.cbf_ms.append(self.debug.get('controller_ms', 0.))

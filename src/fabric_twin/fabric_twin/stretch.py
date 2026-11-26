@@ -57,8 +57,13 @@ class StretchSpec:
     force_gain_mps_per_n: float = .004
     force_max_speed_mps: float = .05
     force_max_age_sec: float = .2
+    # 'guard': the guard filters the CBF's command (priority over clearance; the hardware runs). 'clearance': the guard
+    # filters the nominal and the CBF has the last word (2026-11-25, simulation re-run R6).
+    priority: str = 'guard'
 
     def validate(self):
+        if self.priority not in ('guard', 'clearance'):
+            raise ValueError("stretch_guard.priority must be 'guard' or 'clearance'")
         values = [self.edge_slack_m, self.diagonal_slack_m, self.alpha_per_s, self.max_speed_mps, self.force_soft_n,
                   self.force_gain_mps_per_n, self.force_max_speed_mps, self.force_max_age_sec]
         if not np.isfinite(values).all() or min(values) < 0 or self.alpha_per_s <= 0 or self.max_speed_mps <= 0:

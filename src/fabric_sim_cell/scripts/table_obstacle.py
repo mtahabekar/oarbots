@@ -25,12 +25,16 @@ def main():
     ap.add_argument('out')
     ap.add_argument('--sides', type=int, default=18)
     ap.add_argument('--pad', type=float, default=0.01)
+    ap.add_argument('--half-extents', type=float, nargs=3, default=None, metavar=('HX', 'HY', 'HZ'),
+                    help="the plant's --table-hx/-hy/-hz when they differ from the layout (2026-11-25, re-run R7)")
+    ap.add_argument('--center', type=float, nargs=2, default=(0., 0.), metavar=('CX', 'CY'),
+                    help="the plant's --table-cx/-cy (2026-11-25, re-run R4)")
     a = ap.parse_args()
     sim = Path(os.environ.get('OARBOT_SIM', '/media/taha/ExtermeLinux/oarbot_simulation'))
     layout = json.loads((sim / 'config' / 'fabric_layout.json').read_text())
-    hx, hy, hz = layout['table_half_extents']            # centred on the world origin, standing on the floor
+    hx, hy, hz = a.half_extents or layout['table_half_extents']   # centred on the world origin, standing on the floor
     g = np.linspace(-1, 1, 21)
-    top = np.array([(x*hx, y*hy) for x in g for y in g])
+    top = np.array([(a.center[0]+x*hx, a.center[1]+y*hy) for x in g for y in g])
     foot = prism_footprint(top, sides=a.sides, pad=a.pad)
     height = 2*hz+a.pad
     capsule = fit_capsule(foot, height)
@@ -38,7 +42,7 @@ def main():
                                 prism=dict(sides=int(len(foot)), top=round(height, 4),
                                            footprint=[[round(float(x), 4), round(float(y), 4)] for x, y in foot]),
                                 capsule=capsule),
-                  source=dict(table_half_extents=[hx, hy, hz], layout=str(sim / 'config' / 'fabric_layout.json'),
+                  source=dict(table_half_extents=[hx, hy, hz], table_center=list(a.center), layout=str(sim / 'config' / 'fabric_layout.json'),
                               pad_m=a.pad, note='from the plant geometry, not from depth'))
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text('# The simulated table as a detected obstacle (src/fabric_sim_cell/scripts/table_obstacle.py).\n'

@@ -1,0 +1,221 @@
+{
+ "step": "r3 run",
+ "date": "2026-11-25T13:06:37-05:00",
+ "oarbots_commit": "4d9397edd8f0d8adcf097bc25e9f5808b6ae4c74",
+ "oarbots_dirty": [
+  "M experiments/sim_eval/analysis/simeval.py",
+  " M experiments/sim_eval/analysis/twin_replay.py",
+  " M scripts/hw/fabric_run.sh",
+  " M scripts/hw/identify_replay.py",
+  " M scripts/hw/static_fit.py",
+  " M src/fabric_sim_cell/launch/sim_cell.launch.py",
+  " M src/fabric_sim_cell/scripts/table_obstacle.py",
+  " M src/fabric_twin/fabric_twin/cbf.py",
+  " M src/fabric_twin/fabric_twin/identify.py",
+  " M src/fabric_twin/fabric_twin/node.py",
+  " M src/fabric_twin/fabric_twin/stretch.py",
+  "?? experiments/sim_eval/rerun/",
+  "?? experiments/sim_eval/results_rerun/"
+ ],
+ "oarbot_simulation_commit": "38d3a9893ca6ef0033110a78449a5a5ee58f258d",
+ "oarbot_simulation_dirty": [
+  "M scripts/run_oarbot_fabric.py",
+  "?? docs/",
+  "?? oarbot/arm_response.py",
+  "?? tools/audit_fabric_paper.py",
+  "?? tools/prepare_fabric_audit_patch.py",
+  "?? tools/test_arm_response.py",
+  "?? tools/test_paper_audit.py"
+ ],
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/sim_eval/rerun/r3_reliability.py run",
+ "params": {
+  "runs": [
+   {
+    "cond": "system",
+    "v": 0.1,
+    "repeat": 1
+   },
+   {
+    "cond": "nominal",
+    "v": 0.1,
+    "repeat": 1
+   },
+   {
+    "cond": "true",
+    "v": 0.1,
+    "repeat": 1
+   },
+   {
+    "cond": "system",
+    "v": 0.15,
+    "repeat": 1
+   },
+   {
+    "cond": "nominal",
+    "v": 0.15,
+    "repeat": 1
+   },
+   {
+    "cond": "true",
+    "v": 0.15,
+    "repeat": 1
+   },
+   {
+    "cond": "system",
+    "v": 0.1,
+    "repeat": 2
+   },
+   {
+    "cond": "nominal",
+    "v": 0.1,
+    "repeat": 2
+   },
+   {
+    "cond": "true",
+    "v": 0.1,
+    "repeat": 2
+   },
+   {
+    "cond": "system",
+    "v": 0.15,
+    "repeat": 2
+   },
+   {
+    "cond": "nominal",
+    "v": 0.15,
+    "repeat": 2
+   },
+   {
+    "cond": "true",
+    "v": 0.15,
+    "repeat": 2
+   },
+   {
+    "cond": "system",
+    "v": 0.1,
+    "repeat": 3
+   },
+   {
+    "cond": "nominal",
+    "v": 0.1,
+    "repeat": 3
+   },
+   {
+    "cond": "true",
+    "v": 0.1,
+    "repeat": 3
+   },
+   {
+    "cond": "system",
+    "v": 0.15,
+    "repeat": 3
+   },
+   {
+    "cond": "nominal",
+    "v": 0.15,
+    "repeat": 3
+   },
+   {
+    "cond": "true",
+    "v": 0.15,
+    "repeat": 3
+   },
+   {
+    "cond": "system",
+    "v": 0.05,
+    "repeat": 1
+   },
+   {
+    "cond": "system",
+    "v": 0.05,
+    "repeat": 2
+   },
+   {
+    "cond": "system",
+    "v": 0.05,
+    "repeat": 3
+   },
+   {
+    "cond": "cbf_off",
+    "v": 0.1,
+    "repeat": 1
+   },
+   {
+    "cond": "cbf_off",
+    "v": 0.15,
+    "repeat": 1
+   }
+  ],
+  "descent": 0.5,
+  "material": "S",
+  "identified": [
+   1.0,
+   2.2334802294512457
+  ]
+ },
+ "datasets": [
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_cbf_off_v0.10_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_cbf_off_v0.15_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_nominal_v0.10_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_nominal_v0.10_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_nominal_v0.10_r3",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_nominal_v0.15_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_nominal_v0.15_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_nominal_v0.15_r3",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.05_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.05_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.05_r3",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.10_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.10_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.10_r3",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.15_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.15_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_system_v0.15_r3",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_true_v0.10_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_true_v0.10_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_true_v0.10_r3",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_true_v0.15_r1",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_true_v0.15_r2",
+  "/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/r3/r3_true_v0.15_r3"
+ ],
+ "inputs": {},
+ "clean_sheet": {
+  "self_collision": false,
+  "cells_x": 28,
+  "cells_y": 28,
+  "substeps": 8,
+  "iterations": 6,
+  "linear_iterations": 3,
+  "patch_m": 0.03
+ },
+ "clean_limits": {
+  "margin_m": 0.095,
+  "max_speed_mps": 0.15,
+  "delay_sec": 0.15,
+  "edge_slack_m": 0.035,
+  "diagonal_slack_m": 0.035
+ },
+ "carbon": {
+  "stretch": [
+   30000.0,
+   30000.0,
+   6000.0
+  ],
+  "bend": [
+   0.002,
+   0.001,
+   0.0005
+  ]
+ },
+ "materials": {
+  "A": {
+   "stretch": 1.0,
+   "bend": 1.0
+  },
+  "S": {
+   "stretch": 0.5,
+   "bend": 3.0
+  }
+ },
+ "hand_speed_limit": 0.15
+}

@@ -31,7 +31,7 @@ def twin_spec(config_path, device='cuda:0'):
     """TwinSpec and FeedbackSpec from a twin YAML (the same fields `fabric_twin.node` reads)."""
     value = yaml.safe_load(Path(config_path).read_text()) or {}
     sheet = dict(value.get('sheet', {}))
-    for key in ('stretch', 'bend'):
+    for key in ('stretch', 'bend', 'grip_insets_m'):
         if key in sheet:
             sheet[key] = tuple(sheet[key])
     obstacle = Obstacle(**{k: tuple(v) if isinstance(v, list) else v for k, v in value.get('obstacle', {}).items()})
@@ -154,9 +154,31 @@ def recorded_estimates(run):
              e['visibility'][i], bool(e['degraded'][i])) for i in keep]
 
 
+CORNERS = ('blue', 'silver', 'right', 'left')
+
+
+def offset_grips(G, offsets):
+    """Per-corner grip offsets (m; static_fit names down_/in_/side_<corner>) applied to grips (T, 4, 3) the way
+    `fabric_twin.identify.Forward.grips` applies them: down = lower, in = toward the opposite edge (robots toward the
+    hands, hands toward the robots), side = along the robot edge toward Silver. Added 2026-11-25 (re-run R1)."""
+    if not offsets:
+        return G
+    g0 = G[0]
+    across = .5*(g0[2]+g0[3])-.5*(g0[0]+g0[1]); across[2] = 0.
+    inward = -across/np.linalg.norm(across)
+    edge = g0[1]-g0[0]; edge[2] = 0.
+    side = edge/np.linalg.norm(edge)
+    G = np.array(G, float, copy=True)
+    for c, name in enumerate(CORNERS):
+        G[:, c, 2] -= offsets.get(f'down_{name}', 0.)
+        G[:, c] += (1. if c >= 2 else -1.)*offsets.get(f'in_{name}', 0.)*inward
+        G[:, c] += offsets.get(f'side_{name}', 0.)*side
+    return G
+
+
 def replay(run, spec, feedback, scales=(1., 1.), correction='off', grips='measured', t0=12., t1=None,
            forecast_every_s=None, forecast_window=None, sample_every=4, oracle_sigma_m=.005, feedback_scale=1.,
-           keep_states_every=0):
+           keep_states_every=0, grip_offsets=None):
     """Drive a twin with recorded grips (and optionally recorded corrections) over [t0, t1] s.
 
     correction: 'off' (grip-driven simulation), 'estimator' (the live estimator's analyses) or
@@ -168,7 +190,7 @@ def replay(run, spec, feedback, scales=(1., 1.), correction='off', grips='measur
     k1 = len(run.truth_ns)-1 if t1 is None else run.frame(int(t1*1e9))
     frames = np.arange(k0, k1+1)
     times = run.truth_ns[frames]
-    G = run.grips(grips, times)
+    G = offset_grips(run.grips(grips, times), grip_offsets)
     cloth = TwinCloth(spec, G[0])
     if tuple(scales) != (1., 1.):
         cloth.set_material(*scales)
@@ -219,7 +241,7 @@ def replay(run, spec, feedback, scales=(1., 1.), correction='off', grips='measur
             cloth.set_external(force)
             info['applied'] += 1; info['force_total_n'].append(report['force_total_n'])
         if i % sample_every == 0:
-            rows.append(errors(q, truth[k]) | dict(t=times[i]/1e9))
+            rows.append(errors(q, truth[k]) | box_clearances(q, truth[k], spec.obstacle) | dict(t=times[i]/1e9))
         if keep_states_every and i % keep_states_every == 0:
             kept_t.append(times[i]); kept_q.append(q.astype(np.float32)); kept_v.append(v.astype(np.float32))
         if i in origins and i+max(HORIZONS) < len(frames):
@@ -236,6 +258,23 @@ def replay(run, spec, feedback, scales=(1., 1.), correction='off', grips='measur
     if keep_states_every:
         out['states'] = (np.array(kept_t), np.array(kept_q), np.array(kept_v))
     return out
+
+
+def box_distance(points, obstacle):
+    """Signed distance (m) of points to the obstacle box (centre, half extents, yaw about z), minus nothing."""
+    c, h, yaw = np.asarray(obstacle.center, float), np.asarray(obstacle.half_extents, float), float(obstacle.yaw)
+    d = np.asarray(points, float)-c
+    cy, sy = np.cos(yaw), np.sin(yaw)
+    local = np.column_stack((cy*d[:, 0]+sy*d[:, 1], -sy*d[:, 0]+cy*d[:, 1], d[:, 2]))
+    e = np.abs(local)-h
+    return np.linalg.norm(np.maximum(e, 0.), axis=1)+np.minimum(e.max(axis=1), 0.)
+
+
+def box_clearances(q, true, obstacle, radius=.008):
+    """The sheet's smallest distance to the obstacle box, the twin's and the true one (m; minus the particle radius;
+    2026-11-25: how far a wrong twin misjudges clearance)."""
+    return dict(clear_twin=float(box_distance(q, obstacle).min()-radius),
+                clear_true=float(box_distance(true.astype(float), obstacle).min()-radius))
 
 
 def errors(q, true):

@@ -81,6 +81,8 @@
 #   fabric_run.sh paper verify|reaudit|catalog|a1..a8 [options]   RA-L analyses (docs/fabric-analysis-procedure.md):
 #                                       experiments/hardware/analysis/, outputs in experiments/hardware/results/paper/
 #                                       (experiments/hardware/results/runs.csv; scripts/hw/results_table.py)
+#   fabric_run.sh rerun r1|r2|r2d|r3|r6 <step>    simulation re-runs (procedure §9): experiments/sim_eval/rerun/,
+#                                       results in experiments/sim_eval/results_rerun/ (needs the ExtermeLinux disk)
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
 #                                       (scripts/hw/base_check.py; also cell_up.sh step 7)
@@ -691,6 +693,14 @@ PY
                [ -n "$script" ] || { echo "no analysis script $ana/${step}_*.py" >&2; exit 2; }
                ~/venvs/fabric_ros/bin/python "$script" "$@" ;;
         esac ;;
+    rerun)   # simulation re-runs R1-R7 (docs/fabric-analysis-procedure.md §9): experiments/sim_eval/rerun/, data in
+             # $SIM_EVAL_DATA/rerun_2026-11/, results in experiments/sim_eval/results_rerun/<r#>/ with provenance.json
+        offline_env; rr="$repo/experiments/sim_eval/rerun"; step="${1:?rerun r1..r7 <step> [options]}"; shift
+        mountpoint -q /media/taha/ExtermeLinux || { echo "/media/taha/ExtermeLinux is not mounted: Isaac Sim and the sim data are on it" >&2; exit 2; }
+        script="$(ls "$rr/${step}"_*.py 2>/dev/null | head -1)"
+        [ -n "$script" ] || { echo "no re-run script $rr/${step}_*.py" >&2; exit 2; }
+        export PYTHONPATH="$repo/experiments/sim_eval/analysis:$repo/src/fabric_sim_cell:$PYTHONPATH"
+        ~/venvs/fabric_ros/bin/python "$script" "$@" ;;
     bases) python3 "$here/base_check.py" "${1:-10}" ;;
     review) ros_env; python3 "$here/run_review.py" "${1:?review <run_dir>}" ;;
     audit) offline_env; ~/venvs/fabric_ros/bin/python "$here/twin_audit.py" "${1:?audit <run_dir>}" "${@:2}" ;;
