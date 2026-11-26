@@ -10,9 +10,11 @@ what evidence, what others have done, and the sources to cite. The live version 
 analysis is in [Fabric twin: RA-L readiness](https://claude.ai/artifact/FqjyiepcbGE5Mr3xgqeQz6).
 
 **Evidence boundary.** Hardware numbers in §5 are a first pass over each run's `audit.json`, `review.txt`, the
-twin and CBF logs and `twin.npz`. They have not yet been checked against the camera images. Simulation numbers
-come from [the simulation evaluation report](fabric-sim-evaluation-report.md). Every number marked *(first pass)*
-is to be confirmed by the analyses in §8.
+twin and CBF logs and `twin.npz`. They have not yet been checked against the camera images. Simulation numbers of
+the 15–16 November study come from [the simulation evaluation report](fabric-sim-evaluation-report.md); those of
+the clean-bench re-runs (R1, R2, R2d, R3, R6, 25–26 November) from `experiments/sim_eval/results_rerun/`, with
+design and log in `experiments/sim_eval/rerun/README.md`. Every number marked *(first pass)* is to be confirmed by
+the analyses in §8.
 
 The analysis procedure (data formats, metrics, classification rules, step-by-step analyses) is in
 [fabric-analysis-procedure.md](fabric-analysis-procedure.md).
@@ -73,7 +75,15 @@ lab logs in `experiments/hardware/sessions/2026-11-1*_lab_log.md` and `2026-11-2
    conditional on a replay that does not fully reproduce the live twin. Prediction: with causal grip inputs the twin
    beats holding the sheet still by at most 0.5 mm (held grips; constant-velocity grips are worse at 1 s); the
    earlier 1 s gain needed the future grips.
-8. **All remaining evidence comes from recorded data, offline replays and simulation re-runs.** No more lab time.
+8. **Simulation on a clean bench supports two mechanisms** (exact hands and calibration, no arm limits, violations
+   only on purpose). From a twin one decade wrong in the identifiable direction (stretch coefficient ×0.1, bending
+   ×10 of the hidden truth), the warm-up's stretch and bending fit lowered the held-out error in all 24
+   dataset–case pairs (38–83 % of the mismatch on the twin's own mesh); the values it returns are biased, so it
+   corrects the twin rather than identifying the material (R2d). On pulls where clearance and slack cannot both
+   hold, the guard's priority kept every grip pair short of its rest length in all 14 runs with the guard in charge,
+   while without it the sheet was stretched 21–75 %; at the deepest pull the loop kept the sheet off the box (3 of 3,
+   0.5–2.8 cm) but not the 9.5 cm margin (R6).
+9. **All remaining evidence comes from recorded data, offline replays and simulation re-runs.** No more lab time.
 
 ---
 
@@ -92,6 +102,7 @@ lab logs in `experiments/hardware/sessions/2026-11-1*_lab_log.md` and `2026-11-2
 | 20–21 Nov | Offline diagnosis: solver convergence, grip model, self-contact, coupled Style3D worlds; grip-point factorial; warm-up redesign (194 s, robot moves and spoken hand cues); still-hold grip + stretch fit (`fit-apply`, 40–75 s) | `2026-11-20_grip_calibration`, `2026-11-21_warmup_design`, 2026-11-21 lab log |
 | 21–22 Nov | Experiments E1, E3, E4, E5 (§4) | `2026-11-21_fabric_run`, `2026-11-22_fabric_run`, `*_distort` |
 | 24 Nov | First-pass analysis (§5) and this plan | this file |
+| 25–26 Nov | Simulation re-runs on the clean bench: R1, R2, R2d (warm-up from a clearly wrong twin), R3, R6 (guard–CBF priority) | `experiments/sim_eval/rerun/README.md`, `experiments/sim_eval/results_rerun/` |
 
 ---
 
@@ -153,6 +164,12 @@ driver, deadman, e-stop, overhead preview 640 × 360 at 5 Hz), `twin.npz` (state
 The 15–16 November Isaac study: 14 identification datasets, closed-loop and full-loop runs, about 20 GB in
 `/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/` (`id/`, `closed/`, `full/`, `obs/`); tables and
 figures in `experiments/sim_eval/`. Tag `sim-eval-2026-11-16` in this repository and both simulation repositories.
+
+The clean-bench re-runs of 25–26 November (§8.2): Isaac and offline data in
+`/media/taha/ExtermeLinux/oarbot_simulation/logs/sim_eval/rerun_2026-11/` (`r1/`, `r2/` with R2d's distorted
+configurations and fits, `r3/`, `r6/`); tables, figures and provenance in `experiments/sim_eval/results_rerun/`;
+code in `experiments/sim_eval/rerun/` (`fabric_run.sh rerun r1|r2|r2d|r3|r6 <step>`). Commits: oarbots cb3c75e,
+oarbot_simulation 8744dfd (arm response, workspace walls, ideal grips), fabric_sim_isaacsim_newton 3b943b1.
 
 ### 4.3 Tools already built
 
@@ -440,11 +457,12 @@ guard, cap and wall change its output.*
 | Twin-based avoidance reduced depth-in-box exposure on real obstacles | E3: runs 4/9 vs 9/9 (Fisher p = 0.029); frames 0 vs 147 (p = 0.00008); clearance p5 +3.1 vs −11.1 cm | Moderate: one session, interleaved not randomised, depth inside the prism, not visually confirmed |
 | The guard keeps the grasp intact under over-pull, at a cost in clearance | E4 guard off: stretch limit violated and a Blue-side grip lost in 3/3 (operator; spans beyond rest + 3 cm in 3/3, 0/2 guard on, 0 of 44 other runs); guard on had more depth-in-box frames (91.5 vs 17) | Moderate (n = 3 + 2; grip loss operator-assessed, time not located) |
 | CBF-on contact co-occurs with competing limits and with twin error | At the contact frames the workspace wall blocked the CBF's correction in 21/29 episodes (321 of 478 frames), the guard in 2, a wall without blocking in 2, hands above the robot cap with the robots clear of the walls in 3, 1 unresolved; twin 4–39 cm (median 11.7) too far out | Moderate (limits measured from the logs; unavoidability not proven) |
-| The CBF prevents contact in simulation at leader speeds ≤ 0.1 m/s | Isaac S4/S5: contact in every no-CBF run; 7–8 cm from the box with the CBF | Strong (simulation) |
-| The measured-grip stretch guard bounds pull | Isaac: 59–1146 N p95 without it, 4–7 N with it (the old idealised pinned-grip plant: the high values are model runaway) | Simulation only; on hardware spans, not force or strain |
+| The CBF keeps the sheet off the obstacle in simulation, and holds the margin where the pull allows it | Clean bench, hands ≤ 0.15 m/s: R3 no contact in 21 CBF-on carries (true minimum 7.4–12.9 cm), the guard alone 4.9–5.4 cm. R6: feasible 0.50 m pull 12.9 cm vs 5.4 cm without the CBF; on the 0.65 and 0.80 m pulls no contact (4.9 cm; 0.5–2.8 cm in 3 of 3) against 14.7 and 8.6 s of contact without it, but 9–17 s below the margin. 16 Nov (old plant, S4/S5): contact in every no-CBF run | Strong (simulation; plant and twin share the solver; one run per R6 setting except the system at 0.80 m) |
+| With guard priority, the stretch guard protects the sheet when clearance and slack conflict | R6 (ideal grips, material S): in all 14 runs with the guard in charge no grip pair reached its rest length (largest −1.7 to −4.7 %), true pull p95 3–28 N. With clearance priority or the guard off: 21–75 % beyond rest length, 350–3100 N p95 in the elastic plant (a real sheet would tear or slip). Giving up the guard bought clearance once (0.65 m, guard off: 8.1 vs 4.9 cm, at 36 % stretch); otherwise none (0.50 m: 11.5–11.6 vs 12.9 cm; 0.80 m clearance first: 0.3 cm) or contact (0.65 m clearance first 0.75 s; 0.80 m guard off 1.7 s). The 16 Nov pinned-grip figures (59–1146 vs 4–7 N) are superseded | Strong in simulation (elastic-plant pull, not hardware force); on hardware spans, not force or strain |
 | The twin–reality gap is set by solver convergence, grip model and effective stretch, not by bend or shear | 20 Nov factorial and replays: bend/shear move the twin 2–14 mm against a 97 mm gap; point grips 27.7 mm vs 3 cm patch 35.3 mm and 6 cm patch 42.6 mm; stretch fit took −50…−84 mm to ±14 mm | Strong (one sheet) |
 | The effective stretch at this solver is far below nominal | Calibrated twin better than nominal in 24/24 runs (bundle); the still hold excludes the nominal from either start | Moderate. Its precise value is not identified: from the twin start the hold is flat over about a decade; ×0.034–0.041 is set by the sag start |
 | A twin too stiff in bending is detected and corrected by the warm-up | D5: mismatch visible in 6/6 runs, 59 % RMS / 98 % p95 removed on held-out runs, bias overshoot; D1 and D5 sag-start fits agree near ×0.55 of the strip value | Moderate: one eligible case; the fit finds it only from the sag start (twin start: upper bound only), so the evidence is the held-out motion, not identifiability |
+| A twin clearly too extensible or too stiff in bending is detected and largely corrected by the warm-up (simulation, known truth) | R2d: twin one decade wrong (stretch ×0.1, bending ×10 of the truth; alone and together), stretch and bending fitted with the grips held, R2's 8 datasets: visible in 24 of 24, held-out error lower in 24 of 24. Twin's own mesh: A 6.1–8.5 → 3.7–4.2 mm, S 4.0–5.9 → 1.0–1.1 mm (true values 0.1–0.2 mm); fine plant 3.3–6.2 → 1.1–2.8 mm, below the true-value twin (3.6 / 1.3 mm). Bending from ×10 returns to ×0.9–1.05 (A) and ×2.2–2.7 (S) of the truth; stretch moves part of the way, from ×0.1 to ×0.22 (A) and ×0.50 (S) alone, ×0.40 and ×1.5 with bending also wrong (34–83 % of the log distance) | Strong for the twin's error (simulation); the values are effective and biased by the sag start, not identification. From the twin start the fit fails once bending is wrong (stretch runs to the search edge) |
 | The gap drifts within a session | Twin − depth +2 mm after the fit, −20 to −80 mm within 10–50 min | Moderate (one session) |
 | The clearance gap is observable from the depth residual | r = 0.84, 47 runs (run medians); 0.82–0.84 across cameras | Moderate (in-sample association; warning performance untested) |
 | The robots lag the human by about 0.5 s and saturate at 15 cm/s; the person moved at p95 26 cm/s | A2, A8, 47 runs | Strong |
@@ -453,7 +471,7 @@ guard, cap and wall change its output.*
 | The arms spent much of the commanded time at their workspace walls, and the CBF plans without them | Outward command clipped in a median 66–72 % of E3 updates (A2); no workspace terms in the twin or CBF code | Moderate |
 | Self-contact makes the twin irreproducible | Identical runs 21–44 mm apart with it, 0.2 mm without | Strong |
 | Style3D's batched worlds are coupled | One world 10× softer moved its neighbour 50 mm | Strong |
-| Calibration matters more than visual correction | Isaac: true coefficients −52 %, correction −15 %; perfect observer adds nothing | Strong (simulation) |
+| With the twin's grip model matched to the plant, calibration matters more than visual correction | Clean bench R2 (material S, matched mesh): the wrong twin 5.2 mm on the held-out motion, correction alone 3.8 mm, identification 1.2–1.5 mm; R2d: 38–83 % of a one-decade mismatch removed by the fit. With point grips on the 3 cm patch plant (R1) neither fitted nor true coefficients help (13 mm floor) and correction gives −0.3 mm. 16 Nov: true coefficients −52 %, correction −15 % | Strong (simulation), conditional on the grip model |
 | Vision halves the observer's error | Isaac S1b | Strong (simulation) |
 | Online adaptation is inert | Isaac: 0–4 moves in 62 updates | Strong (simulation) |
 
@@ -466,14 +484,14 @@ guard, cap and wall change its output.*
 | Visually confirmed contact | Not pursued (decided 25 Nov evening): the paper reports depth inside the obstacle prism | A1 |
 | Which CBF-on contacts the robots could not have avoided | The wall blocked the CBF's correction in 21 of 29 (measured, `walls/`), which does not exclude another admissible motion; a feasibility check with walls and spans needs the CBF rows, which were not logged. 1 episode (2 frames) unresolved; twin error stays a concurrent cause | Moment review |
 | When the Blue-side grip was lost in each guard-off run | Not located and not needed: reported qualitatively (operator: run stopped within 5–10 s of the loss) | – |
-| The loop is safe below a measurable leader speed | Not supported: losing the margin follows the approach rate, not hand speed; a warning feature must be causal and held-out | A2, R3 |
+| The loop is safe below a measurable leader speed | Not supported: losing the margin follows the approach rate, not hand speed; a warning feature must be causal and held-out | A2 (R3 keeps the hands within the robots' cap, so it cannot test this) |
 | A CBF that knows the workspace, or a larger workspace, would have avoided the reach-limited contacts | Counterfactual (R7 dropped from the clean-bench re-runs) | Future work |
-| Retuned weights between slack and clearance give a better trade-off | Not tried on hardware | R6 (sim) |
-| The warm-up corrects a stretch mismatch | No eligible hardware case (D1 ×0.8 invisible); the hold bounds stretch only to about a decade from a twin start (A5 starttest) | Not supported on hardware; sim R2 also finds a bound only |
+| Retuned weights between slack and clearance give a better trade-off | Not supported in simulation: at the 0.80 m pull, single changes around the system's setting gave contact of 1.5–3.1 s in 4 of 6 (guard gain 4 /s, slack 2 or 5 cm, barrier rate 4 /s), none with the slower guard (3.7 cm) or slower barrier (1.2 cm), against 0.5–2.8 cm for the system in 3 of 3; one run each; a weighted single-QP combination was not tried. Not tried on hardware | R6 (done, single runs) |
+| The warm-up corrects a stretch mismatch on hardware | No eligible hardware case (D1 ×0.8 invisible); the hold bounds stretch only to about a decade from a twin start (A5 starttest). In simulation a one-decade too-extensible twin (×0.1) was visible and moved 34–83 % of the log distance toward the truth, with the held-out error lower in every case (R2d); a too-stiff stretch cannot be identified (lower bound only) | Not supported on hardware; partial in simulation (R2d) |
 | Which part of the across-days gain is stretch, grip model or self-contact | One-factor replays on the same recordings | A4 (not yet scripted) |
-| Hand height is identifiable from the warm-up | D3 and combined failed; joint profile with several starts | A4, R2 |
+| Hand height is identifiable from the warm-up | D3 and combined failed; joint profile with several starts | A4 (no simulation test: R2 and R2d distort only stretch and bending) |
 | The twin predicts the sheet better than holding still, causally | Tested 25 Nov: ≤ 0.5 mm with held grips, worse with constant-velocity grips. Not supported; a hand-motion forecast would be needed | A8 (done) |
-| A depth-calibrated margin or an online refit would have prevented contact | Counterfactual; the run-level margin needs ≥ 19 calibration runs | A3, R3 |
+| A depth-calibrated margin or an online refit would have prevented contact | Counterfactual; the run-level margin needs ≥ 19 calibration runs | A3 (no simulation counterfactual: R4 dropped) |
 | Visual correction improves the twin on hardware | Shown in replay (−1.2 mm, 45/47); the replay does not reproduce the live twin to a few mm | A7 |
 | The estimator is accurate against an independent reference | Withheld Silver camera: 17.7 mm RMS, p95 42 mm, 21 runs; one camera, shared registration | A7 |
 | The guard bounds pull on the real sheet | Force analysis; F/T gates H5/H6 never closed | A6 |
@@ -503,6 +521,8 @@ guard, cap and wall change its output.*
 | The warm-up recovers stretch (D1 28 %) | This plan §5.6, A4 params | One line-search step; the ×0.8 distortion was not visible to the fit's objective or on the runs |
 | Contacts in no-solution episodes are not failures of perception or prediction | This plan §7 "do not claim" (24 Nov) | The twin error at those frames exceeded the margin: perception/model error contributed in every contact episode |
 | Moses interval of the Hodges–Lehmann shift (12.2–33.2 cm) | `stats_primary.py` before 25 Nov | One step too narrow (coverage 94.9 % in simulation); 12.1–33.6 cm |
+| Calibration outweighs visual correction (true coefficients −52 %, correction −15 %) | Sim report S3; this plan §6.1 (24 Nov) | Holds when the twin's grip model matches the plant (R2, R2d). With point grips on the 3 cm patch plant (R1) true coefficients change nothing: the grip model sets a 13 mm floor |
+| The guard bounds pull to 4–7 N p95, 59–1146 N without it | Sim report S4; this plan §6.1 (24 Nov) | Old pinned-grip plant. With ideal grips (R6) the guard in charge keeps every pair short of rest length (3–28 N p95); without it 21–75 % stretch |
 
 ---
 
@@ -535,8 +555,11 @@ directional test, so "twin calibration" claims less. Use "effective calibration"
    (twin-start refits): report the effective stretch as "far below nominal", not as a precise, repeatable value.
 4. **The gap is visible online** (residual vs clearance error, across cameras) and drifts within a session; the
    offset it implies is an empirical, not certified, margin.
-5. **Supporting simulation** on the clean bench (R1–R3, R6): identification with known truth, speed reliability,
-   clearance–span trade-off.
+5. **Supporting simulation on a clean bench** (exact hands and calibration, violations only on purpose; known
+   truth): the warm-up from a twin one decade wrong in the identifiable direction lowers the twin's error in every
+   case, with biased values (R2d); with guard priority the stretch guard protects the sheet on pulls where clearance
+   and slack cannot both hold, and the loop keeps the sheet off the box but not the margin (R6); a wrong twin
+   overstates its clearance at the closest approach by 1.3–1.7 cm (R3).
 
 **Claims and their status.**
 
@@ -547,16 +570,17 @@ directional test, so "twin calibration" claims less. Use "effective calibration"
 | C3 CBF-on contacts co-occur with competing limits (guard, walls) and with twin error | A2 episodes, timelines, `walls/` | Ready: per-interval limits from the logs (review form); unavoidability not proven |
 | C4 Without the guard the stretch limit is violated and the grasp lost; with it, clearance is given up when both cannot hold | E4 spans, A6, operator | Ready (grip loss qualitative) |
 | C5 Calibration closes most of the gap (bundle) | A4 across days | Ready; the factor split is open |
-| C6 The warm-up corrects a visible bending error | A4 directional (D5) | Ready with one eligible case, on held-out motion; report D1/D3/combined beside it and the start-state dependence of the fit (A5 starttest) |
+| C6 The warm-up corrects a visible bending error | A4 directional (D5); R2d (simulation, known truth) | Ready with one eligible hardware case, on held-out motion; report D1/D3/combined beside it and the start-state dependence of the fit (A5 starttest). Simulation: a one-decade too-extensible and/or too-stiff-in-bending twin corrected in 24 of 24 (R2d), values biased |
 | C7 The gap is visible online and sets an empirical margin | A3 | Ready as an association; no warning test, no guarantee |
 | C8 Visual correction helps a little | A7 | Ready as conditional replay |
-| C9 Clearance and slack conflict; the priority decides | E3, E4, A2, A6; R6 (sim) | Ready on hardware; trade-off curve from R6 |
+| C9 Clearance and slack conflict; the priority decides | E3, E4, A2, A6; R6 (sim) | Ready on hardware and in simulation. R6: guard priority protected the sheet in every run and kept it off the box at the deepest pull (not the margin); without it 21–75 % stretch for at most 3.2 cm more clearance; no single retuning did better (one run each). The R6 figure needs a paper version |
 
 **Do not claim:** a safety guarantee of any kind, on the real sheet or the twin; confirmed physical contact without
 independent labels; that any CBF-on contact was proven unavoidable (at most log-consistent or operator-assessed);
 that contacts in relaxation episodes owe nothing to perception or the model; material identification or a material
 modulus; a precise or repeatable stretch value (it is set by the fit's start state); stretch recovery from a
-too-extensible start; shear or hand-height identification; a conformal or
+too-extensible start on hardware (in simulation it is partial and biased, R2d); recovery of a too-stiff stretch or a
+too-soft bend (not identifiable); shear or hand-height identification; a conformal or
 certified margin; a useful causal forecast of the sheet (≤ 0.5 mm over persistence); a safe hand speed; a pull or force bound on hardware; online adaptation; generality beyond one
 sheet, one operator and two obstacles; that the slack–clearance weights are tuned; "first" physics twin plus CBF,
 calibrated margin or real-hardware deployment.
@@ -659,39 +683,34 @@ classifies each episode in which clearance or slack was lost, not each run. The 
    warmup_1_1_155730 (E1) for hand height and stretch, and report their correlation. Silver's camera loss is not
    the cause: the fits never used that camera.
 
-### 8.2 Simulation re-runs with the hardware-era settings
+### 8.2 Simulation re-runs on the clean bench
 
-The Isaac study of 15–16 November used settings that changed during the hardware tests. Re-run it with the
-settings the hardware ended with, so simulation and hardware describe the same system.
+*Rewritten 26 November. The re-runs first planned here copied the hardware's settings and limitations (arm lag,
+workspace walls, natural hand speed). On 25 November the user redefined them as a clean, isolated bench: the
+simulation tests the loop and its safety layers with known truth, not a copy of the hardware. Design, settings and
+log: `experiments/sim_eval/rerun/README.md`; procedure §9.*
 
-| Setting | Isaac study (tag `sim-eval-2026-11-16`) | Hardware, 21–22 Nov |
-| --- | --- | --- |
-| Grip model | 3 cm patch (2 × 2 particles) | One held particle per corner, fitted per warm-up |
-| Self-contact | On | Off |
-| Stretch | Nominal | Fitted, ×0.034–×0.041 |
-| Bending, density | Package defaults, 0.14 kg sheet | Strip-measured 1.4e-5 N m, 0.215 kg/m² |
-| Identification | Bank fit of bend and shear | Still-hold grip fit, stretch line search, bending stage (`fit-apply`) |
-| Warm-up | 2 and 4 cm insets (13-hold extended) | 194 s, 24 holds: robot insets, narrowing, lifts, shifts, and person hand moves of 15–25 cm |
-| Online adaptation | On | Off |
-| CBF margin, robot speed | 4 cm, 0.1 m/s | 9.5 cm, 0.15 m/s, 36 deg/s per joint |
-| Stretch-guard slack | 3 cm | 3.5 cm |
-| Obstacle | Table box with a circular capsule | Detected 20-face prism with a fitted capsule |
-| Leader motion | Scripted carry (0.08 m/s in the rehearsal script) | Natural, p95 0.33 m/s |
-| Arm model | Plant's Cartesian servo | Joint velocity, 0.2–0.8 s lag, 65–99 % delivered |
+| Setting | Clean bench |
+| --- | --- |
+| Plant | Isaac fabric cell, carbon sheet with a hidden material: A (the twin's nominal) or S (stretch ×0.5, bending ×3); the twin's own 28 × 28 mesh ("matched": exact truth in the twin's coordinates) or a fine 56 × 56 mesh |
+| Hands | Exact (the plant's hand positions), scripted, peak at most 0.15 m/s (the robots' cap) |
+| Arms | The plant's own servo, no added lag, full delivery, no workspace walls; R6 with ideal grips (the cloth's robot grips integrate the commands exactly) |
+| Twin | 28 × 28, 8 substeps × 6 iterations, 3 cm patch grips (matching the plant), self-contact off, margin 9.5 cm, 0.15 m/s, guard slack 3.5 cm, delay 0.15 s, estimator feedback on, no online adaptation |
+| Warm-up and calibration | The hardware's 194 s, 24-hold warm-up with the simulated person reacting to the cues; stretch and bending fitted with the grips held at their exact measurements, never the grip stage (25 Nov evening) |
+| Violations | Only on purpose: pulls with no solution, the guard against clearance |
 
-| # | Re-run | Question | Output |
+| # | Question | Status and main result | Output |
 | --- | --- | --- | --- |
-| R1 | S3 replay decomposition with point grips, self-contact off and the fit-apply calibration | Do "calibration outweighs correction" and the 15 % correction gain hold for the current twin? | Updated Table I of the sim report |
-| R2 | S2 identification with `fit-apply` on the 14 recorded datasets, plus E5-style distortions with known truth, with the hardware's two depth cameras (Blue wrist, overhead) | Ground truth for E5: is hand height identifiable, and why did D3 fail? | Recovery table with truth |
-| R3 | S4 closed-loop carry with hardware settings; leader speed sweep 0.05–0.35 m/s; arm lag 0–0.8 s; margin 4–15 cm | Where is the safe-speed envelope? Does it match the hardware speed–clearance curve from A2? | Envelope figure |
-| R4 | Recorded human hand paths from the E3 bags drive the Isaac plant (`run_teleop_replay.sh`) | Would a depth-calibrated margin, an online grip refit or a faster arm have avoided the hardware contacts? | Counterfactual table with real human motion |
-| R5 | Attribution check: inject twin error and latency separately with known truth | Does A2's labelling recover the injected cause? | Validation of A2 |
-| R6 | Weight and priority sweep between stretch resistance and obstacle avoidance (guard gain and slack, CBF soft-row weights, strict priority vs weighted), including a deep-pull carry where both cannot hold | Which setting moves the system toward clearance or toward slack, and at what true pull and grip load? | Pareto curve of clearance against pull, from plant truth |
-| R7 | Workspace: the hardware boxes imposed on the plant's arms; CBF with and without the box faces as constraints; boxes enlarged (for example the reach without the wrist-singular band) | How many contacts are reach-limited, and how many does a workspace-aware CBF or a larger reach remove? | Contact and clearance by workspace setting |
+| R1 | Replay decomposition (S3) with the hardware's point grips on the 16 Nov patch-clamp datasets | Done. Not a warm-up test (the twin started near the truth). With the grip model wrong, neither fitted nor true coefficients help (13 mm floor); correction −0.3 mm | `results_rerun/r1/` |
+| R2 | Identification with known truth from a twin at the nominal (A: no error; S: stretch ×0.5, bending ×3) | Done. Bending identified from the person's cue moves; stretch only bounded below from the twin start and biased soft (×0.22) from the sag start; identification cuts the held-out error on S from 5.2 to 1.2–1.5 mm (matched mesh) | `results_rerun/r2/` |
+| R2d | The warm-up from a twin one decade wrong in the identifiable direction (stretch ×0.1, bending ×10 of the truth; alone and together), offline on R2's 8 datasets | Done 26 Nov. Visible and improved in 24 of 24; 38–83 % of the mismatch removed on the twin's own mesh; values biased (§6.1). The twin-start variant fails once bending is wrong; a faithful twin-start test would need Isaac recordings with the wrong twin running live (not run) | `results_rerun/r2d/` |
+| R3 | Closed-loop carries with the wrong (nominal), identified and true twin at 0.05–0.15 m/s; CBF off | Done. No contact with the CBF on (21 carries, true minimum 7.4–12.9 cm); the wrong twin overstates its clearance at the closest approach by 1.3–1.7 cm, the identified ~0.9 cm, the true ~0.25 cm | `results_rerun/r3/` |
+| R6 | Controlled conflicts: descents of 0.50 m (feasible), 0.65 and 0.80 m (hands 7 cm below the box top) at 0.10 m/s; system (guard priority), clearance priority, guard off, CBF off; at 0.80 m the guard gain, slack and barrier rate one at a time; the system at 0.80 m three times | Done 25 Nov with ideal grips (the first set, in which the arms could not reach the CBF's 45–50 cm moves, is withdrawn). Guard priority protects the sheet in every run; without it 21–75 % stretch; the loop as built kept the sheet off the box at 0.80 m (3 of 3) but not the margin; no single change did better (§6.1, §6.2) | `results_rerun/r6/runs.csv`, `tradeoff.pdf` |
+| R4, R5, R7 | Real hand paths, injected-error attribution, workspace walls | Dropped with the clean bench: they reproduce setup errors the bench excludes | – |
 
-The plant needs an actuator lag model matching the measured joint-velocity response (test guide §8.2) before R3
-and R4. The 19 November `run_twin_check.sh` check (0.6 m descent at 15 cm/s, 9.5 cm margin, 6.25 cm clearance) is
-the starting configuration.
+Open for the paper: the R6 figure in paper form; task progress beside clearance in R3 and R6 (audit: a controller
+must not look safe by doing little); R2d from the twin start with Isaac recordings, if wanted. The plant and the twin
+share the solver, so simulation truth is not an independent physical validation.
 
 ---
 
@@ -704,10 +723,10 @@ Eight RA-L pages (six plus two paid).
 | I. Introduction | 0.75 | Human-led sheet manipulation; a twin-based system and why its operating envelope must be judged moment by moment | – | – |
 | II. Related work | 0.5 | §3 of this plan | – | §3 |
 | III. System | 1.25 | Observer, twin, clearance CBF, stretch guard, bridges, latency chain | Fig. 1: cell and loop; Table I: timing per stage | A8 |
-| IV. Twin–reality gap and calibration | 1.25 | What sets the gap; the still-hold fit; wrong-twin tests judged directionally (eligible cases first, robustness cases apart) | Fig. 2: residual over the sheet, 20 vs 21 Nov; Fig. 3: per-case paired error D/F/R; Table II: eligibility and identifiability | A4, A5, R2 |
+| IV. Twin–reality gap and calibration | 1.25 | What sets the gap; the still-hold fit; wrong-twin tests judged directionally (eligible cases first, robustness cases apart) | Fig. 2: residual over the sheet, 20 vs 21 Nov; Fig. 3: per-case paired error D/F/R; Table II: eligibility and identifiability | A4, A5, R2, R2d |
 | V. Online gap monitoring | 0.75 | Residual predicts clearance error; drift; measured margin | Fig. 4: gap vs residual and drift | A3 |
 | VI. Operating-envelope evaluation on hardware | 1.25 | CBF on vs off; time in each condition (nominal, competing limits, authority limits, degraded input, ablation); guard on vs off within E4 | Fig. 5: per-run observed clearance; Fig. 6: condition timeline of one contact episode and one guard-off run; Table III: time and outcomes per condition, with evidence levels | A1, A2, A6, moment review |
-| VII. Simulation | 0.75 | Decomposition re-run; speed sweep; replay of real hand paths | Table IV; Fig. 7: envelope | R1, R3, R4 |
+| VII. Simulation | 0.75 | Clean bench with known truth: the warm-up from a clearly wrong twin (R2d); the guard–CBF priority on pulls with no solution (R6); the cost of a wrong twin near the obstacle (R3) | Table IV: R2d visibility, held-out error and recovered values; Fig. 7: R6 trade-off, true minimum clearance against the largest stretch beyond rest length | R2d, R6, R3 |
 | VIII. Limitations, future work, conclusion | 0.5 | §6.2, §11 | – | – |
 
 Video: box_1 with the CBF on and off, side by side from the bag's overhead preview, plus phone footage if any.
@@ -719,13 +738,15 @@ Video: box_1 with the CBF on and off, side by side from the bag's overhead previ
 1. **Wed 25 Nov.** Housekeeping (§4.4); A1; A5; start A4 paired replays overnight.
 2. **Thu 26 Nov.** A2 attribution and speed–clearance; A2b CBF–guard timeline and conflicts; A3 drift and per-run
    refit; A8. Start R1 and R2 overnight.
-3. **Fri 27 Nov.** A3 margin; A6; R3 speed sweep; R6 weight sweep; R7 workspace. Start A7 overnight. Write III and IV.
+3. **Fri 27 Nov.** A3 margin; A6. Start A7 overnight. Write III and IV. (R1, R2, R3 and R6 ran on 25 Nov, R2d on
+   26 Nov; R7 dropped.)
 4. **Sat 28 Nov.** Write V–VII from frozen figures. First full draft to Prof. Wen.
-5. **Sun 29 Nov.** R4 and R5 if time allows; video.
+5. **Sun 29 Nov.** Video. (R4 and R5 dropped.)
 6. **Mon 30 Nov.** Revisions; PaperCept check.
 7. **Tue 1 Dec.** Submit.
 
-Cut in this order if time runs short: R5, R4, A7, R1. Do not cut A1, A2, A2b, A3, A4, R3, R6 or R7.
+Cut in this order if time runs short: A7, R1 (R4, R5 and R7 were dropped with the clean bench on 25 Nov). Do not
+cut A1, A2, A2b, A3, A4, R2d, R3 or R6.
 
 Fallbacks: if A1 confirms contact with the CBF on, report it with A2's attribution; the claim is already a
 reduction. If A4's paired replay shows no gain after the warm-up, contribution 3 becomes the characterisation of
@@ -784,7 +805,7 @@ on the 1 December submission after its P0 checks, not from the deadline alone.
 | --- | --- |
 | Framing | The gap-centred paper (superseded the same afternoon, see below) |
 | CBF-on contact | Report it, with the attribution and the speed envelope |
-| Simulation | Re-run the simulation studies with the hardware-era settings (R1–R7) |
+| Simulation | Re-run the simulation studies with the hardware-era settings (R1–R7); superseded the same day by the clean bench (below) |
 | Deep-pull situations | They occur in almost every run. Evaluate them per episode from the logs (the CBF reporting no solution, the workspace wall hit, the stretch limit hit, and contact detected from the twin or from excessive twin − depth or estimate − depth error near the obstacle), not by a list of runs |
 | Slack-versus-clearance weights | Mention them as adjustable and not yet tuned on this setup |
 | Reach limits | Report reach-limited failures as their own class. Broadening the workspace (another setup or tuning) is future work; the current limit is accepted |
@@ -802,7 +823,9 @@ on the 1 December submission after its P0 checks, not from the deadline alone.
 | Calibration | Directional: distortions count as identification tests only when visible before the fit; hand height and combined are robustness cases; shear outside scope |
 | Bending terminology | "More bending" = more deformation = a lower bending coefficient |
 | Evaluation unit | Every recorded moment, with documented exclusions (`experiments/hardware/review/`) |
+| Simulation design (25 Nov) | A clean, isolated bench, not a copy of the hardware: exact hands and calibration, hand speed within the robots' cap, no arm lag or workspace walls, the default box, the carbon sheet with a hidden material; violations only on purpose. R4, R5 and R7 dropped (§8.2) |
 | Simulation calibration test (25 Nov evening) | Stretch and bending only, with the grips held at their exact measurements (`--no-grips`); no grip fit in simulation. R1 and R2 report only these fits; the grip-fitted ones are kept as a record |
+| Warm-up tests (25 Nov evening) | Only from a twin clearly wrong, about one decade, in the identifiable direction: more stretch and less bending (stretch coefficient ×0.1, bending ×10). A warm-up on a twin that already fits is not a test; R1 and R2's calibration rows are therefore not warm-up tests. R2d is the test |
 
 **Still open:**
 
