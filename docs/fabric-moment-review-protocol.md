@@ -29,7 +29,7 @@ The operator reports two mechanisms:
   guard-off run the stretch limit was violated and a grip was lost on the Blue side; the run was stopped within
   5–10 s of the loss. The loss time is not located and is not needed: these runs are reported qualitatively. The
   logs agree: the robot–robot edge (pair 01, TF only) exceeded the sheet's length by 3.8–11.8 cm for 0.6–5 s at a
-  time in all three runs (19 episodes from 7, 10 and 17 s; none in the other 44 closed-loop runs), and the last
+  time in all three runs (19 episodes from 7, 10 and 17 s; none in the other 45 closed-loop runs), and the last
   such exceedance came 8, 10 and 3 s before the deadman release. The earlier exceedances are stretch-limit
   violations while the sheet was still held (it slid in the jaws or stretched more than the 2 cm assumed), not slip
   onsets; the 25 Nov afternoon reading "the first candidate is the latest possible onset" is withdrawn. Most

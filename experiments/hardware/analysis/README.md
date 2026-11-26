@@ -324,10 +324,40 @@ rows: 73 from the signals (the three operator-reviewed guard-off rows keep their
 fields were filled), 17 run-level rows for the development recordings outside the catalogue. Closed-loop condition
 shares unchanged.
 
+### 2026-11-26 (00:00-00:45): live_202451 kept, everything re-run, forms resolved
+
+**live_202451 kept** (catalogue 8add966). Its 25 Nov exclusion ("a grip measurement missing 96 % of the time") was
+review.txt's share of the twin's *enabled* time, which ran 29 min after the deadman release (auto_start.log
+20:26-20:55); in its 63 s of motion the grips were present (input degraded 5 %), and the lab log lists it as a kept D1
+run. Rule: judge input loss on the commanded window, never on enabled time. Kept closed-loop runs 48 (39 CBF on, E5 25).
+
+**Re-run.** CPU (da85b88): a2 tables/episodes/speed/timeline, a3 series/drift/gap/conformal (conformal was also stale:
+a3_drift.py changed 20 s after its 25 Nov run), a6, a8 timing, support, config, coverage, walls. GPU (the simulation
+session's GPU free by message): a4 replay, a7 replay, a3 refit for live_202451; a8 prediction in deadman windows (this
+also filled runs whose `prediction_eval_cmd.json` was missing) and the whole-recording variant with `--force` (its
+per-run files were from 25 Nov 07:59, before the future-grip leak fix). An MPS restart was needed after the
+simulation's run ("Failed to acquire primary context"). `a4 report` and `a7 report` read the per-step provenance file
+as a run (KeyError 'run'): they now skip every `provenance*` file.
+Changes: strict lost-clearance classes 223/38/26/15/6/1 of 309 (was 216/37/26/15/6/1 of 301); contact episodes still
+29 (25/2/2), walls groups unchanged; gap vs residual r = 0.84 (0.73-0.93), n = 48; drift episodes 36 of 48; E5 runs
+fully covered by the empirical offset 11/25; refit: 19 of 48 runs with a still hold, 11.7 -> 8.7 mm, run error
+-0.15 mm (p = 0.09); A4 pooled F - D -0.10 mm (16 of 25, p = 0.75); D1 still not eligible (D worse than R in 1 of 6);
+D5 unchanged (6/6, 59 % / 98 % removed); A7 corrected - free -1.2 mm, 46 of 48 (33.2 -> 31.0 mm; without
+live_202451 the old 33.3 -> 31.4 returns exactly); frame p95 15.4 ms (10.9-18.1). No new contact or slip in live_202451.
+A8, now all on the leak-fixed code: whole recording 1 s 32.3 vs 35.0 mm holding still (42 of 47, p = 3e-7), 0.33 s
+-0.2 mm, 0.1 s none, live 0.5 mm better; deadman windows oracle 1 s -2.7 mm (37 of 40), causal held grips -0.1 / -0.5 /
+-0.45 mm at 0.1 / 0.33 / 1 s (38 of 40 at 1 s), constant velocity +0.95 mm (5 of 40 better). Conclusion unchanged: no
+useful causal forecast beyond persistence.
+
+**Forms resolved** (`paper review resolve`): exclusion ledger from the lab log and protocol §6 with each record's
+commanded exposure (161421 excluded, in the sensitivity set; 162228 restarted; 183749 no motion; 221008 incomplete;
+133341 shadow; 20 Nov 113618 7 s; 202451 included); calibration cases (D1 not eligible, D5 eligible, D3 and combined
+robustness cases); run inventory (66 included, 17 development recordings outside the paper's scope). Status: every
+row of every form is reviewed or log-derived.
+
 ### Open items (next session)
 
-- Moment review (`paper review status`): exclusions, calibration cases; confirm the 17 development recordings as
-  outside scope.
+- Confirm (or overrule) the log-derived decisions: the 17 development recordings outside scope, the exclusion ledger.
 - Coverage limits: a fused hand coasting on stale camera data is not detected (source stamps not cached).
 - Results of the queued GPU re-runs (A8 causal prediction; A5 starttest); then the plan's §5.0 rows.
 - Not yet scripted (audit P1): one-factor split of the across-days gain; replays that keep states for common-support

@@ -1,14 +1,15 @@
 {
- "step": "a3 conformal",
- "date": "2026-11-26T00:05:20-05:00",
- "commit": "8add9668f3ec8c4f88f2cd296cd6e65276df8e35",
- "analysis_code_dirty": true,
- "dirty_files": [
-  "M scripts/hw/fabric_run.sh"
- ],
+ "step": "a3 refit",
+ "date": "2026-11-26T00:15:35-05:00",
+ "commit": "cb3c75e860cbaeb5d15821dde13aa7e1372158af",
+ "analysis_code_dirty": false,
+ "dirty_files": [],
  "catalogue_hash": "cf742c9081a1",
- "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a3_drift.py conformal",
- "params": {},
+ "command": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/analysis/a3_drift.py refit",
+ "params": {
+  "spread_m": 0.02,
+  "hold_s": 3.0
+ },
  "runs": [
   "11-21/live_162658",
   "11-21/live_164006",
@@ -774,5 +775,5 @@
   "experiments/hardware/sessions/2026-11-22_fabric_run/live_010204/cell/twin.yaml": "6a9edc8eb3c797d6f5a3053712c11cff645b3516e352095bbeac8dd70451473a",
   "experiments/hardware/sessions/2026-11-22_fabric_run/live_010204/cell/warmup_grasp.yaml": "ca9212fcd0564250d63d234430bc0a09f1c651c01d05040293ccb4c424211baf"
  },
- "step_manifest": "provenance_a3_conformal.json"
+ "step_manifest": "provenance_a3_refit.json"
 }

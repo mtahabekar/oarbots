@@ -15,7 +15,7 @@ and, where possible, recomputed. Scripts and numbers: `experiments/hardware/anal
    deleted the episode-classification rules (§7) and the statistics rules (§10) of the procedure, and the evidence,
    claims and do-not-claim tables of the plan, and pasted the same text twice. The content was merged by hand.
 3. **The operator's account of the guard-off runs is supported by the logs.** All 19 span exceedances are in the
-   three guard-off runs, none in the other 44. *Evening update:* the operator places the Blue-side grip loss near the
+   three guard-off runs, none in the other 45 (44 before live_202451 was kept). *Evening update:* the operator places the Blue-side grip loss near the
    end of each run (stopped within 5–10 s; the last exceedance came 3–10 s before the deadman release), so the
    earlier exceedances are stretch-limit violations with the grasp held, and most guard-off contact came before the
    loss.
@@ -50,7 +50,7 @@ and, where possible, recomputed. Scripts and numbers: `experiments/hardware/anal
 | 9 | "No solution" does not prove infeasibility | Agree | The CBF log keeps no rows: no re-solve possible | Evidence level `log_consistent` |
 | 10 | A6 kept the old M7 in all 47 rows | **Confirmed** | Guard-off "guard active" 28 % → 0 %; "both" 24.7 % → 11.6 % | A6 re-run |
 | 11 | Compare layers within E4, not E4 against 35 pooled runs | Agree, and it changes the picture | Guard on vs off: 91.5 vs 17 depth-in-box frames, p5 −7.7 vs −0.9 cm; the pooled "both" looked contact-free | `a6/layers.csv` both comparisons |
-| 12 | The 11.7 cm margin is an empirical offset, not split conformal | Agree | Whole runs covered: box_2 1/8, E4 0/5, E5 10/24; run-level 95 % bound needs ≥ 19 runs (10 available) | `a3/conformal.json` |
+| 12 | The 11.7 cm margin is an empirical offset, not split conformal | Agree | Whole runs covered: box_2 1/8, E4 0/5, E5 10/24 (11/25 with live_202451, 26 Nov); run-level 95 % bound needs ≥ 19 runs (10 available) | `a3/conformal.json` |
 | 13 | Cross-camera check of the gap–residual relation | Reproduced | r = 0.82 / 0.84 (E3 0.88 / 0.93) | `a3/gap_cross_camera.csv`; not a warning test |
 | 14 | A8 prediction used future grips over whole recordings | **Confirmed**, plus one more leak | The grip targets were set from the first future sample | Fixed; causal runs queued (GPU) |
 | 15 | Corrected replay does not reproduce the live twin (8.5 mm) | Agree | – | A7 reported as conditional replay |
@@ -59,7 +59,7 @@ and, where possible, recomputed. Scripts and numbers: `experiments/hardware/anal
 | 18 | Local sensitivity is not identifiability | Agree | – | Profile with several starts open |
 | 19 | Spans are not strain or force | Agree | Spans do suffice for slip geometry (row R1 below) | Procedure A6 limits |
 | 20 | No guarantee, even on the twin | Agree | Linearised coarse prediction; guard, cap and wall change the output | Plan "do not claim" |
-| 21 | 60 Hz is not certified | Agree | Frame p95 15.5 ms (10.9–18.1) | Deadline-miss share open |
+| 21 | 60 Hz is not certified | Agree | Frame p95 15.5 ms (10.9–18.1); 15.4 ms over the 48 runs (26 Nov) | Deadline-miss share open |
 | 22 | Missing literature | Agree | All five additions exist (searched 25 Nov). Aksoy & Wen 2025 ran a PBD-based CBF on real deformable objects, so "first real hardware" is out | Plan §3, §13.10 |
 | 23 | Speed descriptors use future samples; no safe speed | Agree | – | Procedure A2 |
 | 24 | Provenance per step with source hashes | Agree | – | `provenance.py` |
@@ -70,7 +70,7 @@ and, where possible, recomputed. Scripts and numbers: `experiments/hardware/anal
 
 | # | Point | Verdict | Evidence |
 | --- | --- | --- | --- |
-| R1 | Guard-off runs deliberately over-pulled until a corner slipped | **Supported by the logs** | The robot–robot edge (01, TF only) was measured 3.8–11.8 cm longer than the sheet, 19 times for 0.6–5 s, in all three guard-off runs, first at 7, 10 and 17 s; zero in the 44 other runs. *Evening (operator):* a Blue-side grip was lost in every run and the run stopped within 5–10 s; the last exceedance came 3–10 s before the deadman release. The earlier exceedances are stretch-limit violations with the grasp held, not slip onsets (the afternoon "latest possible onset" is withdrawn). Reported qualitatively; no video review |
+| R1 | Guard-off runs deliberately over-pulled until a corner slipped | **Supported by the logs** | The robot–robot edge (01, TF only) was measured 3.8–11.8 cm longer than the sheet, 19 times for 0.6–5 s, in all three guard-off runs, first at 7, 10 and 17 s; zero in the 44 other runs (45 with live_202451). *Evening (operator):* a Blue-side grip was lost in every run and the run stopped within 5–10 s; the last exceedance came 3–10 s before the deadman release. The earlier exceedances are stretch-limit violations with the grasp held, not slip onsets (the afternoon "latest possible onset" is withdrawn). Reported qualitatively; no video review |
 | R2 | CBF-on contacts came from pulls the robots could not counter, or from competing limits | **Partly supported; twin error is concurrent** | 25 of 29 contact episodes: relaxation while the guard opposed or a wall clipped (log-consistent). E4 guard on: 14 such episodes, 47 % of commanded time, 6 with contact. But at the contact frames the twin saw 6.0 cm (−0.3 to 11.8) and the sheet was 11.6 cm (4–39) further in, more than the 9.5 cm margin at the median. Feasibility judged in the twin does not transfer when the twin is off by more than the margin. The 24 Nov "do not claim that no-solution contacts are perception failures" is withdrawn |
 | R3 | Calibration should be judged directionally; D1 and D5 are the primary cases | **D5 yes, D1 no** | Rule fixed before looking at the fit: D must score worse than R in every paired run. D5: 6/6; fit removed 59 % of the RMS and 98 % of the p95 mismatch; bias −1.1 (R), +3.5 (D), −6.7 mm (F, overshoot). D1: 1/5. On D1's own still hold the reference costs 37.0 mm against 35.8 at the distorted start, so the "28 % stretch recovery" is one line-search step. D3 got worse; combined improved 24 % and moved bending the wrong way |
 | R4 | A nearly inextensible reference; a stiff stretch plateau is a control | **Needs correction** | The reference stretch (×0.041 of nominal) is an effective value that compensates the solver. On 20 Nov the stiff nominal left the twin 50–84 mm high: on hardware the stiff side was the informative one. The twin-start refits (16:49) settle the rest: from the live twin's state the still hold bounds stretch only to about a decade (and excludes the nominal); the repeatable ×0.034–0.041 is a property of the sag start. The stretch value is supported by held-out motion (the across-days replay), not by the fit's precision |
@@ -94,7 +94,7 @@ and, where possible, recomputed. Scripts and numbers: `experiments/hardware/anal
 | Step | Status |
 | --- | --- |
 | `paper stats`, `a1 score`, `a2 episodes`, `a3 conformal`, `a3 gap`, `a4 directional`, `a6 run`, `review seed` | Done (CPU) |
-| `a8 prediction` in deadman windows | Recorded grips done (ran 14:41–14:58, overlapping the simulation session's R6, which it has withdrawn): at 1 s the model beats holding still by 2.8 mm (34 of 37 runs), twice the whole-recording figure. Causal (17:42–18:07): held grips beat persistence by ≤ 0.5 mm (0.4 mm at 1 s, 37 of 39); constant-velocity grips are 0.9 mm worse at 1 s. The 1 s gain needs the future grips; no useful causal forecast |
+| `a8 prediction` in deadman windows | Recorded grips done (ran 14:41–14:58, overlapping the simulation session's R6, which it has withdrawn): at 1 s the model beats holding still by 2.8 mm (34 of 37 runs), twice the whole-recording figure. Causal (17:42–18:07): held grips beat persistence by ≤ 0.5 mm (0.4 mm at 1 s, 37 of 39); constant-velocity grips are 0.9 mm worse at 1 s. The 1 s gain needs the future grips; no useful causal forecast. *26 Nov, with live_202451 and the runs whose window files were missing:* oracle −2.7 mm (37 of 40), held grips −0.45 mm (38 of 40), constant velocity +0.95 mm; the whole-recording variant re-run on the leak-fixed code: 1 s 32.3 vs 35.0 mm (42 of 47) |
 | `a5 refit-twinstart` and `a5 starttest` (is the hardware stretch fit biased soft?) | **Done (16:49).** From the live twin's state the still hold leaves stretch flat within 1 mm over about a decade in every fit (e.g. E1 155730: −0.7 to +0.2 decades); the narrow ×0.034–0.041 values come from the sag start. Every range still excludes the nominal stretch (+1.4 decades). Bending from the twin start is not identified consistently (D5: upper bound only near its ×30 start). warmup_1_1_135705's twin had run only 36 s (unsettled) |
 
 ## Still open (not done today)

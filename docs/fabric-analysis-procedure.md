@@ -397,7 +397,7 @@ not final event diagnoses. Publication tables use the descriptive names.
 | 5 | Avoidable: twin error | measured/twin clearance disagreement | The CBF was feasible and the twin's clearance stayed at or above the margin while the real sheet came inside it (M1 < margin or contact) |
 | 6 | Unexplained | unexplained | None of the above; inspect individually |
 
-The **strict** variant (`primary_strict`, the counts quoted in the plan: 216 / 37 / 26 / 15 / 6 / 1 of 301) reads
+The **strict** variant (`primary_strict`, the counts quoted in the plan: 223 / 38 / 26 / 15 / 6 / 1 of 309 since live_202451 was kept, 26 Nov; 216 / 37 / 26 / 15 / 6 / 1 of 301 before) reads
 "guard limiting" as the guard opposing the CBF (M9) and "wall" as a wall clipping the CBF's own correction (M10c).
 `class_summary.csv` reports both columns; the loose `primary` gives 229 / 11 / 13 / 45 / 2 / 1 (before 25 Nov the file
 held only the loose one while the text quoted the strict one). A strict "no solution" is evidence level
@@ -413,7 +413,7 @@ obstacle, and the share of each run's commanded time spent in each.
 
 Single-layer baselines: guard-off runs (E4) show the CBF alone; CBF-off runs (E3) show the guard alone. Compare
 layers within an experiment: E4 guard off (3) against E4 guard on (2), same obstacle and hour. Pooling E3/E4/E5 into
-"both" (35 runs) is confounded by obstacle and task and is kept only as a historical row. The guard-off runs were
+"both" (36 runs; 35 before live_202451 was kept) is confounded by obstacle and task and is kept only as a historical row. The guard-off runs were
 deliberate over-pull ablations, reported qualitatively (stretch limit violated, a Blue-side grip lost near the end,
 operator 25 Nov evening; the earlier plan to split them at the first M25 exceedance is withdrawn). Do not score four-grip
 behaviour after the loss.

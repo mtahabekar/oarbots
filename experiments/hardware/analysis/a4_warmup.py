@@ -383,7 +383,7 @@ def boot_ci(x, n=10000, seed=0):
 def report(a):
     rows = []
     for p in sorted((WORK / 'replay').glob('*.json')):
-        if p.name == 'provenance.json':
+        if p.name.startswith('provenance'):        # provenance.json and the per-step provenance_<step>.json
             continue
         d = json.loads(p.read_text())
         run = catalog.BY_ID[d['run']]

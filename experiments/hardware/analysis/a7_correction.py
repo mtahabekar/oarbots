@@ -218,7 +218,7 @@ def report(a):
     from scipy.stats import wilcoxon
     rows, wrows = [], []
     for p in sorted((WORK / 'replay').glob('*.json')):
-        if p.name == 'provenance.json':
+        if p.name.startswith('provenance'):        # provenance.json and the per-step provenance_<step>.json
             continue
         d = json.loads(p.read_text())
         r = catalog.BY_ID[d['run']]

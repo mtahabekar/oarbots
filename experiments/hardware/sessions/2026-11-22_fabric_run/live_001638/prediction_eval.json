@@ -1,6 +1,11 @@
 {
  "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-22_fabric_run/live_001638",
  "config": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-11-22_fabric_run/live_001638/cell/twin.yaml",
+ "future_grips": "recorded",
+ "uses_recorded_future_inputs": true,
+ "live_is_future_measurement_reference": true,
+ "window_policy": "entire_recording_not_deadman_gated",
+ "intervals": [],
  "mesh": [
   28,
   28
@@ -97,7 +102,7 @@
      "points": 30441,
      "median_mm": -32.0,
      "mad_mm": 27.8,
-     "p95_abs_mm": 102.1,
+     "p95_abs_mm": 102.2,
      "rms_tanh50_mm": 32.2
     }
    },
