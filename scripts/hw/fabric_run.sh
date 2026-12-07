@@ -943,6 +943,8 @@ PY
                 scripts/hw/lab.sh session "$robot" exec ros2 launch force_torque_calibration force_torque_calibration.launch.py \
                     "oarbot_namespace:=oarbot_$robot/" "joint_angles_csv:=$rws/experiments/hardware/cell/ft_poses_$robot.csv" \
                     allow_motion:=true "output_file:=$remote" 2>&1 | tee "$out/calibrate_${robot}_$stamp.log"
+                # per-pose gravity and mean wrench, written before the fit (kept when the fit fails)
+                scripts/hw/lab.sh session "$robot" exec cat "$remote.samples.json" 2>/dev/null | grep -v QSocket > "$out/ft_cal_${robot}_$stamp.samples.json"
                 scripts/hw/lab.sh session "$robot" exec cat "$remote" > "$out/ft_cal_${robot}_$stamp.yaml" \
                     && echo "saved $out/ft_cal_${robot}_$stamp.yaml; next: ft apply $robot <that yaml> (both robots), commit, push, deploy-helpers, ft session $robot setup, ft validate $robot rest" ;;
             apply)

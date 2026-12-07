@@ -27,6 +27,7 @@ def main(args=None) -> None:
 def run_calibration(node) -> None:
     matrix_stack = np.zeros((0, 10))
     vector_stack = np.zeros((0, 1))
+    samples = []   # per pose: gravity in the measurement frame, mean raw and mapped wrench (kept even if the fit fails)
 
     node.get_logger().warn("-----------WARNING-----------")
     node.get_logger().warn("Unplug the Azure Kinect camera (this requires a restart of the node after running this calibration) and remove the both the Azure Kinect and force torque cables from the Zip-Tie")
@@ -97,6 +98,10 @@ def run_calibration(node) -> None:
 
         matrix_stack = np.vstack((matrix_stack, matrix))
         vector_stack = np.vstack((vector_stack, vector))
+        raw = np.mean([[m.wrench.force.x, m.wrench.force.y, m.wrench.force.z, m.wrench.torque.x, m.wrench.torque.y,
+                        m.wrench.torque.z] for m in node.force_torque_data], axis=0)
+        samples.append({"gravity": [gravity_vector.vector.x, gravity_vector.vector.y, gravity_vector.vector.z],
+                        "raw_mean": raw.tolist(), "mapped": vector[:, 0].tolist()})
 
         node.get_logger().debug(str(matrix))
         node.get_logger().debug(str(vector))
@@ -104,10 +109,12 @@ def run_calibration(node) -> None:
     node.get_logger().debug(str(matrix_stack))
     node.get_logger().debug(str(vector_stack))
 
+    output = node.get_parameter("output_file").value
+    if output:
+        Path(output + ".samples.json").write_text(json.dumps(samples, indent=1))
     node.get_logger().info("Solving the system")
     parameters, rms = solve_calibration(matrix_stack, vector_stack)
     node.get_logger().info(f"Calibration parameters: {parameters}; mixed-unit fit RMS: {rms}")
-    output = node.get_parameter("output_file").value
     if output:
         # JSON is valid YAML. Refuse accidental replacement of an existing calibration.
         with Path(output).open('x') as file:
