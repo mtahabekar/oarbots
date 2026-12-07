@@ -28,6 +28,7 @@ class ForceTorqueCalibration(Node):
             raise FileExistsError("Choose a new calibration output file; existing calibration will not be replaced")
         self.motion_timeout = self.declare_parameter("motion_timeout_sec", 60.0).value
         self.collection_timeout = self.declare_parameter("collection_timeout_sec", 5.0).value
+        self.settle_tolerance = self.declare_parameter("settle_tolerance_deg", 1.5).value
         if not all(isfinite(v) and v > 0 for v in (self.motion_timeout, self.collection_timeout)):
             raise ValueError("Timeouts must be finite and positive")
         self.stop_client = self.create_client(Stop, "kinova/j2n6s300_driver/in/stop")
@@ -93,9 +94,22 @@ class ForceTorqueCalibration(Node):
             goal_handle.cancel_goal_async()
             self.stop_arm()
             raise TimeoutError("Calibration motion timed out; stop requested")
-        if result_future.result().status != GoalStatus.STATUS_SUCCEEDED:
-            self.stop_arm()
-            raise RuntimeError("Calibration motion failed")
+        res = result_future.result()
+        if res.status == GoalStatus.STATUS_SUCCEEDED:
+            return
+        # The driver's arrival tolerance is 0.25 deg (kinova_bringup.launch.py), tighter than the arm settles under
+        # gravity (2026-12-07: Blue's joint 2 stayed 0.43 deg short of pose 1), so a reached pose ends in the driver's
+        # stall abort (<1 deg in 0.5 s). Accept it when every joint is within settle_tolerance_deg of the target: the
+        # fit uses the gravity direction measured by TF at the pose, not the commanded angles.
+        if res.status == GoalStatus.STATUS_ABORTED:
+            a, t = res.result.angles, joint_angles
+            err = [abs((getattr(a, f"joint{k}") - getattr(t, f"joint{k}") + 180.0) % 360.0 - 180.0) for k in range(1, 7)]
+            if max(err) <= self.settle_tolerance:
+                self.get_logger().info(f"Pose reached within {max(err):.2f} deg (driver stall abort accepted)")
+                return
+            self.get_logger().error(f"Motion aborted {max(err):.2f} deg from the target (joint errors {[round(e, 2) for e in err]})")
+        self.stop_arm()
+        raise RuntimeError("Calibration motion failed")
 
     def stop_arm(self):
         if self.stop_client.wait_for_service(timeout_sec=1.0):
