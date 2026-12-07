@@ -266,7 +266,7 @@ Then set, and write in the lab log:
 As in November (README "Full run"). The sheet is clipped and the area under it empty.
 
 ```bash
-fr warmup-start                                        # arms to the 77 cm warm-up pose, one at a time (sheet unclipped)
+fr warmup-start --check                                # warm-up pose = the start pose since 2026-12-07: only a check
 #   clip the sheet; area under it empty
 BANK_MAX_SECONDS=30 fr warmup-auto --nominal           # spoken: still hold + robot moves + called hand moves, ~3.5 min
 fr fit-apply experiments/hardware/sessions/<date>_fabric_run/warmup_1_1_<time>
