@@ -26,14 +26,16 @@ transforms:
 # sd 0.3 / 0.2 mm, 0.04 deg) corrected by the fit's offset on Blue's tilted plate, measured against the
 # corners at 12:44 (fit - corners: x +5.4, y -0.2 mm, yaw -1.12 deg; 3 frames): fit (-0.4169, -1.0609,
 # 89.16) -> (-0.4223, -1.0607, 90.28). z unchanged (tape).
+# oarbot_blue: measured 2026-12-07 14:14 from the roof marker (corners, 116 frames, sd 0.9/0.5 mm 0.19 deg; bases_141440.json); z kept (tape).
 - parent: world
   child: oarbot_blue/base_link
-  translation: [-0.4223, -1.0607, 0.006]
-  rotation_xyzw: [0.0, 0.0, 0.708853, 0.705356]
+  translation: [-0.7295, -0.8993, 0.006]
+  rotation_xyzw: [0.0, 0.0, 0.711903, 0.702277]
+# oarbot_silver: measured 2026-12-07 14:14 from the roof marker (corners, 133 frames, sd 1.2/0.2 mm 0.16 deg; bases_141440.json); z kept (tape).
 - parent: world
   child: oarbot_silver/base_link
-  translation: [0.4165, -1.0708, 0.012]
-  rotation_xyzw: [0.0, 0.0, 0.710554, 0.703643]
+  translation: [0.6877, -0.8826, 0.012]
+  rotation_xyzw: [0.0, 0.0, 0.708217, 0.705995]
 # IDENTIFIED, not measured (gate H15 still open): the pinch point in the tool frame, grip points identified experiments/hardware/sessions/2026-11-20_fabric_run/warmup_10_0.1_111137 25:49 (scripts/hw/grip_point_search.py).
 - parent: oarbot_blue/j2n6s300_end_effector
   child: oarbot_blue/fabric_grip

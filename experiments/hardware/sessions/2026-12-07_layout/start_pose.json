@@ -1,0 +1,68 @@
+{
+ "args": {
+  "span": 0.77,
+  "forward": 0.474,
+  "height": 1.03,
+  "pitch": 20.0,
+  "write": true
+ },
+ "span_m": 0.769953777833449,
+ "blue": {
+  "joints": [
+   -1.8467527408226219,
+   3.20448273784127,
+   1.0225506334455916,
+   -1.8613623719484376,
+   0.8852306335082407,
+   1.6190038260080075
+  ],
+  "grip_world": [
+   -0.4098,
+   -0.4215,
+   1.03
+  ],
+  "max_joint_move_from_home_deg": 31.9,
+  "sigma_min": 0.096,
+  "reach_cm": {
+   "toward person": 26,
+   "back": 40,
+   "inward": 40,
+   "outward": 24,
+   "up": 40,
+   "down": 40,
+   "toward person+inward": 40,
+   "toward person+outward": 40,
+   "back+inward": 40,
+   "back+outward": 20
+  }
+ },
+ "silver": {
+  "joints": [
+   1.7081819609714108,
+   2.950402895607881,
+   5.207796104609944,
+   1.8786347122490772,
+   -1.0361984880377817,
+   -1.6565006130179558
+  ],
+  "grip_world": [
+   0.3601,
+   -0.4124,
+   1.03
+  ],
+  "max_joint_move_from_home_deg": 23.4,
+  "sigma_min": 0.117,
+  "reach_cm": {
+   "toward person": 35,
+   "back": 40,
+   "inward": 40,
+   "outward": 30,
+   "up": 40,
+   "down": 40,
+   "toward person+inward": 40,
+   "toward person+outward": 40,
+   "back+inward": 40,
+   "back+outward": 40
+  }
+ }
+}

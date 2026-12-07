@@ -44,6 +44,10 @@ ROBOTS = ('oarbot_blue', 'oarbot_silver')
 # Grip in world at the 77 cm grasp pose (sessions/2026-11-20_warmup_pose/validation.json, grip_world_m):
 # the lever arm for a yaw error.
 GRIP_WORLD = {'oarbot_blue': (-0.3926, -0.4138), 'oarbot_silver': (0.3773, -0.4231)}
+# Since 2026-12-07 the start pose comes from start_pose_solve.py, which reports the grips in the world.
+_START = REPO / 'experiments' / 'hardware' / 'sessions' / '2026-12-07_layout' / 'start_pose.json'
+if _START.exists():
+    GRIP_WORLD = {f'oarbot_{r}': tuple(json.loads(_START.read_text())[r]['grip_world'][:2]) for r in ('blue', 'silver')}
 # Edge fit minus corners on Blue's tilted marker plate, 3 frames at 12:44 on 2026-11-18 (x m, y m, yaw deg);
 # calibration.yaml holds the corner-equivalent pose, so a fit is corrected by this before comparing.
 FIT_BIAS = {'oarbot_blue': (0.0054, -0.0002, -1.12)}

@@ -107,6 +107,9 @@
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
 #                                       (scripts/hw/base_check.py; also cell_up.sh step 7)
+#   fabric_run.sh bases-apply <bases json> [robot ...]   a `bases` measurement into calibration.yaml (scripts/hw/base_apply.py)
+#   fabric_run.sh start-pose-solve [--write]   the start pose in Kinova Home's arm configuration for the bases in
+#                                       calibration.yaml: grasp.yaml + warmup_grasp.yaml (scripts/hw/start_pose_solve.py)
 #   fabric_run.sh bases-goto plan|go [--layout NAME] [robot=x,y,yaw_deg ...] [--margin M] [--vmax V] [--tol M,DEG]
 #                                       drive the Dingo bases to goal poses (world frame) on OMPL-planned, collision-
 #                                       free paths over an overhead-depth map, one robot at a time; the tablet's toggle
@@ -788,6 +791,8 @@ PY
         export PYTHONPATH="$repo/experiments/sim_eval/analysis:$repo/src/fabric_sim_cell:$PYTHONPATH"
         ~/venvs/fabric_ros/bin/python "$script" "$@" ;;
     bases) python3 "$here/base_check.py" "${1:-10}" ;;
+    bases-apply) python3 "$here/base_apply.py" "$@" ;;
+    start-pose-solve) set +u; source /opt/ros/jazzy/setup.bash; python3 "$here/start_pose_solve.py" "$@" 2>&1 | grep -v 'Unknown tag' ;;
     bases-goto)
         # The tablet GUI publishes base commands, base_enable and the control mode: the guard trips on two publishers,
         # so it runs only its deadman/E-stop publisher (toggle) while this drives. Restored on exit, also on Ctrl+C.

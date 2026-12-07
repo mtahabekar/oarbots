@@ -67,7 +67,7 @@ RES = 0.02                       # map cell (m)
 H_MIN, H_MAX = 0.05, 2.2         # obstacle heights above the floor (m)
 ROBOT_HEIGHT = 1.35              # for the shadow a robot casts in the overhead depth
 YAW_WEIGHT = 0.3                 # m per rad in the path metric (turning counts as distance)
-POSE_STALE = 0.5                 # s
+POSE_STALE = 1.5                 # s; odometry carries the pose between overhead frames (~2 Hz with a fitted marker)
 CROSS_TRACK, YAW_TRACK = 0.15, math.radians(25)
 LOOKAHEAD = 0.12                 # m along the path (metric above)
 K_V, K_W = 1.0, 1.2              # 1/s
@@ -212,7 +212,7 @@ def transform(pts, x, y, yaw):
 
 
 class CostMap:
-    def __init__(self, snap, cal, robots_now, hulls, bounds, unknown_free=False, keep=()):
+    def __init__(self, snap, cal, robots_now, hulls, bounds, unknown_free=False, keep=(), robots_only=False):
         T = {t['child']: t for t in cal['transforms'] if t['parent'] == 'world'}
         tw = T[str(snap['root'])]
         W = np.eye(4); W[:3, :3] = quat_matrix(*tw['rotation_xyzw']); W[:3, 3] = tw['translation']
@@ -250,6 +250,10 @@ class CostMap:
                 self.assumed |= self.raster(np.vstack([poly, shadow]), hull=True) & ~self.seen
         self.depth_blocked = blocked
         self.unknown = ~self.seen & ~self.assumed
+        if robots_only:         # --obstacles robots: nothing from depth, only the other robots
+            self.depth_blocked = np.zeros(self.shape, bool)
+            self.assumed = np.zeros(self.shape, bool)
+            self.unknown = np.zeros(self.shape, bool)
         if unknown_free:        # --unknown free: unseen floor counts as free (shown hatched in the preview)
             self.assumed |= self.unknown
             self.unknown = np.zeros(self.shape, bool)
@@ -320,13 +324,29 @@ def plan(cmap, samples, start, goal, margin, seconds):
     ss.setStartAndGoalStates(a, g, 0.005)
     ss.setPlanner(og.RRTstar(ss.getSpaceInformation()))
     if not ss.solve(seconds) or not ss.haveExactSolutionPath():
-        return None, 'no path found (map too tight? try a smaller --margin, another order, or clear the way)'
+        return None, (f'no path found (clearance at the start {start_clear*100:.1f} cm, at the goal {goal_clear*100:.1f} cm; '
+                      'something in the way? a smaller --margin, another order, or clear the way)')
     ss.simplifySolution(1.0)
     p = ss.getSolutionPath()
     raw = [(p.getState(i).getX(), p.getState(i).getY(), p.getState(i).getYaw()) for i in range(p.getStateCount())]
     path = densify(raw)
     worst = min(cmap.clearance(samples, *q) for q in path)
     return path, f'{path_length(path):.2f} m (with turning), {len(raw)} waypoints, min clearance {worst*100:.1f} cm'
+
+
+def plan_via(cmap, samples, start, goal, vias, margin, seconds):
+    """Plan start -> each via (x, y; heading that of the goal) -> goal, joined into one path."""
+    points = [tuple(start)] + [(vx, vy, goal[2]) for vx, vy in vias] + [tuple(goal)]
+    parts, notes = [], []
+    for a, b in zip(points[:-1], points[1:]):
+        p, msg = plan(cmap, samples, a, b, margin, seconds)
+        if p is None:
+            return None, f'leg to ({b[0]:+.2f}, {b[1]:+.2f}): {msg}'
+        parts.append(p if not parts else p[1:])
+        notes.append(msg.split(',')[0])
+    path = np.vstack(parts)
+    worst = min(cmap.clearance(samples, *q) for q in path)
+    return path, f'{path_length(path):.2f} m (with turning) via {len(vias)} waypoint(s) ({"; ".join(notes)}), min clearance {worst*100:.1f} cm'
 
 
 def densify(raw, step=0.01):
@@ -401,7 +421,8 @@ class Base:
         from diagnostic_msgs.msg import DiagnosticArray
         import tf2_ros
         self.rclpy, self.TwistStamped, self.Bool, self.String = rclpy, TwistStamped, Bool, String
-        rclpy.init()
+        from rclpy.signals import SignalHandlerOptions
+        rclpy.init(signal_handler_options=SignalHandlerOptions.NO)     # Ctrl+C reaches our cleanup, ROS still up
         self.node = n = Node('base_goto')
         self.tf = tf2_ros.Buffer()
         tf2_ros.TransformListener(self.tf, n)
@@ -507,13 +528,15 @@ class Base:
 
     def close(self):
         self.active = None
-        for _ in range(6):
-            self.heartbeat()
-            for pub in self.dingo_estop.values():
-                pub.publish(self.Bool(data=True))
-            time.sleep(0.05)
-        self.node.destroy_node()
-        self.rclpy.try_shutdown()
+        try:
+            for _ in range(6):
+                self.heartbeat()
+                for pub in self.dingo_estop.values():
+                    pub.publish(self.Bool(data=True))
+                time.sleep(0.05)
+            self.node.destroy_node()
+        finally:
+            self.rclpy.try_shutdown()
 
 
 # ---------------------------------------------------------------------------------------------- driving
@@ -547,7 +570,7 @@ class Driver:
                 why = f'pose {p[3]:.1f} s old'
             if why:
                 b.want[r], v_cmd = (0., 0., 0.), np.zeros(3)
-                if why != last_why:
+                if why.split()[0] != last_why.split(' ')[0]:
                     log(f'{name}: holding still: {why}')
                 last_why = why
                 continue
@@ -640,6 +663,12 @@ def main():
                     help='rough pose of a robot whose roof marker is partly hidden (within ~20 cm, 15 deg)')
     ap.add_argument('--bounds', type=float, nargs=4, default=None, metavar=('XMIN', 'YMIN', 'XMAX', 'YMAX'),
                     help='map extent in the world (default: what the overhead depth sees, plus 1 m around robots/goals)')
+    ap.add_argument('--via', action='append', default=[], metavar='ROBOT=X,Y',
+                    help='route a robot through a world point (repeat for several, in order), e.g. to pass the other '
+                         'robot on a chosen side')
+    ap.add_argument('--obstacles', choices=('depth', 'robots'), default='depth',
+                    help='depth: the overhead depth map and the other robots (default); robots: only the other robots '
+                         '(people walking around; the operator watches the whole floor)')
     ap.add_argument('--unknown', choices=('blocked', 'free'), default='blocked',
                     help='floor the overhead depth does not see (outside its view): blocked (default) or free; '
                          'with free, watch those parts of the path (light blue in map.png)')
@@ -650,6 +679,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     log(f'goals {[(r, x, y, yaw) for r, x, y, yaw in goals]} -> {out.relative_to(REPO)}')
 
+    vias = {}
+    for v in args.via:
+        r, _, xy = v.partition('=')
+        vias.setdefault(robot_name(r), []).append(tuple(float(t) for t in xy.split(',')))
     hints = []
     for h in args.hint:
         r, _, v = h.partition('=')
@@ -685,7 +718,7 @@ def main():
         log('overhead depth snapshot for the map ...')
         snap = overhead_snapshot()
         cal = yaml.safe_load((CELL / 'calibration.yaml').read_text())
-        cmap = CostMap(snap, cal, robots_now, hulls, bounds, args.unknown == 'free', keep=list(ext.values()))
+        cmap = CostMap(snap, cal, robots_now, hulls, bounds, args.unknown == 'free', keep=list(ext.values()), robots_only=args.obstacles == 'robots')
         if bounds is None:
             pts = np.array([q[:2] for q in ext.values()])
             if np.any(pts < cmap.lo) or np.any(pts >= cmap.lo + np.array(cmap.shape) * RES):
@@ -697,11 +730,15 @@ def main():
             others = {o: q for o, q in positions.items() if o != r}
             cmap.with_robots(others)
             goal = (gx, gy, math.radians(gyaw))
-            path, msg = plan(cmap, samples[r], positions[r], goal, args.margin, args.plan_seconds)
+            path, msg = plan_via(cmap, samples[r], positions[r], goal, vias.get(r, []), args.margin, args.plan_seconds)
             log(f'{r}: {msg}')
             if path is None:
                 draw_map(cmap, robots_now, paths, goals, out / 'map.png')
-                sys.exit(f'planning failed for {r}; map in {out.relative_to(REPO)}/map.png')
+                if args.mode == 'plan' or r == goals[0][0]:
+                    sys.exit(f'planning failed for {r}; map in {out.relative_to(REPO)}/map.png')
+                log(f'{r}: planned again with a fresh map when its turn comes (someone standing there now?)')
+                positions[r] = goal
+                continue
             paths[r] = path
             positions[r] = goal                                  # later robots plan around it at its goal
             report[r] = {'path': path[::10].round(4).tolist(), 'summary': msg}
@@ -719,9 +756,14 @@ def main():
             w.writerow(['t', 'robot', 'deadman', 'phase', 'x', 'y', 'yaw_deg', 'pose_age', 'how', 'idx', 'off_path_m',
                         'cmd_fwd', 'cmd_left', 'cmd_wz', 'guard'])
             driver = Driver(base, args, w)
-            for r, gx, gy, gyaw in goals:
+            for n_, (r, gx, gy, gyaw) in enumerate(goals):
                 goal = (gx, gy, math.radians(gyaw))
-                # plan again from where it stands now, around the others where they are now
+                # plan again from where it stands now, around the others where they are now, on a fresh map
+                if n_:
+                    log(f'{r}: fresh overhead depth for its map (people move) ...')
+                    cur0 = {o: base.pose(o, False)[:3] for o in ROBOTS}
+                    cmap = CostMap(overhead_snapshot(), cal, cur0, hulls, bounds, args.unknown == 'free', keep=list(ext.values()), robots_only=args.obstacles == 'robots')
+                    draw_map(cmap, cur0, {}, goals, out / f'map_{r}.png')
                 p = base.pose(r, False)
                 cur = {o: base.pose(o, False)[:3] for o in ROBOTS if base.pose(o, False)}
                 cmap.with_robots({o: q for o, q in cur.items() if o != r})
@@ -729,21 +771,27 @@ def main():
                 def replan(robot, start, goal=goal):
                     cur = {o: base.pose(o, False)[:3] for o in ROBOTS if o != robot and base.pose(o, False)}
                     cmap.with_robots(cur)
-                    pth, m = plan(cmap, samples[robot], start, goal, args.margin, args.plan_seconds)
+                    ahead = [v for v in vias.get(robot, [])
+                             if math.hypot(v[0] - goal[0], v[1] - goal[1]) < math.hypot(start[0] - goal[0], start[1] - goal[1])]
+                    pth, m = plan_via(cmap, samples[robot], start, goal, ahead, args.margin, args.plan_seconds)
                     log(f'{robot}: {m}')
                     return pth
-                path, msg = plan(cmap, samples[r], p[:3], goal, args.margin, args.plan_seconds)
+                path, msg = plan_via(cmap, samples[r], p[:3], goal, vias.get(r, []), args.margin, args.plan_seconds)
                 log(f'{r}: {msg}')
                 if path is None:
-                    sys.exit(f'{r}: no path from where it stands now')
+                    sys.exit(f'{r}: no path from where it stands now (map: {out.relative_to(REPO)}/map_{r}.png)')
                 err = driver.drive(r, path, cmap, samples[r], goal, replan)
                 base.active = None
                 if err:
                     sys.exit(err)
             log('all bases at their goals. Press the deadman once more to turn it off.')
+    except KeyboardInterrupt:
+        log('Ctrl+C: stopping')
     finally:
-        base.close()
-        server.close()
+        try:
+            base.close()
+        finally:
+            server.close()
 
 
 if __name__ == '__main__':
