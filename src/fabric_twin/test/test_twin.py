@@ -5,7 +5,7 @@ import pytest
 pytest.importorskip('newton')
 from fabric_twin.bank import Bank, Case, surface_cost  # noqa: E402
 from fabric_twin.cloth import Obstacle, TwinCloth, TwinSpec, material_lift, twin_frame  # noqa: E402
-from fabric_twin.feedback import Nudger  # noqa: E402
+from fabric_twin.feedback import FeedbackSpec, Nudger, edge_mask  # noqa: E402
 from fabric_twin.scenario import LoopSpec, run  # noqa: E402
 from fabric_twin.warmup import WarmupScript  # noqa: E402
 
@@ -72,7 +72,8 @@ def test_feedback_pulls_a_wrong_twin_toward_the_estimate_and_is_bounded():
     spec, held = TwinSpec(), grips(.03, .03)
     real, twin, free = TwinCloth(spec, held), TwinCloth(spec, held), TwinCloth(spec, held)
     real.set_material(3., .4)
-    nudger = Nudger(twin, 8, 8)
+    nudger = Nudger(twin, 8, 8, FeedbackSpec(mode='legacy', stiffness_per_s2=25., damping_per_s=6., integral_per_s3=150.,
+                                              integral_limit_mps2=5., accel_limit_mps2=20.))
     u, v = np.meshgrid(np.linspace(0, 1, 8), np.linspace(0, 1, 8))
     sample = material_lift(np.column_stack((u.ravel(), v.ravel())), 29, 29)
     for k in range(600):
@@ -87,6 +88,68 @@ def test_feedback_pulls_a_wrong_twin_toward_the_estimate_and_is_bounded():
     # The bounded correction narrows the gap (77 -> 59 mm here); calibration is what closes it.
     assert error(free) > .03 and error(twin) < .85*error(free)
     assert info['residual_total_n'] > 0
+
+
+def _estimate(real, rows=8):
+    """An estimate of `real` at the estimator's vertices: positions, velocities, a 1 cm covariance, all observed."""
+    u, v = np.meshgrid(np.linspace(0, 1, rows), np.linspace(0, 1, rows))
+    sample = material_lift(np.column_stack((u.ravel(), v.ravel())), 29, 29)
+    q, vel = real.state()
+    cov = np.zeros((rows*rows, 6, 6)); cov[:, :3, :3] = np.eye(3)*.01**2; cov[:, 3:, 3:] = np.eye(3)*.05**2
+    return sample @ q, sample @ vel, cov, np.ones(rows*rows, np.uint8), np.zeros(rows*rows)
+
+
+def test_gated_nudging_never_touches_the_edge_band_and_still_corrects_the_middle():
+    spec, held = TwinSpec(), grips(.03, .03)
+    real, twin, free = TwinCloth(spec, held), TwinCloth(spec, held), TwinCloth(spec, held)
+    real.set_material(3., .4)
+    nudger = Nudger(twin, 8, 8, FeedbackSpec())
+    band = edge_mask(twin.uv, spec.width_m, spec.height_m, .12, 0.) == 0      # within 12 cm of an edge
+    middle = edge_mask(twin.uv, spec.width_m, spec.height_m, .18, 0.) == 1    # beyond the ramp
+    for k in range(600):
+        real.step(held); twin.step(held); free.step(held)
+        if k % 4 == 0:
+            q, vel = twin.state()
+            eq, ev, cov, vis, age = _estimate(real)
+            force, info = nudger.force(q, vel, eq, ev, cov, vis, dt=4/60, observation_age=age)
+            assert np.abs(force[band]).max() == 0.                          # the edges are never pushed
+            assert np.linalg.norm(force, axis=1).max() <= twin.mass.max()*nudger.spec.accel_limit_mps2+1e-9
+            twin.set_external(force)
+    error = lambda cloth, m: np.median(np.linalg.norm(cloth.state()[0][m]-real.state()[0][m], axis=1))  # noqa: E731
+    assert info['used'] > 0 and error(twin, middle) < error(free, middle)
+
+
+def test_gated_nudging_ignores_low_confidence_unobserved_degraded_and_gross_estimates():
+    spec, held = TwinSpec(), grips(.03, .03)
+    real, twin = TwinCloth(spec, held), TwinCloth(spec, held)
+    real.set_material(3., .4)
+    for _ in range(200):
+        real.step(held); twin.step(held)
+    q, vel = twin.state()
+    eq, ev, cov, vis, age = _estimate(real)
+    zero = lambda f: np.abs(f).max() == 0.  # noqa: E731
+    assert not zero(Nudger(twin, 8, 8).force(q, vel, eq, ev, cov, vis, observation_age=age)[0])   # trusted: acts
+    wide = cov.copy(); wide[:, :3, :3] = np.eye(3)*.05**2                                          # 5 cm > 3 cm
+    assert zero(Nudger(twin, 8, 8).force(q, vel, eq, ev, wide, vis, observation_age=age)[0])
+    for code in (0, 2):                                                                            # inferred, stale
+        assert zero(Nudger(twin, 8, 8).force(q, vel, eq, ev, cov, np.full(64, code, np.uint8), observation_age=age)[0])
+    assert zero(Nudger(twin, 8, 8).force(q, vel, eq, ev, cov, vis, observation_age=np.full(64, .6))[0])  # old observation
+    assert zero(Nudger(twin, 8, 8).force(q, vel, eq, ev, cov, vis, observation_age=age, degraded=True)[0])
+    far = eq+[0., 0., .5]                                                                          # 50 cm: a gross error
+    assert zero(Nudger(twin, 8, 8).force(q, vel, far, ev, cov, vis, observation_age=age)[0])
+
+
+def test_gated_nudging_uses_only_the_error_across_the_surface():
+    spec, held = TwinSpec(), grips(.03, .03)
+    twin = TwinCloth(spec, held)
+    for _ in range(200):
+        twin.step(held)
+    q, vel = twin.state()
+    eq, ev, cov, vis, age = _estimate(twin)
+    flat = Nudger(twin, 8, 8, FeedbackSpec(integral_per_s3=0.))
+    in_plane = flat.force(q, vel, eq+[.02, 0., 0.], ev, cov, vis, observation_age=age)[0]   # a sideways shift
+    across = flat.force(q, vel, eq+[0., 0., .02], ev, cov, vis, observation_age=age)[0]     # a vertical shift
+    assert np.linalg.norm(in_plane, axis=1).sum() < .3*np.linalg.norm(across, axis=1).sum()
 
 
 def test_calibration_recovers_a_shear_scale_and_refuses_uninformative_data():
@@ -116,6 +179,24 @@ def test_calibration_recovers_a_shear_scale_and_refuses_uninformative_data():
     q = taut.state()[0]
     scales, report = Bank(SPEC, grips()).adapt([Case(q, np.repeat(grips()[None], 60, 0), q[::2])], (1., 1.))
     assert scales == (1., 1.) and not report['informative']
+
+
+def test_grip_pull_meter_rises_when_the_robot_edge_is_pulled_taut():
+    """The twin's own pull on each grip (debug grip_pull_n): the force test compares it with the wrist sensors."""
+    from fabric_twin.cbf import GripPull
+    cloth = TwinCloth(SPEC, grips())
+    meter = GripPull(cloth)
+    for _ in range(120):
+        cloth.step(grips())
+    slack = np.linalg.norm(meter.world(), axis=1)
+    pulled = grips(); pulled[:2, 1] -= .02      # robot edge 2 cm away from the hands: beyond the sheet's rest size
+    for k in range(120):
+        cloth.step(grips()+(pulled-grips())*min(1., k/60))
+    taut = meter.world()
+    assert np.linalg.norm(taut, axis=1)[:2].min() > 3*max(slack[:2].max(), .05)
+    # the pull on a robot points into the sheet (toward the hands, +y), as the wrist sensor reads it
+    assert (taut[:2, 1] > 0).all()
+    np.testing.assert_allclose(taut[0], taut[1]*[-1, 1, 1], atol=.15*np.linalg.norm(taut[0]))   # mirror symmetric
 
 
 def test_warmup_script_steps_in_and_returns():

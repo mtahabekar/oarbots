@@ -13,6 +13,7 @@ from .vendor import use_capsule_cbf
 
 use_capsule_cbf()
 from capsule_cbf.capsule import Capsule  # noqa: E402
+from capsule_cbf.cloth_model import ClothMechanics  # noqa: E402
 from capsule_cbf.cloth_state import ClothState  # noqa: E402
 from capsule_cbf.reduced_cloth import ReducedCloth  # noqa: E402
 from capsule_cbf.sensitivity_cbf import SensitivityCbfController  # noqa: E402
@@ -26,6 +27,30 @@ def default_settings_path():
         return source
     from ament_index_python.packages import get_package_share_directory
     return Path(get_package_share_directory('fabric_twin'))/'config'/'cbf.json'
+
+
+class GripPull:
+    """The twin's own pull on each grip: the sum of the sheet's internal stretch and bending force on the grip patch
+    (capsule_cbf ClothMechanics.resultant, the CBF's tension output), from the twin's full mesh, as a world vector.
+
+    Logged on every control update in every mode (debug `grip_pull_n`, corners 0 Blue, 1 Silver, 2 right hand,
+    3 left hand), so the twin's mechanics can be compared with the wrist sensors (force test). Copies the model's
+    stiffness: rebuild after a material change.
+    """
+
+    def __init__(self, cloth):
+        self.cloth = cloth
+        self.mechanics = ClothMechanics.from_newton(cloth.model, 0, cloth.count)
+        corner = np.asarray(cloth.patch_corners, int)
+        self.patches = [np.asarray(cloth.patch, int)[corner == c] for c in range(4)]
+
+    def twin(self, q_twin=None):
+        q = self.cloth.state_twin()[0] if q_twin is None else np.asarray(q_twin, float)
+        return np.array([self.mechanics.resultant(q, p) for p in self.patches])
+
+    def world(self, q_twin=None):
+        """(4, 3) world vectors, newtons in the twin's material (rounded to 1 mN)."""
+        return np.round(self.cloth.vector_to_world(self.twin(q_twin)), 3)
 
 
 class TwinCbf:

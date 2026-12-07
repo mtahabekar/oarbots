@@ -52,28 +52,30 @@ class CommandGuard(Node):
         for source in ('teleop', 'admittance', 'fabric_cbf'):
             self.create_subscription(PoseVelocity, f'commands/{source}/arm',
                 lambda m, source=source: self.guard.command(source, tuple(getattr(m, f) for f in FIELDS), monotonic(), *self.limits[:2]), qos)
-        self.create_subscription(TwistStamped, 'commands/teleop/base', self.base_command, qos)
+        self.create_subscription(TwistStamped, 'commands/teleop/base', lambda m: self.base_command(m, 'base'), qos)
+        # The fabric bridge's share of the grip motion for the Dingo (base_mode: split); used only in fabric_cbf mode.
+        self.create_subscription(TwistStamped, 'commands/fabric_cbf/base', lambda m: self.base_command(m, 'fabric_cbf_base'), qos)
         self.create_subscription(JointVelocity, 'commands/joint/arm', lambda m: self.guard.joint_command(
             tuple(getattr(m, f'joint{i}') for i in range(1, 7)), monotonic(), self.joint_limit), qos)
         self.steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
         self.create_timer(0.01, self.tick, clock=self.steady_clock)
         self.create_timer(0.5, self.diagnostics, clock=self.steady_clock)
 
-    def base_command(self, msg):
+    def base_command(self, msg, source='base'):
         stamp = rclpy.time.Time.from_msg(msg.header.stamp)
         age = (self.get_clock().now() - stamp).nanoseconds / 1e9
         if not 0 <= age <= self.guard.command_timeout:
-            self.guard.commands.pop('base', None)
+            self.guard.commands.pop(source, None)
             return
         v = msg.twist
         expected_frame = self.get_namespace().strip('/') + '/base_link'
         if msg.header.frame_id != expected_frame or not all(isfinite(x) for x in (
                 v.linear.x, v.linear.y, v.linear.z, v.angular.x, v.angular.y, v.angular.z)):
-            self.guard.commands.pop('base', None)
+            self.guard.commands.pop(source, None)
             return
         # Dingo commands are planar and expressed in its base frame.
         values = (v.linear.x, v.linear.y, 0., 0., 0., v.angular.z)
-        self.guard.command('base', values, monotonic(), *self.limits[2:])
+        self.guard.command(source, values, monotonic(), *self.limits[2:])
 
     def tick(self):
         if self.ambiguous:
@@ -101,7 +103,7 @@ class CommandGuard(Node):
         msg.header.stamp = self.get_clock().now().to_msg()
         # Multiple controllers on a selected input are a configuration fault, not last-writer-wins.
         inputs = ('control_mode', 'base_enable', 'commands/teleop/arm', 'commands/admittance/arm', 'commands/fabric_cbf/arm',
-                  'commands/teleop/base', 'commands/joint/arm')
+                  'commands/teleop/base', 'commands/fabric_cbf/base', 'commands/joint/arm')
         self.ambiguous = any(self.count_publishers(topic) > 1 for topic in inputs)
         if self.ambiguous:
             self.guard.trip()

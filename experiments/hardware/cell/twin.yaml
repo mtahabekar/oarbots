@@ -57,14 +57,28 @@ obstacle:                # a box in the world frame; the CBF uses its enclosing 
   half_extents: [0.22, 0.22, 0.16]
   yaw: 0.0
 feedback:
-  stiffness_per_s2: 25.0
-  damping_per_s: 6.0
-  integral_per_s3: 150.0
-  integral_limit_mps2: 5.0
+  # Gated nudging (2026-12-06, fabric_twin/feedback.py; docs/fabric_hardware2_prep.md section 4). The November runs used
+  # mode legacy: stiffness 25, damping 6, integral 150 (limit 5, leak 5 s), accel cap 20, trusted_sigma 0.02, every
+  # vertex and every particle. Now: only the middle of the sheet, only camera-observed and confident estimates, the
+  # error across the surface only, about a sixth of the stiffness and a tenth of the acceleration.
+  mode: gated
+  stiffness_per_s2: 4.0          # critically damped with damping 4 (2 sqrt(4)); relaxation ~1 s
+  damping_per_s: 4.0
+  integral_per_s3: 10.0
+  integral_limit_mps2: 0.5       # the learned field holds at most 5 % of gravity
   integral_leak_sec: 5.0
-  accel_limit_mps2: 20.0
-  trusted_sigma_m: 0.02
-  max_error_m: 0.25
+  accel_limit_mps2: 2.0          # at most 0.2 g of correction on any particle
+  max_error_m: 0.25              # p95 over the used vertices beyond this: re-place the twin on the estimate
+  twin_sigma_m: 0.03             # the twin's error scale (A7: ~3 cm robust RMS against depth)
+  max_estimate_sigma_m: 0.03     # a less certain estimate is ignored (median sigma on the cell 1.4-1.6 cm)
+  spread_scale: 1.0
+  sigma_floor_m: 0.005
+  max_observation_age_sec: 0.5   # only vertices a camera saw within this; inferred and stale ones are ignored
+  huber_c: 2.5                   # innovation (in combined sigmas) beyond which the weight falls as 1/r
+  gate_sigmas: 5.0               # and beyond which it is a gross error: ignored
+  normal_only: true              # only the error across the surface
+  edge_exclusion_m: 0.12         # no correction within 12 cm of any sheet edge
+  edge_ramp_m: 0.06              # full correction from 18 cm in
 cbf:
   enabled: true
   # Empty: this package's config/cbf.json: clearance rows only (no model tension or strain
@@ -109,6 +123,7 @@ runtime:
   estimate_topic: /fabric/estimated_state
   # The twin runs this far behind the clock so grips are interpolated between measurements:
   # about one glove period plus the hand-fusion delay. Add max_speed * delay to the CBF margin.
+  grip_reach_slack: 0.002   # = estimator runtime.grip_reach_slack (human_hand_tracking.reach)
   delay_sec: 0.15
   hand_coast_sec: 1.0
   hand_start_age_sec: 0.5

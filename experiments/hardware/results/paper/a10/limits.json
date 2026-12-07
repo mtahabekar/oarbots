@@ -1,0 +1,91 @@
+{
+ "boxes_relative_to_grasp_cm": {
+  "x": 15,
+  "y": 12,
+  "z_down": 33,
+  "z_up": 9
+ },
+ "gain_per_s": 2.0,
+ "speed_cap_m_s": 0.15,
+ "source": "experiments/hardware/cell/bridge.yaml; applied in the velocity bridge, after filter and safeguard",
+ "all": {
+  "carries": 48,
+  "updates": 59190,
+  "clipped_share": 0.6920087852677818,
+  "per_carry_min": 0.3088082901554404,
+  "per_carry_max": 0.9317718940936863,
+  "median_change_when_clipped_cm_s": 9.383427924014153,
+  "p95_change_cm_s": 14.769008143068726,
+  "faces": {
+   "Sx-": 0.1655357365598104,
+   "Bx+": 0.16428838717724834,
+   "Sz+": 0.15954845952351254,
+   "Bz+": 0.14244729948858675,
+   "Sy+": 0.13105899962579518
+  },
+  "upward_correction_blocked_share": 0.1312552796080419
+ },
+ "E3 on": {
+  "carries": 9,
+  "updates": 14365,
+  "clipped_share": 0.7215454229028889,
+  "per_carry_min": 0.5127986348122867,
+  "per_carry_max": 0.8267590618336887,
+  "median_change_when_clipped_cm_s": 9.261454842776802,
+  "p95_change_cm_s": 14.66349780138619,
+  "faces": {
+   "Sz+": 0.17171665209115694,
+   "Bx+": 0.16003909666135088,
+   "Sx-": 0.15510057101702762,
+   "By-": 0.1299963989917177,
+   "Bz+": 0.10864756417511189
+  },
+  "upward_correction_blocked_share": 0.10553428471980508
+ },
+ "E3 off": {
+  "carries": 9,
+  "updates": 14875,
+  "clipped_share": 0.688201680672269,
+  "per_carry_min": 0.5150850246845858,
+  "per_carry_max": 0.9317718940936863,
+  "median_change_when_clipped_cm_s": 10.800465114537468,
+  "p95_change_cm_s": 14.9111182867933,
+  "faces": {
+   "Bx+": 0.2414187643020595,
+   "Sx-": 0.1981788710907704,
+   "Sy+": 0.1894546147978642,
+   "By+": 0.12085240274599543,
+   "Bz+": 0.07251144164759725
+  },
+  "upward_correction_blocked_share": 0.0
+ },
+ "filter on": {
+  "carries": 39,
+  "updates": 44315,
+  "clipped_share": 0.6932866975064876,
+  "per_carry_min": 0.3088082901554404,
+  "per_carry_max": 0.9220532319391636,
+  "median_change_when_clipped_cm_s": 9.048298092429501,
+  "p95_change_cm_s": 14.628111286512919,
+  "faces": {
+   "Sz+": 0.19603338176166504,
+   "Bz+": 0.1672297868027165,
+   "Sx-": 0.1539683075987431,
+   "Bx+": 0.1369564482886779,
+   "Sy+": 0.11036591546440518
+  },
+  "upward_correction_blocked_share": 0.17531309940200834
+ },
+ "fig3": {
+  "keys": [
+   "update_t",
+   "twin_cm",
+   "obstacle",
+   "tension",
+   "depth_t",
+   "observed_cm",
+   "camera",
+   "separation_margin_cm"
+  ]
+ }
+}

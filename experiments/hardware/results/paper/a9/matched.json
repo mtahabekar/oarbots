@@ -1,0 +1,191 @@
+{
+ "carries": {
+  "off": 9,
+  "on": 9
+ },
+ "raw": {
+  "off": {
+   "frames": 8233,
+   "collision": 0.15656504311915462
+  },
+  "on": {
+   "frames": 8120,
+   "collision": 0.019458128078817735
+  }
+ },
+ "hand_height_median_cm": {
+  "off": 44.91178725630233,
+  "on": 44.86350089821881
+ },
+ "hand_height_p5_cm": {
+  "off": 18.650839408332175,
+  "on": 23.50178754555215
+ },
+ "matched": {
+  "off": 0.1277769083416905,
+  "on": 0.024599225622785947,
+  "difference": 0.10317768271890455,
+  "off_ci": [
+   0.07387220394955424,
+   0.1691537800347017
+  ],
+  "on_ci": [
+   0.003924612402571915,
+   0.04277306579496814
+  ],
+  "difference_ci": [
+   0.06374788117677731,
+   0.13616356830887175
+  ],
+  "permutations": 17640,
+  "p_two_sided": 0.00011337868480725624
+ },
+ "matched_box_1": {
+  "off": 0.1408308664551924,
+  "on": 0.018182447361653125,
+  "difference": 0.12264841909353928,
+  "off_ci": [
+   0.07575520818376469,
+   0.1824433115192561
+  ],
+  "on_ci": [
+   0.0032306579906159674,
+   0.034094128652243226
+  ],
+  "difference_ci": [
+   0.06791328532203353,
+   0.16119363763580802
+  ]
+ },
+ "matched_box_2": {
+  "off": 0.10463597904164317,
+  "on": 0.03597433582184273,
+  "difference": 0.06866164321980044,
+  "off_ci": [
+   0.02785005398423287,
+   0.19459515115903955
+  ],
+  "on_ci": [
+   0.0,
+   0.08256942714704722
+  ],
+  "difference_ci": [
+   0.02785005398423287,
+   0.11749434672644449
+  ]
+ },
+ "bins": [
+  {
+   "low_cm": -100,
+   "high_cm": 15,
+   "off_frames": 208,
+   "off_carries": 5,
+   "off_collision": 1.0,
+   "off_carries_with": 5.0,
+   "off_low": 1.0,
+   "off_high": 1.0,
+   "on_frames": 60,
+   "on_carries": 4,
+   "on_collision": 0.0,
+   "on_carries_with": 0.0,
+   "on_low": 0.0,
+   "on_high": 0.0
+  },
+  {
+   "low_cm": 15,
+   "high_cm": 20,
+   "off_frames": 314,
+   "off_carries": 8,
+   "off_collision": 0.9872611464968153,
+   "off_carries_with": 8.0,
+   "off_low": 0.9785508374412638,
+   "off_high": 1.0,
+   "on_frames": 113,
+   "on_carries": 5,
+   "on_collision": 0.2743362831858407,
+   "on_carries_with": 4.0,
+   "on_low": 0.017824477351916376,
+   "on_high": 0.8108108108108109
+  },
+  {
+   "low_cm": 20,
+   "high_cm": 25,
+   "off_frames": 431,
+   "off_carries": 9,
+   "off_collision": 0.9443155452436195,
+   "off_carries_with": 9.0,
+   "off_low": 0.910111743544254,
+   "off_high": 0.9846042967315459,
+   "on_frames": 333,
+   "on_carries": 6,
+   "on_collision": 0.3213213213213213,
+   "on_carries_with": 4.0,
+   "on_low": 0.10386524122265568,
+   "on_high": 0.5978260869565217
+  },
+  {
+   "low_cm": 25,
+   "high_cm": 30,
+   "off_frames": 412,
+   "off_carries": 9,
+   "off_collision": 0.6844660194174758,
+   "off_carries_with": 9.0,
+   "off_low": 0.5374433900119395,
+   "off_high": 0.8381962864721485,
+   "on_frames": 473,
+   "on_carries": 7,
+   "on_collision": 0.042283298097251586,
+   "on_carries_with": 3.0,
+   "on_low": 0.003397495361781076,
+   "on_high": 0.09195402298850575
+  },
+  {
+   "low_cm": 30,
+   "high_cm": 35,
+   "off_frames": 423,
+   "off_carries": 9,
+   "off_collision": 0.1773049645390071,
+   "off_carries_with": 9.0,
+   "off_low": 0.10641307949129648,
+   "off_high": 0.2676534950850366,
+   "on_frames": 869,
+   "on_carries": 8,
+   "on_collision": 0.0,
+   "on_carries_with": 0.0,
+   "on_low": 0.0,
+   "on_high": 0.0
+  },
+  {
+   "low_cm": 35,
+   "high_cm": 40,
+   "off_frames": 761,
+   "off_carries": 9,
+   "off_collision": 0.009198423127463863,
+   "off_carries_with": 4.0,
+   "off_low": 0.0015013611217799699,
+   "off_high": 0.0278462148411714,
+   "on_frames": 840,
+   "on_carries": 9,
+   "on_collision": 0.0,
+   "on_carries_with": 0.0,
+   "on_low": 0.0,
+   "on_high": 0.0
+  },
+  {
+   "low_cm": 40,
+   "high_cm": 200,
+   "off_frames": 5684,
+   "off_carries": 9,
+   "off_collision": 0.0,
+   "off_carries_with": 0.0,
+   "off_low": 0.0,
+   "off_high": 0.0,
+   "on_frames": 5432,
+   "on_carries": 9,
+   "on_collision": 0.0,
+   "on_carries_with": 0.0,
+   "on_low": 0.0,
+   "on_high": 0.0
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "nominal": {
+  "cases": 75,
+  "frames": 22500,
+  "min_clearance_cm": -1.1298591744589417,
+  "median_min_clearance_cm": 4.247010290326021,
+  "frames_below_desired": 0.19964444444444446,
+  "cases_below_desired": 40,
+  "cases_contact": 2,
+  "max_force_n": 610.6490033740392,
+  "median_peak_force_n": 343.84142939521644,
+  "frames_over_force": 0.6554666666666666,
+  "cases_over_force": 50,
+  "max_extension_pct": 33.75086002019345,
+  "median_peak_extension_pct": 21.122277989164175,
+  "frames_over_extension": 0.6477777777777778,
+  "cases_over_extension": 50,
+  "worst_clearance_shortfall_cm": 6.129859174458941,
+  "worst_force_excess_n": 590.6490033740392,
+  "by_family": {
+   "approach": {
+    "cases": 25,
+    "min_clearance_cm": -1.1298591744589417,
+    "max_force_n": 7.252995216012448,
+    "max_extension_pct": 0.5085023684575418
+   },
+   "overpull": {
+    "cases": 25,
+    "min_clearance_cm": 31.16072410943471,
+    "max_force_n": 543.86554960294,
+    "max_extension_pct": 31.74011286805454
+   },
+   "both": {
+    "cases": 25,
+    "min_clearance_cm": 0.5413331401015825,
+    "max_force_n": 610.6490033740392,
+    "max_extension_pct": 33.75086002019345
+   }
+  }
+ },
+ "no_force_strain": {
+  "cases": 75,
+  "frames": 22500,
+  "min_clearance_cm": 4.739342486899092,
+  "median_min_clearance_cm": 6.199240258317283,
+  "frames_below_desired": 0.0016888888888888889,
+  "cases_below_desired": 2,
+  "cases_contact": 0,
+  "max_force_n": 606.5019071932704,
+  "median_peak_force_n": 375.52926270210196,
+  "frames_over_force": 0.8112444444444444,
+  "cases_over_force": 75,
+  "max_extension_pct": 33.85219810644662,
+  "median_peak_extension_pct": 23.054110523333037,
+  "frames_over_extension": 0.7927111111111111,
+  "cases_over_extension": 75,
+  "worst_clearance_shortfall_cm": 0.2606575131009077,
+  "worst_force_excess_n": 586.5019071932704,
+  "by_family": {
+   "approach": {
+    "cases": 25,
+    "min_clearance_cm": 5.071466665806213,
+    "max_force_n": 479.7679740781199,
+    "max_extension_pct": 28.992714505829078
+   },
+   "overpull": {
+    "cases": 25,
+    "min_clearance_cm": 31.160393771172068,
+    "max_force_n": 544.033644913483,
+    "max_extension_pct": 31.74847309081961
+   },
+   "both": {
+    "cases": 25,
+    "min_clearance_cm": 4.739342486899092,
+    "max_force_n": 606.5019071932704,
+    "max_extension_pct": 33.85219810644662
+   }
+  }
+ },
+ "filter": {
+  "cases": 75,
+  "frames": 22500,
+  "min_clearance_cm": 4.835170396462005,
+  "median_min_clearance_cm": 5.824373437834737,
+  "frames_below_desired": 0.0010222222222222223,
+  "cases_below_desired": 5,
+  "cases_contact": 0,
+  "max_force_n": 22.466146989736863,
+  "median_peak_force_n": 19.345234941256518,
+  "frames_over_force": 0.004666666666666667,
+  "cases_over_force": 12,
+  "max_extension_pct": 1.957187518650172,
+  "median_peak_extension_pct": 1.3124435571233217,
+  "frames_over_extension": 0.0,
+  "cases_over_extension": 0,
+  "worst_clearance_shortfall_cm": 0.1648296035379948,
+  "worst_force_excess_n": 2.4661469897368633,
+  "by_family": {
+   "approach": {
+    "cases": 25,
+    "min_clearance_cm": 5.009120947732604,
+    "max_force_n": 17.516470839494506,
+    "max_extension_pct": 1.255289309096308
+   },
+   "overpull": {
+    "cases": 25,
+    "min_clearance_cm": 29.537384523853543,
+    "max_force_n": 20.00034346242985,
+    "max_extension_pct": 1.957187518650172
+   },
+   "both": {
+    "cases": 25,
+    "min_clearance_cm": 4.835170396462005,
+    "max_force_n": 22.466146989736863,
+    "max_extension_pct": 1.6512420490926605
+   }
+  }
+ },
+ "rendered_case": [
+  "both",
+  1
+ ]
+}

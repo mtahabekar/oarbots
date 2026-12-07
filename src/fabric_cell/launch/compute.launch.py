@@ -30,9 +30,17 @@ def nodes(context):
         raise RuntimeError(f"{cell/'calibration.yaml'} still holds placeholder transforms (measured: false); "
                            'measure the cell calibration first')
     out = [LogInfo(msg=f'Using nominal grip transforms from {cell / "calibration.yaml"} (shadow run, no commands).')] if nominal else []
+    # A base that moves in the run (bridge.yaml base_mode: split) gets its world -> base_link live from base_pose_tf on
+    # its helper; the static parking calibration must then leave it out (one TF authority per frame).
+    bridge_cfg = yaml.safe_load((cell/'bridge.yaml').read_text()) if (cell/'bridge.yaml').exists() else {}
+    moving = [f'oarbot_{r}/base_link' for r in ('blue', 'silver')
+              if {**bridge_cfg.get('common', {}), **bridge_cfg.get(r, {})}.get('base_mode', 'off') == 'split']
+    if moving:
+        out.append(LogInfo(msg=f'Moving bases (bridge.yaml base_mode: split): {moving} come from base_pose_tf, not /tf_static'))
     out += [
         Node(package='fabric_sim_cell', executable='calibration_publisher', name='cell_calibration',
-             parameters=[{'calibration_file': str(cell/'calibration.yaml'), 'errors_file': ''}]),
+             parameters=[{'calibration_file': str(cell/'calibration.yaml'), 'errors_file': '',
+                          'dynamic_children': moving or ['']}]),
         Node(package='human_hand_tracking', executable='fusion', name='hand_fusion', output='screen',
              parameters=[str(cell/'fusion.yaml')]),
         Node(package='fabric_state_estimator', executable='observer', name='fabric_state_estimator', output='screen',

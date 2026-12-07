@@ -22,11 +22,19 @@ def nodes(context):
         raise RuntimeError("robot must be 'blue' or 'silver'")
     cell = Path(LaunchConfiguration('cell_dir').perform(context) or Path(FindPackageShare('fabric_cell').perform(context))/'config')
     bridge = yaml.safe_load((cell/'bridge.yaml').read_text())
+    params = {**bridge['common'], **bridge.get(robot, {})}
+    # base_mode split: the Dingo moves, so world -> base_link comes from its odometry (oarbot_runtime base_pose_tf)
+    base = ([Node(package='oarbot_runtime', executable='base_pose_tf', namespace=f'oarbot_{robot}', name='base_pose_tf',
+                  output='screen', parameters=[{'calibration_file': str(cell/'calibration.yaml'),
+                                                'odom_topic': params.get('odom_topic', 'dingo/platform/odom/filtered')}])]
+            if params.get('base_mode', 'off') == 'split' else [])
     return [Node(package='fabric_perception', executable='camera', namespace=f'/oarbot_{robot}/azure_kinect',
                  name='fabric_perception', output='screen',
                  parameters=[str(cell/f'perception_{robot}_wrist.yaml'), {'camera_id': f'{robot}_wrist'}]),
             Node(package='oarbot_runtime', executable='fabric_cbf_bridge', namespace=f'oarbot_{robot}',
-                 name='fabric_cbf_bridge', output='screen', parameters=[{**bridge['common'], **bridge.get(robot, {})}])]
+                 name='fabric_cbf_bridge', output='screen', parameters=[params])]+base
+
+
 
 
 def generate_launch_description():

@@ -109,7 +109,18 @@ class CbfBridge:
     # ---------------------------------------------------------------- output
     def output(self, now):
         """Six arm velocity components in the driver's frame (angular always zero)."""
-        zero = (0.,)*6
+        return self.to_command_frame(self.output_world(now))
+
+    def to_command_frame(self, linear_world):
+        """World linear velocity -> the six components the arm driver takes (angular zero)."""
+        if self.pose is None or not any(linear_world):
+            return (0.,)*6
+        rotation = self.pose[1]
+        return tuple(sum(rotation[i][j]*linear_world[j] for j in range(3)) for i in range(3))+(0., 0., 0.)
+
+    def output_world(self, now):
+        """The grip velocity to deliver (world, m/s) after the stops, the walls and the speed cap; zero if none."""
+        zero = (0.,)*3
         if self.tripped:
             return zero
         if self.require_force and (self.force is None or now-self.force[1] > self.force_timeout):
@@ -120,7 +131,7 @@ class CbfBridge:
             return zero
         if self.command is None or now-self.command[1] > self.command_timeout:
             return zero  # no fresh command: hold still, stay armed
-        (linear, rotation), (tool, (low, high)) = (self.command[0], self.pose[1]), (self.pose[0], self.workspace)
+        linear, (tool, (low, high)) = self.command[0], (self.pose[0], self.workspace)
         # Soft edge: drop the components that would carry the tool further out of the box; with a gain, slow
         # the outward component down to zero at the face.
         def wall(v, x, a, b):
@@ -133,5 +144,4 @@ class CbfBridge:
         linear = tuple(wall(v, x, a, b) for v, x, a, b in zip(linear, tool, low, high))
         speed = norm(linear)
         scale = min(1., self.max_speed/speed) if speed else 1.
-        rotated = tuple(scale*sum(rotation[i][j]*linear[j] for j in range(3)) for i in range(3))
-        return rotated+(0., 0., 0.)
+        return tuple(scale*v for v in linear)

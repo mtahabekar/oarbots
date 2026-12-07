@@ -23,6 +23,7 @@ from .physics import make_physics
 from .monitoring import MonitorPolicy, MonitorSpec
 from .ros_adapters import nanoseconds, transform_matrix, view_from_message, state_message
 from human_hand_tracking.fusion import HandTrack
+from human_hand_tracking.reach import corner_spans, project_into_reach
 
 
 class AwaitingHands(Exception):
@@ -178,7 +179,19 @@ class FabricObserverNode(Node):
             grips.append(Grip(corner, grip['position'], grip['covariance'], age_sec=grip['age_sec']))
         if starting and {g.corner for g in grips} != {0, 1, 2, 3}:
             raise ValueError('Missing causal, fresh human grip measurements for both corners (needed to start)')
-        return grips, velocity
+        return self.within_reach(grips), velocity
+
+    def within_reach(self, grips):
+        """The measured grips projected into the sheet's reach exactly as the twin does (same function, slack,
+        robot grips fixed, hands moved by their filter variance), so both hold the sheet at the same corners."""
+        points, variance = np.full((4, 3), np.nan), np.zeros(4)
+        for g in grips:
+            points[g.corner] = g.position
+            variance[g.corner] = 0. if g.corner < 2 else max(float(np.trace(g.covariance))/3, 1e-8)
+        spec = self.mesh.spec
+        projected, _ = project_into_reach(points, corner_spans(spec.width_m, spec.height_m), variance,
+                                          self.runtime.grip_reach_slack)
+        return [Grip(g.corner, projected[g.corner], g.covariance, age_sec=g.age_sec) for g in grips]
 
     def forces_at(self, capture):
         forces = []
@@ -246,7 +259,10 @@ class FabricObserverNode(Node):
                 if self.last_latency_ms > self.runtime.max_capture_age_sec*1000:
                     self.failure = 'Assimilation exceeded capture-age deadline; state not published'
                     continue
-                snapshot['degraded'] = snapshot['degraded'] or self.last_latency_ms > 100
+                # `degraded` reports the analysis's quality only (2026-12-06). It also used to be set whenever the
+                # latency passed 100 ms, a live-display target: on the cell (245 ms median) every analysis was then
+                # flagged and the flag carried no information. Lateness is bounded by max_capture_age_sec above and
+                # reported in the diagnostics (latency_ms).
                 snapshot['degraded'] = snapshot['degraded'] or self.runtime.use_forces and len(frame.forces) != 2
                 # Monitoring assesses capture-time agreement, not the optional live-display
                 # 100 ms latency target. The capture-age deadline and policy watchdog still apply.

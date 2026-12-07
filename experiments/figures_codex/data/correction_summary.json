@@ -1,0 +1,54 @@
+{
+  "simulation": {
+    "nominal": {
+      "n": 9,
+      "corrected_median_mm": 9.801624866539898,
+      "baseline_median_mm": 11.693727612647017,
+      "paired_change_median_mm": -1.783622771020001,
+      "improved": 9
+    },
+    "identified": {
+      "n": 9,
+      "corrected_median_mm": 7.130128175082522,
+      "baseline_median_mm": 8.304718017773274,
+      "paired_change_median_mm": -1.2515712899176012,
+      "improved": 9
+    },
+    "true": {
+      "n": 9,
+      "corrected_median_mm": 3.477074456607868,
+      "baseline_median_mm": 4.04509622118307,
+      "paired_change_median_mm": -0.6181814361998446,
+      "improved": 9
+    }
+  },
+  "hardware": {
+    "robust_rms": {
+      "n": 48,
+      "corrected_median_mm": 30.981422996440664,
+      "baseline_median_mm": 33.24566569598788,
+      "paired_change_median_mm": -1.2144961774744107,
+      "improved": 46
+    },
+    "p95_absolute_residual": {
+      "n": 48,
+      "corrected_median_mm": 98.92610882688992,
+      "baseline_median_mm": 111.48330211499349,
+      "paired_change_median_mm": -5.909320408739845,
+      "improved": 45
+    },
+    "live_replay_discrepancy_median_mm": 8.248342016317924,
+    "withheld_robust_rms": {
+      "n": 21,
+      "corrected_median_mm": 31.32055561460804,
+      "baseline_median_mm": 33.48712643679063,
+      "paired_change_median_mm": -1.212596042107183,
+      "improved": 20
+    }
+  },
+  "source_hashes": {
+    "/media/taha/ExtermeLinux/paper/paper_gpt/v2_long/evidence/carry_replays.csv": "8c840d9c5f51a9fb3f7634d798c1bc76c77a709c4fcfae4e1fffa99dbc25a018",
+    "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/results/paper/a7/correction.csv": "b29563fbdfdd6617175e3946708eda485112a288932c9c43019baedeb714aa1a",
+    "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/results/paper/a7/withheld.csv": "2187151ce43bdabe9e7d5581b143bed5f9db917ca64296a5323bd90f76f89c57"
+  }
+}

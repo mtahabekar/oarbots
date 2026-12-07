@@ -1,0 +1,39 @@
+% Inclusion snippets for the five main figures, in final v8c order.
+% Requires graphicx. Copy the relevant PDFs to the paper's figures/ directory,
+% or adjust these paths. Use the full captions in ../captions.tex for details.
+% These figures are taller than the compact v8c originals: check pagination.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/01_system.pdf}
+  \caption{Human--robot sheet transport and the perception-to-control loop. The hardware photograph and online view show the sheet, observer estimate and twin. Visual correction forces nudge the twin toward the observer; a reduced predictor supplies shape predictions and command sensitivities to the CBF filter. Parameters are identified before transport. Force and local-strain constraints are evaluated in simulation and simulated reruns of recorded motions.}
+  \label{fig:codex-system}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/02_hardware_avoidance.pdf}
+  \caption{Hardware obstacle avoidance, nine carries per condition. Collision rates are matched by hand height and box. Curves show the height dependence; thin lines are carries and bands are carry-bootstrap 95\% intervals. Below: every observed frame, red in collision, one row per carry. Collision requires at least three observed sheet points inside the obstacle.}
+  \label{fig:codex-hardware}
+\end{figure}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/03_conflict_priority.pdf}
+  \caption{Conflict motions in full-state simulation. (a) Saved shapes at the same instant in a fine-mesh illustrative rerun, colored by local grid-edge extension. (b) Force--clearance trajectories for 25 common motions, each run twice. Overload exceeds a force, extension or shear limit by more than 10\%; collision enters the reference surface. Endpoints are red if either occurred during the motion. Count ranges span the two executions.}
+  \label{fig:codex-conflict}
+\end{figure*}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/04_material_transfer.pdf}
+  \caption{One 10 N force limit on sheets with three stiffnesses, using 18 recorded hand motions and simulated sheet responses. Curves show the share of robot-grasp samples above each force; blue numbers give the share above 10 N. The grasp-distance baseline uses the corrected input-driven clearance predictor. No calibrated hardware force was measured.}
+  \label{fig:codex-material}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figures/05_twin_accuracy.pdf}
+  \caption{Twin accuracy. (a) Every deliberately distorted simulated twin improves on a separate motion after parameter identification. (b) Nudging lowers robust depth error in 46 of 48 recorded hardware carries. Each line links one recording or carry; red marks a regression. The two panels use different error measures.}
+  \label{fig:codex-twin}
+\end{figure}

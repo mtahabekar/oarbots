@@ -42,6 +42,10 @@ class CalibrationPublisher(Node):
         calibration = yaml.safe_load(Path(path).read_text())
         errors = yaml.safe_load(Path(errors_path).read_text()).get('errors', {}) if errors_path else {}
         transforms = calibration_transforms(calibration, errors)
+        # Frames another node publishes live (a Dingo moving in the run: oarbot_runtime base_pose_tf) stay out of
+        # /tf_static: one TF authority per frame.
+        dynamic = set(self.declare_parameter('dynamic_children', ['']).value) - {''}
+        transforms = [t for t in transforms if t['child'] not in dynamic]
         msgs = []
         for t in transforms:
             m = TransformStamped(header=Header(stamp=Time(), frame_id=t['parent']), child_frame_id=t['child'])

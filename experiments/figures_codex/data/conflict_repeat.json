@@ -1,0 +1,170 @@
+{
+ "nominal": {
+  "n": 25,
+  "run1": {
+   "over": 1,
+   "over10": 0,
+   "collide": 25,
+   "median_force": 7.229643600892295,
+   "max_force": 20.308941749759644
+  },
+  "run2": {
+   "over": 1,
+   "over10": 0,
+   "collide": 25,
+   "median_force": 7.229262994982723,
+   "max_force": 20.309641339463525
+  },
+  "force_diff_median": 0.0006417567874770214,
+  "force_diff_max": 0.002848189718913652,
+  "clear_diff_median_cm": 1.1865282564471613e-05,
+  "clear_diff_max_cm": 0.00010428340846679873
+ },
+ "no_force_strain": {
+  "n": 25,
+  "run1": {
+   "over": 25,
+   "over10": 25,
+   "collide": 0,
+   "median_force": 720.3406838517282,
+   "max_force": 2991.8643633921333
+  },
+  "run2": {
+   "over": 25,
+   "over10": 25,
+   "collide": 0,
+   "median_force": 720.3369057562591,
+   "max_force": 2779.279259300024
+  },
+  "force_diff_median": 17.371455858378795,
+  "force_diff_max": 403.52453927543866,
+  "clear_diff_median_cm": 0.0037007884005761937,
+  "clear_diff_max_cm": 0.24961843862088884
+ },
+ "force_only": {
+  "n": 25,
+  "run1": {
+   "over": 12,
+   "over10": 10,
+   "collide": 0,
+   "median_force": 18.992040335881647,
+   "max_force": 27.62881526285535
+  },
+  "run2": {
+   "over": 12,
+   "over10": 11,
+   "collide": 0,
+   "median_force": 18.924652729876428,
+   "max_force": 36.51754584618191
+  },
+  "force_diff_median": 0.008317613068783203,
+  "force_diff_max": 17.0845110447707,
+  "clear_diff_median_cm": 0.04302297324833271,
+  "clear_diff_max_cm": 1.035323255455872
+ },
+ "strain_only": {
+  "n": 25,
+  "run1": {
+   "over": 25,
+   "over10": 25,
+   "collide": 1,
+   "median_force": 28.941652516861268,
+   "max_force": 56.57723842025003
+  },
+  "run2": {
+   "over": 25,
+   "over10": 25,
+   "collide": 1,
+   "median_force": 29.056994368432694,
+   "max_force": 176.72746953943494
+  },
+  "force_diff_median": 0.13129026842014113,
+  "force_diff_max": 149.2325922185956,
+  "clear_diff_median_cm": 0.3965166493334147,
+  "clear_diff_max_cm": 4.930074613707419
+ },
+ "filter": {
+  "n": 25,
+  "run1": {
+   "over": 13,
+   "over10": 8,
+   "collide": 0,
+   "median_force": 19.165046931967467,
+   "max_force": 58.99351879424203
+  },
+  "run2": {
+   "over": 11,
+   "over10": 7,
+   "collide": 0,
+   "median_force": 18.925239455037755,
+   "max_force": 31.71500550986777
+  },
+  "force_diff_median": 0.059582483929101926,
+  "force_diff_max": 27.27851328437426,
+  "clear_diff_median_cm": 0.051878670400526516,
+  "clear_diff_max_cm": 1.2748877375701189
+ },
+ "equal_priority": {
+  "n": 25,
+  "run1": {
+   "over": 25,
+   "over10": 25,
+   "collide": 10,
+   "median_force": 34.04962393338447,
+   "max_force": 43.74191591169352
+  },
+  "run2": {
+   "over": 25,
+   "over10": 25,
+   "collide": 9,
+   "median_force": 34.37972077897979,
+   "max_force": 43.73353854495219
+  },
+  "force_diff_median": 0.07219857817672093,
+  "force_diff_max": 2.6688878978462505,
+  "clear_diff_median_cm": 0.03711377605049826,
+  "clear_diff_max_cm": 3.15365288877679
+ },
+ "clearance_first": {
+  "n": 25,
+  "run1": {
+   "over": 25,
+   "over10": 25,
+   "collide": 0,
+   "median_force": 50.09781047303299,
+   "max_force": 192.0922703222674
+  },
+  "run2": {
+   "over": 25,
+   "over10": 25,
+   "collide": 1,
+   "median_force": 50.522086439698384,
+   "max_force": 271.20799498357104
+  },
+  "force_diff_median": 0.3570056757973674,
+  "force_diff_max": 237.40228451897835,
+  "clear_diff_median_cm": 0.0571234370080953,
+  "clear_diff_max_cm": 1.4096404420383424
+ },
+ "dist_qp_00": {
+  "n": 25,
+  "run1": {
+   "over": 24,
+   "over10": 23,
+   "collide": 0,
+   "median_force": 48.11960227806977,
+   "max_force": 587.9403526724979
+  },
+  "run2": {
+   "over": 24,
+   "over10": 23,
+   "collide": 0,
+   "median_force": 46.133680526261834,
+   "max_force": 949.2448256765633
+  },
+  "force_diff_median": 0.024306722691235905,
+  "force_diff_max": 361.30447300406547,
+  "clear_diff_median_cm": 0.0003438584795558697,
+  "clear_diff_max_cm": 2.348975669087427
+ }
+}

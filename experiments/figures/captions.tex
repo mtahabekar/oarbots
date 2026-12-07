@@ -1,0 +1,27 @@
+% Suggested captions, worded to paper_claude/v4/PAPER_PREFERENCES.md. All files are full text width (7.16 in).
+
+% Fig. 1 (system): caption is in paper_claude/v4/main.tex.
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig2_runtime.pdf}
+\caption{Runtime on one laptop. (a) Recorded message times in one carry: ticks mark camera capture, dots the arrival of the observation or of the observer update computed from it. (b) Compute time of every component with its median, 95th percentile (black tick) and deadline (red), pooled over 48 carries: 88\,952 filter updates and 14\,946 twin status records, each of which reports the median and the 95th percentile of the preceding 10~s of twin steps. The observer row is an offline timing of recorded input on an otherwise idle GPU.}
+\label{fig:runtime}\end{figure*}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig3_safety.pdf}
+\caption{Grasp force, local strain and clearance in full-state simulation over 75 randomized cases (25 each of obstacle approach, over-pull, and approach + over-pull; 22\,500 frames per controller). (a) Trajectories against the safe set of 5~cm desired clearance, 20~N grasp force and 2\,\% extension (box). (b) One case at the end of the motion, colored by extension; numbers are peak force, peak extension and minimum clearance. (c)--(e) Worst value per case; shading marks the unsafe side. Force and extension axes are logarithmic. Large nominal loads are responses of an elastic model without tearing or grasp release.}
+\label{fig:safety}\end{figure*}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig4_barriers.pdf}
+\caption{When the safety layers act on hardware; all commanded updates of 48 carries pooled. (a) Change the CBF filter makes to the nominal command against the clearance barrier $h_d$ of the twin (39 filter-on carries). (b) Share of updates in which the grasp-separation safeguard changes the command by more than 1~cm/s. (c), (d) Grasp-separation barrier and its measured rate for five grasp pairs, with the safeguard off (three deliberate over-pull carries) and on (45 carries); dashed line: $\dot h_{ij}=-\alpha_s h_{ij}$.}
+\label{fig:barriers}\end{figure*}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig5_avoidance.pdf}
+\caption{Obstacle avoidance on hardware, nine filter-off and nine filter-on interleaved carries over two obstacles, all depth pooled. (a) Lowest sheet surface reached (5th percentile of all depth points over each 2~cm cell), colored by clearance. (b), (c) Density of every depth point in the obstacle's frame. (d) Share of depth frames closer to the obstacle than a given clearance; dashed: all 39 filter-on carries. A frame counts as a collision when at least three observed points lie inside the obstacle volume.}
+\label{fig:avoidance}\end{figure*}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig6_identification.pdf}
+\caption{Simulator parameter identification and grasp fit. (a) Cost $J$ of the cued motion in a simulated warm-up with known coefficients, over three decades of stretch and bending; paths run from three deliberately wrong starts to the identified values. (b) State error over the held-out motion, 24 wrong starts. (c) Coefficients relative to the truth. (d) Depth residuals of 24 hardware carries replayed with the uncalibrated model and with the calibrated one (fitted stretch, measured bending, fitted grasp model, no self-contact); numbers are the median $|r|$. (e) Grasp offsets fitted in eight warm-ups. (f) Grasp-fit cost on the still hold and on the held-out hand motion.}
+\label{fig:identification}\end{figure*}
+
+\begin{figure*}[t]\centering\includegraphics[width=\textwidth]{figures/fig7_nudging.pdf}
+\caption{Nudging with visual correction forces. (a) Mean correction over the sheet in 48 replayed carries (arrows) and the reduction of the depth error $J$ per sheet location (color; black: robot grasps, green: human grasps). (b) $J$ of every depth frame with and without nudging. (c) Median absolute depth residual for the cameras the observer uses and for a withheld wrist camera (21 carries). (d) State error in nine simulated carries with known truth; bars: medians over frames, lines: quartiles.}
+\label{fig:nudging}\end{figure*}

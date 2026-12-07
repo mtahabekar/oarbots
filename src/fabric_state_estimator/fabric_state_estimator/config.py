@@ -28,6 +28,9 @@ class RuntimeSpec:
     # last one. Set it to about one glove period plus the hand-fusion delay; 0 never waits.
     hand_wait_sec: float = 0.
     hand_floor_m: float = .01  # calibration bias kept on an interpolated grip
+    # Grips farther apart than the sheet's rest length times (1 + this) are pulled in (human_hand_tracking.reach);
+    # keep it equal to the twin's runtime.grip_reach_slack so both hold the same corners.
+    grip_reach_slack: float = .002
     boundary_log: str = ''  # JSON-lines file of the grips each analysis consumed; empty = off
     max_capture_age_sec: float = .75
     max_wait_sec: float = .4

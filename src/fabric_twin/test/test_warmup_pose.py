@@ -76,9 +76,9 @@ def test_configured_warmup_stays_inside_the_validated_workspace_boxes():
     bridge = yaml.safe_load((CELL / 'bridge.yaml').read_text())
     for offset in script.hold_targets(np.vstack((robots, hands))):
         for robot, position in zip(('blue', 'silver'), robots+offset):
-            box = {**bridge['common'], **bridge[robot]}
-            assert np.all(position >= np.array(box['workspace_min'])+.02), (robot, position)
-            assert np.all(position <= np.array(box['workspace_max'])-.02), (robot, position)
+            box = bridge['swept_region'][robot]   # no longer enforced (2026-12-06), still the validated region
+            assert np.all(position >= np.array(box['min'])+.02), (robot, position)
+            assert np.all(position <= np.array(box['max'])-.02), (robot, position)
 
 
 @pytest.mark.parametrize('hands', [

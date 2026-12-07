@@ -33,8 +33,9 @@ from visualization_msgs.msg import Marker, MarkerArray
 
 from fabric_state_msgs.msg import FabricModel, FabricState, HandStates
 from human_hand_tracking.fusion import HandTrack
+from human_hand_tracking.reach import DEFAULT_SLACK, project_into_reach
 
-from .cbf import TwinCbf, default_settings_path, load_settings
+from .cbf import GripPull, TwinCbf, default_settings_path, load_settings
 from .cloth import Obstacle, TwinCloth, TwinSpec, inset_grip_spans
 from .obstacle_shape import capsule_mesh, prism_mesh
 from .feedback import FeedbackSpec, Nudger
@@ -45,6 +46,10 @@ from .warmup import WarmupScript
 LATCHED = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 STATE_FIELDS = ('x', 'y', 'z', 'vx', 'vy', 'vz', 'u', 'v')
 ROBOTS = ('blue', 'silver')
+
+
+STALE_HAND_VARIANCE = .02**2
+PULL_FORCE_MAX_AGE_SEC = .2   # a wrist force older than this ends the pull staircase (the sensor publishes at 100 Hz)  # a hand held at its last place (no filter estimate): 2 cm
 
 
 def nanoseconds(stamp):
@@ -68,7 +73,7 @@ def load_twin_config(path):
                    max_catch_up_frames=4, initial_sag_m=.03, commands_enabled=False, hand_floor_m=.01,
                    leader_speed_limit_mps=.5, leader_smoothing_sec=.1, collision_clearance_m=0.,
                    formation_slack_m=.04, formation_lateral_slack_m=.02, formation_gain_per_s=2.,
-                   warmup_at_sec=-1., warmup_only=False)
+                   warmup_at_sec=-1., warmup_only=False, grip_reach_slack=DEFAULT_SLACK)
     unknown = set(value.get('runtime', {}))-set(runtime)
     if unknown:
         raise ValueError(f'Unknown twin runtime settings: {sorted(unknown)}')
@@ -88,7 +93,11 @@ def load_twin_config(path):
                   sign=float(stretch.pop('force_on_robot_sign', 1.)))
     if forces['sign'] not in (-1., 1.) or len(forces['topics']) != 2:
         raise ValueError('stretch.force_on_robot_sign must be +1 or -1, with two force topics')
-    return (TwinSpec(obstacle=obstacle, **sheet), FeedbackSpec(**value.get('feedback', {})), cbf, runtime,
+    feedback = dict(value.get('feedback', {}))
+    # A feedback section without `mode` predates the gated nudging (2026-12-06): replay it as it ran.
+    if feedback and 'mode' not in feedback:
+        feedback['mode'] = 'legacy'
+    return (TwinSpec(obstacle=obstacle, **sheet), FeedbackSpec(**feedback), cbf, runtime,
             dict(value.get('warmup', {})), StretchSpec(**stretch), forces)
 
 
@@ -132,6 +141,7 @@ class FabricTwinNode(Node):
         self.twin_time, self.frame, self.history = None, 0, deque(maxlen=120)
         self.pending_estimates = deque(maxlen=60)
         self.last_analysis_ns, self.feedback_info = None, {}
+        self.reach_shift, self.grip_variance = np.zeros(4), np.zeros(4)
         self.command = np.zeros((2, 3)); self.debug = {}
         self.leader_velocity = np.zeros((2, 3))
         # Launch override of the configured shadow/active mode ('' keeps the file's value).
@@ -148,6 +158,12 @@ class FabricTwinNode(Node):
         if start != (1., 1.):
             self.get_logger().warn(f'starting material DISTORTED: bend x{start[0]:g}, shear x{start[1]:g} of twin.yaml')
         self.warmup = WarmupScript(**warmup)
+        # The pull staircase (force test) ends on the measured wrist pull: subscribe even without force feedback.
+        if self.warmup.pull and not stretch.force_feedback:
+            for k, topic in enumerate(self.force_options['topics']):
+                self.create_subscription(WrenchStamped, topic, lambda m, k=k: self.wrench(k, m), qos_profile_sensor_data)
+        self.pull_baseline = [None, None]
+        self.mechanics = None   # the twin's own force model (grip pull), built with the cloth
         # A calibration session must never fall through to hand following, even while
         # enabled and waiting for the operator to start its trajectory.
         self.warmup_only = bool(r['warmup_only'])
@@ -235,6 +251,12 @@ class FabricTwinNode(Node):
                 self.get_logger().error(f'warm-up NOT started: {problem}')
                 return
         self.warmup.start(self.twin_time, self.cloth.corners(), msg.data)
+        if self.warmup.pull:
+            self.pull_baseline = [None if f is None or time.monotonic()-f[0] > PULL_FORCE_MAX_AGE_SEC else f[1].copy()
+                                  for f in self.forces]
+            if any(b is None for b in self.pull_baseline):
+                self.warmup.abort(self.twin_time, 'no fresh wrist force at the start')
+                self.get_logger().error('pull staircase NOT run: no fresh calibrated wrist force on both robots')
         # Manual warm-ups end with commands disabled. Scheduled simulation warm-ups
         # may intentionally continue into the rehearsal's carry trajectory.
         self.warmup_stop_after = self.warmup_only or msg.data != 'scheduled'
@@ -266,6 +288,8 @@ class FabricTwinNode(Node):
         except ValueError as error:
             return f'warm-up geometry: {error}'
         for k, (offset, hand) in enumerate(zip(targets, hands)):
+            if self.warmup.labels[k].startswith('pull'):
+                continue   # the force test stretches on purpose (at most 4 cm, ended on the measured pull)
             moved = points.copy()
             moved[:2] += offset
             moved[2:] += hand       # where the person is asked to put the hands (person cues)
@@ -328,7 +352,14 @@ class FabricTwinNode(Node):
             covariance = np.asarray(msg.covariance).reshape(-1, 6, 6)
             dt = 1/15 if self.last_analysis_ns is None else min(.5, max(1e-3, (stamp-self.last_analysis_ns)/1e9))
             self.last_analysis_ns = stamp
-            force, self.feedback_info = self.nudger.force(match[1], match[2], q, v, covariance, np.asarray(msg.visibility), dt)
+            age = np.asarray(msg.observation_age_sec, float) if len(msg.observation_age_sec) == len(q) else None
+            force, self.feedback_info = self.nudger.force(match[1], match[2], q, v, covariance, np.asarray(msg.visibility), dt,
+                                                          observation_age=age, degraded=bool(msg.degraded))
+            # Same corners in both? (estimate's mesh corners vs the twin's held particles at that time)
+            rows, columns = self.model.rows, self.model.columns
+            corners = q[[0, columns-1, (rows-1)*columns, rows*columns-1]]
+            mismatch = np.linalg.norm(corners-match[1][self.cloth.corner_particles], axis=1)
+            self.feedback_info['corner_mismatch_m'] = np.round(mismatch, 4).tolist()
             if self.feedback_info['diverged'] and not msg.degraded:
                 # Far apart: the corrective force is not meant to pull the sheet across the room.
                 self.cloth.place_from_mesh(q, self.model.rows, self.model.columns, self.cloth.to_world(self.cloth.targets), v)
@@ -342,6 +373,9 @@ class FabricTwinNode(Node):
         """Four grip positions (world) and the two human grip velocities at `time_ns`, or None."""
         r = self.runtime
         grips, leaders = np.full((4, 3), np.nan), np.zeros((2, 3))
+        # Position variance of each grip for the shared reach projection: robots (TF) are trusted and never
+        # moved, a hand by its glove filter's covariance (human_hand_tracking.reach).
+        self.grip_variance = np.array([0., 0., STALE_HAND_VARIANCE, STALE_HAND_VARIANCE])
         for corner, frame in enumerate(r['robot_grip_frames']):
             for when in (Time(nanoseconds=time_ns), Time()):  # the twin's time, else the newest transform
                 try:
@@ -355,6 +389,7 @@ class FabricTwinNode(Node):
             grip = None if track is None else track.at(time_ns, r['hand_start_age_sec'] if starting else r['hand_coast_sec'])
             if grip is not None:
                 grips[corner], leaders[corner-2] = grip['position'], grip['velocity']
+                self.grip_variance[corner] = max(float(np.trace(grip['covariance']))/3, 1e-8)
         return grips, leaders
 
     def wrench(self, k, msg):
@@ -485,6 +520,7 @@ class FabricTwinNode(Node):
             settings.controller = self.cbf_options['controller']  # 'none': the nominal command, unfiltered
             self.cbf = TwinCbf(self.cloth, settings, self.cbf_options['period'],
                                self.cbf_options['max_speed_mps'], self.cbf_options['margin_m'])
+        self.mechanics = GripPull(self.cloth)
         self.set_formation(grips)
         self.twin_time, self.fault = time_ns, ''
         self.get_logger().info(f'twin started from {source} in {time.perf_counter()-started:.1f} s: '
@@ -515,7 +551,9 @@ class FabricTwinNode(Node):
         stale = ~np.isfinite(grips).all(axis=1)
         if stale.any():  # an unmeasured grip holds its place; commands stop below
             grips[stale] = held[stale]; self.stale_grips += 1
-        grips = self.cloth.within_reach(grips)
+        # The same projection, slack and variances as the estimator's (human_hand_tracking.reach), so the
+        # twin and the estimate are held at the same corners.
+        grips, self.reach_shift = project_into_reach(grips, self.cloth.grip_spans, self.grip_variance, r['grip_reach_slack'])
         self.cloth.step(grips)
         self.twin_time, self.frame = time_ns, self.frame+1
         q, v = self.cloth.state()
@@ -536,6 +574,7 @@ class FabricTwinNode(Node):
                       'estimator output is stale' if estimate_age is None or estimate_age > r['estimate_stale_sec'] else '')
         self.finish_warmup(time_ns)
         if (self.cbf is not None or self.direct_warmup) and self.frame % self.cbf_options['period'] == 0:
+            self.check_pull(time_ns)
             nominal = (self.warmup.command(time_ns, held[:2]) if self.warmup.active(time_ns) else
                        np.zeros((2, 3)) if self.warmup_only else self.follow_command())
             try:
@@ -561,6 +600,11 @@ class FabricTwinNode(Node):
                     self.fault = self.fault or 'CBF solver failure'
             except (ValueError, FloatingPointError, np.linalg.LinAlgError) as error:
                 self.command, self.fault = np.zeros((2, 3)), f'CBF error: {error}'
+            if self.mechanics is not None:
+                self.debug['grip_pull_n'] = self.mechanics.world()
+                if self.warmup.pull and self.warmup.active(time_ns):
+                    self.debug['measured_pull_change_n'] = self.measured_pull_change()
+                    self.debug['warmup_pulling'], self.debug['warmup_aborted'] = self.warmup.pulling(time_ns), self.warmup.aborted
             self.publish_debug(clearance)
         if 0 <= r['warmup_at_sec'] <= time_ns/1e9 and self.warmup.start_ns is None:
             self.start_warmup(String(data='scheduled'))  # rehearsal convenience: start at a set clock time
@@ -571,12 +615,33 @@ class FabricTwinNode(Node):
             self.publish_markers(time_ns, q)
         self.frame_ms.append(1000*(time.perf_counter()-started))
 
+    def measured_pull_change(self):
+        """Per robot |wrist force - its value when the staircase started| (N; None without a fresh force)."""
+        out = []
+        for f, base in zip(self.forces, self.pull_baseline):
+            fresh = f is not None and time.monotonic()-f[0] <= PULL_FORCE_MAX_AGE_SEC and base is not None
+            out.append(float(np.linalg.norm(f[1]-base)) if fresh else None)
+        return out
+
+    def check_pull(self, time_ns):
+        """End the pull staircase on a measured pull change above pull_abort_n, or when a wrist force goes stale."""
+        if not self.warmup.pulling(time_ns) or self.warmup.aborted:
+            return
+        change = self.measured_pull_change()
+        reason = ('wrist force stale' if any(c is None for c in change) else
+                  f'measured pull change {max(change):.1f} N > {self.warmup.pull_abort_n:g} N'
+                  if max(change) > self.warmup.pull_abort_n else '')
+        if reason:
+            self.warmup.abort(time_ns, reason)
+            self.get_logger().warn(f'pull staircase ended, returning to the start: {reason}')
+
     def apply_material(self):
         wanted, self.pending_material = self.pending_material, None
         started = time.perf_counter()
         self.cloth.set_material(wanted['bend'], wanted['shear'])
         if self.cbf is not None:
             self.cbf.build()  # the reduced model copied the old stiffness
+        self.mechanics = GripPull(self.cloth)
         self.material = wanted
         self.get_logger().info(f'material release {wanted["version"]}: bend x{wanted["bend"]:.3f}, shear x{wanted["shear"]:.3f} '
                                f'applied in {1000*(time.perf_counter()-started):.0f} ms')
@@ -681,7 +746,8 @@ class FabricTwinNode(Node):
         if self.cloth is not None and self.frame_ms:
             lag = (self.get_clock().now().nanoseconds-self.twin_time)/1e9
             values.update(frame_ms_p50=float(np.percentile(self.frame_ms, 50)), frame_ms_p95=float(np.percentile(self.frame_ms, 95)),
-                          lag_sec=lag, box_clearance_m=self.cloth.obstacle_clearance(), **self.feedback_info)
+                          lag_sec=lag, box_clearance_m=self.cloth.obstacle_clearance(),
+                          reach_shift_m=np.round(self.reach_shift, 4).tolist(), **self.feedback_info)
             if self.cbf is not None and self.cbf_ms:
                 values.update(cbf_ms_p95=float(np.percentile(self.cbf_ms, 95)), cbf_status=self.debug.get('status', ''),
                               capsule_clearance_m=self.debug.get('min_clearance', float('nan')))

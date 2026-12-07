@@ -78,11 +78,32 @@
 #                                       estimator replayed without one camera, scored on that camera's depth, against
 #                                       the same replay with all cameras (scripts/hw/estimator_withheld.py)
 #   fabric_run.sh results [--since YYYY-MM-DD]   every audited run in one table for the paper
-#   fabric_run.sh paper verify|reaudit|catalog|a1..a8 [options]   RA-L analyses (docs/fabric-analysis-procedure.md):
+#   fabric_run.sh paper verify|reaudit|catalog|a1..a9|shadow|closed [options]   RA-L analyses (docs/fabric-analysis-procedure.md):
 #                                       experiments/hardware/analysis/, outputs in experiments/hardware/results/paper/
 #                                       (experiments/hardware/results/runs.csv; scripts/hw/results_table.py)
 #   fabric_run.sh rerun r1|r2|r2d|r3|r6 <step>    simulation re-runs (procedure §9): experiments/sim_eval/rerun/,
 #                                       results in experiments/sim_eval/results_rerun/ (needs the ExtermeLinux disk)
+#   fabric_run.sh ft poses <robot>      wrist F/T calibration poses about the grasp pose (+ held-out set), checked for
+#                                       excitation with the URDF (scripts/hw/ft_poses.py -> experiments/hardware/cell)
+#   fabric_run.sh ft calibrate <robot>  restarts that robot's session in setup_mode (no velocity guard; sheet OFF, camera
+#                                       and cables as in the runs), moves through the poses, fits mass/COM/biases; result
+#                                       in experiments/hardware/sessions/<today>_ft/ (force_torque_calibration)
+#   fabric_run.sh ft apply <robot> <yaml>   make it the robot's compensation (src/oarbot_launch/config/oarbot_<robot>_ft.yaml);
+#                                       then commit, push and deploy-helpers (Blue's sensor is read on Silver's laptop)
+#   fabric_run.sh ft validate <robot> rest|load|drift|motion [--masses ...] [--minutes N]   H5/H6 checks on the helper
+#                                       (scripts/hw/ft_validate.py); rest/motion need setup_mode; result saved as above
+#   fabric_run.sh ft session <robot> setup|normal   setup_mode session (Kinova position actions: calibrate, validate
+#                                       rest/motion) or back to the normal session
+#   fabric_run.sh pull-apply <pull run> [solver]   the force-identified stretch (paper pull <run> --replay) for TWIN=force
+#                                       -> experiments/hardware/cell/stretch_force.yaml
+#   fabric_run.sh material set <name> <mass_g> [bend_Nm] | show | restore <dir> | bend <mass_g> <l_cm>...   another sheet
+#                                       (same size; bend: Peirce cantilever G from overhang readings):
+#                                       mass and bending into twin.yaml/estimator.yaml, backup; SHEET= in condition.txt
+#   fabric_run.sh replay-check <run> [out]   offline: the laptop's live nodes on a recorded run's inputs (domain 44,
+#                                       localhost only, no commands); PASS/FAIL per check (scripts/hw/replay_check.py)
+#   Run conditions added 2026-12-06 (docs/fabric_hardware2_prep.md): TWIN=force (stretch_force.yaml); FORCE=on
+#     FORCE_LIMIT_N=<N> (CBF tension + strain rows; needs TWIN=force); NUDGE=gated|gated_k25|legacy|off;
+#     PROFILE=pull with warmup-twin (pull staircase; PULL_STEPS, PULL_ABORT_N). paper force|mismatch|pull|nudge: hw2 analyses
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
 #                                       (scripts/hw/base_check.py; also cell_up.sh step 7)
@@ -273,8 +294,26 @@ case "$cmd" in
     twin|go|warmup-twin)
         # Run condition checked first, before anything is stopped, moved or created (2026-11-21: a refused condition had
         # already run the start pose and restarted the bridges).
-        twin_variant="${TWIN:-fitted}"; cbf_mode="${CBF:-on}"; guard_mode="${GUARD:-on}"
-        case "$twin_variant" in fitted|nominal|old) ;; *) echo "TWIN must be fitted, nominal or old, not $twin_variant" >&2; exit 1 ;; esac
+        twin_variant="${TWIN:-fitted}"; cbf_mode="${CBF:-on}"; guard_mode="${GUARD:-on}"; force_mode="${FORCE:-off}"
+        profile="${PROFILE:-excite}"; nudge_mode="${NUDGE:-gated}"
+        # NUDGE (2026-12-06): gated (default: the cell's twin.yaml, middle only) | gated_k25 (same gating, legacy-strength
+        # gain 25/10) | legacy (the November nudger, whole sheet, as run 2026-11-19..22) | off (no correction)
+        case "$nudge_mode" in gated|gated_k25|legacy|off) ;; *) echo "NUDGE must be gated, gated_k25, legacy or off, not $nudge_mode" >&2; exit 1 ;; esac
+        case "$twin_variant" in fitted|nominal|old|force) ;; *) echo "TWIN must be fitted, nominal, old or force, not $twin_variant" >&2; exit 1 ;; esac
+        case "$force_mode" in on|off) ;; *) echo "FORCE must be on or off, not $force_mode" >&2; exit 1 ;; esac
+        case "$profile" in excite|pull) ;; *) echo "PROFILE must be excite or pull, not $profile" >&2; exit 1 ;; esac
+        # Force test (docs/fabric_hardware2_prep.md section 3). TWIN=force: the stretch identified from the wrist force
+        # (fabric_run.sh pull-apply, experiments/hardware/cell/stretch_force.yaml) instead of the shape fit. FORCE=on: the
+        # CBF's model-tension rows (limit FORCE_LIMIT_N) and strain rows on; only with TWIN=force (a tension row on the
+        # shape-fitted stretch, x0.034 of nominal, would bound a force the twin does not model).
+        stretch_force="$repo/experiments/hardware/cell/stretch_force.yaml"
+        if [ "$twin_variant" = force ] && [ ! -f "$stretch_force" ]; then
+            echo "TWIN=force needs $stretch_force: run the pull staircase, fabric_run.sh paper pull <run> --replay, then fabric_run.sh pull-apply <run>" >&2; exit 1; fi
+        if [ "$force_mode" = on ] && { [ "$twin_variant" != force ] || [ "$cbf_mode" = off ]; }; then
+            echo "FORCE=on needs TWIN=force and CBF=on" >&2; exit 1; fi
+        force_limit="${FORCE_LIMIT_N:-}"
+        if [ "$force_mode" = on ] && [ -z "$force_limit" ]; then
+            echo "FORCE=on needs FORCE_LIMIT_N (newtons per robot grip): the smallest of the measured arm margin, half the grip slip force and the person's comfortable pull (fabric-hardware-test-guide.md section 3.4)" >&2; exit 1; fi
         case "$cbf_mode" in on|off) ;; *) echo "CBF must be on or off, not $cbf_mode" >&2; exit 1 ;; esac
         case "$guard_mode" in on|off) ;; *) echo "GUARD must be on or off, not $guard_mode" >&2; exit 1 ;; esac
         if [ "$guard_mode" = off ] && [ "$cbf_mode" = off ]; then echo "GUARD=off with CBF=off is refused: nothing would limit the motion but the deadman" >&2; exit 1; fi
@@ -282,6 +321,7 @@ case "$cmd" in
             # The warm-up session: parameter bank on, deliberately wrong starting material, and an empty work area
             # (no real obstacle model; the virtual collider 50 m below the cell, as in the 2026-11-20 07:53 session)
             # so the CBF does not reshape the warm-up motion. Needs the area under the sheet clear.
+            if [ "$profile" = pull ]; then MATERIAL="${MATERIAL:-1 1}"; NOMINAL=1; fi   # the force test runs on the cell's material
             if [ -z "${MATERIAL:-}" ] || { [ "$MATERIAL" = "1 1" ] && [ "${NOMINAL:-0}" != 1 ]; }; then
                 echo "warmup-twin needs a distorted start: MATERIAL=\"10 0.1\" (then \"10 10\"); NOMINAL=1 MATERIAL=\"1 1\" on purpose" >&2
                 exit 1; fi
@@ -302,24 +342,33 @@ case "$cmd" in
                 echo "Warm-up requires its narrower start pose: fabric_run.sh warmup-start" >&2; exit 1; }
         fi
         prefix=live; [ "$cmd" = warmup-twin ] && prefix="warmup_$(echo "${MATERIAL:-1 1}" | tr ' ' '_')"
+        [ "$cmd" = warmup-twin ] && [ "$profile" = pull ] && prefix=pull
         run="${1:-$repo/experiments/hardware/sessions/$(date +%F)_fabric_run/${prefix}_$(date +%H%M%S)}"
         mkdir -p "$run"; echo "$run" > "$state/last_run"
         git rev-parse HEAD > "$run/commit.txt"; cp experiments/hardware/cell/*.yaml "$run/" 2>/dev/null; mkdir -p "$run/cell"; mv "$run"/*.yaml "$run/cell/"
         cell="$repo/experiments/hardware/cell"
         if [ "$cmd" = warmup-twin ]; then
             cell="$run/cell"; rm -f "$cell/obstacle.yaml"; cp experiments/hardware/cell/fabric_cell.rviz "$cell/"
-            python3 - "$cell/twin.yaml" <<'PY' || exit 1
+            python3 - "$cell/twin.yaml" "$profile" "${PULL_STEPS:-0.005 0.01 0.015 0.02 0.03 0.04}" "${PULL_ABORT_N:-8}" <<'PY' || exit 1
 import sys, yaml
-path = sys.argv[1]
+path, profile, steps, abort = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
 config = yaml.safe_load(open(path))
 config['obstacle'] = dict(config['obstacle'], center=[0.0, 0.0, -50.0], half_extents=[0.1, 0.1, 0.1])
 config.setdefault('runtime', {})['warmup_only'] = True
 config.setdefault('cbf', {})['enabled'] = False
 config.setdefault('stretch_guard', {})['enabled'] = False
-open(path, 'w').write('# Empty work area for the warm-up: virtual collider 50 m below the cell (fabric_run.sh warmup-twin).\n'
-                      + yaml.safe_dump(config, sort_keys=False))
+note = '# Empty work area for the warm-up: virtual collider 50 m below the cell (fabric_run.sh warmup-twin).\n'
+if profile == 'pull':
+    # Force test: pull staircase only (robots away from the hands, slowly, long holds), ended on the measured pull.
+    # PULL_ABORT_N default 8 N is a PLACEHOLDER: above the 5.7 N (1 s mean, p95) the November carries put on the grips
+    # without slip; replace it by half the measured grip slip force (fabric-hardware-test-guide.md section 3.4).
+    config['warmup'] = dict(insets_m=[], pull_m=[float(x) for x in steps.split()], pull_abort_n=abort,
+                            speed_mps=0.01, hold_sec=4.0, settle_sec=3.0)
+    note += f'# PROFILE=pull: pull staircase {steps} m, abort above {abort:g} N measured pull change (placeholder unless set).\n'
+open(path, 'w').write(note + yaml.safe_dump(config, sort_keys=False))
 PY
             echo "Warm-up profile: $cell (CBF OFF, stretch guard OFF; scripted trajectory only). The area under the sheet must be clear."
+            [ "$profile" = pull ] && echo "PULL STAIRCASE: robots step AWAY from the hands (${PULL_STEPS:-0.005 0.01 0.015 0.02 0.03 0.04} m), end above ${PULL_ABORT_N:-8} N. Person: draw the sheet just taut, then hold still; start with fabric_run.sh warmup --nominal --wait 30"
         elif [ "${NO_OBSTACLE:-0}" = 1 ]; then
             # Baseline run with no obstacle: the detected obstacle is not used and twin.yaml's virtual box goes 50 m
             # below the cell (it would otherwise be a 44 x 44 x 32 cm box at the cell centre). CBF and stretch guard ON.
@@ -342,13 +391,17 @@ PY
         # GUARD=on (default) | off (E4, 2026-11-21: the stretch guard disabled, CBF on; refused with CBF=off, where nothing
         # model-based would limit the motion). Deadman (toggle), bridge force stop and workspace box are unchanged.
         [ "$cmd" = warmup-twin ] && guard_mode=off   # the warm-up profile already runs without guard and CBF
-        if [ "$cmd" != warmup-twin ] && { [ "$twin_variant" != fitted ] || [ "$cbf_mode" = off ] || [ "$guard_mode" = off ]; }; then
+        if [ "$cmd" != warmup-twin ] && { [ "$twin_variant" != fitted ] || [ "$cbf_mode" = off ] || [ "$guard_mode" = off ] || [ "$force_mode" = on ] || [ "$nudge_mode" != gated ]; }; then
             [ "$cell" = "$run/cell" ] || { cell="$run/cell"; cp experiments/hardware/cell/fabric_cell.rviz "$cell/"; }
-            python3 - "$cell" "$twin_variant" "$cbf_mode" "$repo/experiments/hardware/sessions/2026-11-20_grip_calibration/cell_before_apply" "$guard_mode" <<'PY' || exit 1
-import re, shutil, sys
+            python3 - "$cell" "$twin_variant" "$cbf_mode" "$repo/experiments/hardware/sessions/2026-11-20_grip_calibration/cell_before_apply" "$guard_mode" \
+                "$force_mode" "${force_limit:-0}" "$stretch_force" "$repo/src/fabric_twin/config/cbf.json" "$nudge_mode" \
+                "$repo/experiments/hardware/sessions/2026-11-22_fabric_run/live_010204/cell/twin.yaml" <<'PY' || exit 1
+import json, re, shutil, sys
 from pathlib import Path
 import yaml
 cell, variant, cbf, old, guard = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4]), sys.argv[5]
+force, force_limit, stretch_force, cbf_default = sys.argv[6], float(sys.argv[7]), Path(sys.argv[8]), Path(sys.argv[9])
+nudge, november = sys.argv[10], Path(sys.argv[11])
 twin = yaml.safe_load((cell / 'twin.yaml').read_text())
 notes = []
 if variant == 'nominal':
@@ -367,6 +420,33 @@ elif variant == 'old':
         shutil.copy(old / name, cell / name)
     notes.append('TWIN=old: the 2026-11-20 sheet model (28 x 28, 8 x 6, 3 cm patches, self-contact, nominal stretch), '
                  'no grip offsets')
+if variant == 'force':
+    identified = yaml.safe_load(stretch_force.read_text())
+    material = stretch_force.parent / 'material.txt'
+    sheet = (dict(l.split('=', 1) for l in material.read_text().split('\n') if '=' in l).get('name', 'november')
+             if material.exists() else 'november')
+    if identified.get('sheet', 'november') != sheet:
+        sys.exit(f"TWIN=force: {stretch_force} was identified on sheet {identified.get('sheet', 'november')}, the cell now "
+                 f"holds {sheet}: run the pull staircase on this sheet and pull-apply it (or material restore)")
+    weft, warp = identified['stretch_weft_warp']
+    twin['sheet']['stretch'] = [float(weft), float(warp), float(twin['sheet']['stretch'][2])]
+    notes.append(f"TWIN=force: stretch {weft:g}/{warp:g} identified from the wrist force ({identified['source']}, "
+                 f"solver {identified['solver']}, hold RMS {identified['rms_n']:.2f} N)")
+if nudge == 'off':
+    twin.setdefault('feedback', {})['enabled'] = False
+    notes.append('NUDGE=off: no correction of the twin toward the estimate')
+elif nudge == 'legacy':
+    twin['feedback'] = dict(yaml.safe_load(november.read_text())['feedback'], mode='legacy')
+    notes.append('NUDGE=legacy: the November nudger (whole sheet, 3-D error, stiffness 25, integral 5 m/s^2)')
+elif nudge == 'gated_k25':
+    twin['feedback'] = dict(twin['feedback'], stiffness_per_s2=25.0, damping_per_s=10.0, accel_limit_mps2=5.0)
+    notes.append('NUDGE=gated_k25: gated nudging with legacy-strength gain (stiffness 25, damping 10)')
+if force == 'on':
+    settings = json.loads(cbf_default.read_text())
+    settings.update(tension_limit=force_limit, strain_enabled=True)
+    (cell / 'cbf_force.json').write_text(json.dumps(settings, indent=1))
+    twin.setdefault('cbf', {})['config'] = str(cell / 'cbf_force.json')
+    notes.append(f'FORCE=on: CBF model-tension rows at {force_limit:g} N per grip and strain rows (cbf_force.json)')
 if cbf == 'off':
     twin.setdefault('cbf', {})['controller'] = 'none'
     notes.append('CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; '
@@ -379,8 +459,8 @@ print('\n'.join(notes))
 PY
         fi
         distort="$(sed -n 's/^spec=//p' "$repo/experiments/hardware/cell/distortion.txt" 2>/dev/null)"
-        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" > "$run/condition.txt"
-        echo "Condition: TWIN=$twin_variant CBF=$cbf_mode GUARD=$guard_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')$([ "$guard_mode" = off ] && [ "$cmd" != warmup-twin ] && echo ' (STRETCH GUARD OFF: watch the sheet, press the deadman to stop)')"
+        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\nFORCE=%s\nFORCE_LIMIT_N=%s\nPROFILE=%s\nNUDGE=%s\nSHEET=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" "$force_mode" "${force_limit:-}" "$profile" "$nudge_mode" "$(sed -n 's/^name=//p' "$repo/experiments/hardware/cell/material.txt" 2>/dev/null || true)" > "$run/condition.txt"
+        echo "Condition: TWIN=$twin_variant CBF=$cbf_mode GUARD=$guard_mode FORCE=$force_mode NUDGE=$nudge_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')$([ "$guard_mode" = off ] && [ "$cmd" != warmup-twin ] && echo ' (STRETCH GUARD OFF: watch the sheet, press the deadman to stop)')"
         [ -n "$distort" ] && echo "CELL DISTORTED ($distort): fabric_run.sh cell-restore when the E5 block is done"
         if [ -f "$cell/obstacle.yaml" ]; then   # the obstacle this run uses: its model plus the capture's mesh and picture
             obj="$(cat "$repo/experiments/hardware/cell/obstacle_source.txt" 2>/dev/null)"
@@ -685,7 +765,7 @@ PY
     results) offline_env; ~/venvs/fabric_ros/bin/python "$here/results_table.py" "$@" ;;
     paper)   # RA-L analyses (docs/fabric-analysis-procedure.md): experiments/hardware/analysis/, outputs in
              # experiments/hardware/results/paper/<step>/ with provenance.json
-        offline_env; ana="$repo/experiments/hardware/analysis"; step="${1:?paper verify|reaudit|catalog|a1..a8 [options]}"; shift
+        offline_env; ana="$repo/experiments/hardware/analysis"; step="${1:?paper verify|reaudit|catalog|a1..a9|shadow|closed [options]}"; shift
         mountpoint -q /media/taha/ExtermeLinux || echo "WARNING: /media/taha/ExtermeLinux is not mounted (working files go there)" >&2
         case "$step" in
             verify|reaudit|catalog) ~/venvs/fabric_ros/bin/python "$ana/housekeeping.py" "$step" "$@" ;;
@@ -702,6 +782,166 @@ PY
         export PYTHONPATH="$repo/experiments/sim_eval/analysis:$repo/src/fabric_sim_cell:$PYTHONPATH"
         ~/venvs/fabric_ros/bin/python "$script" "$@" ;;
     bases) python3 "$here/base_check.py" "${1:-10}" ;;
+    material)  # the sheet in the cell (force test, second fabric): mass and bending into twin.yaml and estimator.yaml
+        # material set <name> <mass_g> [bend_Nm]: backup in sessions/<date>_material/<name>_<time>/; the name goes into
+        # experiments/hardware/cell/material.txt and every run's condition.txt (SHEET=). The sheet must be cut to the
+        # cell's size (twin.yaml width_m x height_m, 0.84 x 0.84 m): grasp pose, grip points and guard depend on it.
+        # material show: the current sheet.  material restore <backup dir>: put a backup back.
+        sub="${1:?material set <name> <mass_g> [bend_Nm] | show | restore <backup dir>}"; shift
+        cellp="$repo/experiments/hardware/cell"
+        case "$sub" in
+            show) cat "$cellp/material.txt" 2>/dev/null || echo "name=november (the 152 g sheet of 2026-11; no material.txt)"
+                  grep -n "areal_density_kg_m2\|^  bend:" "$cellp/twin.yaml" ;;
+            set)
+                name="${1:?material set <name> <mass_g> [bend_Nm]}"; mass="${2:?mass in grams}"; bend="${3:-}"
+                backup="$repo/experiments/hardware/sessions/$(date +%F)_material/${name}_$(date +%H%M%S)"; mkdir -p "$backup"
+                cp "$cellp/twin.yaml" "$cellp/estimator.yaml" "$backup/"; [ -f "$cellp/material.txt" ] && cp "$cellp/material.txt" "$backup/"
+                [ -f "$cellp/stretch_force.yaml" ] && cp "$cellp/stretch_force.yaml" "$backup/"   # belongs to the old sheet
+                python3 - "$cellp" "$name" "$mass" "$bend" <<'PY' || exit 1
+import re, sys, time
+from pathlib import Path
+cell, name, mass_g, bend = Path(sys.argv[1]), sys.argv[2], float(sys.argv[3]), sys.argv[4]
+import yaml
+sheet = yaml.safe_load((cell / 'twin.yaml').read_text())['sheet']
+w, h = float(sheet['width_m']), float(sheet['height_m'])
+if not 10 <= mass_g <= 2000:
+    sys.exit('mass in grams, 10-2000')
+rho = mass_g / 1000 / (w * h)
+note = f'# {mass_g:g} g / ({w} m x {h} m), sheet {name} (fabric_run.sh material set {time.strftime("%F %T")})'
+for f in ('twin.yaml', 'estimator.yaml'):
+    text, n = re.subn(r'(\n  areal_density_kg_m2: )[^\n]*', lambda m: f'{m.group(1)}{rho:.4f}  {note}', (cell / f).read_text())
+    if n != 1:
+        sys.exit(f'{f}: areal_density_kg_m2 not found once')
+    if bend and f == 'twin.yaml':
+        b = float(bend)
+        text, n = re.subn(r'(\n  bend: )\[[^\]]*\]', lambda m: f'{m.group(1)}[{b:.4e}, {b:.4e}, {b:.4e}]', text)
+        if n != 1:
+            sys.exit('twin.yaml: sheet bend not found once')
+    (cell / f).write_text(text)
+(cell / 'material.txt').write_text(f'name={name}\nmass_g={mass_g:g}\nbend_Nm={bend or "unchanged"}\nset={time.strftime("%F %T")}\n')
+print(f'sheet {name}: areal density {rho:.4f} kg/m2' + (f', bend {float(bend):g} N m' if bend else ', bend unchanged'))
+PY
+                if [ -f "$cellp/stretch_force.yaml" ]; then rm "$cellp/stretch_force.yaml"; echo "stretch_force.yaml (previous sheet) moved to the backup; TWIN=force needs a new pull-apply"; fi
+                echo "backup: $backup. Next: warmup-auto + fit-apply (shape fit for this sheet), then the pull staircase." ;;
+            restore)
+                b="${1:?material restore <backup dir>}"; cp "$b/twin.yaml" "$b/estimator.yaml" "$cellp/"
+                if [ -f "$b/material.txt" ]; then cp "$b/material.txt" "$cellp/"; else rm -f "$cellp/material.txt"; fi
+                if [ -f "$b/stretch_force.yaml" ]; then cp "$b/stretch_force.yaml" "$cellp/"; else rm -f "$cellp/stretch_force.yaml"; fi
+                echo "restored the cell's twin.yaml and estimator.yaml from $b" ;;
+            bend)   # Peirce cantilever (ASTM D1388) as on 2026-11-17: strips 2.5 x 20 cm, overhang l (cm) where the tip
+                    # reaches the 41.5 deg line, both ends x both faces per strip; c = l/2, G = W c^3, W = weight per area
+                mass="${1:?material bend <sheet mass_g> <l_cm> <l_cm> ...}"; shift
+                python3 - "$mass" "$@" <<'PY' || exit 1
+import statistics, sys
+mass_g, ls = float(sys.argv[1]), [float(x) for x in sys.argv[2:]]
+if len(ls) < 4:
+    sys.exit('give at least 4 overhang readings (cm): both ends x both faces of a strip')
+W = mass_g/1000*9.81/(0.84*0.84)
+l = statistics.mean(ls); se = statistics.stdev(ls)/len(ls)**.5
+G = lambda x: W*(x/200)**3   # noqa: E731  (c = l/2, cm -> m)
+print(f'l = {l:.2f} +/- {se:.2f} cm (s.e., {len(ls)} readings), c = {l/2:.2f} cm, W = {W:.3f} N/m^2')
+print(f'G = {G(l):.3e} N m  ({G(l-2*se):.2e} - {G(l+2*se):.2e} for l +/- 2 s.e.)  -> material set <name> {mass_g:g} {G(l):.3e}')
+PY
+                ;;
+            *) echo "material set|show|restore|bend" >&2; exit 2 ;;
+        esac ;;
+    replay-check)  # the laptop's live nodes (current code + current cell) on a recorded run's inputs, offline, sim time
+        # Domain 44, localhost discovery only: nothing reaches the robots. Commands are never sent. Default: the first
+        # REPLAY_SECONDS (150) of the bag from REPLAY_OFFSET (0). Prints PASS/FAIL per check (scripts/hw/replay_check.py).
+        src_run="${1:?replay-check <run folder under experiments/hardware/sessions> [out_dir]}"; src_run="$(realpath "$src_run")"
+        data="/home/taha/fabric_hw_data/$(basename "$(dirname "$src_run")")_$(basename "$src_run")"
+        [ -d "$data/bag" ] || { echo "no bag for $src_run in $data" >&2; exit 1; }
+        out="${2:-/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/replay_check/$(basename "$src_run")_$(date +%H%M%S)}"
+        mkdir -p "$out/cell"; cp experiments/hardware/cell/*.yaml experiments/hardware/cell/fabric_cell.rviz "$out/cell/"
+        rm -f "$out/cell/obstacle.yaml"; [ -f "$src_run/cell/obstacle.yaml" ] && cp "$src_run/cell/obstacle.yaml" "$out/cell/"
+        (   set +u; source /opt/ros/jazzy/setup.bash; source "$repo/../../install/setup.bash"
+            export ROS_DOMAIN_ID=44 ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST; unset CYCLONEDDS_URI ROS_STATIC_PEERS
+            # A background job of a non-interactive shell ignores SIGINT; restore it so the launch (and its recorders) stop cleanly.
+            setsid python3 -c 'import os, signal, sys; signal.signal(signal.SIGINT, signal.SIG_DFL); os.execvp(sys.argv[1], sys.argv[1:])' \
+                ros2 launch "$here/replay_check.launch.py" "cell_dir:=$out/cell" "record:=$out" > "$out/launch.log" 2>&1 &
+            launch=$!
+            sleep "${REPLAY_WARMUP:-25}"
+            inputs=(/tf /tf_static /oarbot_blue/joint_states /oarbot_silver/joint_states
+                    /oarbot_blue/force_torque_calibrated /oarbot_silver/force_torque_calibrated)
+            for cam in /nuc /oarbot_blue/azure_kinect /oarbot_silver/azure_kinect; do inputs+=("$cam/fabric/observations" "$cam/fabric/gloves"); done
+            echo "playing $data/bag (${REPLAY_SECONDS:-150} s from ${REPLAY_OFFSET:-0} s) into the compute nodes; out: $out"
+            ros2 bag play "$data/bag" --clock 200 --start-offset "${REPLAY_OFFSET:-0}" --playback-duration "${REPLAY_SECONDS:-150}" \
+                --topics "${inputs[@]}" > "$out/play.log" 2>&1
+            sleep 3; kill -INT "$launch"
+            for _ in $(seq 60); do kill -0 "$launch" 2>/dev/null || break; sleep 1; done
+            kill -0 "$launch" 2>/dev/null && { echo "launch did not stop in 60 s: killing its process group" >&2; kill -KILL -- "-$launch"; }
+            wait "$launch" 2>/dev/null )
+        ~/venvs/fabric_ros/bin/python "$here/replay_check.py" "$out" ;;
+    pull-apply)  # the force-identified stretch for TWIN=force (docs/fabric_hardware2_prep.md section 3)
+        offline_env; run_dir="${1:?pull-apply <pull run> [solver, default 8x6 as the live twin]}"; solver="${2:-8x6}"
+        ~/venvs/fabric_ros/bin/python - "$run_dir" "$solver" "$repo/experiments/hardware/cell/stretch_force.yaml" <<'PY' || exit 1
+import json, sys, time
+from pathlib import Path
+import yaml
+run, solver, out = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
+result = json.loads((run / 'pull_identify/result.json').read_text())
+if solver not in result.get('replay', {}):
+    sys.exit(f'no replay for solver {solver} in {run}/pull_identify/result.json: fabric_run.sh paper pull {run} --replay')
+r = result['replay'][solver]
+grid = [g['scale'] for g in r['grid']]
+if r['best_scale'] in (min(grid), max(grid)):
+    sys.exit(f'best stretch x{r["best_scale"]} is at the end of the searched grid {grid}: widen --scales and re-run')
+stretch = r['best_stretch']
+material = out.parent / 'material.txt'   # the sheet this stretch belongs to (fabric_run.sh material set)
+sheet = (dict(l.split('=', 1) for l in material.read_text().split('\n') if '=' in l).get('name', 'november')
+         if material.exists() else 'november')
+out.write_text('# Stretch identified from the wrist force (pull staircase), for TWIN=force. Written by fabric_run.sh pull-apply.\n'
+               + yaml.safe_dump(dict(stretch_weft_warp=[stretch, stretch], sheet=sheet, solver=solver, rms_n=r['best_rms_n'],
+                                     refined_scale=r.get('refined_scale'), source=str(run), written=time.strftime('%F %T')),
+                                sort_keys=False))
+print(f'{out}: sheet {sheet}, stretch {stretch:g} (x{r["best_scale"]:g} of the run cell), hold RMS {r["best_rms_n"]:.2f} N, solver {solver}')
+PY
+        ;;
+    ft)  # wrist F/T calibration and checks (docs/fabric_hardware2_prep.md section 1)
+        sub="${1:?ft poses|calibrate|apply|validate|session}"; robot="${2:?robot blue|silver}"; shift 2
+        case "$robot" in blue|silver) ;; *) echo "robot must be blue or silver" >&2; exit 2 ;; esac
+        out="$repo/experiments/hardware/sessions/$(date +%F)_ft"; mkdir -p "$out"
+        rws="/home/oarbot_$robot/fabric_ws"
+        case "$sub" in
+            poses) ( set +u; source /opt/ros/jazzy/setup.bash; source "$repo/../../install/setup.bash" 2>/dev/null
+                     python3 "$here/ft_poses.py" "$robot" ) ;;
+            calibrate)
+                [ -f "$repo/experiments/hardware/cell/ft_poses_$robot.csv" ] || { echo "run: fabric_run.sh ft poses $robot" >&2; exit 1; }
+                echo "Sheet OFF this arm, nothing near its wrist; camera and cables mounted and tied as in the runs."
+                echo "The arm moves its wrist through 27 poses (Kinova joint action, no deadman): stay clear, e-stop at hand."
+                read -r -p "Type yes to restart $robot's session in setup_mode and calibrate: " ok; [ "$ok" = yes ] || exit 1
+                scripts/hw/lab.sh session "$robot" stop >/dev/null 2>&1
+                scripts/hw/lab.sh session "$robot" start setup_mode:=true | tail -1
+                [ "$robot" = blue ] && echo "Blue's sensor is read on Silver's laptop: Silver's session must be running (fabric-ft-blue)."
+                stamp="$(date +%H%M%S)"; remote="$rws/run/ft_cal_${robot}_$stamp.yaml"
+                scripts/hw/lab.sh session "$robot" exec ros2 launch force_torque_calibration force_torque_calibration.launch.py \
+                    "oarbot_namespace:=oarbot_$robot/" "joint_angles_csv:=$rws/experiments/hardware/cell/ft_poses_$robot.csv" \
+                    allow_motion:=true "output_file:=$remote" 2>&1 | tee "$out/calibrate_${robot}_$stamp.log"
+                scripts/hw/lab.sh session "$robot" exec cat "$remote" > "$out/ft_cal_${robot}_$stamp.yaml" \
+                    && echo "saved $out/ft_cal_${robot}_$stamp.yaml; next: ft apply $robot <that yaml> (both robots), commit, push, deploy-helpers, ft session $robot setup, ft validate $robot rest" ;;
+            apply)
+                src="${1:?ft apply <robot> <calibration yaml>}"; dst="$repo/src/oarbot_launch/config/oarbot_${robot}_ft.yaml"
+                { echo "# Measured $(date +%F) with the cell's tool, camera and cables (fabric_run.sh ft calibrate; $(basename "$src"))."
+                  echo "# Previous values (Jazzy port, without the camera stack): git history of this file."
+                  cat "$src"; } > "$dst"
+                echo "wrote $dst; commit, push, fabric_run.sh deploy-helpers, ft session $robot setup, ft validate $robot rest (validate reads the DEPLOYED compensation), ft session $robot normal, load, drift" ;;
+            validate)
+                mode="${1:?ft validate <robot> rest|load|drift|motion|record}"; shift
+                extra=(); case "$mode" in rest|motion) extra=(--poses "$rws/experiments/hardware/cell/ft_poses_${robot}_validate.csv") ;; esac
+                stamp="$(date +%H%M%S)"
+                scripts/hw/lab.sh session "$robot" exec python3 "$rws/scripts/hw/ft_validate.py" "$robot" "$mode" "${extra[@]}" "$@" \
+                    2>&1 | tee "$out/validate_${robot}_${mode}_$stamp.log"
+                grep '^RESULT ' "$out/validate_${robot}_${mode}_$stamp.log" | sed 's/^RESULT //' > "$out/validate_${robot}_${mode}_$stamp.json"
+                echo "saved $out/validate_${robot}_${mode}_$stamp.json" ;;
+            session)   # setup: Kinova position actions, no velocity guard (calibrate, validate rest/motion); normal: as for runs
+                case "${1:-}" in
+                    setup) scripts/hw/lab.sh session "$robot" stop >/dev/null 2>&1; scripts/hw/lab.sh session "$robot" start setup_mode:=true | tail -1 ;;
+                    normal) scripts/hw/lab.sh session "$robot" stop >/dev/null 2>&1; scripts/hw/lab.sh session "$robot" start | tail -1 ;;
+                    *) echo "ft session <robot> setup|normal" >&2; exit 2 ;;
+                esac
+                [ "$robot" = silver ] && echo "Silver's session also hosts Blue's F/T node (fabric-ft-blue): it restarted with it." ;;
+            *) echo "ft poses|calibrate|apply|validate|session" >&2; exit 2 ;;
+        esac ;;
     review) ros_env; python3 "$here/run_review.py" "${1:?review <run_dir>}" ;;
     audit) offline_env; ~/venvs/fabric_ros/bin/python "$here/twin_audit.py" "${1:?audit <run_dir>}" "${@:2}" ;;
     identify) offline_env; fenced ~/venvs/fabric_ros/bin/python "$here/identify_replay.py" "${1:?identify <run_dir> [options]}" "${@:2}" ;;
@@ -753,6 +993,10 @@ PY
         range=(-2.5 0.5); max_dec="${FIT_MAX_DECADES:-0.5}"
         if [ -f "$repo/experiments/hardware/cell/distortion.txt" ]; then range=(-2.5 1.5); max_dec="${FIT_MAX_DECADES:-1.5}"
             echo "Cell distorted ($(sed -n 's/^spec=//p' "$repo/experiments/hardware/cell/distortion.txt")): stretch searched over x10^${range[0]}-x10^${range[1]}, accepted within ${max_dec} decades"; fi
+        # FIT_RANGE="lo hi" (log10 of the stretch scale; 2026-12-06): a second sheet may lie outside -2.5..0.5 (x0.003-x3)
+        if [ -n "${FIT_RANGE:-}" ]; then read -r -a range <<< "$FIT_RANGE"
+            [ "${#range[@]}" = 2 ] || { echo "FIT_RANGE must be two log10 bounds, e.g. FIT_RANGE=\"-1.5 1.5\"" >&2; exit 1; }
+            echo "stretch searched over x10^${range[0]}-x10^${range[1]} (FIT_RANGE), accepted within ${max_dec} decades (FIT_MAX_DECADES)"; fi
         echo "== fit at the twin's numerics: ${cx}x${cy}, ${ss}x${it}"
         "$0" static-fit "$run" --override cells_x=$cx cells_y=$cy substeps=$ss iterations=$it --tag fit_apply --bend \
             --stretch-range "${range[@]}" || exit 1

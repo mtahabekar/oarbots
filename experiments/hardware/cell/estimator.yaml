@@ -69,6 +69,9 @@ runtime:
   robot_grip_frames:
   - oarbot_blue/fabric_grip
   - oarbot_silver/fabric_grip
+  # Shared with the twin (runtime.grip_reach_slack): grips pulled into the sheet's reach the same way in both
+  # (human_hand_tracking.reach), so twin and estimate hold the same corners (2026-12-06).
+  grip_reach_slack: 0.002
   robot_position_std_m: 0.005
   glove_extrinsic_std_m: 0.01
   hand_max_age_sec: 0.25

@@ -1,0 +1,56 @@
+{
+ "episodes": 29,
+ "carries": 15,
+ "filter_on_carries": 39,
+ "groups": {
+  "wall_blocking": 21,
+  "span_limited": 2,
+  "speed_associated": 3,
+  "unresolved": 1,
+  "at_wall_only": 2
+ },
+ "duration_s": {
+  "median": 7.603000164031982
+ },
+ "frames": 478,
+ "frames_by_group": {
+  "unresolved": 2,
+  "span_limited": 81,
+  "speed_associated": 63,
+  "wall_blocking": 321,
+  "at_wall_only": 11
+ },
+ "twin_error_cm": {
+  "median": 11.7,
+  "min": 4.0,
+  "max": 39.5,
+  "over_9p5": 20
+ },
+ "upward_face_share": {
+  "Bz+": 0.2413793103448276,
+  "Sz+": 0.20689655172413793,
+  "By-": 0.20689655172413793,
+  "Sy-": 0.20689655172413793,
+  "By+": 0.13793103448275862,
+  "Sy+": 0.3103448275862069
+ },
+ "hand_over_15": 23,
+ "twin_minus_depth_clearance_cm_filter_on": {
+  "all": [
+   -4.998684700672367,
+   3.596238878424525,
+   12.155872442127809
+  ],
+  "observed below 15 cm": [
+   -4.40263528125905,
+   4.138962829226108,
+   13.133592237204372
+  ],
+  "twin below 15 cm": [
+   -7.315215003738422,
+   1.3691490198530243,
+   10.468940577734227
+  ],
+  "share over 9.5 cm, twin below 15 cm": 0.06741710510216567
+ }
+}

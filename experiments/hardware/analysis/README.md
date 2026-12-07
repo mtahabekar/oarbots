@@ -384,3 +384,22 @@ steps (CPU):
 - Not yet scripted (audit P1): one-factor split of the across-days gain; replays that keep states for common-support
   scoring of A4/A7; held-out warning test of the residual monitor; what the gate-rejected points
   on Blue's wrist camera are (overlay a few frames).
+
+### 2026-12-06: hardware session 2 preparation (docs/fabric_hardware2_prep.md)
+
+Outputs in `results/paper/hw2/`. Read only; nothing in the paper analyses above changed.
+
+- `mismatch_hw2.py` (`paper mismatch`): twin vs estimate per region over 48 runs. Corners agree (p50 0.25 mm); edge
+  band 5.4 cm and interior 6.0 cm p50, with the estimate 3.3 cm below the twin in the interior; EnKF σ does not rank
+  the error (r 0.15–0.23); `degraded` 100 % (the estimator's latency rule, removed 6 Dec).
+- `force_hw2.py` (`paper force`): twin model pull (CBF debug `tension`) vs measured wrist-force change since arming,
+  both robots. Spearman ~0 unfiltered and with a 1 s mean. The November carries never loaded the grips above about
+  1 N; motion vibration is 5 N p50 unfiltered. Not a test of the force claim; that needs the pull staircase.
+- `pull_identify.py` (`paper pull <run> [--replay]`): force-based stretch identification from a pull-staircase run.
+  Synthetic check recovers ×3 (replay; first-order ×2.45).
+- `nudge_hw2.py` (`paper nudge replay|report`): free / legacy / gated / gated_k25 nudging replays of 48 runs, per
+  region, plus edge kinking and strain.
+  - Interior RMS vs free (paired median): legacy −2.3 mm, gated_k25 −0.5 mm, gated −0.2 mm; all p < 0.002.
+  - Legacy raises edge strain p95 (35/48 runs, p 0.03).
+  - The gated variants do not raise edge strain; gated_k25 slightly reduces edge kinking (p 0.009).
+  - The cell keeps `gated`; hardware block G2 decides gated vs gated_k25.

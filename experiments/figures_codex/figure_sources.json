@@ -1,0 +1,14 @@
+{
+  "01_system": ["assets/setup_photo.jpg", "assets/setup_rviz.jpg", "assets/rgbd.png", "assets/observer.png", "assets/twin.png", "assets/predictor.png", "assets/filter_panel.png", "assets/identification.png"],
+  "02_hardware_avoidance": ["data/hands.json", "data/matched.json"],
+  "03_conflict_priority": ["data/conflict_geometry.npz", "data/conflict_trajectories.json", "data/conflict_repeat.json", "assets/conflict/"],
+  "04_material_transfer": ["data/recorded.json", "data/recorded_control.json"],
+  "05_twin_accuracy": ["data/r2d_summary.json", "data/correction.csv"],
+  "06_material_model": ["data/soft.json", "data/sim_v6.json"],
+  "07_constraint_ablations": ["data/sim_v6.json", "data/conflict_repeat.json"],
+  "08_hardware_model_validation": ["data/hardware_table.json", "data/constraint_active.json", "data/grasp_fit_hardware.csv", "data/withheld.csv"],
+  "09_prediction_and_runtime": ["data/predictor.json", "data/filter_timing.json", "data/observer_timing_replay.json", "data/hardware_latency.json"],
+  "10_hardware_encounter": ["data/encounter.npz"],
+  "11_conflict_filmstrip": ["data/conflict_geometry.npz", "assets/conflict/"],
+  "12_parameter_identification": ["data/r2d_summary.json", "data/r2_summary.json"]
+}

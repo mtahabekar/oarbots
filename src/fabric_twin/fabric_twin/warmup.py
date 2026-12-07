@@ -22,7 +22,15 @@ is what made the recorded carry runs informative about shear and bending (script
     hands to your left / right  both hands sideways by `side` (left = Silver's side)
     return                      back to the start
 
-These moves only ever slacken the sheet. The plan records where the hands are expected to be, but the
+Optionally, first, a pull staircase (`pull_m`, the force test of docs/fabric_hardware2_prep.md section 3):
+
+    pull <x> cm         both robot grips AWAY from the hands by each step in turn, then back down the same steps
+                        (loading and unloading: hysteresis), then return. The wrist sensors measure the pull at every
+                        hold; the twin's model pull is logged beside it (debug `grip_pull_n`), which identifies the
+                        stretch stiffness from force instead of shape. The node aborts the staircase (`abort`) when the
+                        measured pull change exceeds the warm-up's `pull_abort_n`.
+
+Apart from the pull staircase, these moves only ever slacken the sheet. The plan records where the hands are expected to be, but the
 calibration uses the measured gloves, so the person need not be exact; holding still at each hold matters.
 Every excursion holds `hold_sec` and returns ("back"). It produces a nominal velocity for the two robot grips;
 the twin node decides whether it is sent (direct warm-up) or filtered.
@@ -35,11 +43,19 @@ ROBOTS = ('Blue', 'Silver')
 
 class WarmupScript:
     def __init__(self, insets_m=(.02, .04), speed_mps=.03, hold_sec=5., settle_sec=3., gain_per_s=1.5, transverse_m=0., lift_m=0., lateral_m=0.,
-                 person_moves_m=None, person_speed_mps=.1, person_reaction_sec=2.):
+                 person_moves_m=None, person_speed_mps=.1, person_reaction_sec=2., pull_m=(), pull_abort_n=0.):
         insets = [float(x) for x in insets_m]
-        if (not insets or not np.isfinite(insets+[speed_mps, hold_sec, settle_sec, gain_per_s]).all()
-                or min(insets) <= 0 or max(insets) > .2 or speed_mps <= 0 or speed_mps > .1 or min(hold_sec, settle_sec) < 0):
+        pull = [float(x) for x in pull_m]
+        if (not (insets or pull) or not np.isfinite(insets+pull+[speed_mps, hold_sec, settle_sec, gain_per_s]).all()
+                or (insets and (min(insets) <= 0 or max(insets) > .2)) or speed_mps <= 0 or speed_mps > .1
+                or min(hold_sec, settle_sec) < 0):
             raise ValueError('Warm-up insets must be 0-0.2 m and the speed 0-0.1 m/s')
+        # Pull steps: increasing, each 0-4 cm beyond the start (a woven sheet held taut takes tens of newtons per cm)
+        if pull and (min(pull) <= 0 or max(pull) > .04 or any(b <= a for a, b in zip(pull, pull[1:]))):
+            raise ValueError('pull_m must be increasing steps between 0 and 0.04 m')
+        if not np.isfinite(pull_abort_n) or pull_abort_n < 0 or (pull and pull_abort_n <= 0):
+            raise ValueError('a pull staircase needs pull_abort_n > 0 (measured pull change that ends it)')
+        self.pull, self.pull_abort_n, self.aborted = pull, float(pull_abort_n), ''
         self.insets, self.speed, self.hold, self.settle, self.gain = insets, speed_mps, hold_sec, settle_sec, gain_per_s
         extra = np.array([transverse_m, lift_m, lateral_m], float)
         if not np.isfinite(extra).all() or np.any(extra < 0) or np.any(extra > .1):
@@ -66,9 +82,13 @@ class WarmupScript:
         if not np.isfinite(corners).all() or np.any(length < 1e-6) or np.linalg.norm(across) < 1e-6:
             raise ValueError('Warm-up requires finite, separated grips')
         direction, across = direction/length, across/np.linalg.norm(across)
-        targets = [(inset*direction, f'slack {inset*100:g} cm') for inset in self.insets]
+        targets = []
+        if self.pull:   # away from the hands (-direction): up the staircase, back down, then to the start
+            steps = self.pull + self.pull[-2::-1]
+            targets += [(-p*direction, f'pull {p*100:g} cm') for p in steps] + [(np.zeros((2, 3)), 'return')]
+        targets += [(inset*direction, f'slack {inset*100:g} cm') for inset in self.insets]
         slack = targets[-1][0]
-        transverse, lift, lateral = self.extra
+        transverse, lift, lateral = self.extra if self.insets else (0., 0., 0.)
         if transverse:
             targets += [(slack+transverse*np.array([across, -across]), f'narrow {transverse*100:g} cm'), (slack, 'back')]
         if lift:
@@ -80,7 +100,8 @@ class WarmupScript:
             targets += [(slack+lateral*across, f'shift toward Silver {lateral*100:g} cm'),
                         (slack-lateral*across, f'shift toward Blue {lateral*100:g} cm'),
                         (slack, 'back')]
-        targets.append((np.zeros((2, 3)), 'return'))
+        if self.insets:
+            targets.append((np.zeros((2, 3)), 'return'))
         zero = np.zeros((2, 3))
         moves = [(zero, target, label) for target, label in targets]
         p = self.person
@@ -150,7 +171,27 @@ class WarmupScript:
     def start(self, time_ns, corners, label=''):
         corners = np.asarray(corners, float)
         self._set(*self._profile(corners))
-        self.origin, self.start_ns, self.label = corners[:2].copy(), int(time_ns), label
+        self.origin, self.start_ns, self.label, self.aborted = corners[:2].copy(), int(time_ns), label, ''
+
+    def pulling(self, time_ns):
+        """True while the script is in (or moving to) a pull hold."""
+        if not self.active(time_ns) or not self.pull:
+            return False
+        k = int(np.searchsorted(self.times, (time_ns-self.start_ns)/1e9, side='right'))-1
+        # times: even k holds label k//2, odd k ramps toward label (k+1)//2
+        return 0 <= k and self.labels[min((k+1)//2, len(self.labels)-1)].startswith('pull')
+
+    def abort(self, time_ns, reason):
+        """End the script now: ramp from the current target back to the start at the script's speed, hold, end."""
+        if not self.active(time_ns) or self.aborted:
+            return
+        t = (time_ns-self.start_ns)/1e9
+        here, hand = self.offset(t), self.hand_offset(t)
+        ramp = float(np.linalg.norm(here, axis=1).max())/self.speed
+        zero = np.zeros((2, 3))
+        self._set(np.array([0., t, t+ramp, t+ramp+self.hold]), np.array([here, here, zero, zero]),
+                  ['start', 'return (aborted)'], self.direction, np.array([hand, hand, hand, hand]))
+        self.aborted = reason
 
     def active(self, time_ns):
         return self.start_ns is not None and 0 <= (time_ns-self.start_ns)/1e9 <= self.duration
@@ -173,6 +214,8 @@ class WarmupScript:
     def summary(self):
         moves = [f'{n} {v*100:g} cm' for n, v in zip(('narrow', 'lift', 'shift'), self.extra) if v]
         moves += [f'hands {n} {v*100:g} cm' for n, v in self.person.items() if v]
+        if self.pull:
+            moves.insert(0, f'pull {self.pull} m (abort above {self.pull_abort_n:g} N)')
         return (f'insets {self.insets} m' + (', ' + ', '.join(moves) if moves else '')
                 + f' at {self.speed} m/s, {self.duration:.0f} s')
 

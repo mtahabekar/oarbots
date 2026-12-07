@@ -100,3 +100,46 @@ def test_person_cues_follow_the_robot_part_with_the_robots_still():
 def test_invalid_person_moves(moves):
     with pytest.raises(ValueError):
         WarmupScript(person_moves_m=moves)
+
+
+def test_pull_staircase_steps_away_from_the_hands_and_back_down():
+    """Force test (2026-12-06): robots step AWAY from the hands, hold, step back down (hysteresis), return."""
+    script = WarmupScript(insets_m=(), pull_m=(.005, .01, .02), pull_abort_n=8., hold_sec=1., settle_sec=.5)
+    path = run(script)
+    labels = [h['label'] for h in script.plan()]
+    assert labels == ['start', 'pull 0.5 cm', 'pull 1 cm', 'pull 2 cm', 'pull 1 cm', 'pull 0.5 cm', 'return']
+    insets = [h[2] for h in script.holds()]
+    assert insets == pytest.approx([0., -.005, -.01, -.02, -.01, -.005, 0.])    # negative: away from the hands
+    assert path[:, :, 1].min() == pytest.approx(-.02, abs=2e-3)                 # hands are at +y
+    # pulling() covers the ramps into and the holds of every pull step, not the settle or the final return hold
+    t = lambda s: int((script.times[0]+s)*1e9)  # noqa: E731
+    assert not script.pulling(t(.25)) and script.pulling(int(script.times[2]*1e9)+1)
+    assert not script.pulling(int((script.duration-.1)*1e9))
+
+
+def test_pull_staircase_follows_the_slack_profile_and_aborts_back_to_the_start():
+    script = WarmupScript(insets_m=(.02,), pull_m=(.01, .02), pull_abort_n=5., hold_sec=1., settle_sec=.5)
+    assert [h['label'] for h in script.plan()][:5] == ['start', 'pull 1 cm', 'pull 2 cm', 'pull 1 cm', 'return']
+    corners = np.array([[0., 0., 1.], [.84, 0., 1.], [0., .84, 1.], [.84, .84, 1.]])
+    script.start(0, corners)
+    held = corners[:2].copy()
+    abort_at = script.times[4]+.5             # holding at 2 cm
+    for t in np.arange(0, 60, 1/60):
+        if t >= abort_at and not script.aborted:
+            assert script.pulling(int(t*1e9))
+            script.abort(int(t*1e9), 'measured pull change 9 N > 5 N')
+        if not script.active(int(t*1e9)):
+            break
+        held += script.command(int(t*1e9), held)/60
+    assert script.aborted.startswith('measured pull')
+    assert [h['label'] for h in script.plan()] == ['start', 'return (aborted)']
+    np.testing.assert_allclose(held, corners[:2], atol=.003)
+    assert t < abort_at+.02/script.speed+script.hold+.1    # straight back, the rest of the profile dropped
+
+
+@pytest.mark.parametrize('kwargs', [dict(insets_m=(), pull_m=()), dict(pull_m=(.05,), pull_abort_n=5.),
+                                    dict(pull_m=(.02, .01), pull_abort_n=5.), dict(pull_m=(.01,)),
+                                    dict(pull_m=(.01,), pull_abort_n=-1.)])
+def test_invalid_pull_staircase(kwargs):
+    with pytest.raises(ValueError):
+        WarmupScript(**kwargs)

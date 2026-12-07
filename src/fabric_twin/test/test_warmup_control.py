@@ -38,6 +38,9 @@ def controller(only=True):
         warmup_geometry_problem=lambda: '',
     )
     node.publish_commands = lambda time_ns: FabricTwinNode.publish_commands(node, time_ns)
+    node.forces, node.pull_baseline, node.mechanics = [None, None], [None, None], None   # pull staircase (force test)
+    node.check_pull = lambda time_ns: FabricTwinNode.check_pull(node, time_ns)
+    node.measured_pull_change = lambda: FabricTwinNode.measured_pull_change(node)
     corners = np.array([[0., 0., 1.], [.84, 0., 1.], [0., .84, 1.], [.84, .84, 1.]])
     node.cloth = SimpleNamespace(corners=lambda: corners)
     node.twin_time = 1_000_000_000
@@ -102,12 +105,14 @@ def test_frame_loop_uses_only_the_requested_controller_and_stops_at_completion(d
     node.cloth.targets = corners
     node.cloth.to_world = lambda p: p
     node.cloth.within_reach = lambda p: p
+    node.cloth.grip_spans = {(i, j): 10. for i in range(4) for j in range(i+1, 4)}   # never binding here
+    node.grip_variance = np.zeros(4)
     node.cloth.step = lambda p: None
     node.cloth.state = lambda: (corners, np.zeros_like(corners))
     node.cloth.obstacle_clearance = lambda: 1.
     node.grips_at = lambda t: (corners.copy(), np.zeros((2, 3)))
     node.runtime.update(leader_smoothing_sec=.1, leader_speed_limit_mps=.5, collision_clearance_m=0.,
-                        estimate_stale_sec=1., warmup_at_sec=-1., state_every_frames=1)
+                        estimate_stale_sec=1., warmup_at_sec=-1., state_every_frames=1, grip_reach_slack=.002)
     node.spec = SimpleNamespace(frame_dt=1/60)
     end = node.twin_time + int((node.warmup.duration + .01) * 1e9)
     when = end if phase == 'ended' else node.twin_time + int((.5 if phase == 'settle' else 3.2)*1e9)
@@ -347,3 +352,34 @@ def test_every_hold_target_is_checked_against_stretch_even_with_the_guard_off():
     node.warmup = WarmupScript(insets_m=(.01,), lateral_m=.08)
     problem = FabricTwinNode.warmup_geometry_problem(node)
     assert 'shift toward Silver' in problem and 'Silver to right hand' in problem
+
+
+def test_pull_staircase_ends_on_the_measured_pull_and_on_a_stale_sensor(monkeypatch):
+    """Force test: the node returns the robots when the wrist pull change passes pull_abort_n or a sensor goes quiet."""
+    import fabric_twin.node as twin_node
+    clock = [100.]
+    monkeypatch.setattr(twin_node.time, 'monotonic', lambda: clock[0])
+    for case in ('pull', 'stale', 'below'):
+        node, _, _ = controller()
+        node.warmup = WarmupScript(insets_m=(), pull_m=(.01, .02), pull_abort_n=5., hold_sec=2., settle_sec=.5)
+        node.forces = [(clock[0], np.array([0., 1., 0.])), (clock[0], np.array([0., 1.5, 0.]))]
+        FabricTwinNode.start_warmup(node, String(data='warmup_auto'))
+        assert node.pull_baseline[0] is not None and node.warmup.active(node.twin_time)
+        during = node.twin_time+int((node.warmup.times[2]+.5)*1e9)          # holding at 1 cm
+        if case == 'pull':
+            node.forces[1] = (clock[0], np.array([0., 7.5, 0.]))             # +6 N on Silver
+        elif case == 'stale':
+            node.forces[0] = (clock[0]-1., node.forces[0][1])
+        else:
+            node.forces[1] = (clock[0], np.array([0., 5.5, 0.]))             # +4 N: keeps going
+        FabricTwinNode.check_pull(node, during)
+        if case == 'below':
+            assert not node.warmup.aborted and node.warmup.pulling(during)
+        else:
+            assert node.warmup.aborted.startswith('measured pull' if case == 'pull' else 'wrist force stale')
+            assert [h['label'] for h in node.warmup.plan()] == ['start', 'return (aborted)']
+    node, _, _ = controller()   # no force at the start: the staircase does not run at all
+    node.warmup = WarmupScript(insets_m=(), pull_m=(.01,), pull_abort_n=5.)
+    node.get_logger = lambda: SimpleNamespace(info=lambda m: None, warn=lambda m: None, error=lambda m: None)
+    FabricTwinNode.start_warmup(node, String(data='warmup_auto'))
+    assert node.warmup.aborted == 'no fresh wrist force at the start'

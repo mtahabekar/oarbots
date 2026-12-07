@@ -125,5 +125,7 @@ class Guard:
             values, stamp = self.commands.get(source, (zero, float('-inf')))
             return values if 0 <= now-stamp <= self.command_timeout else zero
         arm = get(self.mode) if self.mode != 'disabled' and 0 <= now-self.mode_time <= self.timeout else zero
-        base = get('base') if self.base_enabled and 0 <= now-self.base_time <= self.timeout else zero
+        # In fabric_cbf mode the base follows the fabric bridge's split (commands/fabric_cbf/base), else teleop.
+        source = 'fabric_cbf_base' if self.mode == 'fabric_cbf' else 'base'
+        base = get(source) if self.base_enabled and 0 <= now-self.base_time <= self.timeout else zero
         return arm, base

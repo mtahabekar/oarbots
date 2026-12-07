@@ -1,0 +1,2929 @@
+{
+  "manuscript": "/media/taha/ExtermeLinux/paper/paper_claude/v8c",
+  "date": "2026-11-30",
+  "method": "Read frozen result files; no robot, simulator, or new physics runs.",
+  "sources": [
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/matched.json",
+      "sha256": "9404861b4fe29b7fdfa38aea353f7fe2312bfc08d83c2cf2c9a681d5db5ab09e",
+      "local": "data/matched.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/conflict_repeat.json",
+      "sha256": "315ce4d20e6970e7f0045a935e15e7fbe3330b13b4c0632bc1c61eb491cc8282",
+      "local": "data/conflict_repeat.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/sim_v6.json",
+      "sha256": "984d87fc343a30dbfdf85d5f32bcbdb7c2fff1367cfe4c4e6f2c32f6dc26e92d",
+      "local": "data/sim_v6.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/hardware_table.json",
+      "sha256": "db44ab3191291bf08fe154de265664507b5bfea6d677f4134dba92fd841dcc7e",
+      "local": "data/hardware_table.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/recorded_control.json",
+      "sha256": "8b103263b6ee1fea8d6e4d99f5496e294f7f22e417674589381798ce1f990d80",
+      "local": "data/recorded_control.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/filter_timing.json",
+      "sha256": "eba15eb98ab722865c81ac8d8267937149c1139d68b27ecaaf184f92467ce632",
+      "local": "data/filter_timing.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/observer_timing_replay.json",
+      "sha256": "1b00254dee5ca452632610c80d2a748eec3a361e919cf525b16e45367dd87f02",
+      "local": "data/observer_timing_replay.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/hardware_latency.json",
+      "sha256": "9eef807e8574a7fd064a8ebe98222214f026d5abb76344de343a521107767075",
+      "local": "data/hardware_latency.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/correction_summary.json",
+      "sha256": "a386f1497b56f677a3ba0fdc441f733ac29674332a908a2ed8a17a9caf728b89",
+      "local": "data/correction_summary.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/predictor_sim.json",
+      "sha256": "b331cfac1175d7b0c0b3f0515ca202e065c1da6ba23263d9a2e85e209a47ba10",
+      "local": "data/predictor_sim.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/hardware_calibration_directional.json",
+      "sha256": "7287ac2a323663186f20b11af9673f25571ade1f36427495f69fc923e789beb1",
+      "local": "data/hardware_calibration_directional.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/constraint_active.json",
+      "sha256": "3b8d433d4b847f84707dec95dbfca9fcb06fd9f4038abd0e51e4324bf8e4b721",
+      "local": "data/constraint_active.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/claim_metrics_2026-11-26.json",
+      "sha256": "61a4aec30b75aa721aa820f547d7676a18630a3f33d7e5b93d87872224923f29",
+      "local": "data/claim_metrics_2026-11-26.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/viz/data/hands.json",
+      "sha256": "149308092115f18a2c9dab977ec6dff68cb8e9d92bbd4d3254301943cbf70227",
+      "local": "data/hands.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/viz/data/recorded.json",
+      "sha256": "5bb73a1067fb91dad8cf1c80c85c1dd73f17b634ed88fff3c63708c750e8e8f9",
+      "local": "data/recorded.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/viz/data/soft.json",
+      "sha256": "668528f5178383dccb256cc49e668d3e0b3170ccc6362c400fc62170f0c586f4",
+      "local": "data/soft.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/viz/data/predictor.json",
+      "sha256": "c5f99014e39cd75a6c1e3048c7673e46920349d66a57da0cceb458c172f667bb",
+      "local": "data/predictor.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/viz/data/episodes.json",
+      "sha256": "d59242e80a75f6666b362d370bbd224bd3c57d78b317f3d800b90316297858dc",
+      "local": "data/episodes.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/r2d_summary.json",
+      "sha256": "1f65c5f5e430f88543cda922d53acab48649fffc621ad47ed5e77017089eefec",
+      "local": "data/r2d_summary.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/r2_summary.json",
+      "sha256": "9fb52d140c25e1a456c32adbc221cc49b16e91b838a6f328370e602b7c4e6bb7",
+      "local": "data/r2_summary.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/encounter.npz",
+      "sha256": "d15fa5f73ad5b7d24c3b027e73a764a9030533581d62864f36a1a3e918f7e6e9",
+      "local": "data/encounter.npz",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/evidence/grasp_fit_hardware.csv",
+      "sha256": "8ad593150714fae704aa732cce9650a378c0cd32150b8e8e7bb5fbc561937e7b",
+      "local": "data/grasp_fit_hardware.csv",
+      "note": ""
+    },
+    {
+      "source": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/results/paper/a7/correction.csv",
+      "sha256": "b29563fbdfdd6617175e3946708eda485112a288932c9c43019baedeb714aa1a",
+      "local": "data/correction.csv",
+      "note": ""
+    },
+    {
+      "source": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/results/paper/a7/withheld.csv",
+      "sha256": "2187151ce43bdabe9e7d5581b143bed5f9db917ca64296a5323bd90f76f89c57",
+      "local": "data/withheld.csv",
+      "note": ""
+    },
+    {
+      "source": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/figures/data/runtime.json",
+      "sha256": "8406d622ab833a57696f31c85d5dd9bc69b716262c71ca79f4c8c18324b6bbca",
+      "local": "data/runtime.json",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/system_panels/cell.png",
+      "sha256": "a97819fd3bc0a50433103e6dcb72fa05bef81931203a19805763bb3e1f01d9d5",
+      "local": "assets/cell.png",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/system_panels/filter_panel.png",
+      "sha256": "e05d1c5d068f5ef01cd0086b59efa8eb5fe6c356e912c7ae76b011a3c3029b4e",
+      "local": "assets/filter_panel.png",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/system_panels/identification.png",
+      "sha256": "6eb682907ca87cd516b7d164271dc9ccb8ce4710a5844dc9a8f5ffacc0c62267",
+      "local": "assets/identification.png",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/system_panels/observer.png",
+      "sha256": "50fcada3235ea3d5f09de16b26a57fa25ce8881a3fbe82a072dec24dd7cce3bb",
+      "local": "assets/observer.png",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/system_panels/predictor.png",
+      "sha256": "2150da52c017b624aedbfe1d9cca4d535606192e7d556652f60b27b9da3d50e6",
+      "local": "assets/predictor.png",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/system_panels/rgbd.png",
+      "sha256": "7fb579ced9df97b734f24e7a354ea91f098786f0cea09295ab3a96e7667f1384",
+      "local": "assets/rgbd.png",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/plot_data/system_panels/twin.png",
+      "sha256": "12a372d6fd7b820767cec8a3c0d63f605040a20b9092c44bfbb2654dbe165654",
+      "local": "assets/twin.png",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/figures/user/setup_photo.jpg",
+      "sha256": "7758a102f678bae069332929f37a8dd0bbdd5b2653e1cf6a4f41106fca0a80e8",
+      "local": "assets/setup_photo.jpg",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/figures/user/setup_rviz.jpg",
+      "sha256": "22fb601ae82e1b05b5de075ed8d34e2363f27680316bfd753f1549f94152c0b6",
+      "local": "assets/setup_rviz.jpg",
+      "note": ""
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_no_force_strain.npz",
+      "sha256": "2b33f8ae74ed55971c2acf243441e6473f63c733d3f68b3d824e6bbb7626214f",
+      "local": null,
+      "note": "conflict/no_force_strain/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_no_force_strain.npz",
+      "sha256": "659e137f828905971cebd3ff6dc46260d909d559efe3983a9482e79c07322335",
+      "local": null,
+      "note": "conflict/no_force_strain/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_no_force_strain.npz",
+      "sha256": "f7b07edbba308f909e6d398feb6565b456fa89b2f8ab9da06f2ec8a9ca80578a",
+      "local": null,
+      "note": "conflict/no_force_strain/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_no_force_strain.npz",
+      "sha256": "d560ceeeae724767ab0b276f01dd64467a1e32fbc6f6e52c888a4ceacb14eed6",
+      "local": null,
+      "note": "conflict/no_force_strain/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_no_force_strain.npz",
+      "sha256": "8925147e1a2aa94ad9b0de166d9c134b2f3421e606083aa6b9bd6cb086ca9ff8",
+      "local": null,
+      "note": "conflict/no_force_strain/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_no_force_strain.npz",
+      "sha256": "85bf273a9207a90ef01dbe247556caf74cffbbec8f0d5216c7d807d4ae36dd42",
+      "local": null,
+      "note": "conflict/no_force_strain/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_no_force_strain.npz",
+      "sha256": "91ae535b5b0ec36a9f6cb678c9b5070040418c0667dd77996ad14f29df1273bf",
+      "local": null,
+      "note": "conflict/no_force_strain/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_no_force_strain.npz",
+      "sha256": "af09f324d0f96fba06c22695a31810ec14e3d332e8a68ca6a23223958ef07bb1",
+      "local": null,
+      "note": "conflict/no_force_strain/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_no_force_strain.npz",
+      "sha256": "c5ba6b41bf4b412dc385dfe400aa838babe398f7a3486e33eaf661ec0b37a12d",
+      "local": null,
+      "note": "conflict/no_force_strain/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_no_force_strain.npz",
+      "sha256": "ffc453933115584403749a4c7dd63850f17bcf567080749c4f806b7220ee3301",
+      "local": null,
+      "note": "conflict/no_force_strain/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_no_force_strain.npz",
+      "sha256": "2d8c5aaf3524fc21ed774f7bf360fed3a698330f6fead533079e90a61ef13b7d",
+      "local": null,
+      "note": "conflict/no_force_strain/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_no_force_strain.npz",
+      "sha256": "63ad29bf009a0ab9131e99264b3882db927c1b200b07dcf5f2b95087c772d61e",
+      "local": null,
+      "note": "conflict/no_force_strain/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_no_force_strain.npz",
+      "sha256": "6edc575e0e06702d957f1f34be90ea26ed85ffeafac10fc19612df2e77ec4648",
+      "local": null,
+      "note": "conflict/no_force_strain/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_no_force_strain.npz",
+      "sha256": "392b9d8866c058aa5b597488a13a62589ee7dd23256e79f7f4c7f9b837b02781",
+      "local": null,
+      "note": "conflict/no_force_strain/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_no_force_strain.npz",
+      "sha256": "031740345762d8e8c4623d7f0378ddafb6c0214233beab560907db4cb071b32c",
+      "local": null,
+      "note": "conflict/no_force_strain/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_no_force_strain.npz",
+      "sha256": "4f9e61e7976ea051c89a03cab2f0c011d471e3cb378491708f14d5acb0ed59ea",
+      "local": null,
+      "note": "conflict/no_force_strain/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_no_force_strain.npz",
+      "sha256": "3d41ad168aa5957040cec932c9b7aa36ef1c70095732f63bfcc0aa255e796374",
+      "local": null,
+      "note": "conflict/no_force_strain/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_no_force_strain.npz",
+      "sha256": "32c7e2aa08bbf010603d2e49faf3ca415aa6de81ac21054ac91b0946bdf482ec",
+      "local": null,
+      "note": "conflict/no_force_strain/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_no_force_strain.npz",
+      "sha256": "75caaba34fa52b2094447dbd105d8afcfd53c9a7dd8cb3cc0b3c3154d1b3630f",
+      "local": null,
+      "note": "conflict/no_force_strain/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_no_force_strain.npz",
+      "sha256": "7dc711a7c626cc1151e7f2f637ceb1c6d8af675431f9f284755f7ce29d24980f",
+      "local": null,
+      "note": "conflict/no_force_strain/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_no_force_strain.npz",
+      "sha256": "e6811d034de31db9759a8461d8178ad455a56c4efd25d83025e22f09561de840",
+      "local": null,
+      "note": "conflict/no_force_strain/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_no_force_strain.npz",
+      "sha256": "ab697d27cb4c37010b920330d983f9720f5f45f9249385a554601ccc2b85b0ef",
+      "local": null,
+      "note": "conflict/no_force_strain/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_no_force_strain.npz",
+      "sha256": "879966d8758679cd466c31b4cdfc351d548bcb8fb585465c73b3a2bbb0ea5a03",
+      "local": null,
+      "note": "conflict/no_force_strain/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_no_force_strain.npz",
+      "sha256": "93fe4118d5316fe33f9801ff74612385ca8201a99604d94b968d0cf006d45225",
+      "local": null,
+      "note": "conflict/no_force_strain/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_no_force_strain.npz",
+      "sha256": "eba9cd0b4bb808218e0a184ee63b40dd1034f11f7efc93add6bfafd560644255",
+      "local": null,
+      "note": "conflict/no_force_strain/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_no_force_strain.npz",
+      "sha256": "764d31b0bfcede55a5f8e3c3f3841f143b69e3aab14e4f1022cda33c4b4fa543",
+      "local": null,
+      "note": "conflict/no_force_strain/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_no_force_strain.npz",
+      "sha256": "eb5b4f3621a6bfc78504696b73b1edb41c988b2bf020a2720ff3c9be73bc2eaa",
+      "local": null,
+      "note": "conflict/no_force_strain/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_no_force_strain.npz",
+      "sha256": "76b6f762f244d51805790059b2f7443a333403e35271c999b786d7a90851388d",
+      "local": null,
+      "note": "conflict/no_force_strain/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_no_force_strain.npz",
+      "sha256": "3dc22cba447ed7661e3557ca19a252480270d23ea2c6b845855bddc25ebfc163",
+      "local": null,
+      "note": "conflict/no_force_strain/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_no_force_strain.npz",
+      "sha256": "ee24fe088e7985009334489433a5c93f09f2e4edc3b18594105ef6612010d246",
+      "local": null,
+      "note": "conflict/no_force_strain/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_no_force_strain.npz",
+      "sha256": "2e244979291f3306766c013d2cb736ee9eb295548b2426a6d94c70d889b5d23e",
+      "local": null,
+      "note": "conflict/no_force_strain/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_no_force_strain.npz",
+      "sha256": "d02098136bc3a21343c8827c1b094f667361c77b1dcc1097c88c93686368188a",
+      "local": null,
+      "note": "conflict/no_force_strain/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_no_force_strain.npz",
+      "sha256": "31e5c71f01453654ff6032252b9baca578e929f7a5d641356729ef35b983e5de",
+      "local": null,
+      "note": "conflict/no_force_strain/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_no_force_strain.npz",
+      "sha256": "1276c5f0293d7f616fbce9b26741ae0fdd73f386afb7e7fe2e1752ad4c8b781a",
+      "local": null,
+      "note": "conflict/no_force_strain/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_no_force_strain.npz",
+      "sha256": "340390dfd478b34bd0f6ba91d7d707b4328b0ff99a5df0ababf21ea6556cc802",
+      "local": null,
+      "note": "conflict/no_force_strain/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_no_force_strain.npz",
+      "sha256": "7b066b23655e85a4a462eb68c3cdfd02a9feb949fba8c133f2ec74a69b939da8",
+      "local": null,
+      "note": "conflict/no_force_strain/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_no_force_strain.npz",
+      "sha256": "c7d21084e31a75f6e3cf96c66b9c425d5c609d4c2024a369517f8e81de040a25",
+      "local": null,
+      "note": "conflict/no_force_strain/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_no_force_strain.npz",
+      "sha256": "bd17af7c25f2f8e2c31289e50eec37ed1e9c49ff934873e6f2dd8c29d85c4792",
+      "local": null,
+      "note": "conflict/no_force_strain/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_no_force_strain.npz",
+      "sha256": "50876a82977ec40cf777bbfc0c5a2245d15bdfbe6bd5bb394c35e8580e3fc3ae",
+      "local": null,
+      "note": "conflict/no_force_strain/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_no_force_strain.npz",
+      "sha256": "3c7f17dc207e37b5aad4b39384e2883a8070744b42c14e7b283b5ccf2ef54481",
+      "local": null,
+      "note": "conflict/no_force_strain/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_no_force_strain.npz",
+      "sha256": "d26652fa17f25e293cbb730b3f14dccd0d6822b54382b49ea79ca3cf72dae9a0",
+      "local": null,
+      "note": "conflict/no_force_strain/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_no_force_strain.npz",
+      "sha256": "aa09bc3cee8f8b3f7215708f0ffbd6de6911c872837b80928653eed67da5e4c8",
+      "local": null,
+      "note": "conflict/no_force_strain/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_no_force_strain.npz",
+      "sha256": "273aa0cbd5aed3e49fe7c25c3c96635f4bb933456f2d7cdc5ae82725b62eb7c4",
+      "local": null,
+      "note": "conflict/no_force_strain/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_no_force_strain.npz",
+      "sha256": "b11ba761522664ca3bd36dade136b79346e4fcc8b3cfe81fa672481892963593",
+      "local": null,
+      "note": "conflict/no_force_strain/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_no_force_strain.npz",
+      "sha256": "ba0fe4b426f085c17cb0ce243970e2740516e015b51977f6f9ed5d8a12fd081b",
+      "local": null,
+      "note": "conflict/no_force_strain/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_no_force_strain.npz",
+      "sha256": "aa716e03374fbd01b60a7e24b6cfbf0b073edb0b48162cb4053fe7d4200eb09b",
+      "local": null,
+      "note": "conflict/no_force_strain/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_no_force_strain.npz",
+      "sha256": "16d2e24da1840b3be919032359b4fcf314c43ebb0cb25b938e984d5645450036",
+      "local": null,
+      "note": "conflict/no_force_strain/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_no_force_strain.npz",
+      "sha256": "b41277b8b06e6332c805e6558313732e36d2aeb56f96042024aa34ece52415fc",
+      "local": null,
+      "note": "conflict/no_force_strain/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_no_force_strain.npz",
+      "sha256": "4759d517da530954c0d685b6f9513b706c63d3727d08396e098ae71b844ac06d",
+      "local": null,
+      "note": "conflict/no_force_strain/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_no_force_strain.npz",
+      "sha256": "a4c1f48c8404abe81698396e5c79cfc8c575ce7297a94f59842c136102ebce49",
+      "local": null,
+      "note": "conflict/no_force_strain/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_dist_qp_00.npz",
+      "sha256": "332f3190d5934289a6a2a181b86cc8f9db98be72016bb0aaa8876cec70724bf8",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_dist_qp_00.npz",
+      "sha256": "daf5b6ea911023674a788e79160d3caae125bb2efe601ca9e509e504688cf739",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_dist_qp_00.npz",
+      "sha256": "c61785f1d904b3b7946d9e3b64215356c22d264eb2f9b9beaf6054c6ba58340e",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_dist_qp_00.npz",
+      "sha256": "6e172e2fa7268041866e9583b572b573704537e2d51bef15dd3221693b47897c",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_dist_qp_00.npz",
+      "sha256": "a33543879ee7d9a58baac767f337c514c4314a630e6a312ef69171a3fabe6709",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_dist_qp_00.npz",
+      "sha256": "ccf709287432ca5abc1bb42d9e49db4c2069552f5e4b5d1c5ef9223ffc2baddc",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_dist_qp_00.npz",
+      "sha256": "2c7962922f419608ef594a2afecde1aafb617cc33f075f38b96516576531fd3d",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_dist_qp_00.npz",
+      "sha256": "a1dcb2f14d8b8884a1142eda2e359f7e96a41d6fffddb8c0c93e2052c634be59",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_dist_qp_00.npz",
+      "sha256": "a2c19696037cc88913fd9ed925cf0fe636d9163943c7b97c11ed3e150b7f9008",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_dist_qp_00.npz",
+      "sha256": "fda38d14e598b640d25e151a45d10beac4a3fd44ad34152663ac12fa01ef4a10",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_dist_qp_00.npz",
+      "sha256": "599fea93f87ba23bd177309e9d366c8163601eca0f4cfa38eb01cae18a2b9715",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_dist_qp_00.npz",
+      "sha256": "6390e2bfa8b8fd809bded9cd1647b8dda4f2993a857fa968f80b42bd1063605e",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_dist_qp_00.npz",
+      "sha256": "d4e0fc4258b9778fa0b448a402944920a7a44efd39bef4a6a3ce07b77587c47c",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_dist_qp_00.npz",
+      "sha256": "6cc7448864bed1a939c2f8b36055eb6af58ff18e034541cbe24768621ad39a14",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_dist_qp_00.npz",
+      "sha256": "721788e9fe3f6c8c0668d3298d83677c2e173b1d0304ec0494b2faf1e81664b5",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_dist_qp_00.npz",
+      "sha256": "8c78821bef54f8748499a3f43113c2f69f4a8a2330d9bd598fe0e928a4215247",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_dist_qp_00.npz",
+      "sha256": "26dc027f9be2ec5296740b2ecd654067164549a3cb0f7993a3b6c540197e94f3",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_dist_qp_00.npz",
+      "sha256": "5e2bf5fbcab3f1d05dc6ef6b8ffb7c34b75921c64d9ca675c36f9f0304864ec0",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_dist_qp_00.npz",
+      "sha256": "5bb22258c21f5f78578a13e7f4a2fa71e7bb13b71c3d725956b41f251708fa42",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_dist_qp_00.npz",
+      "sha256": "55cf2b4b8111f6805f456f9eb7bf7d02e45e39325c2f97e4996cf6096380650b",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_dist_qp_00.npz",
+      "sha256": "c100a740bdddc36840704834a9dcc6c782b6582cf87408bd7444a541c46768b4",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_dist_qp_00.npz",
+      "sha256": "cc797364f0d71bef542824eb942bf85cd3fca1aeed83ecd6c5bb80914cd3b7db",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_dist_qp_00.npz",
+      "sha256": "bc3c64ca2c97bbdef55006a4d34d03618dfea9ba9b19c8603eb85491bf44aac7",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_dist_qp_00.npz",
+      "sha256": "53397d2910273c12033672ef35730ab2529f04b301f9ff317cad0277ce710db1",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_dist_qp_00.npz",
+      "sha256": "d5ddb392dc973f7acb4b9aa28b3dc11db8541496e70cf4452bd8bcbb0782591e",
+      "local": null,
+      "note": "conflict/dist_qp_00/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_dist_qp_00.npz",
+      "sha256": "930b1ca82c080edd34c5513810c91ea737fa10de845390e17456c250d3d0666f",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_dist_qp_00.npz",
+      "sha256": "0ab63d3da450dda1c7df42c1e5304036abc5f0a057438e07a1700adb7bde1160",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_dist_qp_00.npz",
+      "sha256": "4657521309b08423ed859691e801f03d159c3966ddd441b1e41d3b2fc194a99e",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_dist_qp_00.npz",
+      "sha256": "2e2831da58c83ac1108df229686948fc29d218d6962cd685e7de71851c034b90",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_dist_qp_00.npz",
+      "sha256": "35ccb255014c81bc7b858f6f9dbe685a044dcdc685402900c0fdd6732e04fe7c",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_dist_qp_00.npz",
+      "sha256": "327a4d8d97362dc0156f237c73b4672b309daae7ca257ea196f61378aed811f7",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_dist_qp_00.npz",
+      "sha256": "ef63189608bad7dbef6f84d627786fb8082fd3b50e3f378d8658337cac112863",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_dist_qp_00.npz",
+      "sha256": "8be68bfbaf7cbb03124108c4a706ecd92113d1d3d2b0b654313dc09ee187d618",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_dist_qp_00.npz",
+      "sha256": "20dd9dc80972868f266c3eb2ba580d9e020e5cc6c74066f87732802d8ba92646",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_dist_qp_00.npz",
+      "sha256": "5a5d818fd6f3a7c9ce7b338a83157742270b283392749c15362a0f1797bdb108",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_dist_qp_00.npz",
+      "sha256": "0fc86648c2be4dc6d61621756dc4510a9796f7018de6ce24d15e020205af0e27",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_dist_qp_00.npz",
+      "sha256": "667ea477199829bad4fedf693d659c3143c6d3cbc815454ca7e08140ee0c4699",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_dist_qp_00.npz",
+      "sha256": "aae5ede656b04bae32eb33d645c7a7f2fbe73aaef8fb2532cb8498ff33a0c96d",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_dist_qp_00.npz",
+      "sha256": "bf79f1719de641181d6570a820bc76b356a8197445de4dbad62872eabc97a8fb",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_dist_qp_00.npz",
+      "sha256": "ea08df2fed06d3136ae73d40c5b3680abfc67847a204b47c1531667720e37b50",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_dist_qp_00.npz",
+      "sha256": "2626b56ef02921d368553ab66c74e09e027d4d2b2e5e28ac6415d98855b68142",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_dist_qp_00.npz",
+      "sha256": "cabc8050b1aeca40c959751c1527620a8b5b452a43a30b082cb9f1b36e4d4326",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_dist_qp_00.npz",
+      "sha256": "bba4da1c44a935f58714afc1b82fcdf91d8f8faf2c1c3d2d0e6e694d006e9a08",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_dist_qp_00.npz",
+      "sha256": "304f81aefee1f37a5c33771eda0d6026d4e071607860bee73a6ead43ee191d34",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_dist_qp_00.npz",
+      "sha256": "016641da431b9ea67a40bc08d729e696a0a70a9d91a92ff925ae1b0de298f2b2",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_dist_qp_00.npz",
+      "sha256": "5477d373d05cfeceb61f6ddca15c02a5dca98b3694ecc7d6f7ac13feabeb5bf3",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_dist_qp_00.npz",
+      "sha256": "8bf5c05aaafcfc9b29c5998d1c13ca23dc00f9c8a9fd89db078dd45bcce39550",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_dist_qp_00.npz",
+      "sha256": "7ff6e63db41f019e12ec021f3509308dff3385b6723f15c0576e63c30da00699",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_dist_qp_00.npz",
+      "sha256": "1d6ddf9bc8388531a52089f8546e421599ce0fc76417a6a53f4ffe545bb18057",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_dist_qp_00.npz",
+      "sha256": "974e1431dabc8f346cefee8357085654aa303abfe01bef1d1d0f729ff15e1741",
+      "local": null,
+      "note": "conflict/dist_qp_00/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_equal_priority.npz",
+      "sha256": "e22857485af8dcab7681d77826908b0f61e304d0ecffdc7ce83c569c13eaf819",
+      "local": null,
+      "note": "conflict/equal_priority/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_equal_priority.npz",
+      "sha256": "5c9095138831929dd02c96a63f18b6d08f1a93c10764cc7c737ed53fff5ba3dd",
+      "local": null,
+      "note": "conflict/equal_priority/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_equal_priority.npz",
+      "sha256": "caf74fa6a1e866d643cbaeaef29f89d86ae566d6a3dfedaf6f8047a982aefaf6",
+      "local": null,
+      "note": "conflict/equal_priority/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_equal_priority.npz",
+      "sha256": "7cd6e8d658123e588776f2dd55766ab0bb8712879d907e427aec0f272a2a5eee",
+      "local": null,
+      "note": "conflict/equal_priority/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_equal_priority.npz",
+      "sha256": "804ac913573fa6e6278c1bfe97deead655bee8daa699103fd5561f95af70698e",
+      "local": null,
+      "note": "conflict/equal_priority/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_equal_priority.npz",
+      "sha256": "e664d60d3f8785f9f2b03a35a861a112ba39f4d13b869694d3e5d510ecb76559",
+      "local": null,
+      "note": "conflict/equal_priority/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_equal_priority.npz",
+      "sha256": "85d0acb6134cf5a692a6515420879a4623661186ce8704ca6d11b5a5a916cb39",
+      "local": null,
+      "note": "conflict/equal_priority/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_equal_priority.npz",
+      "sha256": "1adc0facfadd74af2621107b0063f88e1e35670441e582b4e8d10cc360b0192f",
+      "local": null,
+      "note": "conflict/equal_priority/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_equal_priority.npz",
+      "sha256": "ecd30d8f9084c4474fe61a28efcf90c2178f2e71ceb9978ca34e11a6f01dd62d",
+      "local": null,
+      "note": "conflict/equal_priority/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_equal_priority.npz",
+      "sha256": "4da7105cc880aa74f14be53f90b93e257addccdc099394ef401b8fed196abe6d",
+      "local": null,
+      "note": "conflict/equal_priority/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_equal_priority.npz",
+      "sha256": "bf2c8e6a860fe91e2c328dc96d196d1a1148ee7e04359e7626f3fea0c3286410",
+      "local": null,
+      "note": "conflict/equal_priority/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_equal_priority.npz",
+      "sha256": "667c8a898fab26a2dfb1b4c38474483853c05e8cc4c4937ed81339d2fe8018f4",
+      "local": null,
+      "note": "conflict/equal_priority/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_equal_priority.npz",
+      "sha256": "67f502c4b71270bfd45d7cf2d870c7643586c8871dc15e9936eeb4000c5b69ba",
+      "local": null,
+      "note": "conflict/equal_priority/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_equal_priority.npz",
+      "sha256": "a5f14a084dbd36a17f0d5d0aeec43fb5f51febfc24c8ffcc9c7b314672810650",
+      "local": null,
+      "note": "conflict/equal_priority/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_equal_priority.npz",
+      "sha256": "8c3de99f80398fd3856f93b2c58949336a266e7a8cdd5e5d99181ade640c12ff",
+      "local": null,
+      "note": "conflict/equal_priority/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_equal_priority.npz",
+      "sha256": "cc0bfe53961ffac74ccfe0ae6fd2c75f9e3fd75883f8797b8498eb04c2dfbbb9",
+      "local": null,
+      "note": "conflict/equal_priority/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_equal_priority.npz",
+      "sha256": "87e5c360dbad425fbac03078e4cd9ca4734c71e35043b4e668e3deb1d01d100f",
+      "local": null,
+      "note": "conflict/equal_priority/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_equal_priority.npz",
+      "sha256": "6b19803cf3e2e0949c8aea2932f9b7bb200e09952a6b27bfca4f7ba3e032fc07",
+      "local": null,
+      "note": "conflict/equal_priority/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_equal_priority.npz",
+      "sha256": "b4c7bc690a37cf46957942f6e0bc05f3eef7ac409872baf4a482513ac15a860b",
+      "local": null,
+      "note": "conflict/equal_priority/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_equal_priority.npz",
+      "sha256": "2e1b1dfe11abcc72ec069036a456cc96a0f8ff8cfc08014b3d4164e608864696",
+      "local": null,
+      "note": "conflict/equal_priority/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_equal_priority.npz",
+      "sha256": "bbd7d4953bdf7d00b23d1ac273039e75448b0885a02ae8486a97483456f9ee47",
+      "local": null,
+      "note": "conflict/equal_priority/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_equal_priority.npz",
+      "sha256": "787f6dc114d9c4f48a90f4056534d28c0415de66b27d8f6c2bdff7661b7bd1b4",
+      "local": null,
+      "note": "conflict/equal_priority/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_equal_priority.npz",
+      "sha256": "3f14cf838f6bdc8da81606f42543822adbfbd845c1ee958a0d56d93f5d768e63",
+      "local": null,
+      "note": "conflict/equal_priority/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_equal_priority.npz",
+      "sha256": "f59e14261b980852c2c4a512cd144a784d54b41d6fddd7ed546b91b4491e8cbc",
+      "local": null,
+      "note": "conflict/equal_priority/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_equal_priority.npz",
+      "sha256": "dd5a2bfee2a6499bba873ba92fb521107d525a986be682832aa641af92a5cc60",
+      "local": null,
+      "note": "conflict/equal_priority/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_equal_priority.npz",
+      "sha256": "0efca7d6aee2c8b37e93eacffbd15d6b4d9c57d9d7ef7efac0e935e48362471e",
+      "local": null,
+      "note": "conflict/equal_priority/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_equal_priority.npz",
+      "sha256": "87379958d7c900824d42d6faabf768bf03616dbde8b114cba0482231d2c9bb5d",
+      "local": null,
+      "note": "conflict/equal_priority/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_equal_priority.npz",
+      "sha256": "9390c7dbe10534e805145b9d1a7eed16fca8f6dcbdda48ccc1ffb9c405789e0e",
+      "local": null,
+      "note": "conflict/equal_priority/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_equal_priority.npz",
+      "sha256": "e8c431e965fb28788cc8435ace78838e30d8255244bfe3df11881cb56ed71b7e",
+      "local": null,
+      "note": "conflict/equal_priority/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_equal_priority.npz",
+      "sha256": "87d36255a5f32dcea6c606235de62c083da59f3e72d5c54157774855c31db902",
+      "local": null,
+      "note": "conflict/equal_priority/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_equal_priority.npz",
+      "sha256": "9a70e8adc5cbc247f8af4a37e8ce0ff9ae94472282bec218d7c1d892d102538f",
+      "local": null,
+      "note": "conflict/equal_priority/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_equal_priority.npz",
+      "sha256": "46b40f6a2468801a105e82a60534becdf343bdc4ff8fbf1ef20dd60bbf3578f5",
+      "local": null,
+      "note": "conflict/equal_priority/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_equal_priority.npz",
+      "sha256": "5f55803c0d898a7d637fa8e2efadb500d2ffe6caef7e522b74f9386ad15609fb",
+      "local": null,
+      "note": "conflict/equal_priority/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_equal_priority.npz",
+      "sha256": "e25e0568351b350c87fff8369d868331e7f1d7cbf1a70c277b44ae06b19f4a4c",
+      "local": null,
+      "note": "conflict/equal_priority/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_equal_priority.npz",
+      "sha256": "20fa79565501e03c91bea92539d61d95279adf61a2c00243a56aeffcfacabf21",
+      "local": null,
+      "note": "conflict/equal_priority/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_equal_priority.npz",
+      "sha256": "8063b6e0ac49604a51e01eef803917ad6e712a8bc979ca63ce34216f917b29db",
+      "local": null,
+      "note": "conflict/equal_priority/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_equal_priority.npz",
+      "sha256": "e0c5f10e4eedb000f583108c6847a296e4a39b58a580546a063abb2ba64f6d12",
+      "local": null,
+      "note": "conflict/equal_priority/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_equal_priority.npz",
+      "sha256": "5cfa119cd466e1f546b1563687b1979adde11d342f603aa3840cb268e26b6230",
+      "local": null,
+      "note": "conflict/equal_priority/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_equal_priority.npz",
+      "sha256": "a5837f3ce1fe46fb7bc03a5f3030119ba1f43c21f790d0a320491c26f381d134",
+      "local": null,
+      "note": "conflict/equal_priority/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_equal_priority.npz",
+      "sha256": "6781d6d261994f1b68884c61d6ba473a2935b82d11a3d1115edad49aeb4c4829",
+      "local": null,
+      "note": "conflict/equal_priority/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_equal_priority.npz",
+      "sha256": "28f219e90487150d1949b6717e23bcdbc0b99113a1d0ba44c15f6818cd232b9c",
+      "local": null,
+      "note": "conflict/equal_priority/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_equal_priority.npz",
+      "sha256": "c47a7b5594db546eb39a51e1bde8ebdd138f88f7c63218d45d1f535d1e8a9fab",
+      "local": null,
+      "note": "conflict/equal_priority/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_equal_priority.npz",
+      "sha256": "a1b3b6df337241d56c943f63643c01d2eddbbca2f414c23bb1309b35e33d4b10",
+      "local": null,
+      "note": "conflict/equal_priority/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_equal_priority.npz",
+      "sha256": "0b32dcdf7295fc9338a6d2564ef9b17d32f68f86503ce2b23948b58fce27395d",
+      "local": null,
+      "note": "conflict/equal_priority/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_equal_priority.npz",
+      "sha256": "8572225202e0ed1a2789e120818b5fe03238ef3690dd021f570eb76b15988954",
+      "local": null,
+      "note": "conflict/equal_priority/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_equal_priority.npz",
+      "sha256": "542f952971f3f6a664760c24f4fa82b2de133f3f329a4ecfc8b358cdbf75432e",
+      "local": null,
+      "note": "conflict/equal_priority/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_equal_priority.npz",
+      "sha256": "9e0ae34eb84c670df8387134c7e0a33d381530d8ae1515f64cf6396677bdf6bb",
+      "local": null,
+      "note": "conflict/equal_priority/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_equal_priority.npz",
+      "sha256": "a1dfaf357d5a730afdffa86acbbc699c64bcaa0cbdac92baaae90f23a51aa3c1",
+      "local": null,
+      "note": "conflict/equal_priority/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_equal_priority.npz",
+      "sha256": "c5d0ec8b9ceefceb6fb6e3119f52e34bf406ff75dc8a0da6992bf745846b7bf9",
+      "local": null,
+      "note": "conflict/equal_priority/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_equal_priority.npz",
+      "sha256": "1e9bdf9ed56dcc3a498b1661355ac4c74c2edbd75779f138d279df6e60e6cc34",
+      "local": null,
+      "note": "conflict/equal_priority/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_clearance_first.npz",
+      "sha256": "8577133333bc9b57b65655a4b81ba79f1f92ef243d05f63fbd6379ce10a37f69",
+      "local": null,
+      "note": "conflict/clearance_first/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_clearance_first.npz",
+      "sha256": "1ad4de049fc2fb8780aff82451c9c2cc1f817b08f056b4aee8a93fd9272169aa",
+      "local": null,
+      "note": "conflict/clearance_first/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_clearance_first.npz",
+      "sha256": "6f0588dde21290d9f983ed5d15ca8d5970fa8799d905897c53477acb761248a5",
+      "local": null,
+      "note": "conflict/clearance_first/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_clearance_first.npz",
+      "sha256": "dd3d909b8ace8735cfb0d90d92666a4e63a77a625acad510700caa141ca8da74",
+      "local": null,
+      "note": "conflict/clearance_first/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_clearance_first.npz",
+      "sha256": "138a9e54eb0a40c64eefd566fb7ac292f840e7cf8226c0959252d9edea709673",
+      "local": null,
+      "note": "conflict/clearance_first/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_clearance_first.npz",
+      "sha256": "966886be305a83ddc06d14f76bec385c8549c5f6566515fb190c9418ae9ee628",
+      "local": null,
+      "note": "conflict/clearance_first/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_clearance_first.npz",
+      "sha256": "f52e34f282aebafb27a5a224c8836c06feb2ab004b84b29ed6567a9dceb9801b",
+      "local": null,
+      "note": "conflict/clearance_first/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_clearance_first.npz",
+      "sha256": "b71a559b1ed1bc24005d12104c507372e04948f09cbe84f21041a75fc767877b",
+      "local": null,
+      "note": "conflict/clearance_first/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_clearance_first.npz",
+      "sha256": "3cde1f9d7a076a082fc41047f26e927112468ffb31d1ad92d47b05f0b7cc5b44",
+      "local": null,
+      "note": "conflict/clearance_first/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_clearance_first.npz",
+      "sha256": "fd7073720509afe06acada74b38d59a5b9fb33e6ff0edac0c165edb8b55a8321",
+      "local": null,
+      "note": "conflict/clearance_first/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_clearance_first.npz",
+      "sha256": "16412c623eb230d2727ad0c6beb8dfd02a25652115e62f9e2a23b1114726e0b9",
+      "local": null,
+      "note": "conflict/clearance_first/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_clearance_first.npz",
+      "sha256": "69bb0a352e179416ad90fe60fc538a18ec51e11a3955c3805d619d481a1a1064",
+      "local": null,
+      "note": "conflict/clearance_first/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_clearance_first.npz",
+      "sha256": "fac3119eaed683ace8ffb57747eed6df9af61c38d3d9113d68be41e94b26884f",
+      "local": null,
+      "note": "conflict/clearance_first/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_clearance_first.npz",
+      "sha256": "df2f83cae82a13a9e81eeb34e544ab30a35e20fe6566b236f4a0ed3f91004a53",
+      "local": null,
+      "note": "conflict/clearance_first/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_clearance_first.npz",
+      "sha256": "5415c6ea9cd520831ad5ac592f18e67e9ddddb07b4891bde8d093f6f7a598298",
+      "local": null,
+      "note": "conflict/clearance_first/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_clearance_first.npz",
+      "sha256": "32eb45c6566984358d1e1031450f412e4ca3fc203057824738ed7be5b456e2ed",
+      "local": null,
+      "note": "conflict/clearance_first/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_clearance_first.npz",
+      "sha256": "b9551d54971f010e32d04e2a9fa5edb479ad3f8551c4a2dd3cb28e347836d5ab",
+      "local": null,
+      "note": "conflict/clearance_first/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_clearance_first.npz",
+      "sha256": "2d6981ac9a594c3214efe32f1b08b968c0e01bea98b6a152499b72a19911f8cd",
+      "local": null,
+      "note": "conflict/clearance_first/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_clearance_first.npz",
+      "sha256": "15d84837ee80f89d29d83afa613bfe26eff610d0cf275bc152e7d520f0716245",
+      "local": null,
+      "note": "conflict/clearance_first/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_clearance_first.npz",
+      "sha256": "3e26052945686c7fa05881767f903a2da57155383f729c5c1187da80d7b959c7",
+      "local": null,
+      "note": "conflict/clearance_first/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_clearance_first.npz",
+      "sha256": "81e8850451685789e71e6cdca511dc00aa5b84ace79df78d3ac4bde717ecb5bb",
+      "local": null,
+      "note": "conflict/clearance_first/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_clearance_first.npz",
+      "sha256": "3ca5b0ef4278baf4f64b63e44d68dead5c9cebe17369f7a06136787f534b830a",
+      "local": null,
+      "note": "conflict/clearance_first/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_clearance_first.npz",
+      "sha256": "e7fc20811b38c8b9785738b253a70fd41430f92ec3f180d4432a7bc169cb6cb1",
+      "local": null,
+      "note": "conflict/clearance_first/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_clearance_first.npz",
+      "sha256": "7a0eac0235c3b8473223080468a209d2a5edd76da2ec6d7056fffb6f5fee95c0",
+      "local": null,
+      "note": "conflict/clearance_first/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_clearance_first.npz",
+      "sha256": "33f4954321534ce1b4f28b56992a78d649475bfee235bece32433b2d2a11e11e",
+      "local": null,
+      "note": "conflict/clearance_first/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_clearance_first.npz",
+      "sha256": "3ae55b4c11dd908d2ad6d0a8caef90edc943f96e18c9147bac07e5b81ec316f3",
+      "local": null,
+      "note": "conflict/clearance_first/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_clearance_first.npz",
+      "sha256": "6ef63cf191e9ef2d65ec6bfe7de1fab4982af79a363fe8a0be285198e8d3c7da",
+      "local": null,
+      "note": "conflict/clearance_first/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_clearance_first.npz",
+      "sha256": "e1f9dfd1f2f9d31c0e542377d69460dff53260387026d88c7cb5bc1a3a78c91f",
+      "local": null,
+      "note": "conflict/clearance_first/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_clearance_first.npz",
+      "sha256": "4c0ad5b6ae20ec681450205bd46d3a3f9bef39f4bcbb6acdccba03a416a73c50",
+      "local": null,
+      "note": "conflict/clearance_first/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_clearance_first.npz",
+      "sha256": "6acbae32bcf9a03219e3b0ccbfaacc72178d65ecfe7ccf5d5966e76e17bdb3ab",
+      "local": null,
+      "note": "conflict/clearance_first/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_clearance_first.npz",
+      "sha256": "ca43c2c57aba865cd59687ed34abc4eeccde1de25d3f2cd7b846e8d5313f916c",
+      "local": null,
+      "note": "conflict/clearance_first/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_clearance_first.npz",
+      "sha256": "df02705698357b6acd97aeaebfc204f3b09780eb5d0cf448bad21401ca110667",
+      "local": null,
+      "note": "conflict/clearance_first/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_clearance_first.npz",
+      "sha256": "a7e6c63c1271283c1640cf421dca167780f0fb0fcc14e4ff6b41d2de95b5aee0",
+      "local": null,
+      "note": "conflict/clearance_first/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_clearance_first.npz",
+      "sha256": "26e45cd17cdbf3c21c2d21407c320f76a2ee848dd8545c43d568adb87b277256",
+      "local": null,
+      "note": "conflict/clearance_first/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_clearance_first.npz",
+      "sha256": "3f544805b2a2dac65c13aba22a09f739e3ed6ae0612417a67bea2d620d20e98b",
+      "local": null,
+      "note": "conflict/clearance_first/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_clearance_first.npz",
+      "sha256": "084b248e620dd167d139aafd60d03d2dbc202a8c0e74483c235fbdaa261231d3",
+      "local": null,
+      "note": "conflict/clearance_first/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_clearance_first.npz",
+      "sha256": "0cdcef3c76bd02a6449a95b755e4f93e119b194f239abfed6d70ce3b5a21603e",
+      "local": null,
+      "note": "conflict/clearance_first/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_clearance_first.npz",
+      "sha256": "6df2411f7e4c23441f714ea9df90d1881a19f97864df69fab842448b68bda9b8",
+      "local": null,
+      "note": "conflict/clearance_first/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_clearance_first.npz",
+      "sha256": "69131390c840e73a746d2adf54ed0d78b812afc1a118ab7fa4fdc07eaee773bc",
+      "local": null,
+      "note": "conflict/clearance_first/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_clearance_first.npz",
+      "sha256": "a6bb94b92561dabb9dfb2b0ff14b44561f7946d7d4519147d38bafbad451270f",
+      "local": null,
+      "note": "conflict/clearance_first/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_clearance_first.npz",
+      "sha256": "c672b9e5c9efb0db6bfc8724e93efd1d8e3496383b479293c740fc9157b4dcaf",
+      "local": null,
+      "note": "conflict/clearance_first/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_clearance_first.npz",
+      "sha256": "e90419a4c18c8f2b924d8c3ff0bd2313aa1fc1ab3d9a103789f43584e4530f4e",
+      "local": null,
+      "note": "conflict/clearance_first/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_clearance_first.npz",
+      "sha256": "c75e6bdb1d24fe28ee9120c45ba1ac22f00de58a5f626f775b90cc7b08e63094",
+      "local": null,
+      "note": "conflict/clearance_first/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_clearance_first.npz",
+      "sha256": "15dbbcda338c8b28afe13da9cf48425851501547033eb8ddc6ce66bd5de2c4f6",
+      "local": null,
+      "note": "conflict/clearance_first/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_clearance_first.npz",
+      "sha256": "ebc5399abbf6d4388c5e64140f36b41685ab1ae0872b18d27d03be4292cf3f25",
+      "local": null,
+      "note": "conflict/clearance_first/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_clearance_first.npz",
+      "sha256": "2377450eb3ec7131f555e39d84d66947959f3409195799d334726edcb441bb5d",
+      "local": null,
+      "note": "conflict/clearance_first/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_clearance_first.npz",
+      "sha256": "7a28b816114252269ccaac7fd088fc85eeadb3441480e8cae23593c8cee4de92",
+      "local": null,
+      "note": "conflict/clearance_first/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_clearance_first.npz",
+      "sha256": "0e13dc2c546dace37dd731dc1ac817db0384dd09be27a4c589cc708c1a502da3",
+      "local": null,
+      "note": "conflict/clearance_first/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_clearance_first.npz",
+      "sha256": "78f9edf9e2bf592b7bc368fbc5b61995af02cf45b9e6d0ef7611fe7127785252",
+      "local": null,
+      "note": "conflict/clearance_first/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_clearance_first.npz",
+      "sha256": "0d1a37d785074312bd14727b2f0287081f658fb23bf72f81a952e2cd4d6d51e6",
+      "local": null,
+      "note": "conflict/clearance_first/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_filter.npz",
+      "sha256": "2d95d9b2c2903e54d012936179e1952d995f3cb38294c3d9bd6a3ab72dca7d90",
+      "local": null,
+      "note": "conflict/filter/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_filter.npz",
+      "sha256": "c076cd673ce6fc6e30c29c3c991e58e6908088253dfaea3100c61cf45afcdf4c",
+      "local": null,
+      "note": "conflict/filter/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_filter.npz",
+      "sha256": "f3c0bd7d03806f2932196d0519bea37bdec5de0d5dd36d727c1b9251a7f4fc3f",
+      "local": null,
+      "note": "conflict/filter/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_filter.npz",
+      "sha256": "8d3edde82c66e4ca8b450bd8ac10df2348a14d1219cdb12552c9ebe30978fcd2",
+      "local": null,
+      "note": "conflict/filter/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_filter.npz",
+      "sha256": "af1173bc3b74d12690a53face8608d89f707ca638fccb1fa6c1c3c6e0d3dd743",
+      "local": null,
+      "note": "conflict/filter/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_filter.npz",
+      "sha256": "d89cb77c03b34cccad6b382df85c6297ba7cc56b5423ca2149ab25f5f9289436",
+      "local": null,
+      "note": "conflict/filter/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_filter.npz",
+      "sha256": "f7f4512b8c519b6eba73db3e289f51b944e239ea73317a0f9dd8c59ab0c5a125",
+      "local": null,
+      "note": "conflict/filter/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_filter.npz",
+      "sha256": "48bbf2d9543a1788ad00be849feb948d85255e579dc9d83f1e4febbde62c634b",
+      "local": null,
+      "note": "conflict/filter/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_filter.npz",
+      "sha256": "df879fd914c5ac4c9d637247867b7630ba190b8fb5deef430f73ab5a8c0acca9",
+      "local": null,
+      "note": "conflict/filter/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_filter.npz",
+      "sha256": "7984e23567f19844be79d439f6369e4613512b2aada41a45f2644468377c94b2",
+      "local": null,
+      "note": "conflict/filter/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_filter.npz",
+      "sha256": "d8e8984e473d3bee88432394cad632eb3af397c033b8af0ca774134ba5c51db4",
+      "local": null,
+      "note": "conflict/filter/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_filter.npz",
+      "sha256": "3dc7a46a8c5f3cc82d2a5b0106b31516b9c95dbe2b50e60edc9d34baf3c5a929",
+      "local": null,
+      "note": "conflict/filter/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_filter.npz",
+      "sha256": "d3d1af203f2f19e61cb52128ff305e762fe1c1cc126e8c7d86d7362e2ea60200",
+      "local": null,
+      "note": "conflict/filter/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_filter.npz",
+      "sha256": "41eb1e630f08fc9221bf73e64dca3341912f6bd6b8eb6d2fe50f278ae6bd9ae7",
+      "local": null,
+      "note": "conflict/filter/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_filter.npz",
+      "sha256": "37be1eac01373fbbfba0d1b0bc2f586e218da065b67ff8d48c7fbaf6d40d4d8d",
+      "local": null,
+      "note": "conflict/filter/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_filter.npz",
+      "sha256": "96d67e76e8dda4c550d83d5afc6e3efcef869c947f312d779724aa7657342c12",
+      "local": null,
+      "note": "conflict/filter/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_filter.npz",
+      "sha256": "6639f40833f3bf75330d04b2315b9227e34eb1b1d2a642ef1ad6ad1a902b3588",
+      "local": null,
+      "note": "conflict/filter/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_filter.npz",
+      "sha256": "3892f38deba403e49bdf25f9483be85d80482e4d0092a37a63111b140a5752b3",
+      "local": null,
+      "note": "conflict/filter/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_filter.npz",
+      "sha256": "566411f866a76daa7805d3527a3b5062a51b5af8263a1e3d2ad298c8b299605b",
+      "local": null,
+      "note": "conflict/filter/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_filter.npz",
+      "sha256": "742a038441cd22d17e4495927aaa78e1749ff52d466c9c29b5d67dc59761ba3f",
+      "local": null,
+      "note": "conflict/filter/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_filter.npz",
+      "sha256": "969bbb0d3fd95de74f91f5c43b1675dfce4b300727715c714af719331d82cb46",
+      "local": null,
+      "note": "conflict/filter/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_filter.npz",
+      "sha256": "ff1e372b22aa87e95e30e7c0b8171e61c2ae75305d83cf806d361e2f5455f444",
+      "local": null,
+      "note": "conflict/filter/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_filter.npz",
+      "sha256": "6f9a23be70396548e7808a0743ba8858083ea9b37bf28c7c1a2b6d2aea8430a5",
+      "local": null,
+      "note": "conflict/filter/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_filter.npz",
+      "sha256": "8adec95e3c988c6c59613aa90d53f107cc5ce97d05d9a3f4716edef18699fe12",
+      "local": null,
+      "note": "conflict/filter/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_filter.npz",
+      "sha256": "5f78cb715c2a190aec5c463f0744b8d9ace39a881586081c7a17d1aaf94f091f",
+      "local": null,
+      "note": "conflict/filter/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_filter.npz",
+      "sha256": "906255fbe272feef4340917f46a7ddb50ad60a78fced6891b94e583616d00057",
+      "local": null,
+      "note": "conflict/filter/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_filter.npz",
+      "sha256": "e358561aca10c6e1f54999708eca9746c53baa4b330427b14f700d23dab3ca14",
+      "local": null,
+      "note": "conflict/filter/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_filter.npz",
+      "sha256": "b379adebb353b40bc2a5d8fe07755f73de8bd301e0a1170ce09a65a87c0fb1fb",
+      "local": null,
+      "note": "conflict/filter/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_filter.npz",
+      "sha256": "b1d07fc9e63c24821ed1a6f901840710373e0f25e4d5b9485027a3850db3da08",
+      "local": null,
+      "note": "conflict/filter/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_filter.npz",
+      "sha256": "bfbcd106aa40d275f9ad7dad53fdaecb3c29ebd132ce02a3edf3f54e4a73e326",
+      "local": null,
+      "note": "conflict/filter/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_filter.npz",
+      "sha256": "ff06dd18af1b5a53b59606dbdd6c7553327d4c5e36bf3d8838c3ff662f603841",
+      "local": null,
+      "note": "conflict/filter/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_filter.npz",
+      "sha256": "01ee048ce21127043979092a329491990648353d1af741a5ca7c8c3b77947f04",
+      "local": null,
+      "note": "conflict/filter/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_filter.npz",
+      "sha256": "7607358bc63fe2c6583a0f086d869b3e330312113c0cc7626d920eff1c967db7",
+      "local": null,
+      "note": "conflict/filter/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_filter.npz",
+      "sha256": "319ab0b9e8f66aafec7af461458389dfac6fb12659bd4ec3e478d5247d9e61e3",
+      "local": null,
+      "note": "conflict/filter/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_filter.npz",
+      "sha256": "61f57a6167118ddd5917d276d88b33beb642750e5e4d25a0d8eea45ee8e9a47a",
+      "local": null,
+      "note": "conflict/filter/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_filter.npz",
+      "sha256": "58c348431a8796b18b633869b42f3b7667904bf9d5350587bbab4e346cd37bce",
+      "local": null,
+      "note": "conflict/filter/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_filter.npz",
+      "sha256": "950b2065a6bf1f16b8d19510c1c622fb3420c17803a294475528a76b60c4ae39",
+      "local": null,
+      "note": "conflict/filter/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_filter.npz",
+      "sha256": "32e0a8de23100d563262e65ea68a6074f210169dfcc79f24af703823c1846178",
+      "local": null,
+      "note": "conflict/filter/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_filter.npz",
+      "sha256": "bf24394ba7164e3bcc5a52ea1a9c093681507200949444c1ac9736e75b392f4e",
+      "local": null,
+      "note": "conflict/filter/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_filter.npz",
+      "sha256": "6aa79ed0036e2b877363fd5af28f4c1152303471ca5ece8a61d791db22752b92",
+      "local": null,
+      "note": "conflict/filter/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_filter.npz",
+      "sha256": "97e123816e5485163d4b55311b1b9991f21c46c407deeb329095644cf7c765c6",
+      "local": null,
+      "note": "conflict/filter/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_filter.npz",
+      "sha256": "7bbbd995d349d327fda68ad6fc474b295b9f14d37b3e3d97632d85b23fb5f659",
+      "local": null,
+      "note": "conflict/filter/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_filter.npz",
+      "sha256": "403b3155c7dcbc1aa62f68c12cc2143d44d7441ebf39c60bd76a1e10145b7a5d",
+      "local": null,
+      "note": "conflict/filter/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_filter.npz",
+      "sha256": "6b2d57a1e095498a6d9b37ea24c00cffc9a97958c613f134d32b20609fcfb25d",
+      "local": null,
+      "note": "conflict/filter/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_filter.npz",
+      "sha256": "7a90fc86871d17d1d5eeb52abaf393b0c461f529049474a5fdf6cf238789d803",
+      "local": null,
+      "note": "conflict/filter/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_filter.npz",
+      "sha256": "3a3ae318f009d7a98a82335bd32f9b6cb187b4c2b74207bf7ed9dd585106e830",
+      "local": null,
+      "note": "conflict/filter/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_filter.npz",
+      "sha256": "bf6783558a5cc563f6ee497d2afed3cef8b5382b5db46055a11bf9a176182668",
+      "local": null,
+      "note": "conflict/filter/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_filter.npz",
+      "sha256": "c811167ec16a8958efb09485a6f7682287722ef37d7bb7b8a7b4ef657bdc6de8",
+      "local": null,
+      "note": "conflict/filter/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_filter.npz",
+      "sha256": "be0e69576f98e4163b3cdbe882a90c6f844ccb0093540b3146042a4b6143503f",
+      "local": null,
+      "note": "conflict/filter/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_filter.npz",
+      "sha256": "e96788d4188f94922129604172aabeb0804e473c6870dbf9c6101ac3d6d7a2b7",
+      "local": null,
+      "note": "conflict/filter/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_force_only.npz",
+      "sha256": "f439402312abb6d8cd610628e65f2708dd7dcbf6b17f8e5556a6e80bb0348b6d",
+      "local": null,
+      "note": "conflict/force_only/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_force_only.npz",
+      "sha256": "7613f7cdef50591fdfc2e3c616f75bbe2ae1bb92c7929081de84d915cf24ad34",
+      "local": null,
+      "note": "conflict/force_only/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_force_only.npz",
+      "sha256": "e7abe96bd62552965a17a9993c5c26ec3c18b3ff5911bd044015f8b0663c286c",
+      "local": null,
+      "note": "conflict/force_only/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_force_only.npz",
+      "sha256": "2230033a414c2138619d8cacc4e94f42301c176aefe74be2d87e7e37ce8009a3",
+      "local": null,
+      "note": "conflict/force_only/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_force_only.npz",
+      "sha256": "8434adb6157d85ad2b4e969528e8444e3aa041a0de88b8f300337cd6ae372c05",
+      "local": null,
+      "note": "conflict/force_only/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_force_only.npz",
+      "sha256": "f4a75ed7b216f60b557f70e113d6a48a0f2e3cfe86bc4d6ab1e910f3e0c2523d",
+      "local": null,
+      "note": "conflict/force_only/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_force_only.npz",
+      "sha256": "bea5e44695f381b1cf7d00ddb3691dba4667f8b6e57801f26753a8cb0bacb2c9",
+      "local": null,
+      "note": "conflict/force_only/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_force_only.npz",
+      "sha256": "9c7030bdbc9a0a3c5d2e41d6dfedf4786adf1e77a4d98d964f1f079b24feaaf8",
+      "local": null,
+      "note": "conflict/force_only/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_force_only.npz",
+      "sha256": "8885f58d389688612406778c9b78f16cc31f9db27bf76243530f3fd04e6de710",
+      "local": null,
+      "note": "conflict/force_only/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_force_only.npz",
+      "sha256": "11c446627ab5fbf8cbb6938002d6e41c23da62aa7db10d1fd1063b39777b7aab",
+      "local": null,
+      "note": "conflict/force_only/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_force_only.npz",
+      "sha256": "adccf8e7f015d7cc28db6694f2b3385776674bf4d597b82d83bf43adb3ebfbfb",
+      "local": null,
+      "note": "conflict/force_only/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_force_only.npz",
+      "sha256": "ffb8aecf490b576770b1457d11eb119608c70bd173d18c058b13f660571c716b",
+      "local": null,
+      "note": "conflict/force_only/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_force_only.npz",
+      "sha256": "23de446e7a5cd4dfcb7843306447bc1ba1a2ac3ed016e149e6ee082a1aea8b9c",
+      "local": null,
+      "note": "conflict/force_only/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_force_only.npz",
+      "sha256": "beddd5b278f72b8602de279d91d84526487e1e6500cc38c158f6b78cdae9fe20",
+      "local": null,
+      "note": "conflict/force_only/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_force_only.npz",
+      "sha256": "3d8581e369d079e4a284f1fefe2f206b9dcc61321180558fd5c474c85d54e14e",
+      "local": null,
+      "note": "conflict/force_only/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_force_only.npz",
+      "sha256": "ee5c042dfb41ed608eb529cb923a3dbe256c6b922429c9b8443690e1e8e5dd2c",
+      "local": null,
+      "note": "conflict/force_only/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_force_only.npz",
+      "sha256": "d7a414ee1edac5ab5eae7f3585f0818bfd8e19954fceecd02d1e57c7316f245c",
+      "local": null,
+      "note": "conflict/force_only/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_force_only.npz",
+      "sha256": "ff2245a08b5cb863e7583728873592dd07bba6709ffe29acadcbc3911962fa33",
+      "local": null,
+      "note": "conflict/force_only/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_force_only.npz",
+      "sha256": "9c05cce7007685c72983527a7315defb4b7c2bd20bad116eeda554f37f782f2c",
+      "local": null,
+      "note": "conflict/force_only/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_force_only.npz",
+      "sha256": "9d48045aeba4f2714a7e3cd00fe4f6520552b483c3b4618f7e2a5049a7cccbad",
+      "local": null,
+      "note": "conflict/force_only/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_force_only.npz",
+      "sha256": "6b4df7da133eb51b1db236636aa533f6a2b64b68d518e887e3fdf9d1e4c930ba",
+      "local": null,
+      "note": "conflict/force_only/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_force_only.npz",
+      "sha256": "3348358956b6536cacd065ed949d65b5c146f448567fb27a26391bcb200dd982",
+      "local": null,
+      "note": "conflict/force_only/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_force_only.npz",
+      "sha256": "0078bf8a63d042196d76331405fa42cd2860dd2285c9c3c8183f73545fb22826",
+      "local": null,
+      "note": "conflict/force_only/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_force_only.npz",
+      "sha256": "2b5a210796e08278b0d7f830688e15c898ce84807df717396f7b10096f27be58",
+      "local": null,
+      "note": "conflict/force_only/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_force_only.npz",
+      "sha256": "d063f45bca8f1b7d497ca5cd396872226426ac95b6c3fdb9f67c846b1d97e424",
+      "local": null,
+      "note": "conflict/force_only/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_force_only.npz",
+      "sha256": "a383f031443363d487c8f67e11ea99c300f2f3a118e37095542007f216d306b9",
+      "local": null,
+      "note": "conflict/force_only/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_force_only.npz",
+      "sha256": "d1aed8aed7b422565c1ef4e316810b5a4dd15e3a316948ae5936c6d6a1808091",
+      "local": null,
+      "note": "conflict/force_only/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_force_only.npz",
+      "sha256": "45941c8111d64201657eb80c7535f56fff1e1090c56f50cf0cae7887eae3b414",
+      "local": null,
+      "note": "conflict/force_only/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_force_only.npz",
+      "sha256": "a7e2976bdf4c7f637f3bf0ffcf17e066fb6dc996c09f5cd97e3cddba1e995de9",
+      "local": null,
+      "note": "conflict/force_only/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_force_only.npz",
+      "sha256": "184f723363dacc1e20b8c74e6cf190e7a4c5bd10bb728a730cd62e59c074e08b",
+      "local": null,
+      "note": "conflict/force_only/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_force_only.npz",
+      "sha256": "32ffbc272a6b0019676d7455367c849416808a737b39b415bf8e61b9a6bb81a0",
+      "local": null,
+      "note": "conflict/force_only/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_force_only.npz",
+      "sha256": "100d21c3bfb4b4cddd4da77b8e59c88e0aef725d524f5f390d0c17369354bf18",
+      "local": null,
+      "note": "conflict/force_only/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_force_only.npz",
+      "sha256": "ba8fca1c054df2646a17dd61bf1e0109524a5446a4d1e9eaae0ac473e8de3435",
+      "local": null,
+      "note": "conflict/force_only/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_force_only.npz",
+      "sha256": "dbd90f28cf50cbe026e9b781a33a15e5c893a2db04050cf524c212f5011c45f8",
+      "local": null,
+      "note": "conflict/force_only/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_force_only.npz",
+      "sha256": "c68682078db1f5a0c16b8e4276e3e66f23f74ebf2641a1685dc9e4ea0cf69ce7",
+      "local": null,
+      "note": "conflict/force_only/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_force_only.npz",
+      "sha256": "4447fbad66e7e5f9d863742c2c0aa8fc1e67a635eb2c98406d86d76d13aa0cf7",
+      "local": null,
+      "note": "conflict/force_only/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_force_only.npz",
+      "sha256": "aeba569c7d5fde9289172d8b6ca770097b2faa7380a1ba25b579868bdb91efa7",
+      "local": null,
+      "note": "conflict/force_only/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_force_only.npz",
+      "sha256": "fee701b089f9a081241aa993ee80ac098045b503803f64480fdc0d84f1a87642",
+      "local": null,
+      "note": "conflict/force_only/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_force_only.npz",
+      "sha256": "5e5d20a6995d33f587400690c234c1e2121a753264412e5f5e47edffb831193c",
+      "local": null,
+      "note": "conflict/force_only/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_force_only.npz",
+      "sha256": "9b5a14a8a0eea68d749ae1f436ed282d20d2066e8ccd4bc9bd1695263b256142",
+      "local": null,
+      "note": "conflict/force_only/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_force_only.npz",
+      "sha256": "8ba8c41a5ca0d0b1eb77559ea04129bc3322d5d5c96c77b24ed915c9781fd277",
+      "local": null,
+      "note": "conflict/force_only/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_force_only.npz",
+      "sha256": "66403ae344ee5b32429566f3fd7915f77365f822d96175e81392e1e089aa80ca",
+      "local": null,
+      "note": "conflict/force_only/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_force_only.npz",
+      "sha256": "6fb12fd55fc54fba266875adc23f54b177e61edc8e19dad3b6efce6d503e5fb3",
+      "local": null,
+      "note": "conflict/force_only/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_force_only.npz",
+      "sha256": "6432d3078c9ad6a19017df5c331df834a34319f98cd19a5b6c6db97c6c30816e",
+      "local": null,
+      "note": "conflict/force_only/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_force_only.npz",
+      "sha256": "6e93f529eb451250d5132f8a607dfc0e0f612dd2e4e8b0b8b2dca95f69dbf5db",
+      "local": null,
+      "note": "conflict/force_only/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_force_only.npz",
+      "sha256": "d9881790009ffb21054a1dcf323aa0866634e0a8e4846769d4a43e9bdc603109",
+      "local": null,
+      "note": "conflict/force_only/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_force_only.npz",
+      "sha256": "49643f280c9f51d2007bdbadf47ac99517dbfd4f9a750295961d591298dd23ec",
+      "local": null,
+      "note": "conflict/force_only/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_force_only.npz",
+      "sha256": "feab70104faa77e45f1b8a5bfd40aa75a921d883203fd90eaf639d27b3d1ff51",
+      "local": null,
+      "note": "conflict/force_only/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_force_only.npz",
+      "sha256": "7bcbdc7cf53bdadea48f1b250eb0552647460cabc9dfd84ab7022639f54c0796",
+      "local": null,
+      "note": "conflict/force_only/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_force_only.npz",
+      "sha256": "36be659f4a9c4f624635fff68d1a85d4d99cd54abeb5f40669f2a01973c85b15",
+      "local": null,
+      "note": "conflict/force_only/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_strain_only.npz",
+      "sha256": "531795d19e4484621a7743bf7939803c80074feb6d76ee186f89b48cbff6af30",
+      "local": null,
+      "note": "conflict/strain_only/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_strain_only.npz",
+      "sha256": "00318861d5eb1ea43d0c563c041c3e777dd23e234568c6639d1b228f86003f9c",
+      "local": null,
+      "note": "conflict/strain_only/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_strain_only.npz",
+      "sha256": "6cac7a5580e3a4a029796a1fb70e85bf63a46e9549019119da1aa65c4e075f09",
+      "local": null,
+      "note": "conflict/strain_only/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_strain_only.npz",
+      "sha256": "57e77f361ea5d746f6dc1f948f15685af69bdf2c13f8741e4053d696f6c5a4c4",
+      "local": null,
+      "note": "conflict/strain_only/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_strain_only.npz",
+      "sha256": "4f7185185ef708f0c738e425ce9e84052b7ecf2edfa91c35d48866a558cd8ed4",
+      "local": null,
+      "note": "conflict/strain_only/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_strain_only.npz",
+      "sha256": "9b4faea4ae327efef4c74b40478ed1f4ec8e00bc1cae93e6c299f492c34b081a",
+      "local": null,
+      "note": "conflict/strain_only/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_strain_only.npz",
+      "sha256": "57cee1b730e465e6ac293ef360d3c179ab6c8a2967c60ac659ddf2acc0122efa",
+      "local": null,
+      "note": "conflict/strain_only/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_strain_only.npz",
+      "sha256": "f30b9c10fb4638011c12198629b8ec578c4ddd431a1204dfe6a6fbd16a9f2e66",
+      "local": null,
+      "note": "conflict/strain_only/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_strain_only.npz",
+      "sha256": "2be03b8e495756954fbf0d3c34f610aa1c846c6566e5c76386d8580a1c9f821a",
+      "local": null,
+      "note": "conflict/strain_only/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_strain_only.npz",
+      "sha256": "36cfcfaf06bba8ed173f04c4eebfa198d71b2d6a50e3c83893e6b5314f89c96a",
+      "local": null,
+      "note": "conflict/strain_only/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_strain_only.npz",
+      "sha256": "d14e6cb2cb8845c20148fb9f10976616fa27fb3286881aea7b57a5298029a766",
+      "local": null,
+      "note": "conflict/strain_only/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_strain_only.npz",
+      "sha256": "088922f42bdd4737af9b75f2a490a9b86c31be424dce9eba89404ca4d8461c83",
+      "local": null,
+      "note": "conflict/strain_only/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_strain_only.npz",
+      "sha256": "e63416e6a0fb34af837304503c55a694ef79ca7e874c3b982002b492a75abf47",
+      "local": null,
+      "note": "conflict/strain_only/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_strain_only.npz",
+      "sha256": "d7f1610763002b22ea746b767fda4aa70ddcaf725f0ada3f4af9d06eabe607da",
+      "local": null,
+      "note": "conflict/strain_only/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_strain_only.npz",
+      "sha256": "83345afe3515e7a5e285fd579ca9456628edfd0516790074ad2f580ee74b069d",
+      "local": null,
+      "note": "conflict/strain_only/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_strain_only.npz",
+      "sha256": "8333698fcabc370188e52cea2f37852d4d12d4dd20f0d07ca243116db6ef29db",
+      "local": null,
+      "note": "conflict/strain_only/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_strain_only.npz",
+      "sha256": "4400cc5dac74c8427a17ac87c7aa4c04d5bfae459f906df21f17d7a7c2e3f126",
+      "local": null,
+      "note": "conflict/strain_only/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_strain_only.npz",
+      "sha256": "e1a38d0bea75b35674e8e42482ccbdc968601bab8f51bb1d985df09580c3b052",
+      "local": null,
+      "note": "conflict/strain_only/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_strain_only.npz",
+      "sha256": "9ceedd267f1334ab8873584cb581cddb2ed522ba5f4423f12bc139736de00e6d",
+      "local": null,
+      "note": "conflict/strain_only/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_strain_only.npz",
+      "sha256": "0f4d127af06b78920cd77ee3fd7d7b23973d77e61d856221f93b589b473fa2f5",
+      "local": null,
+      "note": "conflict/strain_only/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_strain_only.npz",
+      "sha256": "f03ae3e80fc111d9d9dec94b0b92a34f8fb0015ede0fef24f2f3a60e9ffcc4c2",
+      "local": null,
+      "note": "conflict/strain_only/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_strain_only.npz",
+      "sha256": "a9fa9d0c6a5c1e6a08ae0e9f24ba2dab844d1e682f64412c99cdeb5a7a481a1c",
+      "local": null,
+      "note": "conflict/strain_only/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_strain_only.npz",
+      "sha256": "1be27f7fc72706b087ba4c4253f4b90f188c68b40c3eb9c01dc2ee1d30254f53",
+      "local": null,
+      "note": "conflict/strain_only/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_strain_only.npz",
+      "sha256": "1a4fd67a649e3ba51b323242c658ce3cfd879b383ac5f82e3fafa0eb316c614e",
+      "local": null,
+      "note": "conflict/strain_only/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_strain_only.npz",
+      "sha256": "503a10b2a2f1ca8033fa69964c0a0eaf7d603bed3f6c72a3efaf20c959aa6ff4",
+      "local": null,
+      "note": "conflict/strain_only/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_strain_only.npz",
+      "sha256": "793538fe8ffade4d6fcbd92c031d0aa78d792e9e7b63d4994b9f831836387974",
+      "local": null,
+      "note": "conflict/strain_only/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_strain_only.npz",
+      "sha256": "4f02bc3222f11d02aba07e6e5bafe8334a48d84a1bc68570d66d86359be2b5bf",
+      "local": null,
+      "note": "conflict/strain_only/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_strain_only.npz",
+      "sha256": "2f89d563e57ef8920200a921a4fc5c91f6540651442b7acdaf7e98819159025a",
+      "local": null,
+      "note": "conflict/strain_only/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_strain_only.npz",
+      "sha256": "04c99bd5462fdac2ff196c8dd126eeb0fa21f856a2d1ab201979deba44415816",
+      "local": null,
+      "note": "conflict/strain_only/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_strain_only.npz",
+      "sha256": "4dd01aadbdece971dd6169c5d1103e85cf72986b316e85f46074060a0a1b2fba",
+      "local": null,
+      "note": "conflict/strain_only/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_strain_only.npz",
+      "sha256": "a693257ee24377e2bb936c38b28f17cef73ff32180ae7da963ac4ee04ba718f7",
+      "local": null,
+      "note": "conflict/strain_only/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_strain_only.npz",
+      "sha256": "9bac6408208264920ebe6af12c1339dd69d2b4047426fbc122bcd2a3cd8bd18f",
+      "local": null,
+      "note": "conflict/strain_only/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_strain_only.npz",
+      "sha256": "9f75b3ce2d0d8d5bd297e2bf92a3227ec0c58e267a401630ccd2f21a9e0ad9ae",
+      "local": null,
+      "note": "conflict/strain_only/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_strain_only.npz",
+      "sha256": "b583db9865f8434f6998c4ee07b3d1c8de0c979d22a6ef55d4285bfcdb492b12",
+      "local": null,
+      "note": "conflict/strain_only/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_strain_only.npz",
+      "sha256": "5bfba26add8a305730a218f5856cbe2a9d2ddad95de0fc051a57a58eda3470cc",
+      "local": null,
+      "note": "conflict/strain_only/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_strain_only.npz",
+      "sha256": "14247f866f8f134547896d5f943d96fd9c732a4328bbaba0fa11ce93454a2a4e",
+      "local": null,
+      "note": "conflict/strain_only/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_strain_only.npz",
+      "sha256": "c83f6d5648bf543ad77a5a432d3b8bf330f7365e6fa7952a1505183a83a01772",
+      "local": null,
+      "note": "conflict/strain_only/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_strain_only.npz",
+      "sha256": "5f6dc31b11319fa02f44df7bfd7fb10720af4e3faf0c7739de70486637ca818f",
+      "local": null,
+      "note": "conflict/strain_only/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_strain_only.npz",
+      "sha256": "2e44136dfa6b6bfbf48c01f8596fbc897f5a60df441e52ff4242968982f65f42",
+      "local": null,
+      "note": "conflict/strain_only/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_strain_only.npz",
+      "sha256": "25ac21be9e51dc528603742718cd014fbc793f59a80403158d0aa4d2eace31c9",
+      "local": null,
+      "note": "conflict/strain_only/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_strain_only.npz",
+      "sha256": "1ce0fb0d38c164468be95ffba1b32349ef7b8a576c9493845726abddc7808fae",
+      "local": null,
+      "note": "conflict/strain_only/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_strain_only.npz",
+      "sha256": "6112cbed5a7d5ff9df6470e9fe05de8904bdcbce80db149f84ac4de8be1c5938",
+      "local": null,
+      "note": "conflict/strain_only/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_strain_only.npz",
+      "sha256": "114c2e3b4fa97d0d67a98fd36de7c5fd0cead0e04420d695ba0f7a538ab05782",
+      "local": null,
+      "note": "conflict/strain_only/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_strain_only.npz",
+      "sha256": "22331c60f7b51c268580964ef93a3e78d431561bb961091984cab1728aa76aa6",
+      "local": null,
+      "note": "conflict/strain_only/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_strain_only.npz",
+      "sha256": "bd3f4243bac47d55a6dbc7105b1fd90a4c021a139ed373b9500d157ab25ee050",
+      "local": null,
+      "note": "conflict/strain_only/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_strain_only.npz",
+      "sha256": "ad16251ad280fbc5987b90021a82a125864363410bb0dd3316e5baea91fdcea3",
+      "local": null,
+      "note": "conflict/strain_only/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_strain_only.npz",
+      "sha256": "c1b724b64df6fbce47a0728cf27a96b1239ab532f79161e3de84f1c07d5da03d",
+      "local": null,
+      "note": "conflict/strain_only/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_strain_only.npz",
+      "sha256": "c2918cc45b6f67f757ba89b75fa6046fcff6efeb009ed20e1a8c8bb5aaa6e157",
+      "local": null,
+      "note": "conflict/strain_only/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_strain_only.npz",
+      "sha256": "cd80d089d6775736955698366acebaf4873e67fb640d2676279c6982577b1713",
+      "local": null,
+      "note": "conflict/strain_only/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_strain_only.npz",
+      "sha256": "df18cc91560779b7862e4fe87c4447c74ecc460057c5039fcf9bfd90c8d4f9c9",
+      "local": null,
+      "note": "conflict/strain_only/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_000_nominal.npz",
+      "sha256": "c1560dfbf185edcee7151cd544d6f4c4d043cf901074ee90f04e6d00f6c58871",
+      "local": null,
+      "note": "conflict/nominal/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_001_nominal.npz",
+      "sha256": "3dcb2b1fe73338b043db55d567768ffbf42e4ed8d0818cfcbf2471d6b7ba7c39",
+      "local": null,
+      "note": "conflict/nominal/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_002_nominal.npz",
+      "sha256": "aef83e9bd5560b7075a679d9310d6647a792da0cbc83aa523b9710cfe91c20c8",
+      "local": null,
+      "note": "conflict/nominal/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_003_nominal.npz",
+      "sha256": "c647d6f41580f332aad02a84d261efe2a16a73074814bbb1c6135cf1a6e84f56",
+      "local": null,
+      "note": "conflict/nominal/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_004_nominal.npz",
+      "sha256": "8c5214514eabdf3922fa5661fc3ae845c1813fe6844ff72478bb59fd91cad535",
+      "local": null,
+      "note": "conflict/nominal/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_005_nominal.npz",
+      "sha256": "23c3a10748f6f3b6b22cf15a1424841792148038cbb2951df88ccfd0c71023e9",
+      "local": null,
+      "note": "conflict/nominal/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_006_nominal.npz",
+      "sha256": "44d29ea8b7ae8d8ca38061b98dd8ad7edae0125bb62023176ecf182c42e909ff",
+      "local": null,
+      "note": "conflict/nominal/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_007_nominal.npz",
+      "sha256": "aebfe2628d65f955a9b01c8730330be7e8768389cf71b34116529feb2c4e4f6e",
+      "local": null,
+      "note": "conflict/nominal/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_008_nominal.npz",
+      "sha256": "c1bd9619921dbae17da1c89a61e3f2594053efd1dcd3095801ec626dfaad632a",
+      "local": null,
+      "note": "conflict/nominal/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_009_nominal.npz",
+      "sha256": "7c250eeb4445196def7025bad66905135283a468db511482e445f998dc32d223",
+      "local": null,
+      "note": "conflict/nominal/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_010_nominal.npz",
+      "sha256": "0f44ed72fff061f6297dbcd5d6f47d0e0a05e501fb8112a54d79f1561793d1a0",
+      "local": null,
+      "note": "conflict/nominal/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_011_nominal.npz",
+      "sha256": "542c1f7a5563fa2bedddda23f4de382f0c39eba8f01e272b11d9346ccecaa0b0",
+      "local": null,
+      "note": "conflict/nominal/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_012_nominal.npz",
+      "sha256": "1f0407daf6ddb4e198dc4ee6ac26c2327a0a951dea39f4154da0b3da4ded090c",
+      "local": null,
+      "note": "conflict/nominal/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_013_nominal.npz",
+      "sha256": "d4f992048f4130c4a0341cfddf74a45bd56e70c1941ac5531733083a1c561f1b",
+      "local": null,
+      "note": "conflict/nominal/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_014_nominal.npz",
+      "sha256": "7171259476e10f4e0b48a3323684d5b2612d347344285a4a322e858c946a820e",
+      "local": null,
+      "note": "conflict/nominal/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_015_nominal.npz",
+      "sha256": "ba0692850d77a62a8fb2e5475c8d4e6d32859a5bfa304af431cf629d23aadd76",
+      "local": null,
+      "note": "conflict/nominal/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_016_nominal.npz",
+      "sha256": "a86718ae8f41b296bdf9a23762a0be658c52967cbbb55c14005070fbc58caf84",
+      "local": null,
+      "note": "conflict/nominal/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_017_nominal.npz",
+      "sha256": "b22aeb8647f6a3dda2f6bf6e1de34529a9fd1f66de40dc7040ca380a62098c15",
+      "local": null,
+      "note": "conflict/nominal/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_018_nominal.npz",
+      "sha256": "9dd46d8437cd1c3fe8f565657896f6a06c5b13bd1ac6949329b206053cb79588",
+      "local": null,
+      "note": "conflict/nominal/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_019_nominal.npz",
+      "sha256": "bae2c04c9bd148b03ed3560250c04386216b9f13afb2ecdad7e5b9c0f36f2c3a",
+      "local": null,
+      "note": "conflict/nominal/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_020_nominal.npz",
+      "sha256": "ba2bdcc8c96da028e30e738d41269caac210385e9c5f561a918357326f846202",
+      "local": null,
+      "note": "conflict/nominal/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_021_nominal.npz",
+      "sha256": "528c355ae20c031d0df8df441e0e43f5be0d1cf2e187f202e48b836bcefef39e",
+      "local": null,
+      "note": "conflict/nominal/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_022_nominal.npz",
+      "sha256": "26f12e19c3a9bb1dc10f4dde3880fb84fdcdeff0acd34de05f3ebc65d2afd0bf",
+      "local": null,
+      "note": "conflict/nominal/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_023_nominal.npz",
+      "sha256": "885d4f260a689053d71acd97713066c26e650ae903059f528f434f924ef47859",
+      "local": null,
+      "note": "conflict/nominal/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation/conflict_024_nominal.npz",
+      "sha256": "1157564779b4980563e7fb2d2431c6673f1ef1cf6185188d6da37ec04eaefcbc",
+      "local": null,
+      "note": "conflict/nominal/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_000_nominal.npz",
+      "sha256": "7dc4b4fa1ec05c584cf5db613410e9fefcf0203738be06e6fb31cfcd594d5611",
+      "local": null,
+      "note": "conflict/nominal/1/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_001_nominal.npz",
+      "sha256": "1b557e408fc8d6a299bc669090d7adfebd512572b573d7c0e101784fc88bea10",
+      "local": null,
+      "note": "conflict/nominal/1/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_002_nominal.npz",
+      "sha256": "b082b06556c60e424bce9073133753e43867e0b83790e2fe73115fe8fb566059",
+      "local": null,
+      "note": "conflict/nominal/1/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_003_nominal.npz",
+      "sha256": "954e812ddb6cf478c378e23e54dad9cb33d379da48d3c20d026de5c2cbe8ceae",
+      "local": null,
+      "note": "conflict/nominal/1/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_004_nominal.npz",
+      "sha256": "4be0ade496b0a8340a690f49f3f22d2f36e731c01737eb6ae6779c66d2a0693d",
+      "local": null,
+      "note": "conflict/nominal/1/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_005_nominal.npz",
+      "sha256": "bd834ee6af08ae49be58f46f9e3be0a1a745cb5e13295144918fbb6472f8a332",
+      "local": null,
+      "note": "conflict/nominal/1/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_006_nominal.npz",
+      "sha256": "343c6a3797bf4ea8d6a39df424dd8de4929294b766735c0b70f8b75956e9b676",
+      "local": null,
+      "note": "conflict/nominal/1/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_007_nominal.npz",
+      "sha256": "cd883b02176e7a3144a1081ce21a1e14a739c39413806ce141907706c268f878",
+      "local": null,
+      "note": "conflict/nominal/1/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_008_nominal.npz",
+      "sha256": "76d94ead95ea5499e5fca84886f4f4bf42fb37be6f1c01ea73b17b74d752fb80",
+      "local": null,
+      "note": "conflict/nominal/1/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_009_nominal.npz",
+      "sha256": "68ec8d1472cc9a9137ee2f5466e80954d3125e437428561328cd3dd370e74d21",
+      "local": null,
+      "note": "conflict/nominal/1/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_010_nominal.npz",
+      "sha256": "03e4915622c04a73979eef3b5ebc8e33bf66671d71146441d0faabb33c193148",
+      "local": null,
+      "note": "conflict/nominal/1/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_011_nominal.npz",
+      "sha256": "3886fddc881896f8d89858cbbfc706e8dc61413197ff4a22a26bebe71c40fb0f",
+      "local": null,
+      "note": "conflict/nominal/1/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_012_nominal.npz",
+      "sha256": "e9e3b3d9d0deb14619bd5067e66576592938c58aad772c9d250210ea858a68eb",
+      "local": null,
+      "note": "conflict/nominal/1/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_013_nominal.npz",
+      "sha256": "a66ec567f17369fac89bd4a9ad1b132a4412ad58993295cfd1ef5752d7fdad3f",
+      "local": null,
+      "note": "conflict/nominal/1/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_014_nominal.npz",
+      "sha256": "93162146613da3ac3a51acf4cdabe98f04c5f71544ebbdc4d6f3cc5e2981a0fa",
+      "local": null,
+      "note": "conflict/nominal/1/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_015_nominal.npz",
+      "sha256": "15720f7e96b0c2e9ed6e421c4702b4c3f0ec98bc091b825d4b0327744acd695a",
+      "local": null,
+      "note": "conflict/nominal/1/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_016_nominal.npz",
+      "sha256": "5364bf87df42c92c4fc88eff376bd67782047f80fbaeb0665d4489e594014ee9",
+      "local": null,
+      "note": "conflict/nominal/1/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_017_nominal.npz",
+      "sha256": "0d28661f72d05ab19ed1865bf5e9c09c38e91c8f3b4857e18c2950596285e521",
+      "local": null,
+      "note": "conflict/nominal/1/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_018_nominal.npz",
+      "sha256": "63e4a39fb53704b2428b1557ce21a6d1cb835ded7ca3e39405d053d3f6e425d6",
+      "local": null,
+      "note": "conflict/nominal/1/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_019_nominal.npz",
+      "sha256": "d6dfe174f960cf9a470281c506fa47fcc19e48b2e9b96db3a67bdcc721a74704",
+      "local": null,
+      "note": "conflict/nominal/1/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_020_nominal.npz",
+      "sha256": "4b7bc22dc3bcfca5b0dfbedf5379f5d224f56561ae0b2e14357dec2e2a21fc29",
+      "local": null,
+      "note": "conflict/nominal/1/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_021_nominal.npz",
+      "sha256": "8ef82146ceb5b972ddb3905c19ff7f19d24b2b73bb8dd95de72da347911cfdb3",
+      "local": null,
+      "note": "conflict/nominal/1/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_022_nominal.npz",
+      "sha256": "c66cbb695519d53e37721ed6c8b652f08bba6a3f4c47c9ed490691f482a2b457",
+      "local": null,
+      "note": "conflict/nominal/1/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_023_nominal.npz",
+      "sha256": "6c05897f16fc1e1cdd701f2663369fa780e141ce538463de21e83bbccc64b974",
+      "local": null,
+      "note": "conflict/nominal/1/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/ablation_repeat/conflict_024_nominal.npz",
+      "sha256": "aeb3da4c8b662def05aa09d80019dbc33def6257099fb156f8cffca1189bee7a",
+      "local": null,
+      "note": "conflict/nominal/1/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_000_dist_qp_10.npz",
+      "sha256": "2ce624ccacf0c317f0cff1fc53a151d889af7b0085287bf34188d4d4a8767346",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_001_dist_qp_10.npz",
+      "sha256": "230dfced64a4b5469c57f40c001ddaa7cd90d15452c62e961670ddcdc8e166f2",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_002_dist_qp_10.npz",
+      "sha256": "1926edb137719b6c7e20b903eac0ffd585b1e99b03cccc114649d86c7b1ebcd1",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_003_dist_qp_10.npz",
+      "sha256": "e2dab27e5ac9d159bc2e757a93c4c26f4fe6a2520a5b17e9795def7bc9c95e92",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_004_dist_qp_10.npz",
+      "sha256": "9a54d1939235f2d6a707c39afecab881c457d45c669473b4f0c4a8d5377ef886",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_005_dist_qp_10.npz",
+      "sha256": "641de49769ec7b5c2b2bc7e368ef1c4b406837b685625048af5d8ccb114ff852",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_006_dist_qp_10.npz",
+      "sha256": "4c33f865196149b45c63978c189dfb9da4789e29192a723205885b6310d99d38",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_007_dist_qp_10.npz",
+      "sha256": "c0e2450efa13012535c47e400d73b156d41586ad00d6d49317c1c64ca457e7f7",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_008_dist_qp_10.npz",
+      "sha256": "153fee82949cb5e4da9746bdfe069967d4cd41c5e0743dd3d4be579b623346d2",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_009_dist_qp_10.npz",
+      "sha256": "5ef90b16eb6ad74a5b7640d960ea061387574c5b6b0b6bbc194d30bf8733d855",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_010_dist_qp_10.npz",
+      "sha256": "84b34f1d5d67a6b8f96abd00e2c1af4b626a486be4f06e1322c73331e64edaa0",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_011_dist_qp_10.npz",
+      "sha256": "e7061fb85c49219fe417e572db44c392da3cab65729625d0655c3365896bd7ad",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_012_dist_qp_10.npz",
+      "sha256": "cd2e6fadfc0fcd1ee89de524185ff69e49917d450cc1c525748f593298dbf2aa",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_013_dist_qp_10.npz",
+      "sha256": "44a380c40d1067f73def822d4e53c8b6294e2e7fca448bc49ae8f07dd070e5a8",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_014_dist_qp_10.npz",
+      "sha256": "30732d22526f6086dd3b18a2f64b1bbb98530c12b7bcf3c6b48b6000139f59d7",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_015_dist_qp_10.npz",
+      "sha256": "d82211ce5093c2365b5fff682fb174010c1843a4730a955286c0a0ca36d5e0e9",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_016_dist_qp_10.npz",
+      "sha256": "3ff9fa0f6a3851d88a62ea9b1ba635926bf3031f7822e0de29a510665a8814fb",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_017_dist_qp_10.npz",
+      "sha256": "7764313250e30d18c4698fcbcb9a8ee3ba2478dd61892f3a848dd069903fe223",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_018_dist_qp_10.npz",
+      "sha256": "66be8c3d94720eba554af86d14fddd5db8dbb87cef6b78f1cc7a6ac1355bfa77",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_019_dist_qp_10.npz",
+      "sha256": "5d8f68c1daff6e8bfc90f0cbb8b5a8b2b2ccc2ec995eaabfa9c0ee8a61b04cfa",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_020_dist_qp_10.npz",
+      "sha256": "58b5a9037dde87c9d2068e32dabe7c05f9a4762361de74872c8eec9e327b7fb9",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_021_dist_qp_10.npz",
+      "sha256": "33d0f7fc05de646b98681472b8f1a40d48b7d3ba33f2caec90665f6f16c2daf5",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_022_dist_qp_10.npz",
+      "sha256": "2cdc72c9d720b11c6a14dd971669d163f113a0d73abb4ed0551c7a5b40575518",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_023_dist_qp_10.npz",
+      "sha256": "b7a933ffd267ebc7e082e6e8c85c853962c0275770203763dd3e48beac5777c9",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_024_dist_qp_10.npz",
+      "sha256": "45c9eb7e8cceb3962d79782260657f227f92c5847df81694ceb1e202fba20d01",
+      "local": null,
+      "note": "conflict/dist_qp_10/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_000_dist_qp_35.npz",
+      "sha256": "a4d5bf7311f33326db5bfe8bbbc537dfed46ec926ad2aaf8f32dd3ef9ce36f20",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/0; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_001_dist_qp_35.npz",
+      "sha256": "d0b9c28b846a44a1010a70608c57720bd89ad5a981b3d2946cb980b12bce185c",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/1; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_002_dist_qp_35.npz",
+      "sha256": "c236d4b7111596a26dd395f6217a71be1d4a356358c35c6e3bf90cf32d60ca50",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/2; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_003_dist_qp_35.npz",
+      "sha256": "d3e5421af767f6359802e79e5c374ecf93a889bbef5f51345e037c1471b83a23",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/3; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_004_dist_qp_35.npz",
+      "sha256": "7064e8bc3cd47cebdfe9448600e4d30fbee0d2de96be938e40c94bbc702400c1",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/4; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_005_dist_qp_35.npz",
+      "sha256": "4271dfbf7cbf32ecc7b3eae49266db8e190c6c727c44181dafc6886db2e095e6",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/5; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_006_dist_qp_35.npz",
+      "sha256": "7bac1ba2de389a66f82546cd9da3bb00b8cd9cfc34ab44bef723d92c2ae4ed02",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/6; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_007_dist_qp_35.npz",
+      "sha256": "e600da8761ebb6332421169f2327f147bbc434ae36f951511a652ad206aac632",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/7; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_008_dist_qp_35.npz",
+      "sha256": "d21ffa71b1b4739b8dc6fd3f854bceb37adb65d86b674cc3e2232fd9baf88f1f",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/8; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_009_dist_qp_35.npz",
+      "sha256": "f19e891c4c84a0773eafcfceb4ab513a5cac841c42b535103ad73d25acea284b",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/9; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_010_dist_qp_35.npz",
+      "sha256": "6fb34b55924904a03e00e40f4aa98156d5c75d65e224bad3756f6dade969f1e8",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/10; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_011_dist_qp_35.npz",
+      "sha256": "86d522df0fe0ec054a728fec44aa43aa32199bea5b8749937988b7f16febbc7a",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/11; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_012_dist_qp_35.npz",
+      "sha256": "e3fe39d3305ff05a132fb53f7112b63392df5c892332271b3eb5811558621aef",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/12; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_013_dist_qp_35.npz",
+      "sha256": "7663ad6534580017b2d35aea1881d771d465fe28b5bec2e6111d09834cc2beed",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/13; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_014_dist_qp_35.npz",
+      "sha256": "8de3703eb70fb9cc897ea12befcd396a111ebc22106f808e8920719b983b9c20",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/14; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_015_dist_qp_35.npz",
+      "sha256": "7ce5ebe7501f7d32167204b6a30b98f3a3ee6a31db1689234310ce20d6819d6a",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/15; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_016_dist_qp_35.npz",
+      "sha256": "e5ab1a63220db9e3054f0cdd6a741886914fa1ee43f33d57c3a0a3f21eaca171",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/16; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_017_dist_qp_35.npz",
+      "sha256": "22617b6c2f2beb790c9e713759834667d310d0d1302f8667cb9b05eaf1fb9001",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/17; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_018_dist_qp_35.npz",
+      "sha256": "f9d1e012ce66cd744e132ac5da404052b01ebe2b6d564db44f0aae7d9102adbc",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/18; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_019_dist_qp_35.npz",
+      "sha256": "f23fea19a0b6f6969aeabe8857b9943c95a16aa7181e131122cda354f6146bdc",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/19; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_020_dist_qp_35.npz",
+      "sha256": "dd5e462394dbde8797f6ea5f9a566f9b92309616140c591b7f8fc74810ce9e57",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/20; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_021_dist_qp_35.npz",
+      "sha256": "3a54a9569636985004d712cd1f0e5aa7c220695d238347d0a5e5973a9eb5d850",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/21; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_022_dist_qp_35.npz",
+      "sha256": "b34bc68d947dd6b2b7c77f5668e65eed4e26d1a916a972b3e306795c8dcd17e9",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/22; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_023_dist_qp_35.npz",
+      "sha256": "351f15987123d0bc2c21ec65cabe374d865f87a0c3a1c3d3bcacac5c7b466946",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/23; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/mc_v6/reserve/conflict_024_dist_qp_35.npz",
+      "sha256": "0ac428433ce8ae4859a2715a423a835b514f7a42aa7fa63a0755dcd348d82cb3",
+      "local": null,
+      "note": "conflict/dist_qp_35/0/24; full time series retained"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/claude-1000/-home-taha-ros2-colcon-ws-src-oarbots/figures_work/viz/scene_conflict_003.npz",
+      "sha256": "648424d22cf177378c1789748d095592cf4c34386ee17f0449920f0c3f642b30",
+      "local": "data/conflict_geometry.npz",
+      "note": "fine-mesh illustrative rerun; selected synchronized snapshots"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/main.tex",
+      "sha256": "9e5172cfbc873015d7470961a84b02f86e6aae62cb335d24894aca9517f490c0",
+      "local": null,
+      "note": "final manuscript; read only"
+    },
+    {
+      "source": "/media/taha/ExtermeLinux/paper/paper_claude/v8c/PAPER_PREFERENCES.md",
+      "sha256": "dcdfb4871bfaaf448bd3f92b245ec206415de085ffe90426c1284cee14432cf2",
+      "local": null,
+      "note": "figure conventions and historical author preferences; read only"
+    }
+  ]
+}

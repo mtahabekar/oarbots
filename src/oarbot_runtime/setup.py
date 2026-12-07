@@ -11,5 +11,6 @@ setup(
         'command_guard = oarbot_runtime.command_guard:main',
         'human_hand_measurements = oarbot_runtime.human_hand_measurements:main',
         'fabric_cbf_bridge = oarbot_runtime.fabric_cbf_bridge:main',
+        'base_pose_tf = oarbot_runtime.base_pose_tf:main',
     ]},
 )

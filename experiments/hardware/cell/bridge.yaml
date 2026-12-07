@@ -31,25 +31,49 @@ common:
   # (about 1 / the arm's 0.2-0.8 s response lag), so the arm arrives at the face slowly.
   workspace_stop: false
   workspace_gain_per_s: 2.0
+  # 2026-12-06 (user): NO workspace limits. The per-robot boxes below were removed from the bridge: the wall
+  # blocked the CBF's correction at 21 of 29 contacts in the November runs. The arm may now go anywhere its
+  # joints allow, the two robots may touch each other. What still bounds motion: Kinova's own joint limits
+  # (joints 2, 3), the damped least-squares IK near singular poses (ik_damping), max_speed_mps and the deadman.
+  # The swept region is kept below (swept_region) as a record and for the warm-up test; nothing enforces it.
+  # Moving bases (oarbot_runtime base_split, the lab's legacy velocity splitter): base_mode split gives the Dingo
+  # the horizontal share of the grip motion as the grip leaves base_radius_m around its grasp position. OFF until
+  # the base bench test (docs/fabric_hardware2_prep.md, B1-B3) has passed on both robots: it needs the Dingo
+  # odometry bridged (oarbot_launch/config/*_dingo_bridge.yaml), base_enable from the tablet and the motor-enable
+  # button on each Dingo's HMI.
+  base_mode: 'off'
+  odom_topic: dingo/platform/odom/filtered
+  base_radius_m: 0.20          # legacy splitter: 0.33 m sphere about the arm's working point; here the grip's
+                               # horizontal distance from its grasp position (half the motion to the base at 0.175 m)
+  base_max_speed_mps: 0.15     # the guard's max_base_linear_mps
+  base_yaw_gain_per_s: 1.0     # heading held at its value at arming
+  base_max_yaw_rate_rps: 0.2
+  base_odom_timeout_sec: 0.25
 blue:
-  # Workspace box (world, m) around the grasp grip (2026-11-19, scripts/hw/workspace_sweep.py, sessions/
+  # Until 2026-12-06 a workspace box (now swept_region at the end, not enforced) around the grasp grip (2026-11-19, scripts/hw/workspace_sweep.py, sessions/
   # 2026-11-19_workspace): x +/-15 cm, y -12/+12 cm (+y toward the person), z -33/+9 cm. Every 3 cm grid point
   # inside and one step beyond each face: collision-free in MoveIt, joint limits kept, reached continuously
   # from the grasp with the grasp orientation, and >= 4 cm/s in every direction at 36 deg/s (clear of the
   # wrist singular band that cuts the y-/z+ corner). Wrist links >= 48 cm from the other arm anywhere in its
   # box. Largest joint change from the grasp: 35, 58, 57, 62, 56, 118 deg (joint 6: check the camera cable).
   # Before: x +/-8, y -6/+12, z -12/+6 cm (2026-11-18).
-  workspace_min: [-0.576, -0.533, 0.723]
-  workspace_max: [-0.276, -0.293, 1.143]
   # The frame the Kinova driver interprets Cartesian velocities in. Measured 2026-11-16 (gate H3,
   # translation): Kinova x/y/z = j2n6s300_link_base x/y/z on both robots, 0.99+ along the axis.
   # Rotation axes are not verified yet. experiments/hardware/sessions/2026-11-16_h3_translation
   command_frame: oarbot_blue/j2n6s300_link_base
   tool_frame: oarbot_blue/fabric_grip
 silver:
-  # Same sweep as Blue: x +/-15, y -12/+12, z -33/+9 cm around the grasp grip; largest joint change 36, 58,
+  # Until 2026-12-06 a box from the same sweep as Blue (now swept_region, not enforced): x +/-15, y -12/+12, z -33/+9 cm around the grasp grip; largest joint change 36, 58,
   # 57, 62, 56, 117 deg. Before: x +/-8, y -6/+12, z -12/+6 cm.
-  workspace_min: [0.261, -0.543, 0.729]
-  workspace_max: [0.561, -0.303, 1.149]
   command_frame: oarbot_silver/j2n6s300_link_base   # mounted 180 degrees about Z on its chassis
   tool_frame: oarbot_silver/fabric_grip
+# Record only (not bridge parameters, nothing enforces them since 2026-12-06): the region swept on 2026-11-19 with
+# scripts/hw/workspace_sweep.py around each grasp grip (collision-free in MoveIt, joint limits kept, >= 4 cm/s in
+# every direction at 36 deg/s). Used by the warm-up test to keep the warm-up inside validated motion.
+swept_region:
+  blue:
+    min: [-0.576, -0.533, 0.723]
+    max: [-0.276, -0.293, 1.143]
+  silver:
+    min: [0.261, -0.543, 0.729]
+    max: [0.561, -0.303, 1.149]

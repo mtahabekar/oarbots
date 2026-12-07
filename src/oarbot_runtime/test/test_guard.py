@@ -137,3 +137,18 @@ def test_invalid_joint_command_trips():
     enable_cbf(g)
     g.joint_command((math.nan,0.,0.,0.,0.,0.), 1.02, 15.)
     assert not g.permitted(1.03)
+
+
+def test_fabric_mode_moves_the_base_only_from_the_fabric_bridge_and_only_with_base_enable():
+    g = Guard()
+    enable(g)
+    g.mode_update('fabric_cbf', 1.02)
+    g.command('base', (.1, 0., 0., 0., 0., 0.), 1.02, .15, .3)              # teleop base input: ignored in fabric mode
+    assert not any(g.output(1.03)[1])
+    g.command('fabric_cbf_base', (.05, .02, 0., 0., 0., .1), 1.03, .15, .3)
+    assert g.output(1.04)[1][:2] == pytest.approx((.05, .02))
+    g.base_update(False, 1.05)                                              # base not enabled: base still
+    assert not any(g.output(1.06)[1])
+    g.base_update(True, 1.07)
+    g.deadman_update(False, 1.08)                                           # deadman released: everything stops
+    assert not any(g.output(1.09)[1])

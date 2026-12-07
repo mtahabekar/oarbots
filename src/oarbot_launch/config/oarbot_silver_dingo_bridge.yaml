@@ -17,3 +17,11 @@ topics:
   
   /oarbot_silver/dingo/sensors/imu_0/data:
     type: sensor_msgs/msg/Imu
+
+  # Odometry for the fabric bridge's base_mode: split (base_pose_tf, arm compensation; 2026-12-06). Clearpath's
+  # platform EKF output; check the name with `ros2 topic list` on the Dingo's domain before the first run.
+  /oarbot_silver/dingo/platform/odom/filtered:
+    type: nav_msgs/msg/Odometry
+
+  /oarbot_silver/dingo/platform/odom:
+    type: nav_msgs/msg/Odometry

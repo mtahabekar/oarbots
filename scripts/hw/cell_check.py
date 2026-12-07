@@ -98,7 +98,8 @@ def main():
             print(f'  bridge: {msg}; output {v.get("output")}, force stop '
                   f'{"off" if float(v.get("force_limit_n", 0)) == 0 else v.get("force_limit_n") + " N"}'
                   f' (change since arming {v.get("force_change_n") or "-"} N), box stop {v.get("workspace_stop")}')
-            print(f'  box (bridge.yaml): {box["workspace_min"]} .. {box["workspace_max"]}, '
+            print(f'  box (bridge.yaml): {box.get("workspace_min", "none")} .. {box.get("workspace_max", "none")}, '
+                  f'base {box.get("base_mode", "off")}, '
                   f'{box["max_speed_mps"]*100:.0f} cm/s, {box["max_joint_dps"]:.0f} deg/s')
         else:
             print('  bridge: not running (fabric_run.sh bridges start)')

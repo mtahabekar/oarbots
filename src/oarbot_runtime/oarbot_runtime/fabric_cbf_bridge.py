@@ -11,6 +11,13 @@ the same conditions). The bridge's limits and stops are unchanged; its safe grip
 with the robot's own model (`robot_description`, `joint_states`, the grip offset from TF), holding the
 tool orientation it had at arming. Use it where Kinova's Cartesian control is refused: at the fabric
 grasp pose both arms report CartesianFaultState 1 and ignore Cartesian velocity (2026-11-18).
+
+`base_mode: split` (2026-12-06) also moves the Dingo: the grip velocity is divided between arm and base by
+`base_split.BaseSplit` (the lab's legacy velocity splitter), the base's share goes to the guard on
+`commands/fabric_cbf/base` (forwarded only in fabric_cbf mode with base_enable and the deadman), and the arm is
+commanded relative to the moving base using the base's measured odometry. The world -> base_link transform
+must then be live (`base_pose_tf`), not the static parking calibration. `base_mode: off` (default) keeps the
+base still, as in every run so far.
 """
 from time import monotonic
 
@@ -18,7 +25,7 @@ import rclpy
 import rclpy.executors
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from geometry_msgs.msg import TwistStamped, WrenchStamped
-from math import degrees, radians
+from math import atan2, cos, degrees, radians, sin
 
 import numpy as np
 from kinova_msgs.msg import JointVelocity, PoseVelocity
@@ -32,10 +39,17 @@ from rclpy.time import Time
 from std_msgs.msg import Bool, Header
 from tf2_ros import Buffer, TransformException, TransformListener
 
+from nav_msgs.msg import Odometry
+
 from oarbot_runtime.arm_kinematics import Chain, GripRates
+from oarbot_runtime.base_split import BaseSplit, base_velocity_world
 from oarbot_runtime.cbf_bridge import CbfBridge
 
 FIELDS = ('twist_linear_x', 'twist_linear_y', 'twist_linear_z', 'twist_angular_x', 'twist_angular_y', 'twist_angular_z')
+
+
+def rotation_cos_sin(yaw):
+    return cos(yaw), sin(yaw)
 
 
 def rotation_matrix(q):
@@ -67,6 +81,20 @@ class FabricCbfBridge(Node):
             raise ValueError("output must be 'cartesian' or 'joint'")
         self.tf = Buffer(); self.listener = TransformListener(self.tf, self)
         qos = QoSProfile(depth=1, lifespan=Duration(seconds=self.bridge.command_timeout))
+        self.base_mode = param('base_mode', 'off')
+        if self.base_mode not in ('off', 'split'):
+            raise ValueError("base_mode must be 'off' or 'split'")
+        self.base_frame = param('base_frame', prefix+'/base_link')
+        self.base_odom_timeout = param('base_odom_timeout_sec', .25)
+        self.split = BaseSplit(param('base_radius_m', .2), param('base_max_speed_mps', .15), param('base_yaw_gain_per_s', 1.),
+                               param('base_max_yaw_rate_rps', .2))
+        self.odom = None          # ((vx, vy) in the base frame, wz, monotonic time)
+        self.base_pose = None     # ((x, y) world, yaw)
+        self.base_share = 0.
+        if self.base_mode == 'split':
+            self.base_pub = self.create_publisher(TwistStamped, 'commands/fabric_cbf/base', qos)
+            self.create_subscription(Odometry, param('odom_topic', 'dingo/platform/odom/filtered'), self.odometry,
+                                     qos_profile_sensor_data)
         if self.output_mode == 'joint':
             # The chain runs from the command frame (the arm base the twin's velocity is rotated into)
             # to the end effector; the grip offset (end effector -> tool frame) comes from TF.
@@ -115,11 +143,26 @@ class FabricCbfBridge(Node):
         f = msg.wrench.force
         self.bridge.force_update((f.x, f.y, f.z), monotonic())
 
+    def odometry(self, msg):
+        t = msg.twist.twist
+        self.odom = ((t.linear.x, t.linear.y), t.angular.z, monotonic())
+
     def arm(self, msg):
         if msg.data:
-            self.get_logger().warn('armed' if self.bridge.rearm(monotonic()) else self.bridge.tripped)
+            armed = self.bridge.rearm(monotonic())
+            if armed and self.base_mode == 'split':
+                if self.base_pose is None or self.bridge.pose is None:
+                    self.bridge.trip('cannot arm: no base pose (world -> base_link)')
+                elif self.odom is None or monotonic()-self.odom[2] > self.base_odom_timeout:
+                    self.bridge.trip('cannot arm: no fresh base odometry')
+                else:
+                    (bx, by), yaw = self.base_pose
+                    tool = self.bridge.pose[0]
+                    c, s = rotation_cos_sin(yaw)
+                    self.split.arm((c*(tool[0]-bx)+s*(tool[1]-by), -s*(tool[0]-bx)+c*(tool[1]-by)), yaw)
+            self.get_logger().warn('armed' if not self.bridge.tripped else self.bridge.tripped)
         else:
-            self.bridge.disarm()
+            self.bridge.disarm(); self.split.disarm()
 
     def tick(self):
         try:
@@ -128,14 +171,42 @@ class FabricCbfBridge(Node):
             self.bridge.pose_update((tool.x, tool.y, tool.z), rotation_matrix(frame), monotonic())
         except TransformException:
             pass  # the pose then goes stale and the bridge stops
+        if self.base_mode == 'split':
+            try:
+                b = self.tf.lookup_transform(self.world, self.base_frame, Time()).transform
+                q = b.rotation
+                self.base_pose = ((b.translation.x, b.translation.y), atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z)))
+            except TransformException:
+                self.base_pose = None
         if self.output_mode == 'joint':
             self.joint_tick()
         else:
-            self.publisher.publish(PoseVelocity(**dict(zip(FIELDS, self.bridge.output(monotonic())))))
+            self.publisher.publish(PoseVelocity(**dict(zip(FIELDS, self.arm_and_base(monotonic())))))
+
+    def arm_and_base(self, now):
+        """This tick's arm command (driver frame, 6) after the base takes its share; publishes the base command."""
+        world = self.bridge.output_world(now)
+        if self.base_mode != 'split':
+            return self.bridge.to_command_frame(world)
+        base_cmd, self.base_share = (0., 0., 0.), 0.
+        if not self.bridge.tripped:
+            if self.base_pose is None:
+                self.bridge.trip('base pose (world -> base_link) went stale')
+            elif self.odom is None or now-self.odom[2] > self.base_odom_timeout:
+                self.bridge.trip('base odometry went stale')
+        if not self.bridge.tripped and self.bridge.pose is not None:
+            (bx, by), yaw = self.base_pose
+            base_cmd, self.base_share = self.split.split(world, self.bridge.pose[0], (bx, by), yaw)
+            moving = base_velocity_world(self.odom[0], self.odom[1], yaw, self.bridge.pose[0], (bx, by))
+            world = tuple(w-m for w, m in zip(world, moving))   # the arm moves relative to its moving base
+        msg = TwistStamped(header=Header(stamp=self.get_clock().now().to_msg(), frame_id=self.base_frame))
+        msg.twist.linear.x, msg.twist.linear.y, msg.twist.angular.z = base_cmd
+        self.base_pub.publish(msg)
+        return self.bridge.to_command_frame(world)
 
     def joint_tick(self):
         now = monotonic()
-        out = self.bridge.output(now)
+        out = self.arm_and_base(now)
         rates = np.zeros(6)
         if self.bridge.tripped or self.grip is None:
             if self.grip is not None:
@@ -165,6 +236,8 @@ class FabricCbfBridge(Node):
                                      KeyValue(key='force_change_n', value=f'{self.bridge.force_change():.1f}'
                                               if self.bridge.force_change() is not None else ''),
                                      KeyValue(key='workspace_stop', value=str(self.bridge.workspace_stop)),
+                                     KeyValue(key='base_mode', value=self.base_mode),
+                                     KeyValue(key='base_share', value=f'{self.base_share:.2f}'),
                                      KeyValue(key='require_force', value=str(self.bridge.require_force))])]))
 
 

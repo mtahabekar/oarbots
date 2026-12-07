@@ -17,8 +17,15 @@ def nodes(context):
     if robot not in ('blue', 'silver'):
         raise RuntimeError("robot must be 'blue' or 'silver'")
     bridge = yaml.safe_load((Path(LaunchConfiguration('cell_dir').perform(context)) / 'bridge.yaml').read_text())
-    return [Node(package='oarbot_runtime', executable='fabric_cbf_bridge', namespace=f'oarbot_{robot}',
-                 name='fabric_cbf_bridge', output='screen', parameters=[{**bridge['common'], **bridge.get(robot, {})}])]
+    cell = Path(LaunchConfiguration('cell_dir').perform(context))
+    params = {**bridge['common'], **bridge.get(robot, {})}
+    out = [Node(package='oarbot_runtime', executable='fabric_cbf_bridge', namespace=f'oarbot_{robot}',
+                name='fabric_cbf_bridge', output='screen', parameters=[params])]
+    if params.get('base_mode', 'off') == 'split':   # the base moves: world -> base_link from its odometry
+        out.append(Node(package='oarbot_runtime', executable='base_pose_tf', namespace=f'oarbot_{robot}', name='base_pose_tf',
+                        output='screen', parameters=[{'calibration_file': str(cell / 'calibration.yaml'),
+                                                      'odom_topic': params.get('odom_topic', 'dingo/platform/odom/filtered')}]))
+    return out
 
 
 def generate_launch_description():
