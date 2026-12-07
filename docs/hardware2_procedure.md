@@ -300,8 +300,8 @@ It does not start without a fresh force on both wrists.
 
 Terminal 1, the twin (foreground, warm-up profile: CBF and guard off, the cell's own material):
 ```bash
-fr warmup-start --check || fr warmup-start             # the 77 cm warm-up pose
-BANK_MAX_SECONDS=30 PROFILE=pull PULL_ABORT_N=<from D> fr warmup-twin
+fr warmup-start --check                                # warm-up pose = the start pose
+BANK_MAX_SECONDS=30 PROFILE=pull fr warmup-twin        # PULL_ABORT_N defaults to "3.5 7.0" (Blue Silver, D)
 ```
 Wait until the twin follows the measured grips: about 2 min for the estimator to warm up. In terminal 2,
 `fr status` should show the twin running with no fault. Then:
