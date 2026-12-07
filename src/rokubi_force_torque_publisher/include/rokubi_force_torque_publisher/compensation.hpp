@@ -15,10 +15,11 @@ struct Calibration {
   tf2::Vector3 torque_bias{0, 0, 0};
 };
 
-// Raw device axes to the documented measurement frame. Same sensor origin; the two robots'
-// sensors are mounted differently (URDF j2n6s300_ft_raw vs j2n6s300_ft_measurement).
-inline tf2::Vector3 to_measurement(const tf2::Vector3& v, bool blue) {
-  return tf2::Vector3(blue ? v.x() : -v.x(), blue ? -v.y() : v.y(), -v.z());
+// Raw device axes to the documented measurement frame. Same sensor origin and the same mounting on
+// both robots (connector on the gripper's single-finger side; Blue's 180 deg turn about z dropped
+// 2026-12-07 after its calibration data fit only this mapping). `blue` is kept for the callers.
+inline tf2::Vector3 to_measurement(const tf2::Vector3& v, bool /*blue*/) {
+  return tf2::Vector3(-v.x(), v.y(), -v.z());
 }
 
 // `gravity` is the gravity vector expressed in the measurement frame at the sample time.

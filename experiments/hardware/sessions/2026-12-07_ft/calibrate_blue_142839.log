@@ -1,0 +1,22 @@
+[INFO] [launch]: All log files can be found below /home/oarbot_blue/fabric_ws/run/ros_log/2026-12-07-14-28-40-613491-oarbot-blue-P15-15205
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [force_torque_calibration-1]: process started with pid [15237]
+[force_torque_calibration-1] [WARN] [1796671721.519215162] [oarbot_blue.force_torque_calibration]: -----------WARNING-----------
+[force_torque_calibration-1] [WARN] [1796671721.519471239] [oarbot_blue.force_torque_calibration]: Unplug the Azure Kinect camera (this requires a restart of the node after running this calibration) and remove the both the Azure Kinect and force torque cables from the Zip-Tie
+[force_torque_calibration-1] [WARN] [1796671721.519682610] [oarbot_blue.force_torque_calibration]: -----------------------------
+[force_torque_calibration-1] [INFO] [1796671721.519870423] [oarbot_blue.force_torque_calibration]: Continuing in 5 seconds...
+[force_torque_calibration-1] [INFO] [1796671726.520397805] [oarbot_blue.force_torque_calibration]: Moving arm to position 1 of 27
+[force_torque_calibration-1] [ERROR] [1796671736.362697489] [oarbot_blue.force_torque_calibration]: Calibration aborted. Verify the arm is stopped before restarting the API
+[force_torque_calibration-1] [ERROR] [1796671736.367711018] [oarbot_blue.force_torque_calibration]: Calibration aborted. Verify the arm is stopped before restarting the API
+[force_torque_calibration-1] Traceback (most recent call last):
+[force_torque_calibration-1]   File "/home/oarbot_blue/fabric_ws/install/force_torque_calibration/lib/force_torque_calibration/force_torque_calibration", line 33, in <module>
+[force_torque_calibration-1]     sys.exit(load_entry_point('force-torque-calibration==0.0.0', 'console_scripts', 'force_torque_calibration')())
+[force_torque_calibration-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[force_torque_calibration-1]   File "/home/oarbot_blue/fabric_ws/install/force_torque_calibration/lib/python3.12/site-packages/force_torque_calibration/main.py", line 16, in main
+[force_torque_calibration-1]     run_calibration(node)
+[force_torque_calibration-1]   File "/home/oarbot_blue/fabric_ws/install/force_torque_calibration/lib/python3.12/site-packages/force_torque_calibration/main.py", line 40, in run_calibration
+[force_torque_calibration-1]     node.move_arm_to_state(joint_angles)
+[force_torque_calibration-1]   File "/home/oarbot_blue/fabric_ws/install/force_torque_calibration/lib/python3.12/site-packages/force_torque_calibration/force_torque_calibration_node.py", line 98, in move_arm_to_state
+[force_torque_calibration-1]     raise RuntimeError("Calibration motion failed")
+[force_torque_calibration-1] RuntimeError: Calibration motion failed
+[ERROR] [force_torque_calibration-1]: process has died [pid 15237, exit code 1, cmd '/home/oarbot_blue/fabric_ws/install/force_torque_calibration/lib/force_torque_calibration/force_torque_calibration --ros-args -r __node:=force_torque_calibration -r __ns:=/oarbot_blue --params-file /tmp/launch_params_f3s8k92t'].

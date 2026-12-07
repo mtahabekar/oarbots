@@ -143,11 +143,11 @@
 
         <xacro:BFT_ROKS_KINOVA prefix="${prefix}" />
         <!-- Wrench moments are about the sensor measurement origin, not the arm connector.
-             Axis mappings preserve the existing Blue/Silver calibration convention. -->
+             Both robots' sensors are mounted the same way (Blue's 180 deg about z dropped 2026-12-07). -->
         <link name="${prefix}_ft_raw"/>
         <joint name="${prefix}_ft_raw_joint" type="fixed">
             <parent link="${prefix}_wrench"/><child link="${prefix}_ft_raw"/>
-            <origin xyz="0 0 0" rpy="0 0 ${J_PI if prefix == 'oarbot_blue/j2n6s300' else 0}"/>
+            <origin xyz="0 0 0" rpy="0 0 0"/>
         </joint>
         <link name="${prefix}_ft_measurement"/>
         <joint name="${prefix}_ft_measurement_joint" type="fixed">

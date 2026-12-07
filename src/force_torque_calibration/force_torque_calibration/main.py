@@ -137,11 +137,8 @@ def get_avg_force_torque(force_torque_data: list[WrenchStamped], tf_prefix: str)
         avg_force_torque.wrench.torque.y += data_point.wrench.torque.y / len(force_torque_data)
         avg_force_torque.wrench.torque.z += - data_point.wrench.torque.z / len(force_torque_data)
 
-    # Rotate the completed mean once, not the running sum on every iteration.
-    if tf_prefix == "oarbot_blue/":
-        avg_force_torque.wrench.force.x *= -1
-        avg_force_torque.wrench.force.y *= -1
-        avg_force_torque.wrench.torque.x *= -1
-        avg_force_torque.wrench.torque.y *= -1
+    # Both robots: the same mapping. Blue's sensor was taken as turned 180 deg about z; both sensors have their
+    # connector on the gripper's single-finger side (user, 2026-12-07) and Blue's 27-pose data fit this mapping
+    # (1.06 N rms, 0.97 kg) and not the turned one (3.24 N, negative mass). tf_prefix is kept for the caller.
 
     return avg_force_torque

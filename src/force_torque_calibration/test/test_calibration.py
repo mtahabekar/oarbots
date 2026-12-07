@@ -6,13 +6,14 @@ from force_torque_calibration.calibration_math import design_matrix, solve_calib
 
 
 @pytest.mark.parametrize('count', [1, 2, 3, 100])
-def test_blue_mean_has_one_axis_rotation(count):
+@pytest.mark.parametrize('prefix', ['oarbot_blue/', 'oarbot_silver/'])
+def test_mean_maps_axes_the_same_on_both_robots(count, prefix):
     message = WrenchStamped()
     message.wrench.force.x, message.wrench.force.y, message.wrench.force.z = 1., 2., 3.
     message.wrench.torque.x, message.wrench.torque.y, message.wrench.torque.z = 4., 5., 6.
-    mean = get_avg_force_torque([message]*count, 'oarbot_blue/')
-    assert np.allclose([mean.wrench.force.x,mean.wrench.force.y,mean.wrench.force.z], [1,-2,-3])
-    assert np.allclose([mean.wrench.torque.x,mean.wrench.torque.y,mean.wrench.torque.z], [4,-5,-6])
+    mean = get_avg_force_torque([message]*count, prefix)
+    assert np.allclose([mean.wrench.force.x,mean.wrench.force.y,mean.wrench.force.z], [-1,2,-3])
+    assert np.allclose([mean.wrench.torque.x,mean.wrench.torque.y,mean.wrench.torque.z], [-4,5,-6])
 
 
 def test_recovers_known_payload_and_bias():

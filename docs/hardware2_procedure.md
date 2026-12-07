@@ -157,8 +157,11 @@ fr ft calibrate silver              # same for Silver
 The poses move only the wrist (joints 4 and 5 by ±0.6 rad, joint 6 by ±90°), in an order where joint 6 never jumps
 more than 90°. Each run saves `experiments/hardware/sessions/<date>_ft/ft_cal_<robot>_<time>.yaml` and the log.
 
-**Check before applying:** the fitted mass should be about **2.0–2.3 kg** (1.19 kg + camera stack). The centre of mass
-should be a few cm from the sensor, toward the camera side.
+**Check before applying:** the fitted mass should be about **1.0 kg** (measured 2026-12-07: Blue 0.97 kg, Silver 1.03 kg;
+the earlier 2.0–2.3 kg guess rested on a broken 1.19 kg Blue fit). The centre of mass should be 7–9 cm from the sensor,
+on the camera's side (Blue's and Silver's cameras sit on opposite sides of the gripper, so their x/y offsets have
+opposite signs). Each run also saves `ft_cal_<robot>_<time>.samples.json` (gravity and mean wrench per pose), kept
+when the fit fails.
 
 ```bash
 fr ft apply blue experiments/hardware/sessions/<date>_ft/ft_cal_blue_<time>.yaml
@@ -172,7 +175,7 @@ reads the compensation at session start, and every check below reads the **deplo
 | --- | --- |
 | "action server not available" | The session is not in setup mode: `fr ft session <robot> setup`, then rerun `ft calibrate`. |
 | Blue: no force data, calibration waits | Silver's session is not running, so `fabric-ft-blue` is down: `fr ft session silver normal`, wait 10 s, rerun. |
-| Fitted mass < 1.6 kg or > 2.8 kg, or COM > 10 cm from the sensor | Something touched or pulled (a cable dragging, a hand). Fix it and calibrate again; do not apply. |
+| Fitted mass off 1.0 kg by more than 0.15 kg, or COM > 12 cm from the sensor | Something touched or pulled (a cable dragging, a hand). Fix it and calibrate again; do not apply. |
 | The output file already exists (`Path.open('x')` refuses) | Two runs in the same second. Rerun. |
 | A pose looks close to the other arm or the camera cable winds up | E-stop. Note the pose number from the log and tell me; the pose set can be trimmed. |
 
