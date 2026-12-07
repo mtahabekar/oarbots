@@ -5,6 +5,8 @@ from rclpy.qos import qos_profile_sensor_data
 from rclpy.time import Time
 from rcl_interfaces.msg import ParameterDescriptor
 import csv
+import numpy as np
+import yaml
 from kinova_msgs.action import ArmJointAngles
 from kinova_msgs.msg import JointAngles
 from geometry_msgs.msg import WrenchStamped, Vector3Stamped
@@ -29,6 +31,17 @@ class ForceTorqueCalibration(Node):
         self.motion_timeout = self.declare_parameter("motion_timeout_sec", 60.0).value
         self.collection_timeout = self.declare_parameter("collection_timeout_sec", 5.0).value
         self.settle_tolerance = self.declare_parameter("settle_tolerance_deg", 1.5).value
+        # The robot's force correction (force_gain_matrix in its oarbot_<robot>_ft.yaml, the same the compensation uses),
+        # applied to the mean force before the fit so mass and biases come out in corrected units. "" = none.
+        self.force_gain = np.eye(3)
+        gain_file = self.declare_parameter("force_gain_file", "").value
+        if gain_file:
+            values = yaml.safe_load(Path(gain_file).read_text())["/**"]["ros__parameters"].get("force_gain_matrix", [])
+            if values:
+                if len(values) != 9 or not all(isfinite(float(v)) for v in values):
+                    raise ValueError("force_gain_matrix must contain 9 finite values")
+                self.force_gain = np.array(values, dtype=float).reshape(3, 3)
+            self.get_logger().info(f"Force gain from {gain_file}: {self.force_gain.round(3).tolist()}")
         if not all(isfinite(v) and v > 0 for v in (self.motion_timeout, self.collection_timeout)):
             raise ValueError("Timeouts must be finite and positive")
         self.stop_client = self.create_client(Stop, "kinova/j2n6s300_driver/in/stop")

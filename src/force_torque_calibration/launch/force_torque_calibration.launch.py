@@ -23,6 +23,7 @@ def generate_launch_description() -> LaunchDescription:
         joint_angles_csv_argument,
         DeclareLaunchArgument("allow_motion", default_value="false"),
         DeclareLaunchArgument("output_file", default_value=""),
+        DeclareLaunchArgument("force_gain_file", default_value=""),
         OpaqueFunction(function=verify_oarbot_namespace),
         Node(
             package="force_torque_calibration",
@@ -33,7 +34,8 @@ def generate_launch_description() -> LaunchDescription:
                 "joint_angles_csv": LaunchConfiguration(joint_angles_csv_string),
                 "tf_prefix": LaunchConfiguration(oarbot_namespace_string),
                 "allow_motion": ParameterValue(LaunchConfiguration("allow_motion"), value_type=bool),
-                "output_file": ParameterValue(LaunchConfiguration("output_file"), value_type=str)
+                "output_file": ParameterValue(LaunchConfiguration("output_file"), value_type=str),
+                "force_gain_file": ParameterValue(LaunchConfiguration("force_gain_file"), value_type=str)
             }]
         )
     ])

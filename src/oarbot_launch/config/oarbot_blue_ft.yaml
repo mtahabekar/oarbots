@@ -1,23 +1,34 @@
-# Measured 2026-12-07 with the cell's tool, camera and cables (fabric_run.sh ft calibrate; ft_cal_blue_144720_refit.yaml).
+# Measured 2026-12-07 with the cell's tool, camera and cables (fabric_run.sh ft calibrate; ft_cal_blue_144720_gain.yaml).
 # Previous values (Jazzy port, without the camera stack): git history of this file.
 {
   "/**": {
     "ros__parameters": {
-      "end_effector_mass": 0.9661358409352304,
+      "end_effector_mass": 1.2507251582337278,
       "center_of_mass_vector": [
-        0.03539501028202657,
-        -0.0038538856762389026,
-        -0.08528025498837553
+        0.027341249033503635,
+        -0.0029769746408073224,
+        -0.0658756324888503
       ],
       "force_bias_vector": [
-        -2.142326137690105,
-        -16.995931117651455,
-        3.6072551156096457
+        -1.6655464017080763,
+        -22.900181670352357,
+        5.355342830625029
       ],
       "torque_bias_vector": [
-        0.13089774451209488,
-        -0.15957380283408623,
-        -0.10308062278818089
+        0.13089774451209707,
+        -0.15957380283408718,
+        -0.10308062278818358
+      ],
+      "force_gain_matrix": [
+        1.23631,
+        -0.04554,
+        -0.1287,
+        -0.08458,
+        1.36974,
+        -0.11562,
+        -0.06141,
+        -0.01728,
+        0.93403
       ]
     }
   }

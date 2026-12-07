@@ -34,6 +34,7 @@ RokubiForceTorquePublisher::RokubiForceTorquePublisher() : Node("rokubi_force_to
   com_ = vector_parameter("center_of_mass_vector");
   force_bias_ = vector_parameter("force_bias_vector");
   torque_bias_ = vector_parameter("torque_bias_vector");
+  force_gain_ = rokubi::gain_from_values(declare_parameter<std::vector<double>>("force_gain_matrix", std::vector<double>{}));
   blue_ = prefix_ == "oarbot_blue/";
   tf_buffer_ = std::make_unique<tf2_ros::Buffer>(get_clock());
   tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);
@@ -113,7 +114,7 @@ void RokubiForceTorquePublisher::poll() {
       tf2::fromMsg(sample.msg.wrench.torque, raw_torque);
       // Same sensor origin; rotate axes only. URDF documents these two frames.
       rokubi::compensate(raw_force, raw_torque, blue_, gravity,
-                         rokubi::Calibration{mass_, com_, force_bias_, torque_bias_}, f, t);
+                         rokubi::Calibration{mass_, com_, force_bias_, torque_bias_, force_gain_}, f, t);
       auto output = sample.msg;
       output.header.frame_id = calibrated_frame_;
       output.wrench.force = tf2::toMsg(f);

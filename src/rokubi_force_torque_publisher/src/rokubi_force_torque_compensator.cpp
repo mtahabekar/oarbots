@@ -37,6 +37,8 @@ public:
     calibration_.com = vector_parameter("center_of_mass_vector");
     calibration_.force_bias = vector_parameter("force_bias_vector");
     calibration_.torque_bias = vector_parameter("torque_bias_vector");
+    calibration_.force_gain = rokubi::gain_from_values(
+      declare_parameter<std::vector<double>>("force_gain_matrix", std::vector<double>{}));
     blue_ = prefix_ == "oarbot_blue/";
     tf_buffer_ = std::make_unique<tf2_ros::Buffer>(get_clock());
     tf_listener_ = std::make_shared<tf2_ros::TransformListener>(*tf_buffer_);

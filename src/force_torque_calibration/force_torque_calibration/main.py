@@ -96,6 +96,7 @@ def run_calibration(node) -> None:
         vector[4, 0] = avg_force_torque.wrench.torque.y
         vector[5, 0] = avg_force_torque.wrench.torque.z
 
+        vector[:3, 0] = node.force_gain @ vector[:3, 0]
         matrix_stack = np.vstack((matrix_stack, matrix))
         vector_stack = np.vstack((vector_stack, vector))
         raw = np.mean([[m.wrench.force.x, m.wrench.force.y, m.wrench.force.z, m.wrench.torque.x, m.wrench.torque.y,

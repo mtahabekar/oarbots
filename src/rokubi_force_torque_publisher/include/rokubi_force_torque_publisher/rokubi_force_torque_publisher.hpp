@@ -5,6 +5,7 @@
 #include "rclcpp/rclcpp.hpp"
 #include "geometry_msgs/msg/wrench_stamped.hpp"
 #include "diagnostic_msgs/msg/diagnostic_array.hpp"
+#include "tf2/LinearMath/Matrix3x3.hpp"
 #include "tf2/LinearMath/Vector3.hpp"
 #include "tf2_ros/buffer.hpp"
 #include "tf2_ros/transform_listener.hpp"
@@ -21,6 +22,7 @@ private:
   std::string prefix_, raw_frame_, calibrated_frame_, gravity_frame_;
   double mass_, max_age_;
   tf2::Vector3 com_, force_bias_, torque_bias_;
+  tf2::Matrix3x3 force_gain_;
   bool blue_;
   uint16_t sensor_status_ = 0;
   uint32_t sensor_timestamp_ = 0;

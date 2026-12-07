@@ -942,7 +942,8 @@ PY
                 stamp="$(date +%H%M%S)"; remote="$rws/run/ft_cal_${robot}_$stamp.yaml"
                 scripts/hw/lab.sh session "$robot" exec ros2 launch force_torque_calibration force_torque_calibration.launch.py \
                     "oarbot_namespace:=oarbot_$robot/" "joint_angles_csv:=$rws/experiments/hardware/cell/ft_poses_$robot.csv" \
-                    allow_motion:=true "output_file:=$remote" 2>&1 | tee "$out/calibrate_${robot}_$stamp.log"
+                    allow_motion:=true "output_file:=$remote" "force_gain_file:=$rws/src/oarbot_launch/config/oarbot_${robot}_ft.yaml" \
+                    2>&1 | tee "$out/calibrate_${robot}_$stamp.log"
                 # per-pose gravity and mean wrench, written before the fit (kept when the fit fails)
                 scripts/hw/lab.sh session "$robot" exec cat "$remote.samples.json" 2>/dev/null | grep -v QSocket > "$out/ft_cal_${robot}_$stamp.samples.json"
                 scripts/hw/lab.sh session "$robot" exec cat "$remote" > "$out/ft_cal_${robot}_$stamp.yaml" \
