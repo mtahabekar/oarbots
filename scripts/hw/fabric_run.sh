@@ -107,6 +107,12 @@
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
 #                                       (scripts/hw/base_check.py; also cell_up.sh step 7)
+#   fabric_run.sh bases-goto plan|go [--layout NAME] [robot=x,y,yaw_deg ...] [--margin M] [--vmax V] [--tol M,DEG]
+#                                       drive the Dingo bases to goal poses (world frame) on OMPL-planned, collision-
+#                                       free paths over an overhead-depth map, one robot at a time; the tablet's toggle
+#                                       deadman starts, stops and resumes. plan: map and preview only. The tablet runs
+#                                       its deadman publisher alone meanwhile (GUI restored after). Named goals in
+#                                       experiments/hardware/cell/base_layouts.yaml (scripts/hw/base_goto.py)
 #   fabric_run.sh review <run_dir>      after a run: per arm, commanded vs delivered speed, box faces, where it
 #                                       stopped; the twin's faults while enabled (scripts/hw/run_review.py)
 #   fabric_run.sh audit <run_dir>       offline: twin and estimator against raw depth, and the real sheet's clearance
@@ -782,6 +788,21 @@ PY
         export PYTHONPATH="$repo/experiments/sim_eval/analysis:$repo/src/fabric_sim_cell:$PYTHONPATH"
         ~/venvs/fabric_ros/bin/python "$script" "$@" ;;
     bases) python3 "$here/base_check.py" "${1:-10}" ;;
+    bases-goto)
+        # The tablet GUI publishes base commands, base_enable and the control mode: the guard trips on two publishers,
+        # so it runs only its deadman/E-stop publisher (toggle) while this drives. Restored on exit, also on Ctrl+C.
+        venv=~/venvs/base_nav/bin/python
+        [ -x "$venv" ] || { echo "OMPL venv missing: python3 -m venv --system-site-packages ~/venvs/base_nav && ~/venvs/base_nav/bin/pip install ompl" >&2; exit 1; }
+        mode="${1:-plan}"
+        if [ "$mode" = go ]; then
+            scripts/hw/lab.sh session tablet stop >/dev/null 2>&1
+            scripts/hw/lab.sh session tablet start-deadman | sed 's/^/  tablet: /' || exit 1
+            restore_tablet() { scripts/hw/lab.sh session tablet stop >/dev/null 2>&1; scripts/hw/lab.sh session tablet start | sed 's/^/  tablet: /'; echo "Tablet GUI restored: set its modes again (Fabric Follow etc.)"; }
+            trap restore_tablet EXIT
+            sleep 4
+        fi
+        ros_env
+        "$venv" -u "$here/base_goto.py" "$@" ;;
     material)  # the sheet in the cell (force test, second fabric): mass and bending into twin.yaml and estimator.yaml
         # material set <name> <mass_g> [bend_Nm]: backup in sessions/<date>_material/<name>_<time>/; the name goes into
         # experiments/hardware/cell/material.txt and every run's condition.txt (SHEET=). The sheet must be cut to the

@@ -4,6 +4,8 @@
 #   fabric_session.sh start-cell <cell_dir>    helper: wrist perception and CBF bridge; nuc: overhead perception
 #   fabric_session.sh start-bridge [--box X Y Z] helper only: CBF bridge executing the simulated cell's twin
 #   fabric_session.sh start-cell-bridge <cell_dir> helper only: CBF bridge for the real cell (its bridge.yaml), alone
+#   fabric_session.sh start-deadman            tablet only: the deadman/E-stop Arduino publisher alone (toggle), no GUI,
+#                                              for scripts that drive the bases (base_goto.py)
 #   fabric_session.sh stop | status | logs [cell]
 #   fabric_session.sh exec <command...>        run a command in the foreground with the session's ROS settings
 # From the laptop: scripts/hw/lab.sh session <blue|silver|tablet|nuc> <command> [args...]
@@ -115,6 +117,14 @@ case "$cmd" in
             launch_unit fabric-stack ros2 launch "$ws/src/oarbot_launch/launch/tablet_gui.launch.py" "gui_python:=$ws/.venv/bin/python3" "deadman_mode:=toggle" "$@"
         fi
         record start "$@" ;;
+    start-deadman)
+        [ "$role" = tablet ] || { echo "start-deadman runs on the tablet" >&2; exit 2; }
+        stock_running && { echo "The stock tablet GUI is running. Close it first." >&2; exit 1; }
+        unit_active fabric-stack && { echo "fabric-stack is already running (stop it first)" >&2; exit 1; }
+        launch_unit fabric-stack ros2 run tablet_arduino_publisher tablet_arduino_publisher --ros-args -r __ns:=/tablet_gui \
+            -r __node:=tablet_arduino_publisher -p com_port:=/dev/ttyACM0 -p arduino_deadman_switch_topic:=deadman \
+            -p arduino_e_stop_topic:=e_stop -p deadman_mode:=toggle
+        record start-deadman ;;
     start-cell)
         [ "$role" = helper ] || [ "$role" = camera ] || { echo "start-cell runs on the helpers and the NUC" >&2; exit 2; }
         cell_dir="${1:?usage: start-cell <absolute cell_dir>}"
