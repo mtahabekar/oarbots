@@ -962,6 +962,23 @@ PY
                     2>&1 | tee "$out/validate_${robot}_${mode}_$stamp.log"
                 grep '^RESULT ' "$out/validate_${robot}_${mode}_$stamp.log" | sed 's/^RESULT //' > "$out/validate_${robot}_${mode}_$stamp.json"
                 echo "saved $out/validate_${robot}_${mode}_$stamp.json" ;;
+            slip)   # D2 grip slip, spoken cues: n pulls along the edge then n along the diagonal, 20 s each, 15 s to re-seat
+                n="${1:-3}"
+                for dir in edge diag; do
+                    for i in $(seq 1 "$n"); do
+                        what="along the $([ $dir = edge ] && echo edge || echo diagonal)"
+                        spd-say -w -r -10 "${robot^}, pull $i $what. Hands off for two seconds." >/dev/null 2>&1
+                        echo "### $robot slip_${dir}_$i: pull $what, slowly harder until the corner slides"
+                        "$0" ft validate "$robot" record --seconds 20 --label "slip_${dir}_$i" 2>&1 | while IFS= read -r line; do
+                            case "$line" in
+                                recording*) spd-say -r -10 "Pull now, slowly harder, until the corner slides." >/dev/null 2>&1; echo "  $line" ;;
+                                *peak*|saved*) echo "  $line" ;;
+                            esac
+                        done
+                        spd-say -w -r -10 "Stop. Re-seat the corner." >/dev/null 2>&1; sleep 15
+                    done
+                done
+                spd-say -r -10 "${robot^} slip recordings done." >/dev/null 2>&1 ;;
             session)   # setup: Kinova position actions, no velocity guard (calibrate, validate rest/motion); normal: as for runs
                 case "${1:-}" in
                     setup) scripts/hw/lab.sh session "$robot" stop >/dev/null 2>&1; scripts/hw/lab.sh session "$robot" start setup_mode:=true | tail -1 ;;
@@ -969,7 +986,7 @@ PY
                     *) echo "ft session <robot> setup|normal" >&2; exit 2 ;;
                 esac
                 [ "$robot" = silver ] && echo "Silver's session also hosts Blue's F/T node (fabric-ft-blue): it restarted with it." ;;
-            *) echo "ft poses|calibrate|apply|validate|session" >&2; exit 2 ;;
+            *) echo "ft poses|calibrate|apply|validate|slip|session" >&2; exit 2 ;;
         esac ;;
     review) ros_env; python3 "$here/run_review.py" "${1:?review <run_dir>}" ;;
     audit) offline_env; ~/venvs/fabric_ros/bin/python "$here/twin_audit.py" "${1:?audit <run_dir>}" "${@:2}" ;;
