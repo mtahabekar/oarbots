@@ -48,6 +48,7 @@ class Checker:
         self.node = rclpy.create_node('ft_validate', namespace=f'oarbot_{robot}')
         self.prefix = f'oarbot_{robot}/'
         self.samples = []   # (t, force in base_link)
+        self.sensor = []    # force in the measurement frame (what a tare in the F/T node would subtract)
         self.tf = Buffer(); self.listener = TransformListener(self.tf, self.node)
         self.node.create_subscription(WrenchStamped, 'force_torque_calibrated', self.wrench, qos_profile_sensor_data)
         self.action = None
@@ -59,6 +60,7 @@ class Checker:
             return
         f = msg.wrench.force
         self.samples.append((time.monotonic(), quat_matrix(t.transform.rotation) @ np.array([f.x, f.y, f.z])))
+        self.sensor.append(np.array([f.x, f.y, f.z]))
 
     def spin(self, seconds):
         end = time.monotonic()+seconds
@@ -66,7 +68,7 @@ class Checker:
             rclpy.spin_once(self.node, timeout_sec=.05)
 
     def mean(self, seconds):
-        self.samples.clear(); self.spin(seconds)
+        self.samples.clear(); self.sensor.clear(); self.spin(seconds)
         if len(self.samples) < 10:
             raise RuntimeError('no compensated force (is the F/T node running with its calibration?)')
         return np.mean([f for _, f in self.samples], axis=0), len(self.samples)/seconds
@@ -109,17 +111,30 @@ def main():
     ap.add_argument('--poses')
     ap.add_argument('--masses', nargs='*', type=float, default=[.2, .5, 1.])
     ap.add_argument('--minutes', type=float, default=10.)
+    ap.add_argument('--tare', action='store_true',
+                    help='rest: zero at the current pose first (the start pose) and report each pose against it, in the sensor '
+                         'frame (as a tare in the F/T node would) and in base_link; with --poses near the start pose')
     a = ap.parse_args()
     c = Checker(a.robot)
     c.spin(2.)
     result = dict(robot=a.robot, mode=a.mode, time=time.strftime('%F %T'))
     if a.mode == 'rest':
         rows = []
+        if a.tare:
+            tare_base, _ = c.mean(3.)
+            tare_sensor = np.mean(c.sensor, axis=0)
+            result.update(tare_base_n=tare_base.round(3).tolist(), tare_sensor_n=tare_sensor.round(3).tolist())
+            print(f'tare at the current pose: |f| {np.linalg.norm(tare_base):.2f} N', flush=True)
         for k, q in enumerate(read_poses(a.poses)):
             print(f'pose {k+1}: moving', flush=True)
             c.move(q); c.spin(5.)
             f, rate = c.mean(2.)
-            rows.append(dict(pose=k+1, force_base_n=f.round(3).tolist(), norm_n=float(np.linalg.norm(f)), rate_hz=rate))
+            row = dict(pose=k+1, force_base_n=f.round(3).tolist(), norm_n=float(np.linalg.norm(f)), rate_hz=rate)
+            if a.tare:
+                fs = np.mean(c.sensor, axis=0)
+                row.update(untared_norm_n=row['norm_n'], tared_base_norm_n=float(np.linalg.norm(f - tare_base)),
+                           norm_n=float(np.linalg.norm(fs - tare_sensor)))   # judged: the sensor-frame tare (as in the node)
+            rows.append(row)
             print(f'  |f| {rows[-1]["norm_n"]:.2f} N  ({rate:.0f} Hz)', flush=True)
         norms = [r['norm_n'] for r in rows]
         result.update(poses=rows, median_n=float(np.median(norms)), max_n=float(np.max(norms)),
