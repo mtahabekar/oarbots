@@ -358,9 +358,11 @@ case "$cmd" in
         cell="$repo/experiments/hardware/cell"
         if [ "$cmd" = warmup-twin ]; then
             cell="$run/cell"; rm -f "$cell/obstacle.yaml"; cp experiments/hardware/cell/fabric_cell.rviz "$cell/"
-            python3 - "$cell/twin.yaml" "$profile" "${PULL_STEPS:-0.005 0.01 0.015 0.02 0.03 0.04}" "${PULL_ABORT_N:-8}" <<'PY' || exit 1
+            python3 - "$cell/twin.yaml" "$profile" "${PULL_STEPS:-0.005 0.01 0.015 0.02 0.03 0.04}" "${PULL_ABORT_N:-3.5 7.0}" <<'PY' || exit 1
 import sys, yaml
-path, profile, steps, abort = sys.argv[1], sys.argv[2], sys.argv[3], float(sys.argv[4])
+path, profile, steps = sys.argv[1], sys.argv[2], sys.argv[3]
+abort = [float(x) for x in sys.argv[4].split()]
+abort = abort[0] if len(abort) == 1 else abort  # one value, or Blue Silver
 config = yaml.safe_load(open(path))
 config['obstacle'] = dict(config['obstacle'], center=[0.0, 0.0, -50.0], half_extents=[0.1, 0.1, 0.1])
 config.setdefault('runtime', {})['warmup_only'] = True
@@ -369,15 +371,15 @@ config.setdefault('stretch_guard', {})['enabled'] = False
 note = '# Empty work area for the warm-up: virtual collider 50 m below the cell (fabric_run.sh warmup-twin).\n'
 if profile == 'pull':
     # Force test: pull staircase only (robots away from the hands, slowly, long holds), ended on the measured pull.
-    # PULL_ABORT_N default 8 N is a PLACEHOLDER: above the 5.7 N (1 s mean, p95) the November carries put on the grips
-    # without slip; replace it by half the measured grip slip force (fabric-hardware-test-guide.md section 3.4).
+    # PULL_ABORT_N default "3.5 7.0" (Blue Silver): half the grip slip force measured 2026-12-07 (Blue ~6.9 N, its
+    # gripper unpowered; Silver ~13.9 N; lab log section D). One value applies to both robots.
     config['warmup'] = dict(insets_m=[], pull_m=[float(x) for x in steps.split()], pull_abort_n=abort,
                             speed_mps=0.01, hold_sec=4.0, settle_sec=3.0)
-    note += f'# PROFILE=pull: pull staircase {steps} m, abort above {abort:g} N measured pull change (placeholder unless set).\n'
+    note += f'# PROFILE=pull: pull staircase {steps} m, abort above {abort} N measured pull change (Blue Silver).\n'
 open(path, 'w').write(note + yaml.safe_dump(config, sort_keys=False))
 PY
             echo "Warm-up profile: $cell (CBF OFF, stretch guard OFF; scripted trajectory only). The area under the sheet must be clear."
-            [ "$profile" = pull ] && echo "PULL STAIRCASE: robots step AWAY from the hands (${PULL_STEPS:-0.005 0.01 0.015 0.02 0.03 0.04} m), end above ${PULL_ABORT_N:-8} N. Person: draw the sheet just taut, then hold still; start with fabric_run.sh warmup --nominal --wait 30"
+            [ "$profile" = pull ] && echo "PULL STAIRCASE: robots step AWAY from the hands (${PULL_STEPS:-0.005 0.01 0.015 0.02 0.03 0.04} m), end above ${PULL_ABORT_N:-3.5 7.0} N (Blue Silver). Person: draw the sheet just taut, then hold still; start with fabric_run.sh warmup --nominal --wait 30"
         elif [ "${NO_OBSTACLE:-0}" = 1 ]; then
             # Baseline run with no obstacle: the detected obstacle is not used and twin.yaml's virtual box goes 50 m
             # below the cell (it would otherwise be a 44 x 44 x 32 cm box at the cell centre). CBF and stretch guard ON.

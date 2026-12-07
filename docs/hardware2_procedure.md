@@ -248,8 +248,10 @@ someone loads the grip by hand. It reports the peak, its time, the p95 and a 10 
    the robot on that side records (`--seconds 120 --label comfort`). Note the comfortable level.
 
 Then set, and write in the lab log:
-- `PULL_ABORT_N` = ½ × slip force (the smaller robot). Default placeholder 8 N.
-- `FORCE_LIMIT_N` = the smallest of: arm margin, ½ × slip force, the comfortable pull.
+- `PULL_ABORT_N` = ½ × slip force per robot, as `PULL_ABORT_N="<Blue> <Silver>"` (one value means both). Default
+  `"3.5 7.0"`, measured 2026-12-07 (slip Blue ~6.9 N with its gripper unpowered, Silver ~13.9 N).
+- `FORCE_LIMIT_N` = the smallest of: arm margin, ½ × slip force, the comfortable pull (one value; 3.5 N on
+  2026-12-07, arm margin and comfort skipped).
 
 | Problem | What to do |
 | --- | --- |

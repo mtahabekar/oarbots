@@ -376,8 +376,17 @@ def test_pull_staircase_ends_on_the_measured_pull_and_on_a_stale_sensor(monkeypa
         if case == 'below':
             assert not node.warmup.aborted and node.warmup.pulling(during)
         else:
-            assert node.warmup.aborted.startswith('measured pull' if case == 'pull' else 'wrist force stale')
+            assert node.warmup.aborted.startswith('silver measured pull' if case == 'pull' else 'wrist force stale')
             assert [h['label'] for h in node.warmup.plan()] == ['start', 'return (aborted)']
+    for blue_change, ends in ((3., False), (4., True)):   # per-robot limits [Blue, Silver]: 3.5 N on Blue, 7 N on Silver
+        node, _, _ = controller()
+        node.warmup = WarmupScript(insets_m=(), pull_m=(.01, .02), pull_abort_n=[3.5, 7.], hold_sec=2., settle_sec=.5)
+        node.forces = [(clock[0], np.zeros(3)), (clock[0], np.zeros(3))]
+        FabricTwinNode.start_warmup(node, String(data='warmup_auto'))
+        during = node.twin_time+int((node.warmup.times[2]+.5)*1e9)
+        node.forces = [(clock[0], np.array([0., blue_change, 0.])), (clock[0], np.array([0., 6., 0.]))]  # Silver 6 < 7
+        FabricTwinNode.check_pull(node, during)
+        assert bool(node.warmup.aborted) == ends and (not ends or node.warmup.aborted.startswith('blue'))
     node, _, _ = controller()   # no force at the start: the staircase does not run at all
     node.warmup = WarmupScript(insets_m=(), pull_m=(.01,), pull_abort_n=5.)
     node.get_logger = lambda: SimpleNamespace(info=lambda m: None, warn=lambda m: None, error=lambda m: None)

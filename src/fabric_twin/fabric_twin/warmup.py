@@ -53,9 +53,11 @@ class WarmupScript:
         # Pull steps: increasing, each 0-4 cm beyond the start (a woven sheet held taut takes tens of newtons per cm)
         if pull and (min(pull) <= 0 or max(pull) > .04 or any(b <= a for a, b in zip(pull, pull[1:]))):
             raise ValueError('pull_m must be increasing steps between 0 and 0.04 m')
-        if not np.isfinite(pull_abort_n) or pull_abort_n < 0 or (pull and pull_abort_n <= 0):
+        # One value for both robots, or [Blue, Silver]: each grip holds a different force before it slips
+        abort = np.broadcast_to(np.asarray(pull_abort_n, float), (2,)).copy()
+        if not np.isfinite(abort).all() or abort.min() < 0 or (pull and abort.min() <= 0):
             raise ValueError('a pull staircase needs pull_abort_n > 0 (measured pull change that ends it)')
-        self.pull, self.pull_abort_n, self.aborted = pull, float(pull_abort_n), ''
+        self.pull, self.pull_abort_n, self.aborted = pull, abort, ''
         self.insets, self.speed, self.hold, self.settle, self.gain = insets, speed_mps, hold_sec, settle_sec, gain_per_s
         extra = np.array([transverse_m, lift_m, lateral_m], float)
         if not np.isfinite(extra).all() or np.any(extra < 0) or np.any(extra > .1):
@@ -211,11 +213,15 @@ class WarmupScript:
         speed = np.linalg.norm(velocity, axis=1, keepdims=True)
         return velocity*np.minimum(1., 2*self.speed/np.maximum(speed, 1e-12))
 
+    def abort_text(self):
+        a = self.pull_abort_n
+        return f'{a[0]:g} N' if a[0] == a[1] else ', '.join(f'{n} {v:g} N' for n, v in zip(ROBOTS, a))
+
     def summary(self):
         moves = [f'{n} {v*100:g} cm' for n, v in zip(('narrow', 'lift', 'shift'), self.extra) if v]
         moves += [f'hands {n} {v*100:g} cm' for n, v in self.person.items() if v]
         if self.pull:
-            moves.insert(0, f'pull {self.pull} m (abort above {self.pull_abort_n:g} N)')
+            moves.insert(0, f'pull {self.pull} m (abort above {self.abort_text()})')
         return (f'insets {self.insets} m' + (', ' + ', '.join(moves) if moves else '')
                 + f' at {self.speed} m/s, {self.duration:.0f} s')
 

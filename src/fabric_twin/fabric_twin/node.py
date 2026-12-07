@@ -627,10 +627,10 @@ class FabricTwinNode(Node):
         """End the pull staircase on a measured pull change above pull_abort_n, or when a wrist force goes stale."""
         if not self.warmup.pulling(time_ns) or self.warmup.aborted:
             return
-        change = self.measured_pull_change()
+        change, limit = self.measured_pull_change(), self.warmup.pull_abort_n
+        over = [k for k, c in enumerate(change) if c is not None and c > limit[k]]
         reason = ('wrist force stale' if any(c is None for c in change) else
-                  f'measured pull change {max(change):.1f} N > {self.warmup.pull_abort_n:g} N'
-                  if max(change) > self.warmup.pull_abort_n else '')
+                  '; '.join(f'{ROBOTS[k]} measured pull change {change[k]:.1f} N > {limit[k]:g} N' for k in over))
         if reason:
             self.warmup.abort(time_ns, reason)
             self.get_logger().warn(f'pull staircase ended, returning to the start: {reason}')
