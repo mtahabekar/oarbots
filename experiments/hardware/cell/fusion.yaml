@@ -8,8 +8,9 @@
     observation_topics:
     - /oarbot_blue/azure_kinect/fabric/gloves
     - /nuc/fabric/gloves
-    # Silver still publishes camera-local diagnostics. Its remounted wrist failed the
-    # world-alignment check (2026-11-19); restore this topic after hand–eye validation.
+    - /oarbot_silver/azure_kinect/fabric/gloves
+    # All available cameras, always (user, 2026-12-07). Silver was left out from 2026-11-19 (its remounted wrist failed
+    # the world-alignment check) until the 2026-12-07 wrist re-fit; hardware G2 (2026-12-07) ran without it.
     glove_tag_ids:
     - 21
     - 20

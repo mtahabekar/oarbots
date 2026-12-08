@@ -64,7 +64,9 @@ runtime:
   observation_topics:
   - /oarbot_blue/azure_kinect/fabric/observations
   - /nuc/fabric/observations
-  # Keep this source list aligned with fusion.yaml. Re-enable Silver after hand–eye validation.
+  - /oarbot_silver/azure_kinect/fabric/observations
+  # Keep this source list aligned with fusion.yaml. All available cameras, always (user, 2026-12-07); Silver's wrist
+  # was re-fitted that day (floor 0.69 deg / 0.2 cm, gloves 0.3 cm against the overhead). Hardware G2 ran without it.
   hand_topic: /fabric/hand_states
   robot_grip_frames:
   - oarbot_blue/fabric_grip
