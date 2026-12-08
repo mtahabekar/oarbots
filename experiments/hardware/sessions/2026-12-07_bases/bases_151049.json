@@ -1,0 +1,102 @@
+{
+ "oarbot_blue": {
+  "measured": {
+   "x": -0.7295,
+   "y": -0.8993,
+   "yaw_deg": 90.78
+  },
+  "calibration": {
+   "x": -0.7295,
+   "y": -0.8993,
+   "yaw_deg": 90.7799215428463
+  },
+  "dx_mm": 0.0,
+  "dy_mm": 0.0,
+  "dyaw_deg": 0.0,
+  "grip_shift_mm": 0.0,
+  "method": "corners",
+  "level": "OK",
+  "raw": {
+   "robot": "oarbot_blue",
+   "n": 151,
+   "how": [
+    "marker"
+   ],
+   "x": -0.7295,
+   "y": -0.8993,
+   "yaw_deg": 90.78,
+   "sd_mm": [
+    0.5,
+    0.4
+   ],
+   "sd_yaw_deg": 0.07,
+   "to_target_mm": 351.0,
+   "to_target_deg": -0.78,
+   "by_method": {
+    "marker": {
+     "n": 151,
+     "x": -0.7295,
+     "y": -0.8993,
+     "yaw_deg": 90.78,
+     "sd_mm": [
+      0.5,
+      0.4
+     ],
+     "sd_yaw_deg": 0.07
+    }
+   }
+  }
+ },
+ "oarbot_silver": {
+  "measured": {
+   "x": 0.6876,
+   "y": -0.8827,
+   "yaw_deg": 90.17
+  },
+  "calibration": {
+   "x": 0.6877,
+   "y": -0.8826,
+   "yaw_deg": 90.18006015371837
+  },
+  "dx_mm": -0.1,
+  "dy_mm": -0.1,
+  "dyaw_deg": -0.01,
+  "grip_shift_mm": 0.0,
+  "method": "corners",
+  "level": "OK",
+  "raw": {
+   "robot": "oarbot_silver",
+   "n": 151,
+   "how": [
+    "marker"
+   ],
+   "x": 0.6876,
+   "y": -0.8827,
+   "yaw_deg": 90.17,
+   "sd_mm": [
+    1.2,
+    0.2
+   ],
+   "sd_yaw_deg": 0.16,
+   "to_target_mm": 323.8,
+   "to_target_deg": -0.17,
+   "by_method": {
+    "marker": {
+     "n": 151,
+     "x": 0.6876,
+     "y": -0.8827,
+     "yaw_deg": 90.17,
+     "sd_mm": [
+      1.2,
+      0.2
+     ],
+     "sd_yaw_deg": 0.16
+    }
+   }
+  }
+ },
+ "time": "2026-12-07T15:10:49",
+ "seconds": 10.0,
+ "ok_mm": 10.0,
+ "fail_mm": 20.0
+}

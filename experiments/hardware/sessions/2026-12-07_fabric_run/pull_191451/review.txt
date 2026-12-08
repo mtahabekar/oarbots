@@ -1,0 +1,21 @@
+blue: commands for 1 s, grip range from its start: x -0/+0 cm, y -0/+0 cm, z -0/+0 cm
+   median 1.0 cm/s; grip [-0.41, -0.421, 1.033] -> [-0.41, -0.421, 1.033]; at most 0.0 cm past the box
+   t+   0 s  commanded  0.2 cm/s (mean vector [-0.0, 0.0, -0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+silver: commands for 1 s, grip range from its start: x -0/+0 cm, y -0/+0 cm, z +0/+0 cm
+   median 1.0 cm/s; grip [0.36, -0.415, 1.031] -> [0.36, -0.415, 1.031]; at most 0.0 cm past the box
+   t+   0 s  commanded  0.3 cm/s (mean vector [0.0, 0.0, -0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+twin while enabled: none (commands sent) 100 %
+warm-up start coefficients: bend x1, shear x1 (material version 0) (NOMINAL: a fit that keeps it proves nothing)
+warm-up at 19:16:04: commands on 100 % of the window, a twin fault 0 %
+   hold t+ 0.0- 3.4 s  target inset  -0 cm  reached blue -0.0 cm, silver -0.0 cm  start               3D error blue   4 mm, silver   4 mm
+   hold t+ 3.9- 7.9 s  target inset   0 cm  reached blue -0.0 cm, silver -0.0 cm  return (aborted)    3D error blue   0 mm, silver   0 mm
+   full 3D return error: blue 0.4 mm (xyz [-0.3, 0.3, 0.0] mm), silver 0.4 mm (xyz [0.3, 0.3, 0.1] mm)
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/run_review.py", line 169, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/run_review.py", line 87, in main
+    warmups(rows, corners, tc)
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/run_review.py", line 140, in warmups
+    smallest = min(h[2] for h in w['holds'] if h[2] > 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty

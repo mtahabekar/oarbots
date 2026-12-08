@@ -1,0 +1,13 @@
+# Grasp (start) pose per robot: arm joint angles in rad, in the driver's and the URDF's convention (as
+# /oarbot_<robot>/joint_states reports them). Since 2026-12-07 (hardware session 2, user): in Kinova Home's arm
+# configuration, a short joint move from Home, with the bases further apart (base_layouts.yaml hw2).
+# Written by scripts/hw/start_pose_solve.py for the bases in calibration.yaml; report in
+# experiments/hardware/sessions/2026-12-07_layout/start_pose.json. The November pose (217 deg from Home,
+# elbow and wrist flipped) is kept in grasp_november.yaml.
+source: 'near-Home start pose (scripts/hw/start_pose_solve.py, 2026-12-07 14:14):
+  span 0.77 m, forward 0.474 m, height 1.03 m, tool pitched 20.0 deg down from Home'
+robot_span_m: 0.77
+blue: [-1.8467527408226219, 3.20448273784127, 1.0225506334455916, -1.8613623719484376,
+  0.8852306335082407, 1.6190038260080075]
+silver: [1.7081819609714108, 2.950402895607881, 5.207796104609944, 1.8786347122490772,
+  -1.0361984880377817, -1.6565006130179558]

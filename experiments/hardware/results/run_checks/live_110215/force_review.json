@@ -1,0 +1,103 @@
+{
+  "run": "live_110215",
+  "motion_window_epoch_s": [
+    1796745764.4689803,
+    1796745855.0689821
+  ],
+  "motion_duration_s": 90.6000018119812,
+  "control_updates": 1360,
+  "methods": "Exact intersection of bag deadman, enable and both arm signals. Time-integrated centered 1 s mean of each force vector before magnitude, accounting for irregular sample spacing. Raw values also reported. No fitting performed.",
+  "robots": {
+    "blue": {
+      "limit_n": 5.5,
+      "sensor_rate_hz": 99.93338257368183,
+      "max_sensor_gap_s": 0.040022850036621094,
+      "sensor_samples_motion": 7557,
+      "measured_raw_n": {
+        "p50": 7.195052398608109,
+        "p95": 17.525376162253508,
+        "max": 39.269850324600725,
+        "fraction_above_limit": 0.6580653698557629
+      },
+      "measured_1s_n": {
+        "p50": 2.36325340406645,
+        "p95": 3.181117636223431,
+        "max": 4.027592564578115,
+        "fraction_above_limit": 0.0
+      },
+      "model_raw_n": {
+        "p50": 0.6727033168988332,
+        "p95": 2.034067643004846,
+        "max": 4.016991038078129,
+        "fraction_above_limit": 0.0
+      },
+      "model_1s_n": {
+        "p50": 0.6840555795332856,
+        "p95": 1.5888723297930458,
+        "max": 2.2368649117294805,
+        "fraction_above_limit": 0.0
+      },
+      "paired_1s_median_abs_error_n": 1.7168712682262632,
+      "paired_1s_spearman": -0.2099353013974444,
+      "paired_1s_bias_model_minus_sensor_n": -1.7168712682262632,
+      "quasi_static_holds": 1,
+      "change_1s_median_abs_error_n": 0.4664361689490269,
+      "change_1s_spearman": 0.01139807792359953
+    },
+    "silver": {
+      "limit_n": 11.1,
+      "sensor_rate_hz": 99.95481626233259,
+      "max_sensor_gap_s": 0.040116310119628906,
+      "sensor_samples_motion": 7595,
+      "measured_raw_n": {
+        "p50": 7.209580783704039,
+        "p95": 17.953586204915613,
+        "max": 42.10991399903528,
+        "fraction_above_limit": 0.23449637919684002
+      },
+      "measured_1s_n": {
+        "p50": 1.9473272217624231,
+        "p95": 3.214351725582259,
+        "max": 3.893336428363688,
+        "fraction_above_limit": 0.0
+      },
+      "model_raw_n": {
+        "p50": 0.5252331475843349,
+        "p95": 2.228415045977351,
+        "max": 5.3236586103919175,
+        "fraction_above_limit": 0.0
+      },
+      "model_1s_n": {
+        "p50": 0.45799436629633483,
+        "p95": 1.810475122712882,
+        "max": 3.1513952714791618,
+        "fraction_above_limit": 0.0
+      },
+      "paired_1s_median_abs_error_n": 1.389481330186491,
+      "paired_1s_spearman": 0.26789759166557664,
+      "paired_1s_bias_model_minus_sensor_n": -1.389481330186491,
+      "quasi_static_holds": 1,
+      "change_1s_median_abs_error_n": 0.5807252639506473,
+      "change_1s_spearman": 0.11376016702889144
+    }
+  },
+  "controller": {
+    "hard_relaxed_fraction": 0.0,
+    "fault_fraction": 0.021323529411764706,
+    "hard_slack_p50": 0.0,
+    "hard_slack_p95": 0.0,
+    "model_tension_fraction_above_limit": [
+      0.0,
+      0.0,
+      0.027205882352941177,
+      0.007352941176470588
+    ],
+    "strain_ks_fraction_above_one": [
+      0.5426470588235294,
+      0.5580882352941177,
+      0.524264705882353,
+      0.5191176470588236
+    ],
+    "controller_p95_ms": 5.850702499765248
+  }
+}

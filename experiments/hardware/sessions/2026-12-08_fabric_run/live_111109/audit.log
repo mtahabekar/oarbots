@@ -1,0 +1,138 @@
+written /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_fabric_run/live_111109/audit.json
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_fabric_run/live_111109",
+ "twin_vs_depth": {
+  "2": {
+   "points": 72771,
+   "median_mm": -2.8,
+   "mad_mm": 21.7,
+   "p95_abs_mm": 67.4,
+   "over_30mm": 0.353
+  },
+  "0": {
+   "points": 94566,
+   "median_mm": -1.1,
+   "mad_mm": 22.2,
+   "p95_abs_mm": 66.1,
+   "over_30mm": 0.35
+  },
+  "1": {
+   "points": 134934,
+   "median_mm": -7.9,
+   "mad_mm": 26.3,
+   "p95_abs_mm": 80.8,
+   "over_30mm": 0.445
+  }
+ },
+ "twin_vs_depth_map_mm": [
+  [
+   0,
+   -17,
+   -33,
+   -59,
+   9,
+   -80
+  ],
+  [
+   -4,
+   -21,
+   -38,
+   -33,
+   16,
+   28
+  ],
+  [
+   3,
+   -23,
+   -36,
+   -32,
+   2,
+   30
+  ],
+  [
+   25,
+   -11,
+   -35,
+   -34,
+   -13,
+   0
+  ],
+  [
+   20,
+   19,
+   -16,
+   -23,
+   -5,
+   -1
+  ],
+  [
+   14,
+   38,
+   20,
+   1,
+   23,
+   25
+  ]
+ ],
+ "estimate_vs_depth": {
+  "0": {
+   "points": 95610,
+   "median_mm": -1.7,
+   "mad_mm": 6.5,
+   "p95_abs_mm": 40.9,
+   "over_30mm": 0.078
+  },
+  "1": {
+   "points": 137611,
+   "median_mm": -5.5,
+   "mad_mm": 7.6,
+   "p95_abs_mm": 43.6,
+   "over_30mm": 0.083
+  },
+  "2": {
+   "points": 72891,
+   "median_mm": -3.0,
+   "mad_mm": 5.8,
+   "p95_abs_mm": 35.3,
+   "over_30mm": 0.064
+  }
+ },
+ "estimate_edge_strain_p95": 0.09,
+ "clearance_all_frames": {
+  "frames": 1337,
+  "twin_min_m": -0.047,
+  "real_p5_m": 0.088,
+  "real_min_m": -0.085,
+  "real_minus_twin_median_m": -0.004,
+  "real_minus_twin_p5_m": -0.092
+ },
+ "clearance_commands_on": {
+  "frames": 1092,
+  "twin_min_m": 0.034,
+  "real_p5_m": 0.087,
+  "real_min_m": 0.052,
+  "real_minus_twin_median_m": -0.003,
+  "real_minus_twin_p5_m": -0.092,
+  "frames_real_below_zero": 0,
+  "frames_with_depth_inside_prism": 0,
+  "note": "real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact"
+ },
+ "clearance_moving": {
+  "seconds": 84.0,
+  "frames": 985,
+  "twin_min_m": 0.066,
+  "real_p5_m": 0.087,
+  "real_min_m": 0.066,
+  "real_minus_twin_median_m": -0.002,
+  "real_minus_twin_p5_m": -0.042,
+  "frames_real_below_zero": 0,
+  "frames_real_within_margin": 89,
+  "margin_m": 0.095,
+  "frames_with_depth_inside_prism": 0,
+  "note": "deadman on and commands on (auto_start.log, 1 s resolution)"
+ },
+ "estimate_clearance_commands_on": {
+  "p5_m": 0.079,
+  "minus_twin_median_m": -0.008
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "source": "experiments/hardware/analysis/ft_filter_review.py",
+  "sha256": "787b89a9029cf56ca9a63f7b92713179bfe32425098378ef89f4323ece21d2a4",
+  "calibration_provenance": "../calibrated_ft/pipeline_provenance.json",
+  "settings": {
+    "rate_hz": 100,
+    "median_window_s": 0.5,
+    "lowpass_hz": 2.0,
+    "butterworth_order": 4,
+    "sliding_mean_s": 0.25,
+    "offset_time_constant_s": 10.0,
+    "offset_innovation_clip_n": 2.0
+  },
+  "held_out_runs": [
+    "110215",
+    "111109",
+    "111441",
+    "111807"
+  ],
+  "development_runs": [
+    "105115",
+    "105548"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "filter_source": "src/fabric_twin/fabric_twin/node.py: measured_pull_change; PULL_FILTER_SEC=0.5",
+  "calibration_formula_checks": 3166,
+  "max_formula_error_n": 8.140289677804162e-15,
+  "deployed_calibration_sha256": {
+    "oarbot_silver_ft.yaml": "703277978af991dab9d97c24ee3ac75677d4f359ceea4ff658b22472e5137379",
+    "oarbot_blue_ft.yaml": "13452df1c37fd79adbc15b5621e3de7ea42fb295d6093772ecc3c2b8ceb29e40"
+  },
+  "baseline_method": "Median filtered world-frame force over the two seconds before both bridges armed. Change excludes initial physical load as well as bias.",
+  "model_processing": "Same trailing 0.5 s per-axis median applied to world-frame twin force for matched-filter comparison. Raw twin/controller diagnostics retained.",
+  "additional_filter_study": "../filter_study/report.json"
+}

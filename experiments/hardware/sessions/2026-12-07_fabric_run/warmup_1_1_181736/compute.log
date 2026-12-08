@@ -1,0 +1,78 @@
+[INFO] [launch]: All log files can be found below /home/taha/.ros/log/2026-12-07-18-17-37-312966-taha-Legion-7-16IAX10-131484
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Using nominal grip transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_181736/cell/calibration.yaml (shadow run, no commands).
+[INFO] [calibration_publisher-1]: process started with pid [131488]
+[INFO] [fusion-2]: process started with pid [131489]
+[INFO] [observer-3]: process started with pid [131490]
+[INFO] [twin-4]: process started with pid [131491]
+[INFO] [parameter_bank-5]: process started with pid [131492]
+[INFO] [demo_markers-6]: process started with pid [131493]
+[INFO] [closed_fingers-7]: process started with pid [131494]
+[INFO] [rviz2-8]: process started with pid [131495]
+[INFO] [recorder-9]: process started with pid [131496]
+[INFO] [twin_recorder-10]: process started with pid [131497]
+[INFO] [run_bag-11]: process started with pid [131498]
+[rviz2-8] [INFO] [1796685457.883289164] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-8] [INFO] [1796685457.883418943] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[calibration_publisher-1] [INFO] [1796685457.891685535] [cell_calibration]: published 5 calibration transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_181736/cell/calibration.yaml
+[rviz2-8] [INFO] [1796685457.915553682] [rviz2]: Stereo is NOT SUPPORTED
+[run_bag-11] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796685457.919249745] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[run_bag-11] [INFO] [1796685457.919259696] [rosbag2_recorder]: Event publisher thread: Started
+[run_bag-11] [INFO] [1796685457.922695936] [rosbag2_recorder]: Starting recording to '/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_181736/bag'
+[run_bag-11] [INFO] [1796685457.931107822] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/fabric_cbf/arm'
+[run_bag-11] [INFO] [1796685457.931577815] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/fabric_cbf/arm'
+[run_bag-11] [INFO] [1796685457.932208444] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/warmup'
+[run_bag-11] [INFO] [1796685457.932612610] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/enable_commands'
+[run_bag-11] [INFO] [1796685457.932729901] [rosbag2_recorder]: Listening for topics...
+[run_bag-11] [INFO] [1796685457.932742105] [rosbag2_recorder]: Recording...
+[run_bag-11] [INFO] [1796685457.932788905] [rosbag2_recorder]: Topics discovery started.
+[run_bag-11] [WARN] [1796685458.045437307] [ROSBAG2_TRANSPORT]: Topic '/oarbot_blue/commands/joint/arm' has unknown type 'kinova_msgs/msg/JointVelocity' . Only topics with known type are supported. Reason: 'package 'kinova_msgs' not found, searching: [/home/taha/ros2_colcon_ws/install/fabric_cell, /home/taha/ros2_colcon_ws/install/fabric_sim_cell, /home/taha/ros2_colcon_ws/install/rokubi_force_torque_publisher, /home/taha/ros2_colcon_ws/install/oarbot_runtime, /home/taha/ros2_colcon_ws/install/oarbot_description, /home/taha/ros2_colcon_ws/install/joint_state_renamer, /home/taha/ros2_colcon_ws/install/fabric_twin, /home/taha/ros2_colcon_ws/install/fabric_reference_reconstruction, /home/taha/ros2_colcon_ws/install/fabric_state_estimator, /home/taha/ros2_colcon_ws/install/fabric_perception, /home/taha/ros2_colcon_ws/install/human_hand_tracking, /home/taha/ros2_colcon_ws/install/fabric_sim_experiments, /home/taha/ros2_colcon_ws/install/fabric_sim_bringup, /home/taha/ros2_colcon_ws/install/fabric_teleop, /home/taha/ros2_colcon_ws/install/fabric_state_msgs, /opt/ros/jazzy]
+[run_bag-11] [INFO] [1796685458.049960982] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/diagnostics'
+[run_bag-11] [INFO] [1796685458.082220560] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[run_bag-11] [INFO] [1796685458.086348633] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/joint_states'
+[run_bag-11] [INFO] [1796685458.103822008] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/joint_states'
+[run_bag-11] [INFO] [1796685458.112400647] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/force_torque_calibrated'
+[run_bag-11] [INFO] [1796685458.131448264] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/force_torque_raw'
+[run_bag-11] [INFO] [1796685458.136351871] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/diagnostics'
+[run_bag-11] [INFO] [1796685458.160674239] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/azure_kinect/fabric/gloves'
+[run_bag-11] [INFO] [1796685458.179843033] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/azure_kinect/fabric/diagnostics'
+[run_bag-11] [INFO] [1796685458.195625141] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/dingo/platform/emergency_stop'
+[run_bag-11] [INFO] [1796685458.226020966] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/dingo/platform/emergency_stop'
+[run_bag-11] [INFO] [1796685458.261247471] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/azure_kinect/fabric/observations'
+[run_bag-11] [INFO] [1796685458.266518101] [rosbag2_recorder]: Subscribed to topic '/tablet_gui/deadman'
+[run_bag-11] [INFO] [1796685458.303683727] [rosbag2_recorder]: Subscribed to topic '/tablet_gui/e_stop'
+[run_bag-11] [INFO] [1796685458.348310764] [rosbag2_recorder]: Subscribed to topic '/tf'
+[run_bag-11] [WARN] [1796685458.351848746] [ROSBAG2_TRANSPORT]: Topic '/oarbot_blue/commands/fabric_cbf/arm' has unknown type 'kinova_msgs/msg/PoseVelocity' . Only topics with known type are supported. Reason: 'package 'kinova_msgs' not found
+[rviz2-8] [INFO] [1796685458.366361183] [rviz2]: Stereo is NOT SUPPORTED
+[run_bag-11] [INFO] [1796685458.372935777] [rosbag2_recorder]: Subscribed to topic '/fabric/hand_states'
+[run_bag-11] [INFO] [1796685458.375993681] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/diagnostics'
+[run_bag-11] [INFO] [1796685458.397366440] [rosbag2_recorder]: Subscribed to topic '/nuc/preview/rgb/image_raw'
+[run_bag-11] [INFO] [1796685458.436621016] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/force_torque_raw'
+[run_bag-11] [INFO] [1796685458.461579818] [rosbag2_recorder]: Subscribed to topic '/nuc/preview/rgb/camera_info'
+[run_bag-11] [INFO] [1796685458.476368881] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/gloves'
+[run_bag-11] [INFO] [1796685458.496328884] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/gloves'
+[run_bag-11] [INFO] [1796685458.511829974] [rosbag2_recorder]: Subscribed to topic '/fabric/hand_tracking_status'
+[run_bag-11] [INFO] [1796685458.546435703] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/observations'
+[run_bag-11] [INFO] [1796685458.566350656] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/force_torque_calibrated'
+[run_bag-11] [INFO] [1796685458.584490837] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/diagnostics'
+[run_bag-11] [INFO] [1796685458.619488029] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/observations'
+[closed_fingers-7] [INFO] [1796685458.793628695] [blue_closed_fingers]: oarbot_blue: 6 finger links drawn closed in RViz (fingers [1.416, 1.541, 1.526], tips [0.0, 0.0, 0.0]; joint states untouched)
+[run_bag-11] [INFO] [1796685458.985811053] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/warmup_window'
+[run_bag-11] [INFO] [1796685458.990934603] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/cbf_debug'
+[run_bag-11] [INFO] [1796685458.993338644] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/corners'
+[run_bag-11] [INFO] [1796685459.002807376] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/state'
+[run_bag-11] [INFO] [1796685459.010259496] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/status'
+[run_bag-11] [INFO] [1796685459.020604012] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/fabric_cbf/cmd_world'
+[run_bag-11] [INFO] [1796685459.027720014] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/follower_cmd/silver'
+[run_bag-11] [INFO] [1796685459.034397793] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/follower_cmd/blue'
+[run_bag-11] [INFO] [1796685459.058765342] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/fabric_cbf/cmd_world'
+[run_bag-11] [INFO] [1796685459.252055651] [rosbag2_recorder]: Subscribed to topic '/fabric/bank/status'
+[run_bag-11] [INFO] [1796685459.257610596] [rosbag2_recorder]: Subscribed to topic '/fabric/material_parameters'
+[twin-4] [INFO] [1796685459.289876809] [fabric_twin]: fabric twin waiting for four grips; cloth library at /home/taha/ros2_colcon_ws/src/fabric_sim_isaacsim_newton
+[observer-3] [INFO] [1796685459.320246639] [fabric_state_estimator]: Preparing physics backend before accepting live captures
+[parameter_bank-5] [INFO] [1796685459.432219152] [fabric_parameter_bank]: parameter bank ready; depth from 2 cameras; starting scales bend x1, shear x1; search reach x19.9
+[run_bag-11] [INFO] [1796685463.564040394] [rosbag2_recorder]: Subscribed to topic '/fabric/estimated_state'
+[run_bag-11] [INFO] [1796685463.570324116] [rosbag2_recorder]: Subscribed to topic '/fabric/model'
+[run_bag-11] [INFO] [1796685463.571283971] [rosbag2_recorder]: Subscribed to topic '/fabric/predicted_states'
+[run_bag-11] [INFO] [1796685463.582906288] [rosbag2_recorder]: Subscribed to topic '/fabric/estimator_status'
+[twin-4] [INFO] [1796685465.343784137] [fabric_twin]: twin started from a surface between the grips in 3.8 s: 841 particles, obstacle clearance 50.408 m

@@ -1,0 +1,14 @@
+== live_105548  NUDGE=gated  motion 89 s in 1 interval(s)
+   checksums: OK
+   live glove fusion and estimator cameras: nuc, blue, silver
+   camera nuc    live 100 % of the motion
+   camera blue   live 100 % of the motion
+   camera silver live 100 % of the motion
+   human_left  unseen by the fused cameras: 0 gaps > 0.5 s, 0.0 s, longest 0.0 s
+   human_right unseen by the fused cameras: 1 gaps > 0.5 s, 2.4 s, longest 2.4 s
+   twin in motion: faults 1 %, capsule clearance min 4.9 cm, below 0 for 0.0 s
+   twin.npz       covers 100 % of the motion (1915 records)
+   estimate.npz   covers 100 % of the motion (1345 records)
+   twin.depth.npz frames per camera over the motion: 0: 100 %, 1: 100 %, 2: 100 %
+   bag 183 s, 183542 messages
+   ISSUES: human_right unseen 2.4 s

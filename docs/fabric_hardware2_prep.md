@@ -19,7 +19,7 @@ the twin adapts to a different fabric.
 | Item | State | Tested by |
 | --- | --- | --- |
 | F/T calibration (gates H5/H6) | Scripted end to end: pose set, calibration, apply, four validation modes. **Not run** (needs the arms). | Pose-set recovery in simulation (§1.3) |
-| Force claim | Twin now logs its own grip pull every update; pull-staircase profile; force-based stretch identification; `TWIN=force`, `FORCE=on` run conditions. Pilot on November data: **not testable from those runs** (§2.2). | Unit tests; synthetic identification recovers a known stiffness (§2.4) |
+| Force claim | Twin logs its own grip pull; `TWIN=force`, `FORCE=on` conditions exist. Active 8 Dec protocol uses normal carries (§2.5); carry-based fit/apply remains to be implemented. | Historical tool tests in §2.4; physical evaluation pending |
 | Workspace limits | Removed from the bridges (±10 m). | Config loads; warm-up test reads the swept region from its new place |
 | Moving bases | Implemented after the legacy velocity splitter; **off** (`base_mode: 'off'`) until the bench tests B1–B3. | 5 unit tests of the split, 1 guard test |
 | Nudging | Redesigned (`mode: gated`); November runs replay as they ran (`legacy`). | 3 new unit tests; replay of all 48 closed-loop runs (§4.3) |
@@ -102,14 +102,24 @@ can then be repeated on correct absolute forces.
 
 ## 2. Testing the force claim
 
+**Protocol update, 8 Dec 2026.** Normal full hand-following carries replace the pull staircase. The active sequence
+is development carries with the shape-fitted twin, force comparison, optional correction, frozen-model validation
+on fresh carries, then interleaved live force-on/off trials. Repeat on sheet B for material adaptation. The CBF uses
+twin-calculated force and wrist F/T provides the independent physical reference. The implementation inventory and
+6 Dec test results below describe the tools built at that time. Active operating instructions are in
+[hardware2_procedure.md, F–H](hardware2_procedure.md#f-force-validation-during-normal-carries-p1p3).
+
 ### 2.1 What would show it
 
-Two observable statements:
-1. **Physically meaningful.** At a quasi-static hold, the twin's pull on each robot grip (from its own mechanics,
-   at its material) matches the wrist sensor, within the sensor's accuracy, at holds not used to identify the material.
-2. **Adaptable to materials.** Force identifies the stretch stiffness of a sheet, which the shape cannot do: a taut
-   sheet has nearly the same shape at any stiffness. Two different fabrics give different identified stiffnesses,
-   each of which predicts its own held-out holds better than the other's.
+Three observable statements:
+1. **Force prediction.** During fresh normal carries, the frozen twin predicts the load measured at each wrist.
+   Report error in newtons, bias and peak underprediction over the observed load range, with quasi-static pauses
+   and moving intervals scored separately using the independently measured sensor uncertainty.
+2. **Control benefit.** With the frozen model's force constraint active, matched carries show reduced measured
+   load exceedances. Record clearance, grip slip and constraint activity alongside load.
+3. **Material adaptation.** On two real sheets, one common force limit adapts the permitted motion to the
+   sheet-specific twin. Compare with a grasp-distance baseline, and evaluate each frozen model against both
+   materials' held-out carries. The data must establish whether distinct material fits are identifiable.
 
 The shape fit already shows the problem. The cell's `twin.yaml` notes the fitted stretch at ×0.034–×0.040 of nominal
 at 8×6 and 16×10 with point grips, and at ×0.93–×1.13 at 12×8. Solver settings alone moved it by more than an order of
@@ -137,7 +147,7 @@ Grip-pair extension, the physical cause of pull, was checked as a third variable
 **Conclusion.** The November carries never loaded the grips enough to test force. The cloth pull was under about 1 N.
 While the arm moves, the 100 Hz sensor is dominated by motion vibration (about 5 N p50 unfiltered), and at rest its
 noise is 0.26 N. The data neither supports nor contradicts the claim. A test must load the grips on purpose and
-measure at quasi-static holds: §2.3.
+include quasi-static pauses within the normal carries: §2.5.
 
 ### 2.3 What was built
 
@@ -150,7 +160,7 @@ measure at quasi-static holds: §2.3.
 | Apply | `fabric_run.sh pull-apply <run> [solver]` | Writes `experiments/hardware/cell/stretch_force.yaml`, with the sheet it was identified on (`cell/material.txt`). Refuses when the best grid point is at the end of the grid. |
 | Second sheet | `fabric_run.sh material bend <mass_g> <l_cm>…`, `material set <name> <mass_g> [G]`, `show`, `restore <backup>` | Peirce cantilever bending (ASTM D1388, as on 17 Nov: G = W (l/2)³, reproduces November's 1.39e-5 N·m); areal density into `twin.yaml` and `estimator.yaml`, bending into `twin.yaml`; backup in `sessions/<date>_material/`; `SHEET=` in every run's `condition.txt`. `set` moves the old sheet's `stretch_force.yaml` into the backup and `restore` puts it back; `go` refuses `TWIN=force` with a stretch identified on another sheet. `fit-apply` takes `FIT_RANGE="lo hi"` (log10 search bounds) for a sheet far from the current one. |
 | New-run force check | `fabric_run.sh paper force --runs <run>…` | For runs recorded with the new code: absolute force and change since arming against `grip_pull_n`, over the commanded window and the quasi-static moments (command < 1 cm/s for ≥ 1 s); appends to `results/paper/hw2/force_new_runs.csv`. |
-| Run conditions | `fabric_run.sh go` | `NUDGE=gated\|gated_k25\|legacy\|off` (§4.3). `TWIN=force`: the run's twin uses the force-identified stretch. `FORCE=on`: the CBF's model-tension rows at `FORCE_LIMIT_N` and the strain rows; it needs `TWIN=force`, `CBF=on` and an explicit `FORCE_LIMIT_N`, because a tension row on the shape-fitted stretch would bound a force the twin does not model. Recorded in `condition.txt` (`FORCE`, `FORCE_LIMIT_N`, `PROFILE`). |
+| Run conditions | `fabric_run.sh go` | `NUDGE=gated\|gated_k25\|legacy\|off` (§4.3). `TWIN=force`: the run's twin uses the force-identified stretch. `FORCE=on`: the CBF's model-tension rows at `FORCE_LIMIT_N` and the strain rows; it needs `TWIN=fitted` or `TWIN=force`, `CBF=on` and explicit `FORCE_LIMIT_N` (one common value or Blue/Silver pair, revised 8 Dec). Recorded in `condition.txt` (`FORCE`, `FORCE_LIMIT_N`, `PROFILE`). |
 
 ### 2.4 Tests
 
@@ -181,27 +191,35 @@ measure at quasi-static holds: §2.3.
   snippets were run on scratch copies of the cell. The resulting `twin.yaml` files load through
   `fabric_twin.node.load_twin_config`, and the CBF settings load with `tension_limit` 12, `strain_enabled` true.
 
-### 2.5 Protocol (one material per block)
+### 2.5 Active protocol (one material per block, revised 8 Dec)
 
 | Step | What | Output |
 | --- | --- | --- |
-| P0 | Weigh the sheet (sets the static pull). Measure the grip slip force and arm margin (test guide §3.4); set `PULL_ABORT_N` = half the slip force and `FORCE_LIMIT_N`. | numbers in the lab log |
-| P1 | Person draws the sheet just taut (straight hand–robot sides), holds still. `PROFILE=pull fabric_run.sh warmup-twin`, `fabric_run.sh warmup --nominal --wait 30`. Two repetitions. | pull run ×2 |
-| P2 | `fabric_run.sh paper pull <run> --replay`; a second pass with a finer `--scales`; then `pull-apply` on the first repetition. | stretch_force.yaml |
-| P3 | Held-out check: the identified stretch predicts the second repetition's holds (`pull_identify.py` on rep 2 reports the error at the applied stretch). Also record the shape-fitted twin's error on the same holds. | force error, force-ID vs shape-ID |
-| P4 | Carries with `TWIN=force` and `TWIN=fitted` (same carry, alternated): shape error (depth) and pull error at the quasi-static moments; with `FORCE=on` a CBF that bounds the modelled pull. | runs |
-| P5 | Second material (a visibly different fabric: stiffer weave or knit), cut to 84 × 84 cm. `material bend`, `material set B …`, shape fit, then P0 (slip), P1–P3 again; `material restore` at the end. | stretch_force for material B |
+| P0 | Weigh the sheet, retain calibration and capacity checks, select the model-force limit from measured capacities. | sensor uncertainty, capacities and limit in log |
+| P1 | Normal full carries with `TWIN=fitted CBF=on FORCE=off`, with ordinary load/unload movement and brief pauses. Verify both wrist and twin force traces on the first saved run. | development carries and synchronized force data |
+| P2 | Compare the existing twin against wrist measurements. Correct the twin only if needed using development runs. Freeze the model, solver and force-processing rules with provenance. | frozen model and fit source runs |
+| P3 | Fresh carries with the frozen model and force rows off. Score bias, error in newtons, peak underprediction and observed load range, per wrist, with shape error. Tuning uses a new development revision followed by new held-out runs. | held-out prediction result |
+| P4 | Matched full carries with model-force constraints on/off, interleaved; three per condition as an initial target. Log constraint activity, measured load exceedances, clearance and slip. Compare original/corrected twins if a correction was made. | live controller comparison |
+| P5 | Repeat on B with separate fit/held-out runs. Add a grasp-distance baseline on both sheets and use one common force limit where capacities permit it. Replay each frozen model against both sheets' held-out carries. | physical two-material comparison |
 
-What supports the claim:
-- the force-identified twin predicts held-out pulls within the sensor accuracy measured in F2, and clearly better
-  than the shape-fitted twin;
-- the two materials give clearly different stiffnesses;
-- each stiffness predicts its own material better than the other material's stiffness does;
-- shape error does not get worse (P4).
+`paper force --runs` accepts the normal carries for a diagnostic report. `paper pull` and `pull-apply` still require
+staircase data. Carry-based fitting/apply needs implementation if correction is required; the launcher now permits `TWIN=fitted FORCE=on` for the existing fit. A sheet-specific
+`stretch_force.yaml` remains required for `TWIN=force`. `FORCE_LIMIT_N="5.5 11.1"` sets Blue/Silver limits
+confirmed by the user on 8 Dec; hand-corner constraints use 5.5 N. See procedure F2 for that dependency. Any force correction must be consistent with the CBF's force
+prediction and command sensitivities. Preserve independent F/T calibration and raw measurements.
 
-What would falsify it:
-- the same twin cannot match both the loading and the unloading pulls (hysteresis larger than the fit error);
-- the identified stiffness changes between repetitions by more than the difference between materials.
+`FORCE=on` currently switches both tension and strain rows. Isolating force requires independent selection with
+strain held fixed. Ranking requires an explicit priority comparison. Interpret the existing switch as a combined
+constraint-block comparison.
+
+Support comes from accurate force prediction on held-out carries near the intended limit, measured control benefit
+when the constraint activates, and material adaptation relative to the distance baseline. Report uncertainty from
+C2, motion-induced wrist residuals, underprediction and shape error. A force correction fitted after a run supports
+replay evaluation; live control results refer to the frozen model that generated the executed commands. Low-load
+runs establish the observed range. Poor agreement, unresolved motion artifacts or insufficient load variation
+limit the conclusions and must remain in the recorded results.
+
+---
 
 ## 3. Workspace limits removed
 
@@ -464,7 +482,7 @@ split on hardware, the odometry topic name, and the deploy.
 
 | Item | Value | Replace with |
 | --- | --- | --- |
-| `PULL_ABORT_N` | 8 N (placeholder) | half the measured grip slip force (§2.5 P0) |
+| `PULL_ABORT_N` (legacy pull profile) | Blue 5.5 N, Silver 11.1 N, 7 Dec | per-sheet measured capacity; normal carries use the F–H procedure |
 | `FORCE_LIMIT_N` | none (must be given) | smallest of arm margin, half slip force, person's comfortable pull |
 | Gated nudging σ_t | 3 cm (A7 depth RMS) | innovation-based estimate (Desroziers et al. 2005) once the twin is force-identified |
 | `max_estimate_sigma_m` | 3 cm | after σ calibration, the σ at which estimate error exceeds the twin's |

@@ -1,0 +1,52 @@
+blue: commands for 52 s, grip range from its start: x -0/+0 cm, y -4/+0 cm, z -0/+0 cm
+   median 0.4 cm/s; grip [-0.41, -0.42, 1.034] -> [-0.409, -0.42, 1.034]; at most 0.0 cm past the box
+   t+   0 s  commanded  0.4 cm/s (mean vector [-0.0, -0.3, -0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+   t+   5 s  commanded  0.2 cm/s (mean vector [-0.0, -0.1, -0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+   t+  10 s  commanded  0.3 cm/s (mean vector [0.0, -0.1, 0.1])  delivered  0.2 cm/s  faces []  past 0.0 cm
+   t+  15 s  commanded  0.4 cm/s (mean vector [-0.1, -0.2, -0.0])  delivered  0.3 cm/s  faces []  past 0.0 cm
+   t+  20 s  commanded  0.4 cm/s (mean vector [-0.0, -0.2, -0.0])  delivered  0.3 cm/s  faces []  past 0.0 cm
+   t+  25 s  commanded  0.5 cm/s (mean vector [0.1, 0.3, 0.1])  delivered  0.3 cm/s  faces []  past 0.0 cm
+   t+  30 s  commanded  0.4 cm/s (mean vector [0.0, 0.2, 0.0])  delivered  0.3 cm/s  faces []  past 0.0 cm
+   t+  35 s  commanded  0.3 cm/s (mean vector [-0.0, 0.1, -0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+   t+  40 s  commanded  0.2 cm/s (mean vector [0.0, 0.1, -0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+   t+  45 s  commanded  0.3 cm/s (mean vector [0.0, 0.1, 0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+   t+  50 s  commanded  0.2 cm/s (mean vector [0.0, 0.1, 0.0])  delivered  0.2 cm/s  faces []  past 0.0 cm
+silver: commands for 52 s, grip range from its start: x +0/+0 cm, y +0/+0 cm, z +0/+0 cm
+   median 2.0 cm/s; grip [0.361, -0.415, 1.031] -> [0.361, -0.415, 1.031]; at most 0.0 cm past the box
+   t+   0 s  commanded  0.9 cm/s (mean vector [-0.1, -0.9, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+   5 s  commanded  1.6 cm/s (mean vector [-0.1, -1.6, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  10 s  commanded  2.0 cm/s (mean vector [-0.2, -2.0, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  15 s  commanded  2.0 cm/s (mean vector [-0.2, -2.0, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  20 s  commanded  2.0 cm/s (mean vector [-0.2, -2.0, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  25 s  commanded  2.0 cm/s (mean vector [-0.2, -2.0, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm  <- held/stopped
+   t+  30 s  commanded  2.0 cm/s (mean vector [-0.2, -2.0, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  35 s  commanded  2.0 cm/s (mean vector [-0.2, -2.0, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  40 s  commanded  1.7 cm/s (mean vector [-0.1, -1.7, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  45 s  commanded  1.0 cm/s (mean vector [-0.1, -1.0, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+   t+  50 s  commanded  0.3 cm/s (mean vector [-0.0, -0.2, -0.0])  delivered  0.0 cm/s  faces []  past 0.0 cm
+twin while enabled: none (commands sent) 100 %
+warm-up start coefficients: bend x1, shear x1 (material version 0) (NOMINAL: a fit that keeps it proves nothing)
+warm-up at 19:26:17: commands on 100 % of the window, a twin fault 0 %
+   hold t+ 0.0- 3.0 s  target inset   0 cm  reached blue  0.0 cm, silver  0.0 cm  start               3D error blue   0 mm, silver   0 mm
+   hold t+ 3.5- 7.5 s  target inset  -0 cm  reached blue -0.5 cm, silver  0.0 cm  pull 0.5 cm         3D error blue   0 mm, silver   5 mm
+   hold t+ 8.0-12.0 s  target inset  -1 cm  reached blue -1.0 cm, silver  0.0 cm  pull 1 cm           3D error blue   0 mm, silver  10 mm
+   hold t+12.5-16.5 s  target inset  -2 cm  reached blue -1.5 cm, silver  0.0 cm  pull 1.5 cm         3D error blue   1 mm, silver  15 mm
+   hold t+17.0-21.0 s  target inset  -2 cm  reached blue -2.0 cm, silver  0.0 cm  pull 2 cm           3D error blue   0 mm, silver  20 mm
+   hold t+22.0-26.0 s  target inset  -3 cm  reached blue -3.0 cm, silver  0.0 cm  pull 3 cm           3D error blue   1 mm, silver  30 mm
+   hold t+27.0-31.0 s  target inset  -4 cm  reached blue -4.0 cm, silver  0.0 cm  pull 4 cm           3D error blue   1 mm, silver  40 mm
+   hold t+32.0-36.0 s  target inset  -3 cm  reached blue -3.0 cm, silver  0.0 cm  pull 3 cm           3D error blue   0 mm, silver  30 mm
+   hold t+37.0-41.0 s  target inset  -2 cm  reached blue -1.9 cm, silver  0.0 cm  pull 2 cm           3D error blue   1 mm, silver  20 mm
+   hold t+41.5-45.5 s  target inset  -2 cm  reached blue -1.5 cm, silver  0.0 cm  pull 1.5 cm         3D error blue   0 mm, silver  15 mm
+   hold t+46.0-50.0 s  target inset  -1 cm  reached blue -1.0 cm, silver  0.0 cm  pull 1 cm           3D error blue   1 mm, silver  10 mm
+   hold t+50.5-54.5 s  target inset  -0 cm  reached blue -0.5 cm, silver  0.0 cm  pull 0.5 cm         3D error blue   0 mm, silver   5 mm
+   hold t+55.0-59.0 s  target inset   0 cm  reached blue  0.0 cm, silver  0.0 cm  return              3D error blue   0 mm, silver   0 mm
+   full 3D return error: blue 0.6 mm (xyz [0.5, -0.1, 0.3] mm), silver 0.0 mm (xyz [0.0, 0.0, 0.0] mm)
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/run_review.py", line 169, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/run_review.py", line 87, in main
+    warmups(rows, corners, tc)
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/run_review.py", line 140, in warmups
+    smallest = min(h[2] for h in w['holds'] if h[2] > 0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: min() iterable argument is empty

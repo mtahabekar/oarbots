@@ -1,0 +1,100 @@
+[
+  {
+    "run": "live_110215",
+    "condition": "distance",
+    "robot": "blue",
+    "filter": "trailing per-axis median in world frame",
+    "filter_s": 0.5,
+    "baseline_window_s": [
+      1796745762.4689803,
+      1796745764.4689803
+    ],
+    "baseline_world_n": [
+      2.8355537048221735,
+      -0.4085201166715525,
+      -0.7727985352113307
+    ],
+    "model_baseline_world_n": [
+      0.5545,
+      0.5315,
+      -0.5690000000000001
+    ],
+    "measured_absolute": {
+      "median_n": 2.5345184605868876,
+      "p95_n": 4.037731316992032,
+      "max_n": 6.121982294297245,
+      "fraction_above_limit": 0.002249569935159455
+    },
+    "model_absolute": {
+      "median_n": 0.6486963788528286,
+      "p95_n": 1.691092328694981,
+      "max_n": 3.288630299988127,
+      "fraction_above_limit": 0.0
+    },
+    "measured_change": {
+      "median_n": 1.5520118702114674,
+      "p95_n": 3.6026957389929186,
+      "max_n": 7.498098829882919,
+      "fraction_above_limit": 0.005293105729786952
+    },
+    "model_change": {
+      "median_n": 0.7148481353036413,
+      "p95_n": 1.2840476891013908,
+      "max_n": 2.3382248074126664,
+      "fraction_above_limit": 0.0
+    },
+    "absolute_median_error_n": 1.8237707807466674,
+    "absolute_spearman": -0.083305759483855,
+    "change_median_error_n": 0.9171443840517781,
+    "change_spearman": 0.09430651151751593
+  },
+  {
+    "run": "live_110215",
+    "condition": "distance",
+    "robot": "silver",
+    "filter": "trailing per-axis median in world frame",
+    "filter_s": 0.5,
+    "baseline_window_s": [
+      1796745762.4689803,
+      1796745764.4689803
+    ],
+    "baseline_world_n": [
+      -0.6121757040358163,
+      1.1005252066266609,
+      -1.0023256987121805
+    ],
+    "model_baseline_world_n": [
+      -0.04775,
+      0.07300000000000001,
+      -0.2125
+    ],
+    "measured_absolute": {
+      "median_n": 2.153116169884959,
+      "p95_n": 3.8756504736876662,
+      "max_n": 5.921414509080587,
+      "fraction_above_limit": 0.0
+    },
+    "model_absolute": {
+      "median_n": 0.4733146270595498,
+      "p95_n": 1.8817995266043757,
+      "max_n": 3.49811327718243,
+      "fraction_above_limit": 0.0
+    },
+    "measured_change": {
+      "median_n": 1.3364383225551326,
+      "p95_n": 3.1943312216920123,
+      "max_n": 5.061132962340706,
+      "fraction_above_limit": 0.0
+    },
+    "model_change": {
+      "median_n": 0.3893326768626514,
+      "p95_n": 1.674379655196898,
+      "max_n": 3.3022332310877136,
+      "fraction_above_limit": 0.0
+    },
+    "absolute_median_error_n": 1.5514673620490662,
+    "absolute_spearman": 0.20046509734403134,
+    "change_median_error_n": 0.8308540243269622,
+    "change_spearman": 0.15483295798062602
+  }
+]

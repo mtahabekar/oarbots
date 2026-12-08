@@ -76,3 +76,28 @@
 | 2026-11-22 | live_005849 | fitted | on | on | stretch=0.8 bend=30 hands=0.03 | e4_box_1 | 28x28 | 8x6 | point | 1166.8 | detected | 17.3 | 67.0 | -32.7 | -20.2 | -8.6 | 1.0 | -5.9 | 10 | 66.0 | 323 |  |
 | 2026-11-22 | live_010204 | fitted | on | on | stretch=0.8 bend=30 hands=0.03 | e4_box_1 | 28x28 | 8x6 | point | 1166.8 | detected | 15.7 | 74.0 | -18.0 | -14.5 | 4.3 | 7.3 | -2.4 | 0 | 71.0 | 108 |  |
 | 2026-11-22 | warmup_1_1_004604 | fitted | on | off | stretch=0.8 bend=30 hands=0.03 |  | 28x28 | 8x6 | point | 984.7 | none | 7.1 | 87.0 | -8.6 | -5.3 |  |  |  |  |  |  |  |
+| 2026-12-07 | live_213953 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.7 | 74.0 | -9.5 | -9.3 | 4.8 | 9.0 | -0.2 | 0 | 72.0 | 32 |  |
+| 2026-12-07 | live_215512 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 14.9 |  |  | -35.3 |  |  |  |  |  |  |  |
+| 2026-12-07 | live_220045 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.7 | 152.0 | -22.9 | -20.3 | 2.4 | 6.6 | -1.4 | 0 | 149.0 | 169 |  |
+| 2026-12-07 | live_220747 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 16.0 | 113.0 | -0.8 | -11.0 | 0.8 | 5.5 | -1.1 | 0 | 113.0 | 199 |  |
+| 2026-12-07 | live_222036 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.6 | 71.0 | -13.0 | -21.8 | 3.0 | 7.3 | -0.6 | 0 | 67.0 | 72 |  |
+| 2026-12-07 | live_222630 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.4 | 84.0 | -5.4 | -7.2 | 3.3 | 7.0 | -1.3 | 0 | 82.0 | 129 |  |
+| 2026-12-07 | live_223234 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.7 | 107.0 | -5.9 | -1.6 | 7.2 | 10.4 | 0.6 | 0 | 105.0 | 26 |  |
+| 2026-12-07 | live_223945 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.1 | 70.0 | -2.5 | -3.7 | 6.3 | 8.0 | -1.0 | 0 | 66.0 | 80 |  |
+| 2026-12-07 | live_224302 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.5 | 70.0 | -5.5 | -11.4 | 4.2 | 7.6 | -2.5 | 0 | 69.0 | 75 |  |
+| 2026-12-07 | live_224631 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 15.4 | 79.0 | -10.6 | -8.8 | 5.1 | 8.0 | -2.8 | 0 | 76.0 | 71 |  |
+| 2026-12-07 | pull_191225 | fitted | on | off | none |  | 28x28 | 8x6 | point | 929.9 | none | 7.2 | 1.0 | -37.4 | -73.4 |  |  |  |  |  |  |  |
+| 2026-12-07 | pull_191451 | fitted | on | off | none |  | 28x28 | 8x6 | point | 929.9 | none | 7.3 | 1.0 | -20.1 | -56.7 |  |  |  |  |  |  |  |
+| 2026-12-07 | pull_192033 | fitted | on | off | none |  | 28x28 | 8x6 | point | 929.9 | none | 7.6 |  | -14.8 | -46.5 |  |  |  |  |  |  |  |
+| 2026-12-07 | pull_192238 | fitted | on | off | none |  | 28x28 | 8x6 | point | 929.9 | none | 7.1 | 15.0 | -22.8 | -49.3 |  |  |  |  |  |  |  |
+| 2026-12-07 | pull_192518 | fitted | on | off | none |  | 28x28 | 8x6 | point | 929.9 | none | 7.2 | 52.0 | -24.8 | -48.5 |  |  |  |  |  |  |  |
+| 2026-12-07 | warmup_1_1_182524 | fitted | on | off | none |  | 28x28 | 8x6 | point | 1230.9 | none | 8.0 | 86.0 |  | 1.1 |  |  |  |  |  |  |  |
+| 2026-12-07 | warmup_1_1_202925 | fitted | on | off | none |  | 28x28 | 8x6 | point | 929.9 | none | 7.2 | 87.0 | -33.5 | -27.1 |  |  |  |  |  |  |  |
+| 2026-12-08 | live_101532 | fitted | on | off | none | box_hw2 | 28x28 | 8x6 | point | 931.1 | detected | 20.9 | 159.0 | -24.0 | -25.2 | -9.0 | 2.6 | -2.3 | 23 | 158.0 | 407 |  |
+| 2026-12-08 | live_105115 | fitted | on | off | none | box_hw2 | 28x28 | 8x6 | point | 767.2 | detected | 19.7 | 99.0 | 0.8 | -3.1 | 6.6 | 10.2 | -1.4 | 0 | 95.0 | 37 |  |
+| 2026-12-08 | live_105548 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 767.2 | detected | 15.9 | 93.0 | -4.8 | -10.9 | 2.4 | 7.5 | -2.1 | 0 | 89.0 | 137 |  |
+| 2026-12-08 | live_110215 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 767.2 | detected | 16.1 | 95.0 | 4.6 | -1.4 | 4.1 | 8.8 | -0.4 | 0 | 92.0 | 113 |  |
+| 2026-12-08 | live_111109 | fitted | on | off | none | box_hw2 | 28x28 | 8x6 | point | 767.2 | detected | 19.5 | 87.0 | -1.1 | -7.9 | 6.6 | 8.7 | -0.2 | 0 | 84.0 | 89 |  |
+| 2026-12-08 | live_111441 | fitted | on | off | none | box_hw2 | 28x28 | 8x6 | point | 767.2 | detected | 19.9 | 83.0 | 0.8 | -3.8 | 5.9 | 9.3 | 0.0 | 0 | 80.0 | 65 |  |
+| 2026-12-08 | live_111807 | fitted | on | on | none | box_hw2 | 28x28 | 8x6 | point | 767.2 | detected | 15.8 | 99.0 | 4.1 | -6.9 | 4.7 | 8.6 | -0.5 | 0 | 97.0 | 90 |  |
+| 2026-12-08 | warmup_1_1_103110 | fitted | on | off | none |  | 28x28 | 8x6 | point | 931.1 | none | 8.6 | 86.0 | -5.8 | -1.9 |  |  |  |  |  |  |  |

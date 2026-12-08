@@ -1,0 +1,20 @@
+{
+  "blue": {
+    "calibrated_samples": 12509,
+    "world_samples": 12504,
+    "missing_tf": 5,
+    "calibration_formula_checks": 250,
+    "formula_error_p50_n": 0.0,
+    "formula_error_max_n": 7.53644380168212e-15,
+    "calibration_file": "src/oarbot_launch/config/oarbot_blue_ft.yaml"
+  },
+  "silver": {
+    "calibrated_samples": 12578,
+    "world_samples": 12578,
+    "missing_tf": 0,
+    "calibration_formula_checks": 251,
+    "formula_error_p50_n": 2.5121479338940403e-15,
+    "formula_error_max_n": 7.588599744428075e-15,
+    "calibration_file": "src/oarbot_launch/config/oarbot_silver_ft.yaml"
+  }
+}

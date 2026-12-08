@@ -1,0 +1,2026 @@
+{
+  "motion_settings": {
+    "blue": {
+      "position_sigma_m": 0.0001,
+      "jerk_sigma": 1.0,
+      "development_scores": [
+        {
+          "jerk_sigma": 0.1,
+          "pose_score": -35.892000339511924
+        },
+        {
+          "jerk_sigma": 0.3,
+          "pose_score": -46.71518915222221
+        },
+        {
+          "jerk_sigma": 1.0,
+          "pose_score": -48.447531757746034
+        },
+        {
+          "jerk_sigma": 3.0,
+          "pose_score": -47.34389428551707
+        },
+        {
+          "jerk_sigma": 10.0,
+          "pose_score": -44.31027155521256
+        }
+      ]
+    },
+    "silver": {
+      "position_sigma_m": 0.0001,
+      "jerk_sigma": 1.0,
+      "development_scores": [
+        {
+          "jerk_sigma": 0.1,
+          "pose_score": -37.65033528042164
+        },
+        {
+          "jerk_sigma": 0.3,
+          "pose_score": -46.973596785066434
+        },
+        {
+          "jerk_sigma": 1.0,
+          "pose_score": -48.50549100513139
+        },
+        {
+          "jerk_sigma": 3.0,
+          "pose_score": -47.375526376429704
+        },
+        {
+          "jerk_sigma": 10.0,
+          "pose_score": -44.3353204446256
+        }
+      ]
+    }
+  },
+  "lowpass_hz": 2.5,
+  "lowpass_order": 4,
+  "development_runs": [
+    "105115",
+    "105548"
+  ],
+  "summary": {
+    "lowpass_reference": {
+      "pearson": 0.08103390056709883,
+      "spearman": 0.04064879528732513,
+      "median_error_n": 1.6875342298857223,
+      "rmse_n": 1.985155600058239,
+      "correction_p95_n": 0.8231062303748073
+    },
+    "inertia_compensated": {
+      "pearson": 0.10275585549694648,
+      "spearman": 0.05583967841721221,
+      "median_error_n": 1.6651176810184212,
+      "rmse_n": 1.9663108655005188,
+      "correction_p95_n": 0.8231062303748073
+    },
+    "established_chain_reference": {
+      "pearson": 0.17104211776818712,
+      "spearman": 0.07557924426673635,
+      "median_error_n": 1.6240450847772108,
+      "rmse_n": 1.8061847296854996,
+      "correction_p95_n": 0.8231062303748073
+    },
+    "established_chain_compensated": {
+      "pearson": 0.19022804356231454,
+      "spearman": 0.07728836901428446,
+      "median_error_n": 1.6111449655342847,
+      "rmse_n": 1.7915673247193782,
+      "correction_p95_n": 0.8231062303748073
+    }
+  },
+  "runs": [
+    {
+      "run": "live_105115",
+      "robot": "blue",
+      "split": "development",
+      "method": "lowpass_reference",
+      "pearson": 0.15670110466736947,
+      "spearman": 0.036772372190478096,
+      "median_error_n": 2.152877193689929,
+      "rmse_n": 2.4869258741458564,
+      "sensor_p95_n": 4.794583210610999,
+      "sensor_max_n": 6.501157838583629,
+      "model_p95_n": 2.3428805977862304,
+      "peaks": {
+        "model_peaks": 68,
+        "sensor_peaks": 108,
+        "matched": 65,
+        "f1": 0.7386363636363636,
+        "matched_amplitude_ratio_median": 2.7776833907000245
+      },
+      "baseline_change": {
+        "pearson": 0.14480391549689262,
+        "spearman": 0.07148884757015574,
+        "median_error_n": 1.2843925266659246,
+        "rmse_n": 1.8998439938361358,
+        "sensor_p95_n": 4.5112511971621645,
+        "sensor_max_n": 8.196877057096671,
+        "model_p95_n": 1.8050924075604395,
+        "peaks": {
+          "model_peaks": 67,
+          "sensor_peaks": 109,
+          "matched": 62,
+          "f1": 0.7045454545454546,
+          "matched_amplitude_ratio_median": 2.515249715069988
+        }
+      },
+      "correction_p95_n": 0.8776513303482033,
+      "pose_reconstruction_rmse_mm": 0.05759016354857652,
+      "acceleration_uncertainty_p95_mps2": 0.09050239543192148,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105115",
+      "robot": "blue",
+      "split": "development",
+      "method": "inertia_compensated",
+      "pearson": 0.1891820789489933,
+      "spearman": 0.06244205966927331,
+      "median_error_n": 2.159969622928261,
+      "rmse_n": 2.457980490633048,
+      "sensor_p95_n": 4.777123002429908,
+      "sensor_max_n": 6.500105615152591,
+      "model_p95_n": 2.3428805977862304,
+      "peaks": {
+        "model_peaks": 68,
+        "sensor_peaks": 109,
+        "matched": 65,
+        "f1": 0.7344632768361582,
+        "matched_amplitude_ratio_median": 2.645640219378542
+      },
+      "baseline_change": {
+        "pearson": 0.1521884022034381,
+        "spearman": 0.07324096079424668,
+        "median_error_n": 1.2491914554643193,
+        "rmse_n": 1.8812279504969662,
+        "sensor_p95_n": 4.4647726910239065,
+        "sensor_max_n": 8.380999949863387,
+        "model_p95_n": 1.8050924075604395,
+        "peaks": {
+          "model_peaks": 67,
+          "sensor_peaks": 107,
+          "matched": 61,
+          "f1": 0.7011494252873564,
+          "matched_amplitude_ratio_median": 2.4092614368612675
+        }
+      },
+      "correction_p95_n": 0.8776513303482033,
+      "pose_reconstruction_rmse_mm": 0.05759016354857652,
+      "acceleration_uncertainty_p95_mps2": 0.09050239543192148,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105115",
+      "robot": "blue",
+      "split": "development",
+      "method": "established_chain_reference",
+      "pearson": 0.28765032959145964,
+      "spearman": 0.1575181765030239,
+      "median_error_n": 2.191133518269776,
+      "rmse_n": 2.3475921216964006,
+      "sensor_p95_n": 4.200743584873756,
+      "sensor_max_n": 5.663601589471443,
+      "model_p95_n": 1.9758741899576875,
+      "peaks": {
+        "model_peaks": 35,
+        "sensor_peaks": 63,
+        "matched": 29,
+        "f1": 0.5918367346938775,
+        "matched_amplitude_ratio_median": 2.6418634229393927
+      },
+      "baseline_change": {
+        "pearson": 0.21603833287147395,
+        "spearman": 0.10287050690038294,
+        "median_error_n": 1.122754361570364,
+        "rmse_n": 1.662019495255073,
+        "sensor_p95_n": 4.034966526078493,
+        "sensor_max_n": 5.647039254454771,
+        "model_p95_n": 1.3586200319833568,
+        "peaks": {
+          "model_peaks": 29,
+          "sensor_peaks": 69,
+          "matched": 22,
+          "f1": 0.4489795918367347,
+          "matched_amplitude_ratio_median": 2.465026413123816
+        }
+      },
+      "correction_p95_n": 0.8776513303482033,
+      "pose_reconstruction_rmse_mm": 0.05759016354857652,
+      "acceleration_uncertainty_p95_mps2": 0.09050239543192148,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105115",
+      "robot": "blue",
+      "split": "development",
+      "method": "established_chain_compensated",
+      "pearson": 0.32413033345564773,
+      "spearman": 0.18664473871458367,
+      "median_error_n": 2.1938384756415203,
+      "rmse_n": 2.3538694064809773,
+      "sensor_p95_n": 4.2352741193523125,
+      "sensor_max_n": 5.872419291378717,
+      "model_p95_n": 1.9758741899576875,
+      "peaks": {
+        "model_peaks": 35,
+        "sensor_peaks": 62,
+        "matched": 29,
+        "f1": 0.5979381443298969,
+        "matched_amplitude_ratio_median": 2.7317447653203395
+      },
+      "baseline_change": {
+        "pearson": 0.2171098186293189,
+        "spearman": 0.09239507411094805,
+        "median_error_n": 1.1371969483368287,
+        "rmse_n": 1.6692292782536076,
+        "sensor_p95_n": 4.064002918458703,
+        "sensor_max_n": 5.78992451439579,
+        "model_p95_n": 1.3586200319833568,
+        "peaks": {
+          "model_peaks": 29,
+          "sensor_peaks": 66,
+          "matched": 22,
+          "f1": 0.4631578947368421,
+          "matched_amplitude_ratio_median": 2.415147555194734
+        }
+      },
+      "correction_p95_n": 0.8776513303482033,
+      "pose_reconstruction_rmse_mm": 0.05759016354857652,
+      "acceleration_uncertainty_p95_mps2": 0.09050239543192148,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105115",
+      "robot": "silver",
+      "split": "development",
+      "method": "lowpass_reference",
+      "pearson": 0.0847969572395293,
+      "spearman": 0.021677604799194925,
+      "median_error_n": 1.8416481108680958,
+      "rmse_n": 2.1279837423754433,
+      "sensor_p95_n": 4.173391535582114,
+      "sensor_max_n": 5.613629776459801,
+      "model_p95_n": 1.5041626217915782,
+      "peaks": {
+        "model_peaks": 72,
+        "sensor_peaks": 100,
+        "matched": 69,
+        "f1": 0.8023255813953488,
+        "matched_amplitude_ratio_median": 2.854952370445479
+      },
+      "baseline_change": {
+        "pearson": 0.08866559820608179,
+        "spearman": 0.03906129890589027,
+        "median_error_n": 0.9466457115527815,
+        "rmse_n": 1.385121424820431,
+        "sensor_p95_n": 3.3519550128085993,
+        "sensor_max_n": 5.432872235187972,
+        "model_p95_n": 1.390111643684656,
+        "peaks": {
+          "model_peaks": 64,
+          "sensor_peaks": 107,
+          "matched": 61,
+          "f1": 0.7134502923976608,
+          "matched_amplitude_ratio_median": 2.4715582079953236
+        }
+      },
+      "correction_p95_n": 0.799824966652412,
+      "pose_reconstruction_rmse_mm": 0.05977003327663325,
+      "acceleration_uncertainty_p95_mps2": 0.09054683866803197,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105115",
+      "robot": "silver",
+      "split": "development",
+      "method": "inertia_compensated",
+      "pearson": 0.09558978127208352,
+      "spearman": 0.0325275161293122,
+      "median_error_n": 1.8108544050573077,
+      "rmse_n": 2.106627583295968,
+      "sensor_p95_n": 4.146913636249137,
+      "sensor_max_n": 5.671327521471609,
+      "model_p95_n": 1.5041626217915782,
+      "peaks": {
+        "model_peaks": 72,
+        "sensor_peaks": 100,
+        "matched": 68,
+        "f1": 0.7906976744186046,
+        "matched_amplitude_ratio_median": 2.8339716858865396
+      },
+      "baseline_change": {
+        "pearson": 0.09613837732428707,
+        "spearman": 0.04158067676638753,
+        "median_error_n": 0.9056954721765015,
+        "rmse_n": 1.3607836727736902,
+        "sensor_p95_n": 3.343260909119793,
+        "sensor_max_n": 5.606826262922925,
+        "model_p95_n": 1.390111643684656,
+        "peaks": {
+          "model_peaks": 64,
+          "sensor_peaks": 107,
+          "matched": 60,
+          "f1": 0.7017543859649122,
+          "matched_amplitude_ratio_median": 2.3713723628342525
+        }
+      },
+      "correction_p95_n": 0.799824966652412,
+      "pose_reconstruction_rmse_mm": 0.05977003327663325,
+      "acceleration_uncertainty_p95_mps2": 0.09054683866803197,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105115",
+      "robot": "silver",
+      "split": "development",
+      "method": "established_chain_reference",
+      "pearson": 0.06782730056403638,
+      "spearman": 0.04381801404074579,
+      "median_error_n": 1.787865923429437,
+      "rmse_n": 1.9351801343171429,
+      "sensor_p95_n": 3.5648432990216308,
+      "sensor_max_n": 4.888166682136303,
+      "model_p95_n": 1.261412836189933,
+      "peaks": {
+        "model_peaks": 35,
+        "sensor_peaks": 46,
+        "matched": 22,
+        "f1": 0.5432098765432098,
+        "matched_amplitude_ratio_median": 2.7878880689212613
+      },
+      "baseline_change": {
+        "pearson": 0.059990161767791664,
+        "spearman": -0.00022434824158867309,
+        "median_error_n": 0.7244511001582878,
+        "rmse_n": 1.091655153370483,
+        "sensor_p95_n": 2.5252049398805947,
+        "sensor_max_n": 4.547542920710977,
+        "model_p95_n": 1.1755725474246488,
+        "peaks": {
+          "model_peaks": 31,
+          "sensor_peaks": 66,
+          "matched": 24,
+          "f1": 0.4948453608247423,
+          "matched_amplitude_ratio_median": 1.647742483448616
+        }
+      },
+      "correction_p95_n": 0.799824966652412,
+      "pose_reconstruction_rmse_mm": 0.05977003327663325,
+      "acceleration_uncertainty_p95_mps2": 0.09054683866803197,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105115",
+      "robot": "silver",
+      "split": "development",
+      "method": "established_chain_compensated",
+      "pearson": 0.0732955617815761,
+      "spearman": 0.042284112090437566,
+      "median_error_n": 1.750253852913457,
+      "rmse_n": 1.9521966249062728,
+      "sensor_p95_n": 3.6731787257285435,
+      "sensor_max_n": 4.799374078392355,
+      "model_p95_n": 1.261412836189933,
+      "peaks": {
+        "model_peaks": 35,
+        "sensor_peaks": 52,
+        "matched": 22,
+        "f1": 0.5057471264367817,
+        "matched_amplitude_ratio_median": 3.2195622183745933
+      },
+      "baseline_change": {
+        "pearson": 0.06143256834353363,
+        "spearman": -0.0025454301103425662,
+        "median_error_n": 0.7210702457670479,
+        "rmse_n": 1.1075986387104122,
+        "sensor_p95_n": 2.656288428941287,
+        "sensor_max_n": 4.304259401979799,
+        "model_p95_n": 1.1755725474246488,
+        "peaks": {
+          "model_peaks": 31,
+          "sensor_peaks": 59,
+          "matched": 21,
+          "f1": 0.4666666666666667,
+          "matched_amplitude_ratio_median": 1.929674332537031
+        }
+      },
+      "correction_p95_n": 0.799824966652412,
+      "pose_reconstruction_rmse_mm": 0.05977003327663325,
+      "acceleration_uncertainty_p95_mps2": 0.09054683866803197,
+      "motion_samples": 9440
+    },
+    {
+      "run": "live_105548",
+      "robot": "blue",
+      "split": "development",
+      "method": "lowpass_reference",
+      "pearson": -0.011509962680890985,
+      "spearman": -0.033233523623118544,
+      "median_error_n": 2.0336061837365484,
+      "rmse_n": 2.326150669512856,
+      "sensor_p95_n": 4.498049410534369,
+      "sensor_max_n": 6.232197801144455,
+      "model_p95_n": 2.3245624027568987,
+      "peaks": {
+        "model_peaks": 60,
+        "sensor_peaks": 110,
+        "matched": 57,
+        "f1": 0.6705882352941176,
+        "matched_amplitude_ratio_median": 2.48205464545021
+      },
+      "baseline_change": {
+        "pearson": 0.03637889687894641,
+        "spearman": 0.07801856136505586,
+        "median_error_n": 1.7736182396229658,
+        "rmse_n": 2.288690767800806,
+        "sensor_p95_n": 5.140981181243252,
+        "sensor_max_n": 7.0151172293429,
+        "model_p95_n": 2.454754411927218,
+        "peaks": {
+          "model_peaks": 57,
+          "sensor_peaks": 106,
+          "matched": 54,
+          "f1": 0.6625766871165644,
+          "matched_amplitude_ratio_median": 2.7545958703896103
+        }
+      },
+      "correction_p95_n": 0.8883770237419347,
+      "pose_reconstruction_rmse_mm": 0.06332121038732293,
+      "acceleration_uncertainty_p95_mps2": 0.09049904841744097,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_105548",
+      "robot": "blue",
+      "split": "development",
+      "method": "inertia_compensated",
+      "pearson": -0.006768478348816073,
+      "spearman": -0.030515455967785356,
+      "median_error_n": 2.0304470028215578,
+      "rmse_n": 2.302750388218415,
+      "sensor_p95_n": 4.478881982728998,
+      "sensor_max_n": 6.1438716793639365,
+      "model_p95_n": 2.3245624027568987,
+      "peaks": {
+        "model_peaks": 60,
+        "sensor_peaks": 106,
+        "matched": 56,
+        "f1": 0.6746987951807228,
+        "matched_amplitude_ratio_median": 2.4620392102206177
+      },
+      "baseline_change": {
+        "pearson": 0.039716213775772266,
+        "spearman": 0.07645688721833349,
+        "median_error_n": 1.7411396568887831,
+        "rmse_n": 2.271322277439861,
+        "sensor_p95_n": 5.152937045036798,
+        "sensor_max_n": 7.069463261740319,
+        "model_p95_n": 2.454754411927218,
+        "peaks": {
+          "model_peaks": 57,
+          "sensor_peaks": 103,
+          "matched": 53,
+          "f1": 0.6625,
+          "matched_amplitude_ratio_median": 2.8095538717330717
+        }
+      },
+      "correction_p95_n": 0.8883770237419347,
+      "pose_reconstruction_rmse_mm": 0.06332121038732293,
+      "acceleration_uncertainty_p95_mps2": 0.09049904841744097,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_105548",
+      "robot": "blue",
+      "split": "development",
+      "method": "established_chain_reference",
+      "pearson": 0.03033832398228639,
+      "spearman": -0.02352194396776179,
+      "median_error_n": 1.7795877603915358,
+      "rmse_n": 2.0073034101537326,
+      "sensor_p95_n": 3.7548627412522966,
+      "sensor_max_n": 5.16393433437393,
+      "model_p95_n": 2.1480539491902557,
+      "peaks": {
+        "model_peaks": 29,
+        "sensor_peaks": 65,
+        "matched": 26,
+        "f1": 0.5531914893617021,
+        "matched_amplitude_ratio_median": 2.323143769546377
+      },
+      "baseline_change": {
+        "pearson": 0.07722131508541266,
+        "spearman": 0.1055693392319878,
+        "median_error_n": 1.8188263671242775,
+        "rmse_n": 2.0502236718483564,
+        "sensor_p95_n": 4.194032646431256,
+        "sensor_max_n": 6.1560068753452954,
+        "model_p95_n": 2.177188891997912,
+        "peaks": {
+          "model_peaks": 28,
+          "sensor_peaks": 49,
+          "matched": 22,
+          "f1": 0.5714285714285714,
+          "matched_amplitude_ratio_median": 2.7627695235259724
+        }
+      },
+      "correction_p95_n": 0.8883770237419347,
+      "pose_reconstruction_rmse_mm": 0.06332121038732293,
+      "acceleration_uncertainty_p95_mps2": 0.09049904841744097,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_105548",
+      "robot": "blue",
+      "split": "development",
+      "method": "established_chain_compensated",
+      "pearson": 0.04775583530572262,
+      "spearman": -0.0033314898920319487,
+      "median_error_n": 1.793767974918847,
+      "rmse_n": 1.9971502945659207,
+      "sensor_p95_n": 3.7574373494988937,
+      "sensor_max_n": 5.184618209677893,
+      "model_p95_n": 2.1480539491902557,
+      "peaks": {
+        "model_peaks": 29,
+        "sensor_peaks": 61,
+        "matched": 25,
+        "f1": 0.5555555555555556,
+        "matched_amplitude_ratio_median": 2.3612713659452047
+      },
+      "baseline_change": {
+        "pearson": 0.08133712177488467,
+        "spearman": 0.098712747175575,
+        "median_error_n": 1.8245569488199205,
+        "rmse_n": 2.037955301972345,
+        "sensor_p95_n": 4.195983594057269,
+        "sensor_max_n": 6.083466817933582,
+        "model_p95_n": 2.177188891997912,
+        "peaks": {
+          "model_peaks": 28,
+          "sensor_peaks": 52,
+          "matched": 23,
+          "f1": 0.575,
+          "matched_amplitude_ratio_median": 2.748756123239184
+        }
+      },
+      "correction_p95_n": 0.8883770237419347,
+      "pose_reconstruction_rmse_mm": 0.06332121038732293,
+      "acceleration_uncertainty_p95_mps2": 0.09049904841744097,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_105548",
+      "robot": "silver",
+      "split": "development",
+      "method": "lowpass_reference",
+      "pearson": 0.13385364444598818,
+      "spearman": 0.09414904213653728,
+      "median_error_n": 1.7171670201602462,
+      "rmse_n": 1.968146200133828,
+      "sensor_p95_n": 3.7191489026577744,
+      "sensor_max_n": 8.119640210472074,
+      "model_p95_n": 1.5713159609613065,
+      "peaks": {
+        "model_peaks": 58,
+        "sensor_peaks": 98,
+        "matched": 55,
+        "f1": 0.7051282051282052,
+        "matched_amplitude_ratio_median": 3.1121650206169136
+      },
+      "baseline_change": {
+        "pearson": 0.09851106644730277,
+        "spearman": 0.06377708403076966,
+        "median_error_n": 0.7633215168631646,
+        "rmse_n": 1.2230333029600042,
+        "sensor_p95_n": 2.9556614958570187,
+        "sensor_max_n": 7.559235296277923,
+        "model_p95_n": 1.5945874000727376,
+        "peaks": {
+          "model_peaks": 49,
+          "sensor_peaks": 108,
+          "matched": 46,
+          "f1": 0.5859872611464968,
+          "matched_amplitude_ratio_median": 1.9696386000554855
+        }
+      },
+      "correction_p95_n": 0.791828411669612,
+      "pose_reconstruction_rmse_mm": 0.059867769071934966,
+      "acceleration_uncertainty_p95_mps2": 0.09054685787276213,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_105548",
+      "robot": "silver",
+      "split": "development",
+      "method": "inertia_compensated",
+      "pearson": 0.1476436980281759,
+      "spearman": 0.09600866015083366,
+      "median_error_n": 1.6640634153709994,
+      "rmse_n": 1.9445874031317516,
+      "sensor_p95_n": 3.6820961921982716,
+      "sensor_max_n": 8.082418203139373,
+      "model_p95_n": 1.5713159609613065,
+      "peaks": {
+        "model_peaks": 58,
+        "sensor_peaks": 100,
+        "matched": 52,
+        "f1": 0.6582278481012658,
+        "matched_amplitude_ratio_median": 3.3036588938770777
+      },
+      "baseline_change": {
+        "pearson": 0.10835426821728113,
+        "spearman": 0.06187339044693319,
+        "median_error_n": 0.731209194051279,
+        "rmse_n": 1.1977815154718974,
+        "sensor_p95_n": 2.879882472001337,
+        "sensor_max_n": 7.535706702127411,
+        "model_p95_n": 1.5945874000727376,
+        "peaks": {
+          "model_peaks": 49,
+          "sensor_peaks": 111,
+          "matched": 47,
+          "f1": 0.5875,
+          "matched_amplitude_ratio_median": 1.9489767098592643
+        }
+      },
+      "correction_p95_n": 0.791828411669612,
+      "pose_reconstruction_rmse_mm": 0.059867769071934966,
+      "acceleration_uncertainty_p95_mps2": 0.09054685787276213,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_105548",
+      "robot": "silver",
+      "split": "development",
+      "method": "established_chain_reference",
+      "pearson": 0.21248487621531795,
+      "spearman": 0.12049670622685958,
+      "median_error_n": 1.576389110322028,
+      "rmse_n": 1.7330586387380442,
+      "sensor_p95_n": 3.322090776152258,
+      "sensor_max_n": 4.373444885352776,
+      "model_p95_n": 1.4967356025425023,
+      "peaks": {
+        "model_peaks": 22,
+        "sensor_peaks": 49,
+        "matched": 18,
+        "f1": 0.5070422535211268,
+        "matched_amplitude_ratio_median": 2.2663196782121005
+      },
+      "baseline_change": {
+        "pearson": 0.24489652185797176,
+        "spearman": 0.14713496451904226,
+        "median_error_n": 0.5133734930641216,
+        "rmse_n": 0.8207503328963105,
+        "sensor_p95_n": 2.2461867976094014,
+        "sensor_max_n": 3.6725086825728406,
+        "model_p95_n": 1.505059147632241,
+        "peaks": {
+          "model_peaks": 17,
+          "sensor_peaks": 54,
+          "matched": 14,
+          "f1": 0.39436619718309857,
+          "matched_amplitude_ratio_median": 1.2823509765366286
+        }
+      },
+      "correction_p95_n": 0.791828411669612,
+      "pose_reconstruction_rmse_mm": 0.059867769071934966,
+      "acceleration_uncertainty_p95_mps2": 0.09054685787276213,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_105548",
+      "robot": "silver",
+      "split": "development",
+      "method": "established_chain_compensated",
+      "pearson": 0.2356950263921069,
+      "spearman": 0.1395146186752121,
+      "median_error_n": 1.559775986238913,
+      "rmse_n": 1.7212128793443813,
+      "sensor_p95_n": 3.3074850223124304,
+      "sensor_max_n": 4.408821682990681,
+      "model_p95_n": 1.4967356025425023,
+      "peaks": {
+        "model_peaks": 22,
+        "sensor_peaks": 50,
+        "matched": 18,
+        "f1": 0.5,
+        "matched_amplitude_ratio_median": 2.291594385780116
+      },
+      "baseline_change": {
+        "pearson": 0.25639263818716573,
+        "spearman": 0.13963828814405407,
+        "median_error_n": 0.49016578205269956,
+        "rmse_n": 0.8084000266340885,
+        "sensor_p95_n": 2.237442509982841,
+        "sensor_max_n": 3.6171565295298866,
+        "model_p95_n": 1.505059147632241,
+        "peaks": {
+          "model_peaks": 17,
+          "sensor_peaks": 56,
+          "matched": 15,
+          "f1": 0.410958904109589,
+          "matched_amplitude_ratio_median": 1.1551871550801347
+        }
+      },
+      "correction_p95_n": 0.791828411669612,
+      "pose_reconstruction_rmse_mm": 0.059867769071934966,
+      "acceleration_uncertainty_p95_mps2": 0.09054685787276213,
+      "motion_samples": 8847
+    },
+    {
+      "run": "live_110215",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": -0.06523979829421041,
+      "spearman": -0.02567118332470771,
+      "median_error_n": 1.8522054892252244,
+      "rmse_n": 2.1897177340958827,
+      "sensor_p95_n": 4.385722428694477,
+      "sensor_max_n": 6.393419807666259,
+      "model_p95_n": 1.8241999322413875,
+      "peaks": {
+        "model_peaks": 62,
+        "sensor_peaks": 108,
+        "matched": 59,
+        "f1": 0.6941176470588235,
+        "matched_amplitude_ratio_median": 2.780523331585604
+      },
+      "baseline_change": {
+        "pearson": -0.07071626923380175,
+        "spearman": -0.07007182480158942,
+        "median_error_n": 0.9732709097111545,
+        "rmse_n": 1.597287749445735,
+        "sensor_p95_n": 3.900927120770858,
+        "sensor_max_n": 7.257875117542769,
+        "model_p95_n": 1.4744729740895277,
+        "peaks": {
+          "model_peaks": 46,
+          "sensor_peaks": 99,
+          "matched": 43,
+          "f1": 0.593103448275862,
+          "matched_amplitude_ratio_median": 1.8806604873092108
+        }
+      },
+      "correction_p95_n": 0.8518111470770069,
+      "pose_reconstruction_rmse_mm": 0.06084431979352287,
+      "acceleration_uncertainty_p95_mps2": 0.09049363995135681,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_110215",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": -0.056794457262652594,
+      "spearman": -0.016406872983011588,
+      "median_error_n": 1.8560025850969875,
+      "rmse_n": 2.1634878347989,
+      "sensor_p95_n": 4.3766411959913825,
+      "sensor_max_n": 6.4180973379468,
+      "model_p95_n": 1.8241999322413875,
+      "peaks": {
+        "model_peaks": 62,
+        "sensor_peaks": 102,
+        "matched": 58,
+        "f1": 0.7073170731707317,
+        "matched_amplitude_ratio_median": 2.7101703980185743
+      },
+      "baseline_change": {
+        "pearson": -0.06810549411610228,
+        "spearman": -0.05977644189422925,
+        "median_error_n": 0.9341303454931331,
+        "rmse_n": 1.576421588803412,
+        "sensor_p95_n": 3.9232355436977326,
+        "sensor_max_n": 7.325072737759428,
+        "model_p95_n": 1.4744729740895277,
+        "peaks": {
+          "model_peaks": 46,
+          "sensor_peaks": 101,
+          "matched": 44,
+          "f1": 0.5986394557823129,
+          "matched_amplitude_ratio_median": 1.8931483779032727
+        }
+      },
+      "correction_p95_n": 0.8518111470770069,
+      "pose_reconstruction_rmse_mm": 0.06084431979352287,
+      "acceleration_uncertainty_p95_mps2": 0.09049363995135681,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_110215",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": -0.11555400234799998,
+      "spearman": -0.10422746807239452,
+      "median_error_n": 1.8347239159997306,
+      "rmse_n": 2.0770028514341594,
+      "sensor_p95_n": 3.953742086801423,
+      "sensor_max_n": 5.836292261578771,
+      "model_p95_n": 1.662592276116492,
+      "peaks": {
+        "model_peaks": 29,
+        "sensor_peaks": 57,
+        "matched": 24,
+        "f1": 0.5581395348837209,
+        "matched_amplitude_ratio_median": 2.3288913118541226
+      },
+      "baseline_change": {
+        "pearson": -0.04520449761299064,
+        "spearman": -0.03870822872305235,
+        "median_error_n": 0.7765228108533293,
+        "rmse_n": 1.3432704647576434,
+        "sensor_p95_n": 3.525419693770543,
+        "sensor_max_n": 7.091270184761847,
+        "model_p95_n": 1.4532725798509942,
+        "peaks": {
+          "model_peaks": 24,
+          "sensor_peaks": 66,
+          "matched": 20,
+          "f1": 0.4444444444444444,
+          "matched_amplitude_ratio_median": 1.5684914645544024
+        }
+      },
+      "correction_p95_n": 0.8518111470770069,
+      "pose_reconstruction_rmse_mm": 0.06084431979352287,
+      "acceleration_uncertainty_p95_mps2": 0.09049363995135681,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_110215",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": -0.10043611160920513,
+      "spearman": -0.08838371502834025,
+      "median_error_n": 1.8153396384999596,
+      "rmse_n": 2.063629013729045,
+      "sensor_p95_n": 3.956978642460533,
+      "sensor_max_n": 5.806611995305191,
+      "model_p95_n": 1.662592276116492,
+      "peaks": {
+        "model_peaks": 29,
+        "sensor_peaks": 55,
+        "matched": 23,
+        "f1": 0.5476190476190477,
+        "matched_amplitude_ratio_median": 2.5975643511059285
+      },
+      "baseline_change": {
+        "pearson": -0.05324535554496193,
+        "spearman": -0.04340492288560851,
+        "median_error_n": 0.7532859697790422,
+        "rmse_n": 1.3548181267570987,
+        "sensor_p95_n": 3.5663179715146875,
+        "sensor_max_n": 7.071721224227012,
+        "model_p95_n": 1.4532725798509942,
+        "peaks": {
+          "model_peaks": 24,
+          "sensor_peaks": 70,
+          "matched": 22,
+          "f1": 0.46808510638297873,
+          "matched_amplitude_ratio_median": 1.4195009821169022
+        }
+      },
+      "correction_p95_n": 0.8518111470770069,
+      "pose_reconstruction_rmse_mm": 0.06084431979352287,
+      "acceleration_uncertainty_p95_mps2": 0.09049363995135681,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_110215",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": 0.23775103408797146,
+      "spearman": 0.16639972086980986,
+      "median_error_n": 1.6188160393709452,
+      "rmse_n": 1.892097201665433,
+      "sensor_p95_n": 3.78881455838866,
+      "sensor_max_n": 6.4828434680805636,
+      "model_p95_n": 2.0222974790203883,
+      "peaks": {
+        "model_peaks": 53,
+        "sensor_peaks": 95,
+        "matched": 46,
+        "f1": 0.6216216216216216,
+        "matched_amplitude_ratio_median": 2.560939148043497
+      },
+      "baseline_change": {
+        "pearson": 0.15104614529447494,
+        "spearman": 0.12644691231232577,
+        "median_error_n": 0.8776862091672379,
+        "rmse_n": 1.3313840352710302,
+        "sensor_p95_n": 3.1721127585615925,
+        "sensor_max_n": 5.712719807806058,
+        "model_p95_n": 1.8639579681844352,
+        "peaks": {
+          "model_peaks": 43,
+          "sensor_peaks": 102,
+          "matched": 41,
+          "f1": 0.5655172413793104,
+          "matched_amplitude_ratio_median": 2.0836008351564583
+        }
+      },
+      "correction_p95_n": 0.7432096750180198,
+      "pose_reconstruction_rmse_mm": 0.05691732599027703,
+      "acceleration_uncertainty_p95_mps2": 0.09055870875117468,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_110215",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": 0.2484553317545658,
+      "spearman": 0.17738614253564805,
+      "median_error_n": 1.582113090328784,
+      "rmse_n": 1.87226297578662,
+      "sensor_p95_n": 3.788347762139386,
+      "sensor_max_n": 6.218228974333575,
+      "model_p95_n": 2.0222974790203883,
+      "peaks": {
+        "model_peaks": 53,
+        "sensor_peaks": 90,
+        "matched": 46,
+        "f1": 0.6433566433566433,
+        "matched_amplitude_ratio_median": 2.643410532412802
+      },
+      "baseline_change": {
+        "pearson": 0.14882410044860864,
+        "spearman": 0.11832124846990176,
+        "median_error_n": 0.852292242305265,
+        "rmse_n": 1.3162714167736833,
+        "sensor_p95_n": 3.1588701835404454,
+        "sensor_max_n": 5.57382257381754,
+        "model_p95_n": 1.8639579681844352,
+        "peaks": {
+          "model_peaks": 43,
+          "sensor_peaks": 106,
+          "matched": 41,
+          "f1": 0.5503355704697986,
+          "matched_amplitude_ratio_median": 2.0205558711737166
+        }
+      },
+      "correction_p95_n": 0.7432096750180198,
+      "pose_reconstruction_rmse_mm": 0.05691732599027703,
+      "acceleration_uncertainty_p95_mps2": 0.09055870875117468,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_110215",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": 0.3704370998158763,
+      "spearman": 0.260519962456828,
+      "median_error_n": 1.5397136223836037,
+      "rmse_n": 1.758036856098863,
+      "sensor_p95_n": 3.625505433270134,
+      "sensor_max_n": 5.2261462484994965,
+      "model_p95_n": 1.899747196684782,
+      "peaks": {
+        "model_peaks": 26,
+        "sensor_peaks": 44,
+        "matched": 19,
+        "f1": 0.5428571428571428,
+        "matched_amplitude_ratio_median": 2.412777108109551
+      },
+      "baseline_change": {
+        "pearson": 0.2587754562809283,
+        "spearman": 0.19996572247622138,
+        "median_error_n": 0.6676596097882732,
+        "rmse_n": 1.1086309436669028,
+        "sensor_p95_n": 2.775906254476266,
+        "sensor_max_n": 4.077005753288469,
+        "model_p95_n": 1.7875000336910885,
+        "peaks": {
+          "model_peaks": 21,
+          "sensor_peaks": 60,
+          "matched": 20,
+          "f1": 0.49382716049382713,
+          "matched_amplitude_ratio_median": 1.3640417503664022
+        }
+      },
+      "correction_p95_n": 0.7432096750180198,
+      "pose_reconstruction_rmse_mm": 0.05691732599027703,
+      "acceleration_uncertainty_p95_mps2": 0.09055870875117468,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_110215",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": 0.36735546955049997,
+      "spearman": 0.2582066767553319,
+      "median_error_n": 1.5212786203076958,
+      "rmse_n": 1.739178437473122,
+      "sensor_p95_n": 3.585438755673049,
+      "sensor_max_n": 5.358640955955,
+      "model_p95_n": 1.899747196684782,
+      "peaks": {
+        "model_peaks": 26,
+        "sensor_peaks": 43,
+        "matched": 18,
+        "f1": 0.5217391304347826,
+        "matched_amplitude_ratio_median": 2.7680452343846884
+      },
+      "baseline_change": {
+        "pearson": 0.24920002766203905,
+        "spearman": 0.19417083023963674,
+        "median_error_n": 0.6641239330639552,
+        "rmse_n": 1.101752668274295,
+        "sensor_p95_n": 2.782070736992634,
+        "sensor_max_n": 4.184804378265008,
+        "model_p95_n": 1.7875000336910885,
+        "peaks": {
+          "model_peaks": 21,
+          "sensor_peaks": 57,
+          "matched": 18,
+          "f1": 0.46153846153846156,
+          "matched_amplitude_ratio_median": 1.5946610042686904
+        }
+      },
+      "correction_p95_n": 0.7432096750180198,
+      "pose_reconstruction_rmse_mm": 0.05691732599027703,
+      "acceleration_uncertainty_p95_mps2": 0.09055870875117468,
+      "motion_samples": 9060
+    },
+    {
+      "run": "live_111109",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": 0.007306223744974475,
+      "spearman": 0.01707944679007989,
+      "median_error_n": 1.862471036764541,
+      "rmse_n": 2.2172346652770805,
+      "sensor_p95_n": 4.442849650085511,
+      "sensor_max_n": 8.406207252562755,
+      "model_p95_n": 2.2617497109427918,
+      "peaks": {
+        "model_peaks": 81,
+        "sensor_peaks": 94,
+        "matched": 73,
+        "f1": 0.8342857142857143,
+        "matched_amplitude_ratio_median": 2.152352026709366
+      },
+      "baseline_change": {
+        "pearson": 0.05262706612446203,
+        "spearman": 0.09054840230287108,
+        "median_error_n": 1.2508610908084363,
+        "rmse_n": 1.7327527025393825,
+        "sensor_p95_n": 3.7489026329884876,
+        "sensor_max_n": 10.162481868371552,
+        "model_p95_n": 2.0552924299131665,
+        "peaks": {
+          "model_peaks": 82,
+          "sensor_peaks": 100,
+          "matched": 78,
+          "f1": 0.8571428571428571,
+          "matched_amplitude_ratio_median": 2.050754534575429
+        }
+      },
+      "correction_p95_n": 0.8933401284468292,
+      "pose_reconstruction_rmse_mm": 0.06569999885200242,
+      "acceleration_uncertainty_p95_mps2": 0.09049379836879058,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111109",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": -0.003543344889594691,
+      "spearman": 0.005770971351043417,
+      "median_error_n": 1.8373260022825417,
+      "rmse_n": 2.198154927071598,
+      "sensor_p95_n": 4.41968072381102,
+      "sensor_max_n": 8.209443670972517,
+      "model_p95_n": 2.2617497109427918,
+      "peaks": {
+        "model_peaks": 81,
+        "sensor_peaks": 90,
+        "matched": 69,
+        "f1": 0.8070175438596491,
+        "matched_amplitude_ratio_median": 2.2096571971582573
+      },
+      "baseline_change": {
+        "pearson": 0.0539996486404059,
+        "spearman": 0.08836327122759902,
+        "median_error_n": 1.2438465555464413,
+        "rmse_n": 1.7099078100845648,
+        "sensor_p95_n": 3.7481955849072817,
+        "sensor_max_n": 9.951487717334745,
+        "model_p95_n": 2.0552924299131665,
+        "peaks": {
+          "model_peaks": 82,
+          "sensor_peaks": 95,
+          "matched": 76,
+          "f1": 0.8587570621468926,
+          "matched_amplitude_ratio_median": 2.012114431607614
+        }
+      },
+      "correction_p95_n": 0.8933401284468292,
+      "pose_reconstruction_rmse_mm": 0.06569999885200242,
+      "acceleration_uncertainty_p95_mps2": 0.09049379836879058,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111109",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": 0.09222729108304781,
+      "spearman": 0.08010485466243601,
+      "median_error_n": 1.8769397559048255,
+      "rmse_n": 2.0445673494865493,
+      "sensor_p95_n": 3.8809289075145155,
+      "sensor_max_n": 4.760487258094447,
+      "model_p95_n": 1.7599056374474489,
+      "peaks": {
+        "model_peaks": 47,
+        "sensor_peaks": 59,
+        "matched": 41,
+        "f1": 0.7735849056603774,
+        "matched_amplitude_ratio_median": 2.387381674754007
+      },
+      "baseline_change": {
+        "pearson": 0.12643360378275664,
+        "spearman": 0.20524209514296304,
+        "median_error_n": 1.1175567708021326,
+        "rmse_n": 1.4653875385222508,
+        "sensor_p95_n": 3.3744070528032406,
+        "sensor_max_n": 5.655693556639222,
+        "model_p95_n": 1.6496639288872113,
+        "peaks": {
+          "model_peaks": 45,
+          "sensor_peaks": 59,
+          "matched": 39,
+          "f1": 0.75,
+          "matched_amplitude_ratio_median": 1.756672859498805
+        }
+      },
+      "correction_p95_n": 0.8933401284468292,
+      "pose_reconstruction_rmse_mm": 0.06569999885200242,
+      "acceleration_uncertainty_p95_mps2": 0.09049379836879058,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111109",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": 0.08044955657305702,
+      "spearman": 0.07160690777918585,
+      "median_error_n": 1.8915881658985958,
+      "rmse_n": 2.051259477135471,
+      "sensor_p95_n": 3.941855491310082,
+      "sensor_max_n": 4.816137058957151,
+      "model_p95_n": 1.7599056374474489,
+      "peaks": {
+        "model_peaks": 47,
+        "sensor_peaks": 58,
+        "matched": 39,
+        "f1": 0.7428571428571429,
+        "matched_amplitude_ratio_median": 2.3991756853160564
+      },
+      "baseline_change": {
+        "pearson": 0.12180362322299639,
+        "spearman": 0.20146083413600685,
+        "median_error_n": 1.1102408632253107,
+        "rmse_n": 1.465926939193677,
+        "sensor_p95_n": 3.355027744289175,
+        "sensor_max_n": 5.516602639011614,
+        "model_p95_n": 1.6496639288872113,
+        "peaks": {
+          "model_peaks": 45,
+          "sensor_peaks": 59,
+          "matched": 39,
+          "f1": 0.75,
+          "matched_amplitude_ratio_median": 1.762325857704834
+        }
+      },
+      "correction_p95_n": 0.8933401284468292,
+      "pose_reconstruction_rmse_mm": 0.06569999885200242,
+      "acceleration_uncertainty_p95_mps2": 0.09049379836879058,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111109",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": 0.04257005203742242,
+      "spearman": -0.00818664359971308,
+      "median_error_n": 1.4167127589097133,
+      "rmse_n": 1.624237160199198,
+      "sensor_p95_n": 3.217123370681758,
+      "sensor_max_n": 5.420263595361376,
+      "model_p95_n": 1.2462976756472735,
+      "peaks": {
+        "model_peaks": 65,
+        "sensor_peaks": 85,
+        "matched": 61,
+        "f1": 0.8133333333333334,
+        "matched_amplitude_ratio_median": 2.7977346772520026
+      },
+      "baseline_change": {
+        "pearson": 0.07650866414512271,
+        "spearman": 0.0783965043603492,
+        "median_error_n": 0.6889768876029988,
+        "rmse_n": 1.1414878058717361,
+        "sensor_p95_n": 2.8669358413470856,
+        "sensor_max_n": 4.916078349052909,
+        "model_p95_n": 1.1803844452762047,
+        "peaks": {
+          "model_peaks": 57,
+          "sensor_peaks": 94,
+          "matched": 54,
+          "f1": 0.7152317880794702,
+          "matched_amplitude_ratio_median": 2.2897247209137133
+        }
+      },
+      "correction_p95_n": 0.8003494052837202,
+      "pose_reconstruction_rmse_mm": 0.05494998765194132,
+      "acceleration_uncertainty_p95_mps2": 0.09053589034075275,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111109",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": 0.07953498516652632,
+      "spearman": 0.05254176649713384,
+      "median_error_n": 1.3509308610924475,
+      "rmse_n": 1.5593697377736857,
+      "sensor_p95_n": 3.148111465257321,
+      "sensor_max_n": 5.264459889473905,
+      "model_p95_n": 1.2462976756472735,
+      "peaks": {
+        "model_peaks": 65,
+        "sensor_peaks": 82,
+        "matched": 54,
+        "f1": 0.7346938775510204,
+        "matched_amplitude_ratio_median": 2.722934338542778
+      },
+      "baseline_change": {
+        "pearson": 0.08086372480667951,
+        "spearman": 0.0876966101850547,
+        "median_error_n": 0.6370621527996178,
+        "rmse_n": 1.070984510568237,
+        "sensor_p95_n": 2.717953556060889,
+        "sensor_max_n": 4.753032613110213,
+        "model_p95_n": 1.1803844452762047,
+        "peaks": {
+          "model_peaks": 57,
+          "sensor_peaks": 91,
+          "matched": 53,
+          "f1": 0.7162162162162162,
+          "matched_amplitude_ratio_median": 2.0964871162889382
+        }
+      },
+      "correction_p95_n": 0.8003494052837202,
+      "pose_reconstruction_rmse_mm": 0.05494998765194132,
+      "acceleration_uncertainty_p95_mps2": 0.09053589034075275,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111109",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": -0.007196517176538676,
+      "spearman": -0.10169565944674148,
+      "median_error_n": 1.2965794371511454,
+      "rmse_n": 1.471987106949052,
+      "sensor_p95_n": 2.7486623813853455,
+      "sensor_max_n": 4.719830230335138,
+      "model_p95_n": 0.9654239333571606,
+      "peaks": {
+        "model_peaks": 34,
+        "sensor_peaks": 54,
+        "matched": 25,
+        "f1": 0.5681818181818182,
+        "matched_amplitude_ratio_median": 2.79622580094838
+      },
+      "baseline_change": {
+        "pearson": 0.025560966232805557,
+        "spearman": -0.007482268603698283,
+        "median_error_n": 0.5697181961942553,
+        "rmse_n": 0.8881358891211032,
+        "sensor_p95_n": 2.1782724054269367,
+        "sensor_max_n": 4.223697638824618,
+        "model_p95_n": 0.8677098224082958,
+        "peaks": {
+          "model_peaks": 30,
+          "sensor_peaks": 64,
+          "matched": 24,
+          "f1": 0.5106382978723404,
+          "matched_amplitude_ratio_median": 1.824954847844481
+        }
+      },
+      "correction_p95_n": 0.8003494052837202,
+      "pose_reconstruction_rmse_mm": 0.05494998765194132,
+      "acceleration_uncertainty_p95_mps2": 0.09053589034075275,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111109",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": 0.024364771556067862,
+      "spearman": -0.06531690015010883,
+      "median_error_n": 1.290557785799557,
+      "rmse_n": 1.4552640114783424,
+      "sensor_p95_n": 2.7851600911262318,
+      "sensor_max_n": 4.472556749774689,
+      "model_p95_n": 0.9654239333571606,
+      "peaks": {
+        "model_peaks": 34,
+        "sensor_peaks": 48,
+        "matched": 22,
+        "f1": 0.5365853658536586,
+        "matched_amplitude_ratio_median": 2.861150666891903
+      },
+      "baseline_change": {
+        "pearson": 0.0364068161216125,
+        "spearman": -0.01154711790901346,
+        "median_error_n": 0.5310821092440089,
+        "rmse_n": 0.8728239381888888,
+        "sensor_p95_n": 2.2289733530090206,
+        "sensor_max_n": 4.014587317878136,
+        "model_p95_n": 0.8677098224082958,
+        "peaks": {
+          "model_peaks": 30,
+          "sensor_peaks": 63,
+          "matched": 23,
+          "f1": 0.4946236559139785,
+          "matched_amplitude_ratio_median": 1.7035890556142421
+        }
+      },
+      "correction_p95_n": 0.8003494052837202,
+      "pose_reconstruction_rmse_mm": 0.05494998765194132,
+      "acceleration_uncertainty_p95_mps2": 0.09053589034075275,
+      "motion_samples": 8300
+    },
+    {
+      "run": "live_111441",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": 0.11949774909677523,
+      "spearman": 0.04889147930409999,
+      "median_error_n": 1.9042574144877606,
+      "rmse_n": 2.1784362939833475,
+      "sensor_p95_n": 4.433865712185434,
+      "sensor_max_n": 6.057721039810368,
+      "model_p95_n": 2.319093791304663,
+      "peaks": {
+        "model_peaks": 71,
+        "sensor_peaks": 96,
+        "matched": 66,
+        "f1": 0.7904191616766467,
+        "matched_amplitude_ratio_median": 2.366182886675589
+      },
+      "baseline_change": {
+        "pearson": 0.1386675280474554,
+        "spearman": 0.08500075397925719,
+        "median_error_n": 1.0959957262777262,
+        "rmse_n": 1.6160685167745705,
+        "sensor_p95_n": 4.020833310803647,
+        "sensor_max_n": 7.070784261294777,
+        "model_p95_n": 1.523076034554594,
+        "peaks": {
+          "model_peaks": 58,
+          "sensor_peaks": 96,
+          "matched": 54,
+          "f1": 0.7012987012987013,
+          "matched_amplitude_ratio_median": 2.251228173553139
+        }
+      },
+      "correction_p95_n": 0.8962800506908722,
+      "pose_reconstruction_rmse_mm": 0.06687664568830602,
+      "acceleration_uncertainty_p95_mps2": 0.09051054424528825,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111441",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": 0.12597672582736663,
+      "spearman": 0.059137590337290595,
+      "median_error_n": 1.8966791176200735,
+      "rmse_n": 2.1541222016050865,
+      "sensor_p95_n": 4.374341053260187,
+      "sensor_max_n": 6.013060938942572,
+      "model_p95_n": 2.319093791304663,
+      "peaks": {
+        "model_peaks": 71,
+        "sensor_peaks": 98,
+        "matched": 68,
+        "f1": 0.8047337278106509,
+        "matched_amplitude_ratio_median": 2.4140756057509707
+      },
+      "baseline_change": {
+        "pearson": 0.13512013426796438,
+        "spearman": 0.07682353326516221,
+        "median_error_n": 1.0555645817280659,
+        "rmse_n": 1.5988222077814773,
+        "sensor_p95_n": 4.017273005749678,
+        "sensor_max_n": 7.082331106214481,
+        "model_p95_n": 1.523076034554594,
+        "peaks": {
+          "model_peaks": 58,
+          "sensor_peaks": 97,
+          "matched": 55,
+          "f1": 0.7096774193548387,
+          "matched_amplitude_ratio_median": 2.3169026163426802
+        }
+      },
+      "correction_p95_n": 0.8962800506908722,
+      "pose_reconstruction_rmse_mm": 0.06687664568830602,
+      "acceleration_uncertainty_p95_mps2": 0.09051054424528825,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111441",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": 0.2106909819192632,
+      "spearman": 0.07105363387103668,
+      "median_error_n": 1.7888233224505632,
+      "rmse_n": 1.9886823459451755,
+      "sensor_p95_n": 3.74606827853532,
+      "sensor_max_n": 5.952473492669027,
+      "model_p95_n": 1.9243253439948396,
+      "peaks": {
+        "model_peaks": 39,
+        "sensor_peaks": 48,
+        "matched": 24,
+        "f1": 0.5517241379310345,
+        "matched_amplitude_ratio_median": 2.237627231359193
+      },
+      "baseline_change": {
+        "pearson": 0.27319065307397156,
+        "spearman": 0.19416339278674324,
+        "median_error_n": 0.9696635586916513,
+        "rmse_n": 1.3702132621308214,
+        "sensor_p95_n": 3.4951892896265484,
+        "sensor_max_n": 6.113369631802611,
+        "model_p95_n": 1.2498797858698043,
+        "peaks": {
+          "model_peaks": 30,
+          "sensor_peaks": 50,
+          "matched": 25,
+          "f1": 0.625,
+          "matched_amplitude_ratio_median": 2.662818113839586
+        }
+      },
+      "correction_p95_n": 0.8962800506908722,
+      "pose_reconstruction_rmse_mm": 0.06687664568830602,
+      "acceleration_uncertainty_p95_mps2": 0.09051054424528825,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111441",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": 0.23342482018373734,
+      "spearman": 0.08296983024938305,
+      "median_error_n": 1.7936885016799153,
+      "rmse_n": 1.9665840977239466,
+      "sensor_p95_n": 3.6634571980771615,
+      "sensor_max_n": 6.0493729154008165,
+      "model_p95_n": 1.9243253439948396,
+      "peaks": {
+        "model_peaks": 39,
+        "sensor_peaks": 46,
+        "matched": 23,
+        "f1": 0.5411764705882353,
+        "matched_amplitude_ratio_median": 2.1959391000518793
+      },
+      "baseline_change": {
+        "pearson": 0.26076670478851344,
+        "spearman": 0.1784663272280748,
+        "median_error_n": 0.9648370049368173,
+        "rmse_n": 1.3699993019988914,
+        "sensor_p95_n": 3.517250832280371,
+        "sensor_max_n": 6.2070250681540236,
+        "model_p95_n": 1.2498797858698043,
+        "peaks": {
+          "model_peaks": 30,
+          "sensor_peaks": 50,
+          "matched": 25,
+          "f1": 0.625,
+          "matched_amplitude_ratio_median": 2.4374079380526794
+        }
+      },
+      "correction_p95_n": 0.8962800506908722,
+      "pose_reconstruction_rmse_mm": 0.06687664568830602,
+      "acceleration_uncertainty_p95_mps2": 0.09051054424528825,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111441",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": 0.2288168860046533,
+      "spearman": 0.09261466052039832,
+      "median_error_n": 1.357012437527908,
+      "rmse_n": 1.6580295774333706,
+      "sensor_p95_n": 3.688013635058829,
+      "sensor_max_n": 5.5333677684261655,
+      "model_p95_n": 1.5015946449387652,
+      "peaks": {
+        "model_peaks": 62,
+        "sensor_peaks": 78,
+        "matched": 56,
+        "f1": 0.8,
+        "matched_amplitude_ratio_median": 2.4000251788081783
+      },
+      "baseline_change": {
+        "pearson": 0.21647584808284775,
+        "spearman": 0.11483804369450755,
+        "median_error_n": 0.7771235676679598,
+        "rmse_n": 1.1857111470003292,
+        "sensor_p95_n": 3.0226575043122215,
+        "sensor_max_n": 5.284627509591441,
+        "model_p95_n": 1.34319488830267,
+        "peaks": {
+          "model_peaks": 60,
+          "sensor_peaks": 96,
+          "matched": 55,
+          "f1": 0.7051282051282052,
+          "matched_amplitude_ratio_median": 2.0469839671009122
+        }
+      },
+      "correction_p95_n": 0.8126030601304013,
+      "pose_reconstruction_rmse_mm": 0.05599998682184673,
+      "acceleration_uncertainty_p95_mps2": 0.09054212417563526,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111441",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": 0.2726256036201771,
+      "spearman": 0.12448856659040315,
+      "median_error_n": 1.3081210204565985,
+      "rmse_n": 1.6207107897308293,
+      "sensor_p95_n": 3.6986405162449296,
+      "sensor_max_n": 5.511706044615493,
+      "model_p95_n": 1.5015946449387652,
+      "peaks": {
+        "model_peaks": 62,
+        "sensor_peaks": 78,
+        "matched": 54,
+        "f1": 0.7714285714285715,
+        "matched_amplitude_ratio_median": 2.4303350840040574
+      },
+      "baseline_change": {
+        "pearson": 0.24462734616757867,
+        "spearman": 0.12696519722955407,
+        "median_error_n": 0.7287680861896197,
+        "rmse_n": 1.14754755035283,
+        "sensor_p95_n": 3.060658539899465,
+        "sensor_max_n": 5.33734830300045,
+        "model_p95_n": 1.34319488830267,
+        "peaks": {
+          "model_peaks": 60,
+          "sensor_peaks": 94,
+          "matched": 56,
+          "f1": 0.7272727272727273,
+          "matched_amplitude_ratio_median": 1.9618432341786929
+        }
+      },
+      "correction_p95_n": 0.8126030601304013,
+      "pose_reconstruction_rmse_mm": 0.05599998682184673,
+      "acceleration_uncertainty_p95_mps2": 0.09054212417563526,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111441",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": 0.2831235895201149,
+      "spearman": -0.0008004507549717956,
+      "median_error_n": 1.2164306272017626,
+      "rmse_n": 1.4411575703236843,
+      "sensor_p95_n": 3.210313039993448,
+      "sensor_max_n": 4.764345996714861,
+      "model_p95_n": 1.221619523946169,
+      "peaks": {
+        "model_peaks": 34,
+        "sensor_peaks": 32,
+        "matched": 16,
+        "f1": 0.48484848484848486,
+        "matched_amplitude_ratio_median": 2.299775413681365
+      },
+      "baseline_change": {
+        "pearson": 0.34444723326316184,
+        "spearman": 0.1484098193676942,
+        "median_error_n": 0.5052868853343303,
+        "rmse_n": 0.8674766329270449,
+        "sensor_p95_n": 2.4574826024538137,
+        "sensor_max_n": 4.084774764668994,
+        "model_p95_n": 1.0541599395546872,
+        "peaks": {
+          "model_peaks": 28,
+          "sensor_peaks": 58,
+          "matched": 25,
+          "f1": 0.5813953488372093,
+          "matched_amplitude_ratio_median": 1.6115400569151799
+        }
+      },
+      "correction_p95_n": 0.8126030601304013,
+      "pose_reconstruction_rmse_mm": 0.05599998682184673,
+      "acceleration_uncertainty_p95_mps2": 0.09054212417563526,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111441",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": 0.3148720348371105,
+      "spearman": 0.0372038765838197,
+      "median_error_n": 1.1680686068995432,
+      "rmse_n": 1.4288780798551843,
+      "sensor_p95_n": 3.1943616219892785,
+      "sensor_max_n": 4.933168897617524,
+      "model_p95_n": 1.221619523946169,
+      "peaks": {
+        "model_peaks": 34,
+        "sensor_peaks": 30,
+        "matched": 17,
+        "f1": 0.53125,
+        "matched_amplitude_ratio_median": 2.364488384442272
+      },
+      "baseline_change": {
+        "pearson": 0.3665956593896811,
+        "spearman": 0.14696162363784593,
+        "median_error_n": 0.5001230669760651,
+        "rmse_n": 0.8554461896765108,
+        "sensor_p95_n": 2.4679988305409113,
+        "sensor_max_n": 4.248326368324458,
+        "model_p95_n": 1.0541599395546872,
+        "peaks": {
+          "model_peaks": 28,
+          "sensor_peaks": 59,
+          "matched": 22,
+          "f1": 0.5057471264367817,
+          "matched_amplitude_ratio_median": 1.5106405451860156
+        }
+      },
+      "correction_p95_n": 0.8126030601304013,
+      "pose_reconstruction_rmse_mm": 0.05599998682184673,
+      "acceleration_uncertainty_p95_mps2": 0.09054212417563526,
+      "motion_samples": 7967
+    },
+    {
+      "run": "live_111807",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": 0.017835011579115226,
+      "spearman": 0.03240611127055027,
+      "median_error_n": 1.7562524204004997,
+      "rmse_n": 2.0782139984510453,
+      "sensor_p95_n": 4.215430278133287,
+      "sensor_max_n": 7.590721452238899,
+      "model_p95_n": 1.6579445959035952,
+      "peaks": {
+        "model_peaks": 69,
+        "sensor_peaks": 111,
+        "matched": 65,
+        "f1": 0.7222222222222222,
+        "matched_amplitude_ratio_median": 2.5523711010770738
+      },
+      "baseline_change": {
+        "pearson": -0.08307153414540207,
+        "spearman": -0.08030576149725065,
+        "median_error_n": 1.1857190747938062,
+        "rmse_n": 1.6657591356552044,
+        "sensor_p95_n": 3.820410710768036,
+        "sensor_max_n": 6.210809772088722,
+        "model_p95_n": 1.401137536071476,
+        "peaks": {
+          "model_peaks": 56,
+          "sensor_peaks": 112,
+          "matched": 51,
+          "f1": 0.6071428571428571,
+          "matched_amplitude_ratio_median": 2.6412437077398727
+        }
+      },
+      "correction_p95_n": 0.8336094006192134,
+      "pose_reconstruction_rmse_mm": 0.06816441519110762,
+      "acceleration_uncertainty_p95_mps2": 0.09051909070466083,
+      "motion_samples": 9660
+    },
+    {
+      "run": "live_111807",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": 0.01843104904569356,
+      "spearman": 0.039479210811998795,
+      "median_error_n": 1.7481222717080582,
+      "rmse_n": 2.0603587552144176,
+      "sensor_p95_n": 4.163777042511987,
+      "sensor_max_n": 7.232834085848818,
+      "model_p95_n": 1.6579445959035952,
+      "peaks": {
+        "model_peaks": 69,
+        "sensor_peaks": 113,
+        "matched": 65,
+        "f1": 0.7142857142857143,
+        "matched_amplitude_ratio_median": 2.625505347858098
+      },
+      "baseline_change": {
+        "pearson": -0.07722611644938394,
+        "spearman": -0.07559271641628063,
+        "median_error_n": 1.1509233376147363,
+        "rmse_n": 1.6508072928204547,
+        "sensor_p95_n": 3.8103356865568614,
+        "sensor_max_n": 6.236331460346166,
+        "model_p95_n": 1.401137536071476,
+        "peaks": {
+          "model_peaks": 56,
+          "sensor_peaks": 111,
+          "matched": 52,
+          "f1": 0.6227544910179641,
+          "matched_amplitude_ratio_median": 2.643528264037494
+        }
+      },
+      "correction_p95_n": 0.8336094006192134,
+      "pose_reconstruction_rmse_mm": 0.06816441519110762,
+      "acceleration_uncertainty_p95_mps2": 0.09051909070466083,
+      "motion_samples": 9660
+    },
+    {
+      "run": "live_111807",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": 0.13139325361711102,
+      "spearman": 0.10558729157649674,
+      "median_error_n": 1.7083765471708179,
+      "rmse_n": 1.854332603272136,
+      "sensor_p95_n": 3.470310438926501,
+      "sensor_max_n": 5.099002541981097,
+      "model_p95_n": 1.4589257783956504,
+      "peaks": {
+        "model_peaks": 29,
+        "sensor_peaks": 69,
+        "matched": 24,
+        "f1": 0.4897959183673469,
+        "matched_amplitude_ratio_median": 2.3542867149728486
+      },
+      "baseline_change": {
+        "pearson": -0.09949387510645986,
+        "spearman": -0.07624895865148379,
+        "median_error_n": 1.0203391550706615,
+        "rmse_n": 1.3577693507407447,
+        "sensor_p95_n": 3.0335287313518475,
+        "sensor_max_n": 4.339405783759259,
+        "model_p95_n": 1.2969601605793033,
+        "peaks": {
+          "model_peaks": 24,
+          "sensor_peaks": 64,
+          "matched": 18,
+          "f1": 0.4090909090909091,
+          "matched_amplitude_ratio_median": 2.356070955869807
+        }
+      },
+      "correction_p95_n": 0.8336094006192134,
+      "pose_reconstruction_rmse_mm": 0.06816441519110762,
+      "acceleration_uncertainty_p95_mps2": 0.09051909070466083,
+      "motion_samples": 9660
+    },
+    {
+      "run": "live_111807",
+      "robot": "blue",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": 0.14703126694089175,
+      "spearman": 0.12567715075939992,
+      "median_error_n": 1.7010113107608735,
+      "rmse_n": 1.8439562119656343,
+      "sensor_p95_n": 3.4316291105470276,
+      "sensor_max_n": 4.959671254675571,
+      "model_p95_n": 1.4589257783956504,
+      "peaks": {
+        "model_peaks": 29,
+        "sensor_peaks": 69,
+        "matched": 25,
+        "f1": 0.5102040816326531,
+        "matched_amplitude_ratio_median": 2.3613165099937925
+      },
+      "baseline_change": {
+        "pearson": -0.09311687728174194,
+        "spearman": -0.07185430320282656,
+        "median_error_n": 0.9984072178535002,
+        "rmse_n": 1.3578777019358803,
+        "sensor_p95_n": 3.089141544547726,
+        "sensor_max_n": 4.510837413244873,
+        "model_p95_n": 1.2969601605793033,
+        "peaks": {
+          "model_peaks": 24,
+          "sensor_peaks": 68,
+          "matched": 19,
+          "f1": 0.41304347826086957,
+          "matched_amplitude_ratio_median": 2.127722726996772
+        }
+      },
+      "correction_p95_n": 0.8336094006192134,
+      "pose_reconstruction_rmse_mm": 0.06816441519110762,
+      "acceleration_uncertainty_p95_mps2": 0.09051909070466083,
+      "motion_samples": 9660
+    },
+    {
+      "run": "live_111807",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "lowpass_reference",
+      "pearson": 0.4780182163941297,
+      "spearman": 0.198273820680904,
+      "median_error_n": 1.3101235705065708,
+      "rmse_n": 1.5898716290312787,
+      "sensor_p95_n": 3.7521355065584836,
+      "sensor_max_n": 6.6309016901730296,
+      "model_p95_n": 2.5069963171513034,
+      "peaks": {
+        "model_peaks": 53,
+        "sensor_peaks": 92,
+        "matched": 46,
+        "f1": 0.6344827586206897,
+        "matched_amplitude_ratio_median": 2.4319008010591654
+      },
+      "baseline_change": {
+        "pearson": 0.36223515593422334,
+        "spearman": 0.259475344790368,
+        "median_error_n": 0.7108308683987627,
+        "rmse_n": 1.128601288876771,
+        "sensor_p95_n": 2.9981627379524207,
+        "sensor_max_n": 5.43458455777821,
+        "model_p95_n": 2.2535857769818386,
+        "peaks": {
+          "model_peaks": 46,
+          "sensor_peaks": 100,
+          "matched": 43,
+          "f1": 0.589041095890411,
+          "matched_amplitude_ratio_median": 1.9493035017561497
+        }
+      },
+      "correction_p95_n": 0.7514132999318871,
+      "pose_reconstruction_rmse_mm": 0.056140350638501195,
+      "acceleration_uncertainty_p95_mps2": 0.0905321759662897,
+      "motion_samples": 9660
+    },
+    {
+      "run": "live_111807",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "inertia_compensated",
+      "pearson": 0.4984293477016823,
+      "spearman": 0.22913542476070475,
+      "median_error_n": 1.291967604681709,
+      "rmse_n": 1.5661311096323307,
+      "sensor_p95_n": 3.7509205589136476,
+      "sensor_max_n": 6.610862861685549,
+      "model_p95_n": 2.5069963171513034,
+      "peaks": {
+        "model_peaks": 53,
+        "sensor_peaks": 96,
+        "matched": 48,
+        "f1": 0.6442953020134228,
+        "matched_amplitude_ratio_median": 2.2820752240275075
+      },
+      "baseline_change": {
+        "pearson": 0.3669355419068511,
+        "spearman": 0.2454145807919841,
+        "median_error_n": 0.6736221374592894,
+        "rmse_n": 1.109023167578275,
+        "sensor_p95_n": 2.987438254386616,
+        "sensor_max_n": 5.416309353853702,
+        "model_p95_n": 2.2535857769818386,
+        "peaks": {
+          "model_peaks": 46,
+          "sensor_peaks": 104,
+          "matched": 44,
+          "f1": 0.5866666666666667,
+          "matched_amplitude_ratio_median": 2.0409860828723647
+        }
+      },
+      "correction_p95_n": 0.7514132999318871,
+      "pose_reconstruction_rmse_mm": 0.056140350638501195,
+      "acceleration_uncertainty_p95_mps2": 0.0905321759662897,
+      "motion_samples": 9660
+    },
+    {
+      "run": "live_111807",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_reference",
+      "pearson": 0.5954763109824721,
+      "spearman": 0.2927972545489294,
+      "median_error_n": 1.2221994212389755,
+      "rmse_n": 1.3781308919003026,
+      "sensor_p95_n": 3.2957577545237013,
+      "sensor_max_n": 4.9373473437896775,
+      "model_p95_n": 2.513160323839419,
+      "peaks": {
+        "model_peaks": 22,
+        "sensor_peaks": 55,
+        "matched": 19,
+        "f1": 0.4935064935064935,
+        "matched_amplitude_ratio_median": 2.5566265992577155
+      },
+      "baseline_change": {
+        "pearson": 0.4450530403514073,
+        "spearman": 0.26164150019854365,
+        "median_error_n": 0.5905890284873406,
+        "rmse_n": 0.8742463528882071,
+        "sensor_p95_n": 2.3447272904539718,
+        "sensor_max_n": 3.6208013047472725,
+        "model_p95_n": 2.286320617102406,
+        "peaks": {
+          "model_peaks": 17,
+          "sensor_peaks": 64,
+          "matched": 14,
+          "f1": 0.345679012345679,
+          "matched_amplitude_ratio_median": 1.9228516281756631
+        }
+      },
+      "correction_p95_n": 0.7514132999318871,
+      "pose_reconstruction_rmse_mm": 0.056140350638501195,
+      "acceleration_uncertainty_p95_mps2": 0.0905321759662897,
+      "motion_samples": 9660
+    },
+    {
+      "run": "live_111807",
+      "robot": "silver",
+      "split": "held_out",
+      "method": "established_chain_compensated",
+      "pearson": 0.6124932800408532,
+      "spearman": 0.32333881458268215,
+      "median_error_n": 1.1990667243562914,
+      "rmse_n": 1.371058358276851,
+      "sensor_p95_n": 3.3458997813553997,
+      "sensor_max_n": 4.932258871638697,
+      "model_p95_n": 2.513160323839419,
+      "peaks": {
+        "model_peaks": 22,
+        "sensor_peaks": 49,
+        "matched": 17,
+        "f1": 0.4788732394366197,
+        "matched_amplitude_ratio_median": 2.5877442149135477
+      },
+      "baseline_change": {
+        "pearson": 0.45417514378101015,
+        "spearman": 0.2503519637391264,
+        "median_error_n": 0.5849691176124563,
+        "rmse_n": 0.8675626138514542,
+        "sensor_p95_n": 2.354020325247813,
+        "sensor_max_n": 3.571891982562731,
+        "model_p95_n": 2.286320617102406,
+        "peaks": {
+          "model_peaks": 17,
+          "sensor_peaks": 59,
+          "matched": 13,
+          "f1": 0.34210526315789475,
+          "matched_amplitude_ratio_median": 1.9531387214855922
+        }
+      },
+      "correction_p95_n": 0.7514132999318871,
+      "pose_reconstruction_rmse_mm": 0.056140350638501195,
+      "acceleration_uncertainty_p95_mps2": 0.0905321759662897,
+      "motion_samples": 9660
+    }
+  ],
+  "methods": {
+    "acceleration": "World COM position from recorded sensor TF and calibrated COM; white-jerk constant-acceleration KF plus RTS smoother.",
+    "compensation": "F_contact_world = F_calibrated_world + calibrated_tool_mass * acceleration_COM_world.",
+    "calibration": "Existing measured gain, gravity, mass, COM and force bias retained. Gravity is already removed from the calibrated topic.",
+    "bias": "Additional bias fixed at zero. Loaded carries cannot independently anchor a freely adapting bias.",
+    "torque": "Force component only. No tool inertia tensor is identified or assumed.",
+    "tuning": "Pose innovations on first force/baseline pair only. F/T and twin forces never enter motion tuning.",
+    "matched_chain": "Existing centered 0.5 s per-axis median, 2 Hz low-pass and 0.25 s sliding mean, evaluated with and without inertia compensation.",
+    "scope": "Offline smoother and zero-phase low-pass. Results depend on the rigid-tool approximation and encoder-derived motion.",
+    "reference": "Farsoni et al. 2017, doi:10.1109/LRA.2017.2651393; force-only COM-trajectory adaptation."
+  },
+  "source_sha256": "9d9b3f39c6c5fd112e63155f4af0c337bfd0ce420dd861dbf9be01c42c648abe"
+}

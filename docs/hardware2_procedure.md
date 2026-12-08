@@ -13,7 +13,7 @@ All commands run from the repository root on the compute laptop: `scripts/hw/fab
   a fabric limit, and **there are no workspace walls any more**: the arms can reach each other.
 - Every step is a script. If something needs a command that is not here, add a `fabric_run.sh` subcommand first.
 - During a recording block, run scripts and relay what they say; analysis comes between blocks or later.
-  The only exception is the identification in step F4, whose result the next block needs.
+  Force analysis and any fitting in F2 take place between recording blocks, before the frozen-model evaluation.
 - Write every number this procedure asks for into the day's lab log,
   `experiments/hardware/sessions/<date>_lab_log.md`, with the time.
 - No GPU analysis while a twin is running. The live twin needs the GPU to hold 60 Hz.
@@ -27,16 +27,16 @@ All commands run from the repository root on the compute laptop: `scripts/hw/fab
 | C | Wrist F/T calibration and checks (F1–F3) | one at a time, sheet off | 3 h | new `oarbot_*_ft.yaml`; H5 pass |
 | D | Capacities (P0) | both, sheet on | 45 min | sheet mass, slip force, arm margin, comfort → `PULL_ABORT_N`, `FORCE_LIMIT_N` |
 | E | Shape fit for sheet A | both | 30 min | fitted cell |
-| F | ~~Pull staircase ×2 + identification (P1–P3)~~ dropped 2026-12-07 (F note) | both | — | two pull runs as data |
+| F | Normal carries, force check, optional twin correction, fresh validation (P1–P3) | both | depends on fit | development runs, frozen twin, held-out runs |
 | G | Carries over an obstacle: nudging, force twin, force CBF | both | 3 h | ~30 runs |
-| H | Sheet B: bending, shape fit, slip, carries (P5; no staircase since 2026-12-07) | both | 2 h | runs |
+| H | Sheet B: bending, shape fit, slip, repeat F and matched controller carries (P5) | both | 2 h + analysis | material comparison |
 | I | Optional: moving bases (B1–B3) | one at a time | 1–2 h | `base_mode` decision |
 | J | End of day | | 15 min | stock system back |
 
 A realistic split:
-- day 1: A (the day before), B, C, D, E, F;
-- day 2: B, G;
-- day 3: B, H, and I if there is time.
+- Completed on 7 Dec: calibration, sheet A shape fit, nine G2 nudging carries.
+- Final day, 8 Dec: B, F and G3–G4 on A, then H on B, and J. Capture any same-session clearance baseline before teardown.
+- Moving bases remain optional after the required sheet trials.
 
 Blocks C and D are needed once. Repeat B at the start of every day.
 
@@ -220,8 +220,8 @@ Each check prints `RESULT {...}` and saves `validate_<robot>_<mode>_<time>.json`
 | rest fails at one or two poses only | A cable touches or pulls at those poses. Re-route it, then repeat C1 for that robot. |
 | load: scale off by > 5 % but the direction is right | Mass label wrong, or the string touches the gripper body. Re-hang and repeat. If it is still off, the sensor scale is suspect: stop and tell me. |
 | load: direction off by > 5°, or the sign reversed | Frame or axis-flip error (Blue (x, −y, −z), Silver (−x, y, −z) in `rokubi::compensate`). Stop the force part of the session and send me the JSON. Blocks E and G can still run; F cannot. |
-| drift > 0.2 N/min | The sensor is still warming up. Wait 20 min and repeat. If it still drifts, the staircase still works: it uses the change since its own start, and lasts ~90 s. Note the number. |
-| motion p95 > 3 N | Expected (inertia, cables). The force test uses quasi-static holds only. |
+| drift > 0.2 N/min | The sensor is still warming up. Wait 20 min and repeat. If it still drifts, record the drift and baseline for the carry block and include its uncertainty in the force comparison. |
+| motion p95 > 3 N | Inertia and cables can dominate moving-wrist readings. Report moving and quasi-static carry intervals separately, using the motion validation to interpret the residual. |
 
 ---
 
@@ -250,14 +250,14 @@ someone loads the grip by hand. It reports the peak, its time, the p95 and a 10 
 Then set, and write in the lab log:
 - `PULL_ABORT_N` = 0.8 × slip force per robot (user 2026-12-07: 20 % below slip, not half), as
   `PULL_ABORT_N="<Blue> <Silver>"` (one value means both). Default `"5.5 11.1"` (slip Blue ~6.9 N with its gripper
-  unpowered, Silver ~13.9 N). The twin compares the 0.5 s per-axis median force with it, not single samples.
+  unpowered, Silver ~13.9 N). This setting belongs to the legacy pull profile. Its filtered abort is not established for normal `go` runs; the deadman remains the operating stop.
 - `FORCE_LIMIT_N` = the smallest of: arm margin, ½ × slip force, the comfortable pull (one value; 3.5 N on
   2026-12-07, arm margin and comfort skipped).
 
 | Problem | What to do |
 | --- | --- |
 | Slip peaks vary by more than ×2 | The corner is not seated the same way each time. Mark the grasp point on the fabric with tape, repeat 5 more times, take the median. |
-| Slip under 3 N | The grip is too weak for a meaningful staircase. Re-seat the corner deeper in the fingers (as in the November runs) and repeat. If it stays under 3 N, set `PULL_ABORT_N` from it anyway and use `PULL_STEPS="0.0025 0.005 0.0075 0.01 0.015 0.02"` in F. |
+| Slip under 3 N | Re-seat the corner and repeat the slip measurement. Use the measured capacity to select the model-force limit and the load range of the carries. |
 | `record` shows a constant offset > 1 N at the start | Drift since C2. The analysis uses the change from the start of each recording, so this does not matter; note it. |
 
 ---
@@ -286,118 +286,71 @@ November: stretch ×1.07–×1.12 of the previous value.
 
 ---
 
-## F. Pull staircase and identification (P1–P3)
+## F. Force validation during normal carries (P1–P3)
 
-> **Reinstated 2026-12-07 ~22:55 (user):** every paper claim is tested on hardware. The staircase is rerun with the
-> human-side corners clamped to a fixed rig (the person is not the anchor). See the 2026-12-07 lab log, last section.
+**Active protocol from 8 Dec 2026, user decision.** Collect normal full hand-following carries. The CBF uses
+forces calculated by the twin; calibrated wrist F/T provides the independent physical reference. The sequence is
+initial carries, optional twin correction, a frozen configuration, fresh validation carries, then matched live
+force-on/off trials. This supersedes the fixed-clamp plan at the end of the 7 Dec log.
 
-> **Dropped 2026-12-07 (user).** The woven sheet barely stretches along its threads: no stretch stiffness to
-> identify. With a person holding the far edge, the staircase measured the person's arm (`pull_192518`: Blue
-> rose ~1.2 N/cm, no jump; Silver ~0.2 N over 4 cm, never taut). Over-stretch is detected from the jump in the
-> measured force instead (unloaded 0.05-0.4 N, start-of-motion jolt <= 1.9 N after the 0.5 s filter, limits
-> 5.5 / 11.1 N). F1 runs kept as data: `pull_192238` (ended at 15 s, stale force), `pull_192518` (complete).
+### F1. Initial carries and first-run data check
 
-**What it does:** the person holds the free corners just taut and still. Both robot grips step **away** from the hands
-(0.5, 1, 1.5, 2, 3, 4 cm at 1 cm/s, 4 s holds), then back down the same steps, then return. The twin logs its
-predicted pull on each grip (`grip_pull_n`); the wrist sensors give the measured pull. The staircase ends early, and
-goes straight back to the start, when:
-- the measured pull change exceeds `PULL_ABORT_N`;
-- a wrist force is older than 0.2 s.
-
-It does not start without a fresh force on both wrists.
-
-### F1. Run the staircase (two repetitions)
-
-**One person, spoken (2026-12-07):** `fr warmup-start --check`, then `fr warmup-auto --pull` runs both repetitions
-end to end (twin start, enable, deadman prompts, staircase, save, review), like block E. The steps below are the
-manual equivalent.
-
-Terminal 1, the twin (foreground, warm-up profile: CBF and guard off, the cell's own material):
-```bash
-fr warmup-start --check                                # warm-up pose = the start pose
-BANK_MAX_SECONDS=30 PROFILE=pull fr warmup-twin        # PULL_ABORT_N defaults to "5.5 11.1" (Blue Silver, D)
-```
-Wait until the twin follows the measured grips: about 2 min for the estimator to warm up. In terminal 2,
-`fr status` should show the twin running with no fault. Then:
-1. The person draws the sheet **just taut**: straight hand-to-robot sides, no sag, no visible stretch. Gloves to the
-   overhead camera. Hold still from now on.
-2. Terminal 2:
-   ```bash
-   fr enable                                            # commands on, both bridges armed
-   fr warmup --nominal --wait 30                        # tablet: press the deadman once when asked
-   ```
-3. About 90 s of steps; the laptop reports `measured_pull_change_n` and the holds.
-4. When it says the warm-up is over (the bank result is not used), press the deadman once to stop.
-   Ctrl+C terminal 1 (this writes the recordings), then:
-   ```bash
-   fr save experiments/hardware/sessions/<date>_fabric_run/pull_<time>
-   fr review experiments/hardware/sessions/<date>_fabric_run/pull_<time>
-   ```
-
-Repeat once: the person releases the tension, re-draws it just taut, and runs F1 again. Record both run names.
-
-You should see a measured pull change that rises with the steps, from a fraction of a newton to a few newtons, and
-falls again on the way down. One repetition may end early on the abort limit. That is fine if at least 4 holds were
-reached.
-
-| Problem | What to do |
-| --- | --- |
-| "no fresh wrist force at the start": staircase does not run | The calibrated force is not reaching the laptop. Check with `fr check`. Blue's comes from Silver's laptop: if Silver's session restarted, wait 10 s, or `fr ft session silver normal`. |
-| Aborted at the first or second step | The sheet started too taut, or the limit is low. The person gives ~1 cm of slack and repeats. If it aborts again, use finer steps: `PULL_STEPS="0.0025 0.005 0.0075 0.01 0.015 0.02"`. Never raise `PULL_ABORT_N` above ½ × slip. |
-| Change stays under ~1 N even at 4 cm | Too slack. The person draws tighter (still comfortable) and repeats. The steps cannot exceed 4 cm (refused above 0.04 m). |
-| The corner slides in the fingers during a step | The abort limit is above the real slip: lower `PULL_ABORT_N` to ⅓ × slip and repeat. Note it. |
-| "NO GO: the twin starts at the NOMINAL coefficients" | You left out `--nominal`. Rerun `fr warmup --nominal --wait 30`. |
-| "NO GO: … warm-up geometry …" or "not in warm-up-only mode" | The twin was started without `PROFILE=pull` or from the wrong pose. `fr stop-twin`, then `fr warmup-start`, then F1 again. |
-| "NO GO: twin commands are OFF" | `fr enable` was refused (a hand unseen at that moment). Show both gloves, `fr enable` again. |
-| The person moved during a hold | The hold is noisy; the analysis drops holds with command > 3 mm/s. If the person moved a lot, repeat. |
-
-### F2. Identify the stretch (offline, the GPU must be free: no twin running)
-
-> Dropped 2026-12-07 (see the F note).
+Use the sheet A shape fit from E. Set up the obstacle with G0, then follow G1 for each carry:
 
 ```bash
-fr paper pull experiments/hardware/sessions/<date>_fabric_run/pull_<rep1> --replay
+TWIN=fitted CBF=on FORCE=off NUDGE=gated fr go
 ```
 
-This re-simulates the logged grips at stretch × s for s in 0.03…30, on the live solver (8×6) and a converged one
-(32×20), and picks the s with the smallest hold RMS. Output: `<run>/pull_identify/result.json`, `holds.csv`.
-It takes about 10–20 min.
+Before the first run, check that the recorder can write through `/home/taha/fabric_hw_data` and reopen the saved
+files. On the first saved run, verify both calibrated wrist streams, `grip_pull_n` for both robot grips,
+timestamps, measured grips, commands, deadman state, twin/estimate recordings, camera coverage and the saved
+cell/condition files. Confirm the controller diagnostics needed to identify active force/strain constraints are
+available before the comparison block.
 
-Look at:
-- `first_order`: the scale, R² and leave-one-out error (a quick check; it is biased at 8×6);
-- `replay.8x6.best_scale` and `best_rms_n`, and the same for 32×20;
-- `hysteresis`: the loading vs unloading pull at the same step.
+Use ordinary lifting, lowering, lateral movement and changes in hand separation, including loading and unloading
+within the measured grip capacities. Brief natural pauses help distinguish sheet load from wrist motion effects.
+Log grip slip, contact and camera losses against run time. Inspect the first run before collecting the block.
+Designate these initial runs as development data in the log. Record the planned number of fresh validation and
+comparison runs before inspecting their outcomes.
 
-Then a finer pass around the best grid point s*:
-```bash
-fr paper pull <rep1 run> --replay --scales <s*/2>,<s*/1.4>,<s*>,<s*×1.4>,<s*×2>
-fr pull-apply <rep1 run> 8x6                         # writes experiments/hardware/cell/stretch_force.yaml (sheet A)
-```
+### F2. Check the existing twin, correct it only if needed, then freeze it
 
-Use 8×6, the live twin's solver: the identified stretch is an effective value for that solver.
-
-| Problem | What to do |
-| --- | --- |
-| `pull-apply` refuses: the best scale is at the end of the grid | Widen the scales in that direction (e.g. `--scales 10,30,100,300`) and rerun the replay. |
-| Fewer than 4 holds found | Too much motion during the holds, or an early abort. Repeat F1. |
-| RMS at the best scale larger than the measured pull range | Twin and sensor disagree on the shape of the curve, not only its scale. Do not apply; send me `result.json` and `holds.csv`. |
-| Hysteresis (loading − unloading) larger than `best_rms_n` | Pre-registered as evidence **against** the claim (the elastic twin cannot match both). Note it; do not tune around it. Continue: block G still tests the identified twin. |
-
-### F3. Held-out check on repetition 2
-
-> Dropped 2026-12-07 (see the F note).
+Stop the live compute before GPU analysis. The existing force report accepts full carry runs:
 
 ```bash
-fr paper pull <rep2 run> --replay --solvers 8x6 --scales 1,<s* of rep1>
+fr paper force --runs <development-run-1> <development-run-2>
 ```
 
-Scale 1 is the shape-fitted twin and s* is the force-identified one. Write both hold RMS values in the log.
-**Pre-registered support:**
-- the force-identified twin predicts rep 2 within the F2 sensor accuracy (C2 rest median);
-- and it does so clearly better than the shape-fitted twin.
+Compare synchronized predicted and measured force for each wrist in a common frame and with a consistent sign.
+Keep absolute load and change from a recorded baseline explicit. Preserve the raw readings and independent sensor
+calibration; record baseline subtraction and filtering once and apply the same rules across conditions. Report
+moving and quasi-static intervals separately, using C2's sensor uncertainty and motion residuals.
 
-Also compare s* from rep 1 with the s* that a full `--replay` on rep 2 finds. They should agree well within the
-difference between sheets A and B; block H decides that.
+Check bias, error in newtons, peak underprediction and the observed load range, especially near `FORCE_LIMIT_N`.
+If the existing twin is adequate, retain it. If a correction is needed, estimate it from the development carries
+and record its parameters, source runs, sheet and solver. A stiffness change affects the simulated shape and must
+be checked for shape error and timing. A correction to predicted force must also be propagated consistently into
+the CBF force prediction and command sensitivities.
+
+**Implementation status.** `paper force --runs` provides a diagnostic report. The existing `paper pull` analysis
+requires `warmup_pulling` staircase frames, and `pull-apply` consumes that analysis result. A carry-based fitting
+and apply command is still needed if a correction is required. The launcher now accepts `TWIN=fitted FORCE=on` directly for testing the existing shape fit.
+`TWIN=force` still requires a sheet-specific `stretch_force.yaml` when applying a force-derived correction. Record the actual configuration
+used; the label `TWIN=force` alone does not establish validation.
+
+Freeze the model, solver, correction, force-processing rules, nudging, camera inputs and obstacle configuration.
+Save the configuration and source run IDs. Whole fresh runs are held out from fitting.
+
+### F3. Fresh validation with the frozen twin
+
+Collect fresh G1 carries with the frozen model and force constraints off. Use `TWIN=fitted` when retaining the
+existing fit, or `TWIN=force` once a carry-derived model has an implemented apply path. Score these runs with the
+same force-processing rules as F2. Report per-wrist prediction errors and peak underprediction with shape error
+and camera/F/T coverage.
+
+Loads well below the intended limit validate that observed range. Extend the normal motion within the measured
+capacities if near-limit evidence is needed. If validation triggers further tuning, move those runs into the
+development set, freeze the revision and collect new held-out runs. Preserve every revision and result.
 
 ---
 
@@ -471,39 +424,47 @@ operator at the laptop starts it.
 
 This is judged offline (L3), not in the lab. Until then, all later blocks run the default (`gated`).
 
-### G3. Force-identified twin
+### G3. Frozen twin comparison
 
-> **Reinstated 2026-12-07 ~22:55 (user):** every paper claim is tested on hardware. The staircase is rerun with the
-> human-side corners clamped to a fixed rig (the person is not the anchor). See the 2026-12-07 lab log, last section.
+F3 supplies the held-out force-prediction result. If F2 changed the twin, compare the original shape fit with the
+frozen corrected twin on matched carries with force constraints off. Keep obstacle, nudging and camera inputs
+fixed. Use the existing G3 allocation of five carries per model, interleaved in this order:
+`fitted, corrected, corrected, fitted, fitted, corrected, corrected, fitted, fitted, corrected`.
 
-> Dropped 2026-12-07: no identified stretch (F note). G runs `TWIN=fitted`.
+Use `TWIN=fitted` for the original fit and `TWIN=force` for the corrected twin after its apply path is implemented.
+Record prediction error against wrist F/T, shape error and computation time. When F2 retains the original twin,
+F3 evaluates that model directly and the ten-run model comparison can be omitted.
 
-Same carry, 5 + 5 runs, alternated `fitted, force, force, fitted, fitted, force, force, fitted, fitted, force`:
-```bash
-TWIN=fitted fr go
-TWIN=force fr go
-```
-`go` refuses `TWIN=force` without a `stretch_force.yaml` for the current sheet.
+### G4. CBF on the modelled pull during full carries
 
-### G4. CBF on the modelled pull
+Run matched full hand-following carries using the frozen F model, a common `FORCE_LIMIT_N` from D, clearance CBF
+on and nudging fixed. Include the same ordinary load/unload movement in each condition. Allocate three carries
+per condition, interleaved `off, on, on, off, off, on`. This is a chosen minimum collection target, with run-level
+uncertainty reported in the analysis. The F development runs remain outside this comparison.
 
-> **Reinstated 2026-12-07 ~22:55 (user):** every paper claim is tested on hardware. The staircase is rerun with the
-> human-side corners clamped to a fixed rig (the person is not the anchor). See the 2026-12-07 lab log, last section.
-
-> Dropped 2026-12-07: needs `TWIN=force` (F note). Over-stretch is caught by the stretch guard and the measured-force jump.
-
-`FORCE=on` turns on the CBF's model-tension rows at `FORCE_LIMIT_N`, plus the strain rows. It needs `TWIN=force`,
-`CBF=on` and an explicit limit.
+Use `TWIN=fitted` to test yesterday’s shape fit directly. Use `TWIN=force` after applying a corrected model.
+For the existing fit, the launcher commands are:
 
 ```bash
-TWIN=force FORCE=on FORCE_LIMIT_N=<from D> fr go        # 3 normal carries
-TWIN=force FORCE=on FORCE_LIMIT_N=<from D> fr go        # 3 pull-away runs (below)
-TWIN=force fr go                                        # 3 pull-away runs without the force rows (control)
+TWIN=fitted CBF=on FORCE=off NUDGE=gated fr go
+TWIN=fitted CBF=on FORCE=on FORCE_LIMIT_N="5.5 11.1" NUDGE=gated fr go
 ```
 
-**Pull-away run:** after commands-on, the person walks slowly backward, ~20 cm over 10 s, so the sheet tightens,
-then holds 5 s. With the force rows, the robots should give way so that the modelled pull stays at the limit.
-Measured pull at the wrists is the outcome. Stop with the deadman if the person feels more than the comfort level.
+`FORCE_LIMIT_N` accepts one common positive value or two values in Blue/Silver order. User confirmed on 8 Dec
+that the initial absolute twin-force limits are Blue 5.5 N and Silver 11.1 N. With two values, the hand-corner
+constraints use the smaller limit, 5.5 N. `FORCE=on` currently enables both model-tension and strain rows. These commands compare the combined constraint
+block with clearance-only control. To isolate force control, implement independent force/strain selection and hold
+strain settings fixed across conditions, recording the actual settings. A ranking comparison similarly requires
+changing the priority order explicitly. Log the enabled rows and their activity for every run.
+
+The CBF force limit uses twin-calculated load. Wrist F/T supplies the evaluation trace. Report measured peak load,
+time above the common limit, predicted load, constraint activity, clearance/contact, grasp separation, grip slip
+and motion completion. Runs in which the model-force constraint never activates still contribute to prediction
+validation; control-effect claims require observed intervention. Post-run corrections are replay results; each live
+control result belongs to the model that actually generated that run's commands.
+
+The 7 Dec measured-force abort was implemented in the pull profile. Verify any separately added `go` stop before
+relying on it and log its threshold and activation. Retain the deadman stop throughout the comparison.
 
 ### G5. After the block
 
@@ -513,9 +474,9 @@ fr results                                              # all audited runs -> ex
 
 | Problem (blocks G and H) | What to do |
 | --- | --- |
-| `go`: "TWIN=force needs …stretch_force.yaml" | F2 not done for this sheet: `fr pull-apply`. |
+| `go`: "TWIN=force needs …stretch_force.yaml" | Complete the explicit model apply path described in F2 for this sheet, preserving its source runs and frozen configuration. |
 | `go`: "identified on sheet A, the cell now holds B" | The stretch belongs to another sheet: run F on this sheet, or `fr material restore <backup>`. |
-| `go`: "FORCE=on needs FORCE_LIMIT_N" / "needs TWIN=force and CBF=on" | Add the variables as above. |
+| `go`: "FORCE=on needs FORCE_LIMIT_N" / "needs TWIN=fitted or TWIN=force, CBF=on" | Add the variables as above. |
 | The two wrists or cameras approach each other | Press the deadman. Look for damage; restart only if none. Note the run. |
 | An arm stops following, bridge says Following | Kinova latch: `fr arm-start` (`go` does it at start). |
 | `fr watch` frame time > 16.7 ms | Something else on the GPU (an analysis): stop it. Runs above it are kept but marked. |
@@ -539,7 +500,7 @@ fr results                                              # all audited runs -> ex
    ```
    `material set` moves sheet A's `stretch_force.yaml` into its backup: `TWIN=force` now needs sheet B's own.
 
-### H2. Shape fit, capacities, staircase, identification
+### H2. Shape fit, capacities and carry-based force validation
 
 - **Shape fit:** block E with sheet B. If `fit-apply` refuses because B is far from A, widen the search and the
   acceptance, and note it:
@@ -548,11 +509,15 @@ fr results                                              # all audited runs -> ex
   ```
 - **Grip slip** (D step 2) for sheet B: 3 pulls per direction, per robot. A different fabric slips differently. Set
   `PULL_ABORT_N` for B.
-- ~~**Staircase** ×2 (F1), then **identification** (F2, F3)~~ dropped 2026-12-07 (F note).
+- **Normal carry protocol:** repeat F1–F3 on B. Preserve separate development and fresh validation runs and a frozen model for each sheet.
 
 ### H3. Carries
 
-Carries with `TWIN=fitted` (G1); the force-twin comparison is dropped (F note).
+Repeat G3 if the twin was corrected, then G4 on B. For the material-adaptation claim, also collect matched carries
+with the grasp-distance baseline on both sheets. Record force, strain and distance-guard settings explicitly so the
+baseline difference is interpretable. Use the same model-force limit across A and B where both measured capacities
+permit it. A per-sheet twin fit is allowed; record it and freeze it before evaluation. Compare wrist load, grasp
+separation and clearance together.
 
 ### H4. Back to sheet A
 
@@ -565,17 +530,16 @@ fr material show
 This restores sheet A's twin, estimator and `stretch_force.yaml` as they were before `material set B`. Clip sheet A
 back.
 
-**Pre-registered (material identification):**
-- A and B give clearly different identified stretch scales: the difference is larger than the rep 1 vs rep 2
-  spread of each;
-- each sheet's identified stretch predicts its own held-out holds better than the other sheet's stretch does
-  (offline, L2).
+**Material evaluation plan (revised 8 Dec):**
+- Evaluate each frozen model on whole held-out carries from its own sheet and the other sheet (offline, L2).
+- Report whether own-sheet force prediction improves over the other sheet's model and over the original shape fit.
+- Report any fitted material difference with its uncertainty. Record the load range and whether it excites the material sufficiently to distinguish the models.
 
 | Problem | What to do |
 | --- | --- |
 | A typo in `material set` | `fr material restore <the backup it printed>`, then set again. |
 | Sheet B cut to another size | It will not work: the grasp pose, grip points and guard assume 84 × 84 cm. Cut it to size. |
-| Sheet B much heavier (> 400 g) | Check the arm margin again (D step 3) before the staircase. |
+| Sheet B much heavier (> 400 g) | Check the arm margin again (D step 3) before the carry block. |
 
 ---
 
@@ -639,11 +603,10 @@ space for the next day.
    fr paper force --runs <run> <run> ...      # appends to experiments/hardware/results/paper/hw2/force_new_runs.csv
    ```
    It covers the commanded window and the quasi-static moments (command < 1 cm/s for ≥ 1 s).
-2. **Cross-material check.** Replay each sheet's rep 2 at the other sheet's identified stretch. Scales are relative
-   to the run's own cell stretch (`grep "  stretch:" <run>/cell/twin.yaml`). For example, on sheet B's rep 2:
-   ```bash
-   fr paper pull <B rep2> --replay --solvers 8x6 --scales 1,<s*_B>,<stretch_A / stretch_B-cell>
-   ```
+2. **Cross-material check.** Replay each sheet's held-out carry trajectories with each frozen sheet model and
+   with the original shape fit, preserving the run's solver and other material settings. Use the carry analysis
+   path from F2. Record the absolute coefficients as well as any relative scales. Score each wrist separately and
+   report the observed load range and uncertainty.
 3. **Nudging on the new runs.** Each G2 run ran one variant live, so they are compared across runs, not replayed.
    - `fr results` gives each run's audit, including twin vs depth.
    - The per-region scoring (edge band vs interior, edge kinking) of `nudge_hw2.py` currently reads only the
@@ -658,6 +621,6 @@ space for the next day.
 | C | Fitted mass and COM per robot; rest median and max; load scale and direction per mass; drift slope and range; motion p95 |
 | D | Sheet mass; slip median per direction and robot; arm margin per robot; comfortable pull; `PULL_ABORT_N`; `FORCE_LIMIT_N` |
 | E | `fit-apply` stretch and grip changes |
-| F | Run names; holds reached; abort or not; peak measured change; s* (8×6, 32×20); RMS; hysteresis; rep 2 RMS at 1 and s* |
-| G | Run name, condition, anything unusual (contacts, collisions, dropouts) |
+| F | Development and held-out run IDs; frozen model and source runs; any correction; baseline/filter rules; load range; per-wrist error and peak underprediction; shape error |
+| G | Run ID and frozen model; force/strain/distance/ranking settings; limit and constraint activity; measured peaks/exceedances; clearance/contact, slip, completion, dropouts |
 | H | Sheet B mass, overhang readings, G, the `material set` backup path, then the F numbers again |

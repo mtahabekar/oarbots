@@ -1,0 +1,87 @@
+written /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/pull_192033/audit.json
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/pull_192033",
+ "twin_vs_depth": {
+  "1": {
+   "points": 47700,
+   "median_mm": -46.5,
+   "mad_mm": 36.1,
+   "p95_abs_mm": 122.5,
+   "over_30mm": 0.665
+  },
+  "0": {
+   "points": 29615,
+   "median_mm": -14.8,
+   "mad_mm": 34.0,
+   "p95_abs_mm": 94.8,
+   "over_30mm": 0.609
+  }
+ },
+ "twin_vs_depth_map_mm": [
+  [
+   -36,
+   -48,
+   -56,
+   -39,
+   -4,
+   -10
+  ],
+  [
+   -18,
+   -53,
+   -65,
+   -48,
+   -12,
+   15
+  ],
+  [
+   -10,
+   -67,
+   -76,
+   -70,
+   -10,
+   26
+  ],
+  [
+   9,
+   -67,
+   -72,
+   -75,
+   -41,
+   28
+  ],
+  [
+   16,
+   -27,
+   -62,
+   -59,
+   -43,
+   3
+  ],
+  [
+   13,
+   7,
+   -20,
+   -37,
+   -28,
+   5
+  ]
+ ],
+ "estimate_vs_depth": {
+  "1": {
+   "points": 49136,
+   "median_mm": -43.5,
+   "mad_mm": 21.0,
+   "p95_abs_mm": 115.9,
+   "over_30mm": 0.674
+  },
+  "0": {
+   "points": 29741,
+   "median_mm": 3.7,
+   "mad_mm": 9.3,
+   "p95_abs_mm": 63.5,
+   "over_30mm": 0.192
+  }
+ },
+ "estimate_edge_strain_p95": 0.093
+}
