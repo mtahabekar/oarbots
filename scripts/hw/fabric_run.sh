@@ -520,6 +520,9 @@ REC
             grep -B3 "process has died" "$run/compute.log" | tail -8; spd-say "twin failed to start" 2>/dev/null
             echo "A node died at start (log above, $run/compute.log). fabric_run.sh stop-twin, fix, retry." >&2; exit 1
         fi
+        # The Kinova driver latches "API stopped" after a >0.2 s gap in its command stream and the bridge still says
+        # "Following" (live_213645, 2026-12-07: Silver never moved). Clear it on both arms before every run.
+        for r in blue silver; do echo "  $r arm: $(timeout 40 "$here/lab.sh" session "$r" exec ros2 service call "/oarbot_$r/kinova/j2n6s300_driver/in/start" kinova_msgs/srv/Start 2>&1 | sed -n "s/.*start_result='\([^']*\)'.*/\1/p")"; done | tee -a "$run/compute.log"
         echo "Twin running in the background (log $run/compute.log, RViz open). Go to the robots: the laptop speaks."
         trap 'true' INT TERM HUP   # a handler, not '' (ignored would be inherited: Ctrl+C would not reach auto_start); bash runs the wrap-up after it
         python3 "$here/auto_start.py" --run-dir "$run" --cue-seconds "${RUN_CUE_SECONDS:-60}"
