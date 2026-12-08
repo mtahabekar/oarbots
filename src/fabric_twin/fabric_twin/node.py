@@ -49,6 +49,8 @@ ROBOTS = ('blue', 'silver')
 
 
 STALE_HAND_VARIANCE = .02**2
+PULL_FILTER_SEC = .5   # the staircase ends on the per-axis median force over this window: the arm's start-of-motion jerk
+                       # reads 8-17 N on the wrist for ~0.3 s (2026-12-07 pull_191225/191451) and <= 1.9 N after this filter
 PULL_FORCE_MAX_AGE_SEC = .2   # a wrist force older than this ends the pull staircase (the sensor publishes at 100 Hz)  # a hand held at its last place (no filter estimate): 2 cm
 
 
@@ -129,6 +131,7 @@ class FabricTwinNode(Node):
         # Calibrated grip points inset from the corners leave less sheet between the grips: the guard's limits follow.
         self.guard = StretchGuard(self.spec.width_m, self.spec.height_m, stretch,
                                   spans=inset_grip_spans(self.spec) if self.spec.grip_insets_m else None)
+        self.force_history = [deque(maxlen=400), deque(maxlen=400)]   # (receipt monotonic s, world vector), ~4 s
         self.forces = [None, None]  # newest cloth pull on each robot: (receipt monotonic s, world vector)
         if stretch.force_feedback:
             for k, topic in enumerate(self.force_options['topics']):
@@ -282,6 +285,8 @@ class FabricTwinNode(Node):
                     pair = 'robot-to-robot grip span' if (first, second) == (0, 1) else f'grip-pair {first}-{second} span'
                     return (f'{pair} {distance:.3f} m exceeds stretch-guard limit {limit:.3f} m; '
                             'use the warm-up start pose and hold the hands with slack')
+        if self.warmup.start_ns is not None:
+            return ''   # only a start check; an ended staircase has a shorter plan (2026-12-07: IndexError killed the twin)
         try:   # the directions the script will use: from the twin's corners, as in start_warmup
             corners = self.cloth.corners() if self.cloth is not None else points
             targets, hands = self.warmup.hold_targets(corners), self.warmup.hand_targets(corners)
@@ -404,6 +409,7 @@ class FabricTwinNode(Node):
                              [2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]])
         f = msg.wrench.force
         self.forces[k] = (time.monotonic(), self.force_options['sign']*(rotation @ [f.x, f.y, f.z]))
+        self.force_history[k].append(self.forces[k])
 
     def measured_now(self):
         """Newest robot grips (TF), hand grips and hand velocities (glove filter carried to now)."""
@@ -616,11 +622,13 @@ class FabricTwinNode(Node):
         self.frame_ms.append(1000*(time.perf_counter()-started))
 
     def measured_pull_change(self):
-        """Per robot |wrist force - its value when the staircase started| (N; None without a fresh force)."""
-        out = []
-        for f, base in zip(self.forces, self.pull_baseline):
-            fresh = f is not None and time.monotonic()-f[0] <= PULL_FORCE_MAX_AGE_SEC and base is not None
-            out.append(float(np.linalg.norm(f[1]-base)) if fresh else None)
+        """Per robot |median wrist force over the last PULL_FILTER_SEC (per axis) - its value when the staircase
+        started| (N; None without a fresh force). Per axis, so the zero-mean jerk of a starting arm cancels."""
+        out, now = [], time.monotonic()
+        for f, base, history in zip(self.forces, self.pull_baseline, getattr(self, 'force_history', [(), ()])):
+            fresh = f is not None and now-f[0] <= PULL_FORCE_MAX_AGE_SEC and base is not None
+            recent = [v for t, v in history if now-t <= PULL_FILTER_SEC] or ([f[1]] if fresh else [])
+            out.append(float(np.linalg.norm(np.median(np.array(recent), axis=0)-base)) if fresh else None)
         return out
 
     def check_pull(self, time_ns):

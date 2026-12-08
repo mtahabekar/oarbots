@@ -387,6 +387,20 @@ def test_pull_staircase_ends_on_the_measured_pull_and_on_a_stale_sensor(monkeypa
         node.forces = [(clock[0], np.array([0., blue_change, 0.])), (clock[0], np.array([0., 6., 0.]))]  # Silver 6 < 7
         FabricTwinNode.check_pull(node, during)
         assert bool(node.warmup.aborted) == ends and (not ends or node.warmup.aborted.startswith('blue'))
+    from collections import deque   # a start-of-motion jerk (+-10 N, zero mean) does not end it; a held 6 N pull does
+    for held, ends in ((0., False), (6., True)):
+        node, _, _ = controller()
+        node.warmup = WarmupScript(insets_m=(), pull_m=(.01, .02), pull_abort_n=[5.5, 11.1], hold_sec=2., settle_sec=.5)
+        node.forces = [(clock[0], np.zeros(3)), (clock[0], np.zeros(3))]
+        FabricTwinNode.start_warmup(node, String(data='warmup_auto'))
+        during = node.twin_time+int((node.warmup.times[2]+.5)*1e9)
+        node.force_history = [deque(), deque()]
+        for i in range(40):   # 0.4 s at 100 Hz
+            t, v = clock[0]-.4+i*.01, np.array([0., held+(10. if i % 2 else -10.), 0.])
+            node.force_history[0].append((t, v)); node.force_history[1].append((t, np.zeros(3)))
+        node.forces = [node.force_history[0][-1], node.force_history[1][-1]]
+        FabricTwinNode.check_pull(node, during)
+        assert bool(node.warmup.aborted) == ends, node.warmup.aborted
     node, _, _ = controller()   # no force at the start: the staircase does not run at all
     node.warmup = WarmupScript(insets_m=(), pull_m=(.01,), pull_abort_n=5.)
     node.get_logger = lambda: SimpleNamespace(info=lambda m: None, warn=lambda m: None, error=lambda m: None)

@@ -248,8 +248,9 @@ someone loads the grip by hand. It reports the peak, its time, the p95 and a 10 
    the robot on that side records (`--seconds 120 --label comfort`). Note the comfortable level.
 
 Then set, and write in the lab log:
-- `PULL_ABORT_N` = ½ × slip force per robot, as `PULL_ABORT_N="<Blue> <Silver>"` (one value means both). Default
-  `"3.5 7.0"`, measured 2026-12-07 (slip Blue ~6.9 N with its gripper unpowered, Silver ~13.9 N).
+- `PULL_ABORT_N` = 0.8 × slip force per robot (user 2026-12-07: 20 % below slip, not half), as
+  `PULL_ABORT_N="<Blue> <Silver>"` (one value means both). Default `"5.5 11.1"` (slip Blue ~6.9 N with its gripper
+  unpowered, Silver ~13.9 N). The twin compares the 0.5 s per-axis median force with it, not single samples.
 - `FORCE_LIMIT_N` = the smallest of: arm margin, ½ × slip force, the comfortable pull (one value; 3.5 N on
   2026-12-07, arm margin and comfort skipped).
 
@@ -305,7 +306,7 @@ manual equivalent.
 Terminal 1, the twin (foreground, warm-up profile: CBF and guard off, the cell's own material):
 ```bash
 fr warmup-start --check                                # warm-up pose = the start pose
-BANK_MAX_SECONDS=30 PROFILE=pull fr warmup-twin        # PULL_ABORT_N defaults to "3.5 7.0" (Blue Silver, D)
+BANK_MAX_SECONDS=30 PROFILE=pull fr warmup-twin        # PULL_ABORT_N defaults to "5.5 11.1" (Blue Silver, D)
 ```
 Wait until the twin follows the measured grips: about 2 min for the estimator to warm up. In terminal 2,
 `fr status` should show the twin running with no fault. Then:
