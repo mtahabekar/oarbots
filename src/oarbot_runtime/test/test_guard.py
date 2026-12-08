@@ -152,3 +152,43 @@ def test_fabric_mode_moves_the_base_only_from_the_fabric_bridge_and_only_with_ba
     g.base_update(True, 1.07)
     g.deadman_update(False, 1.08)                                           # deadman released: everything stops
     assert not any(g.output(1.09)[1])
+
+
+def heartbeat(g, time, deadman=False):
+    g.estop_update(False, time)
+    g.deadman_update(deadman, time)
+
+
+def test_unattended_joint_moves_only_with_the_deadman_off_and_a_press_stops_them():
+    g = Guard()
+    heartbeat(g, 1.)
+    g.unattended_joint_command((30.,0.,0.,0.,0.,-15.), 1.01, 15.)
+    assert g.unattended_output(1.01) == pytest.approx((15.,0.,0.,0.,0.,-7.5))   # scaled, no deadman needed
+    assert g.joint_output(1.01) is None                                          # the attended input stays closed
+    assert g.unattended_output(1.2) is None                                       # lapses
+    g.unattended_joint_command((5.,0.,0.,0.,0.,0.), 1.2, 15.)
+    heartbeat(g, 1.21, deadman=True)                                              # press: stop
+    assert g.unattended_output(1.21) is None
+    heartbeat(g, 1.3)                                                             # released, stream continues
+    g.unattended_joint_command((5.,0.,0.,0.,0.,0.), 1.3, 15.)
+    assert g.unattended_output(1.3) is None                                       # stays stopped
+    heartbeat(g, 2.5)                                                             # a new move after a pause
+    g.unattended_joint_command((5.,0.,0.,0.,0.,0.), 2.5, 15.)
+    assert g.unattended_output(2.5) == pytest.approx((5.,0.,0.,0.,0.,0.))
+
+
+def test_unattended_joint_moves_stop_on_estop_stale_heartbeat_and_bad_values():
+    g = Guard()
+    heartbeat(g, 1.)
+    g.unattended_joint_command((5.,0.,0.,0.,0.,0.), 1.01, 15.)
+    assert g.unattended_output(1.5) is None                                       # heartbeat stale
+    g = Guard()
+    heartbeat(g, 1.)
+    g.estop_update(True, 1.01)
+    g.unattended_joint_command((5.,0.,0.,0.,0.,0.), 1.01, 15.)
+    assert g.unattended_output(1.01) is None
+    g = Guard()
+    heartbeat(g, 1.)
+    g.unattended_joint_command((math.nan,0.,0.,0.,0.,0.), 1.01, 15.)
+    g.unattended_joint_command((5.,0.,0.,0.,0.,0.), 1.02, 15.)
+    assert g.unattended_output(1.02) is None                                      # latched by the bad value

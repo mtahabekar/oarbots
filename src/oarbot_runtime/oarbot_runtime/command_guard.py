@@ -57,6 +57,10 @@ class CommandGuard(Node):
         self.create_subscription(TwistStamped, 'commands/fabric_cbf/base', lambda m: self.base_command(m, 'fabric_cbf_base'), qos)
         self.create_subscription(JointVelocity, 'commands/joint/arm', lambda m: self.guard.joint_command(
             tuple(getattr(m, f'joint{i}') for i in range(1, 7)), monotonic(), self.joint_limit), qos)
+        # Unattended joint moves (scripts/hw/grasp_joints.py --no-deadman: the return to the start pose after a run):
+        # only with the deadman off, the e-stop released and the tablet heartbeat fresh; a deadman press stops them.
+        self.create_subscription(JointVelocity, 'commands/joint_unattended/arm', lambda m: self.guard.unattended_joint_command(
+            tuple(getattr(m, f'joint{i}') for i in range(1, 7)), monotonic(), self.joint_limit), qos)
         self.steady_clock = Clock(clock_type=ClockType.STEADY_TIME)
         self.create_timer(0.01, self.tick, clock=self.steady_clock)
         self.create_timer(0.5, self.diagnostics, clock=self.steady_clock)
@@ -83,6 +87,8 @@ class CommandGuard(Node):
         now = monotonic()
         arm, base = self.guard.output(now)
         joints = self.guard.joint_output(now)
+        if joints is None:
+            joints = self.guard.unattended_output(now)
         fingers = self.guard.finger_output(now)
         if joints is not None:
             self.arm_joint_pub.publish(JointVelocity(**{f'joint{i}': v for i, v in enumerate(joints, 1)}))
@@ -103,7 +109,7 @@ class CommandGuard(Node):
         msg.header.stamp = self.get_clock().now().to_msg()
         # Multiple controllers on a selected input are a configuration fault, not last-writer-wins.
         inputs = ('control_mode', 'base_enable', 'commands/teleop/arm', 'commands/admittance/arm', 'commands/fabric_cbf/arm',
-                  'commands/teleop/base', 'commands/fabric_cbf/base', 'commands/joint/arm')
+                  'commands/teleop/base', 'commands/fabric_cbf/base', 'commands/joint/arm', 'commands/joint_unattended/arm')
         self.ambiguous = any(self.count_publishers(topic) > 1 for topic in inputs)
         if self.ambiguous:
             self.guard.trip()

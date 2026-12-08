@@ -127,7 +127,9 @@ class GraspJoints(Node):
         self.create_subscription(Bool, '/tablet_gui/deadman', self.on_deadman, 10)
         self.deadman_seen_off = self.fresh_press = False
         self.create_subscription(WrenchStamped, self.ns + '/force_torque_calibrated', self.on_force, qos_profile_sensor_data)
-        self.command_topic = self.ns + '/commands/joint/arm'
+        # --no-deadman (the return to the start pose after a run, user 2026-12-08): the guard's unattended input,
+        # which moves only with the deadman off; a deadman press stops the move here and in the guard.
+        self.command_topic = self.ns + ('/commands/joint_unattended/arm' if args.no_deadman else '/commands/joint/arm')
         self.fk = self.create_client(GetPositionFK, self.ns + '/compute_fk')
         self.validity = self.create_client(GetStateValidity, self.ns + '/check_state_validity')
         self.tf = tf2_ros.Buffer()
@@ -229,8 +231,9 @@ class GraspJoints(Node):
         self.spin_for(1.0)
         if self.forwarded_time is not None:
             raise Abort(f'{self.driver_topic} is not silent before the move: another source is commanding joints')
-        if self.count_publishers(self.command_topic):
-            raise Abort(f'{self.command_topic} already has a publisher')
+        for topic in (self.ns + '/commands/joint/arm', self.ns + '/commands/joint_unattended/arm'):
+            if self.count_publishers(topic):
+                raise Abort(f'{topic} already has a publisher')
         d = path_delta(q0, q1, self.args.unwrapped)
         steps = max(1, int(math.ceil(np.degrees(np.max(np.abs(d))))))
         W = base_in_world(self.robot)
@@ -287,6 +290,10 @@ class GraspJoints(Node):
             self.fresh_press = True
         self.deadman = msg.data
 
+    def go(self):
+        """May the path advance: a fresh press (deadman toggle), or with --no-deadman the deadman off."""
+        return self.deadman is False if self.args.no_deadman else self.fresh_press
+
     def send(self, v_deg):
         self.publisher.publish(JointVelocity(**{f'joint{i}': float(v) for i, v in enumerate(v_deg, 1)}))
 
@@ -318,11 +325,13 @@ class GraspJoints(Node):
             forwarding = (self.forwarded_time is not None and tick - self.forwarded_time < 0.1)
             # the path advances only while the guard forwards (deadman held); it ramps up and down
             remaining = 1.0 - s
-            target_rate = rate if forwarding and self.fresh_press and not done else 0.0
+            if self.args.no_deadman and self.deadman and s > 0 and not done:
+                raise Abort('Deadman pressed: unattended move stopped')
+            target_rate = rate if forwarding and self.go() and not done else 0.0
             target_rate = min(target_rate, math.sqrt(2 * remaining * rate / ACCEL_SEC)) if remaining > 0 else 0.0
             sdot += max(-rate / ACCEL_SEC * period, min(rate / ACCEL_SEC * period, target_rate - sdot))
             sdot = max(0.0, sdot)
-            if not forwarding or not self.fresh_press:
+            if not forwarding or not self.go():
                 sdot = 0.0
             s = min(1.0, s + sdot * period)
             ref = q0 + d * s
@@ -339,7 +348,8 @@ class GraspJoints(Node):
             if done:
                 v = np.zeros(6)
             v = np.clip(v, -self.args.speed * 1.2, self.args.speed * 1.2)
-            self.send(v)
+            if not self.args.no_deadman or self.deadman is False:
+                self.send(v)   # --no-deadman: silent while the deadman is on, so the guard's stop latch can clear
             recent = [(t, m) for t, m in recent if tick - t <= 0.3] + [(tick, float(np.max(np.abs(v))))]
             if self.forwarded is not None and forwarding:
                 if np.max(np.abs(self.forwarded)) > max(m for _, m in recent) + 2.0:
@@ -360,8 +370,10 @@ class GraspJoints(Node):
                 last_progress = tick
             if done and (self.deadman is False or not forwarding):
                 return q
-            if (not forwarding or not self.fresh_press) and tick - waiting_note > 5.0:
-                if self.deadman and not self.fresh_press:
+            if (not forwarding or not self.go()) and tick - waiting_note > 5.0:
+                if self.args.no_deadman:
+                    print(f'    waiting for the guard (deadman must be off; {100*s:.0f} % of the path done)', flush=True)
+                elif self.deadman and not self.fresh_press:
                     print('    the deadman is still on from before: press it once to turn it off, then once to start',
                           flush=True)
                 else:
@@ -373,7 +385,7 @@ class GraspJoints(Node):
                 return q
             if done and not arrived_note:
                 arrived_note = True
-                print('Arrived. Press the deadman once to end.', flush=True)
+                print('Arrived.' if self.args.no_deadman else 'Arrived. Press the deadman once to end.', flush=True)
             self.spin_for(max(0.0, period - (time.monotonic() - tick)))
 
     def run(self):
@@ -393,8 +405,11 @@ class GraspJoints(Node):
         if self.args.check_only:
             return report
         self.publisher = self.create_publisher(JointVelocity, self.command_topic, 10)
-        print(f'Moving {self.robot} to {label}: Fabric Follow (CBF) on for {self.robot}; press the deadman once to start, '
-              'press again to stop', flush=True)
+        if self.args.no_deadman:
+            print(f'Moving {self.robot} to {label} without the deadman; press it to stop', flush=True)
+        else:
+            print(f'Moving {self.robot} to {label}: Fabric Follow (CBF) on for {self.robot}; press the deadman once to start, '
+                  'press again to stop', flush=True)
         try:
             q = self.drive(q0, q1)
         finally:
@@ -414,6 +429,8 @@ def main():
     ap.add_argument('--speed', type=float, default=10.0, help='largest joint speed, deg/s (the guard allows 15)')
     ap.add_argument('--wait', type=float, default=WAIT_SEC, help='seconds to wait for the deadman before giving up')
     ap.add_argument('--check-only', action='store_true', help='run the preflight checks and send nothing')
+    ap.add_argument('--no-deadman', action='store_true',
+                    help='move without the deadman (guard input commands/joint_unattended/arm); a deadman press stops it')
     ap.add_argument('--unwrapped', nargs=6, type=float, default=None,
                     help='tracked true joint angles now (rad, scripts/hw/winding.py): unwind instead of the shortest path')
     ap.add_argument('--retreat', action='store_true',

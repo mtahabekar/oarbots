@@ -22,8 +22,8 @@
 #                                       on and arms the bridges at the FIRST DEADMAN PRESS once the twin is
 #                                       ready; speaks what happens (scripts/hw/auto_start.py). Ctrl+C: commands
 #                                       off, bridges disarmed, twin stopped, run saved and reviewed, cable winding
-#                                       updated, then both arms back to the start pose (deadman press per arm;
-#                                       wound wrists unwind). Same after twin / warmup-twin. NO_RETURN=1 skips it
+#                                       updated, then both arms back to the start pose without the deadman (a press
+#                                       stops it; wound wrists unwind). Same after twin / warmup-twin. NO_RETURN=1 skips it
 #   fabric_run.sh obstacle background   refresh the reusable empty-work-area reference from all three cameras
 #                                       at the grasp pose (sheet off or held away, nobody in view)
 #   fabric_run.sh obstacle detect [name] [detector options]   reuse the saved background with the object placed,
@@ -242,14 +242,15 @@ save_run() {
 }
 
 # After every run (go, twin, warmup-twin; user 2026-12-08): the cable turns from the run's joint_states, then both arms
-# back to the run's start pose with the deadman (press once per arm), unwinding the way they came (scripts/hw/winding.py).
+# back to the run's start pose WITHOUT the deadman (user 2026-12-08; deadman off, a press stops it), one at a time,
+# unwinding the way they came (scripts/hw/winding.py).
 # NO_RETURN=1 leaves the arms where they are.
 return_to_pose() {
         local run="$1" pose="$2"
         python3 "$here/winding.py" update "$run" 2>&1 | sed 's/^/  winding: /'
         [ "${NO_RETURN:-0}" = 1 ] && { echo "NO_RETURN=1: arms left where they are"; return 0; }
-        spd-say -r -10 "Back to the start pose: press the deadman for each arm." >/dev/null 2>&1
-        "$here/start_pose.sh" --pose "$pose" || echo "Return to the start pose did not finish: fabric_run.sh start-pose" >&2
+        spd-say -r -10 "Arms going back to the start pose. Deadman off; press it to stop." >/dev/null 2>&1
+        "$here/start_pose.sh" --pose "$pose" --no-deadman || echo "Return to the start pose did not finish: fabric_run.sh start-pose" >&2
 }
 
 # Before every run (twin, go, warmup-twin; user 2026-12-08): everything the run uses or records must be up. Each

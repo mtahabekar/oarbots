@@ -4,6 +4,8 @@
 #   scripts/hw/start_pose.sh --check            # only report (exit 1 if off)
 #   scripts/hw/start_pose.sh --tolerance 1.5    # degrees, largest joint (default 1.5; a move ends within ~1.1)
 #   scripts/hw/start_pose.sh --pose <yaml>      # use an alternate pair of joint targets, e.g. warmup_grasp.yaml
+#   scripts/hw/start_pose.sh --no-deadman       # move without the deadman (deadman off; a press stops it): the return
+#                                               # after a run (fabric_run.sh go/twin/warmup-twin, user 2026-12-08)
 # `fabric_run.sh go` runs this first; `fabric_run.sh recentre` runs it without the tolerance check.
 # The move: scripts/hw/grasp_joints.py on each helper, ONE ARM AT A TIME (both at once hit each other on
 # 2026-11-21), a straight line in joint space, MoveIt-checked against the other arm's actual pose and kept 15 cm
@@ -19,11 +21,11 @@ set -uo pipefail
 here="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 repo="$(cd -- "$here/../.." && pwd)"
 cd "$repo"
-tol=1.5; check=0; force=0; pose="$repo/experiments/hardware/cell/grasp.yaml"
+tol=1.5; check=0; force=0; nodead=""; pose="$repo/experiments/hardware/cell/grasp.yaml"
 while [ $# -gt 0 ]; do case "$1" in
-    --check) check=1 ;; --tolerance) tol="$2"; shift ;; --force) force=1 ;;
+    --check) check=1 ;; --tolerance) tol="$2"; shift ;; --force) force=1 ;; --no-deadman) nodead=--no-deadman ;;
     --pose) pose="$(realpath -- "$2")"; shift ;;
-    *) sed -n '2,13p' "$0"; exit 2 ;; esac; shift; done
+    *) sed -n '2,15p' "$0"; exit 2 ;; esac; shift; done
 # shellcheck source=lab_ssh.sh
 source "$here/lab_ssh.sh"; lab_ssh_setup
 set +u
@@ -97,11 +99,12 @@ preflight() {  # preflight <robot>: prints the clearance to the other arm (m); f
 }
 move_arm() {  # move_arm <robot>: deadman-supervised move of one arm; fails on an abort
     local r="$1" name="${1^}" pid told=0
-    say "Moving $name only. Press the deadman once to start. Press again to stop."
-    scripts/hw/lab.sh session "$r" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$r" --to ${target[$r]} ${unwrapped[$r]} --wait 600 > "$state/start_pose_$r.log" 2>&1 &
+    if [ -n "$nodead" ]; then say "Moving $name back to the start pose. Press the deadman to stop."
+    else say "Moving $name only. Press the deadman once to start. Press again to stop."; fi
+    scripts/hw/lab.sh session "$r" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$r" --to ${target[$r]} ${unwrapped[$r]} $nodead --wait 600 > "$state/start_pose_$r.log" 2>&1 &
     pid=$!
     while kill -0 "$pid" 2>/dev/null; do
-        if [ $told = 0 ] && grep -q Arrived "$state/start_pose_$r.log" 2>/dev/null; then say "$name at the start pose. Press the deadman once to end."; told=1; fi
+        if [ $told = 0 ] && [ -z "$nodead" ] && grep -q Arrived "$state/start_pose_$r.log" 2>/dev/null; then say "$name at the start pose. Press the deadman once to end."; told=1; fi
         sleep 0.5
     done
     wait "$pid"

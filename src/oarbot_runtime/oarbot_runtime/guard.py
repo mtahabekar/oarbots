@@ -31,6 +31,7 @@ class Guard:
         self.mode_time = self.base_time = float('-inf')
         self.armed = self.release_seen = False
         self.commands = {}
+        self.unattended_last, self.unattended_latched = float('-inf'), False
 
     def deadman_update(self, value, now):
         self.deadman, self.deadman_time = bool(value), now
@@ -40,11 +41,15 @@ class Guard:
         if not value:
             self.armed = False
             self.commands.clear()
+        else:   # a press stops an unattended move until its stream pauses (a new move)
+            self.commands.pop('unattended', None)
+            self.unattended_latched = True
 
     def estop_update(self, value, now):
         self.estop, self.estop_time = bool(value), now
         if value:
             self.trip()
+            self.unattended_latched = True
 
     def trip(self):
         self.armed = self.release_seen = False
@@ -92,6 +97,41 @@ class Guard:
         peak = max(abs(v) for v in values)
         scale = min(1.0, limit / peak) if peak else 1.0
         self.commands['joint'] = (tuple(v * scale for v in values), now)
+
+    def unattended_ok(self, now):
+        """Unattended joint moves (the return to the start pose after a run, user 2026-12-08): fresh tablet
+        heartbeat, e-stop fresh and released, deadman OFF. Pressing the deadman is the stop."""
+        return (not self.estop and not self.deadman
+                and all(0 <= now-t <= self.timeout for t in (self.deadman_time, self.estop_time)))
+
+    def unattended_joint_command(self, values, now, limit):
+        """Joint velocities (6, deg/s) for an unattended move. Refused while the deadman is on; once refused
+        (deadman pressed, e-stop, lost heartbeat) the move stays stopped until its stream pauses for over 1 s
+        (a new move). Scaled so no joint exceeds `limit`; lapses like any command."""
+        if now-self.unattended_last > 1.0:
+            self.unattended_latched = False
+        self.unattended_last = now
+        if not self.unattended_ok(now) or self.unattended_latched:
+            self.unattended_latched = True
+            self.commands.pop('unattended', None)
+            return
+        if len(values) != 6 or not all(isfinite(v) for v in values):
+            self.unattended_latched = True
+            self.commands.pop('unattended', None)
+            return
+        peak = max(abs(v) for v in values)
+        scale = min(1.0, limit / peak) if peak else 1.0
+        self.commands['unattended'] = (tuple(v * scale for v in values), now)
+
+    def unattended_output(self, now):
+        """Unattended joint velocities to send this tick, or None (see unattended_joint_command)."""
+        if not self.unattended_ok(now) or self.unattended_latched:
+            self.commands.pop('unattended', None)
+            return None
+        values, stamp = self.commands.get('unattended', (None, float('-inf')))
+        if values is None or not 0 <= now-stamp <= self.command_timeout:
+            return None
+        return values
 
     def joint_output(self, now):
         """Joint velocities to send this tick instead of a Cartesian command, or None. Only in the fabric_cbf
