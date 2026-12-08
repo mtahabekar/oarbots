@@ -18,8 +18,9 @@
 12001 foreground points, 1 supported clusters; the selected obstacle has 11893 points (99 %)
 overhead: 2130 points in the selected obstacle
 blue_wrist: 9763 points in the selected obstacle
-footprint from 11727 of 11893 points (>= 80 neighbours within 1.5 cm from above)
+footprint from the top 6 cm: 5198 of 11893 points
+footprint from 5165 of 5198 points: the largest solid region after removing parts narrower than 4 cm (1 region(s))
 /usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:404: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
   warnings.warn("Values in x were outside bounds during a "
-prism: 18 sides (20 faces), top 0.546 m; capsule: center [0.0586, 0.0964], radius 0.116 m, cylinder 0.546 m, cap 0.000 m (sphere 94.538 m), 23 L (the earlier box-based capsule: 44 L)
-written: /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_obstacle/refit_box_hw2_205841_210014_mXw5CY/obstacle.yaml, .urdf, .obj, .png, obstacle_points.npz
+prism: 18 sides (20 faces), top 0.546 m; capsule: center [0.0557, 0.1121], radius 0.121 m, cylinder 0.546 m, cap 0.000 m (sphere 100.000 m), 25 L (the earlier box-based capsule: 50 L)
+written: /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_obstacle/refit_box_hw2_205841_210252_e1Hava/obstacle.yaml, .urdf, .obj, .png, obstacle_points.npz

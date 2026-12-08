@@ -276,10 +276,18 @@ def main():
     ap.add_argument('--pad', type=float, default=0.01, help='added around the points (m)')
     ap.add_argument('--voxel', type=float, default=0.02)
     ap.add_argument('--sides', type=int, default=18, help='prism footprint sides (faces = sides + 2)')
-    ap.add_argument('--min-neighbors', type=int, default=80,
+    ap.add_argument('--min-neighbors', type=int, default=0,
                     help='footprint only from points with at least this many others within --neighbor-radius seen '
-                         'from above (0: all points; strays at the edges stretch the convex outline; 80 since 2026-12-07: 150 cut off box_hw2's end)')
+                         'from above (0: all points; strays at the edges stretch the convex outline; density cuts weakly seen ends: --open-radius is the default filter)')
     ap.add_argument('--neighbor-radius', type=float, default=.015, help='for --min-neighbors (m)')
+    ap.add_argument('--open-radius', type=float, default=.02,
+                    help='rigid bodies: the footprint is the largest solid region of the top-view occupancy after a '
+                         'morphological opening with a disc of this radius (m), so parts narrower than twice it '
+                         '(cables, thin protrusions, edge fringes) are dropped whatever their density; 0: off')
+    ap.add_argument('--grid', type=float, default=.01, help='top-view occupancy cell for --open-radius (m)')
+    ap.add_argument('--top-band', type=float, default=.06,
+                    help='rigid upright bodies: the footprint from the points within this of the top (m): the top is '
+                         'seen from above by every camera, without side faces or floor-edge artefacts; 0: all heights')
     ap.add_argument('--max-pose-change', type=float, default=0.005, help='skip a wrist camera that moved (m)')
     ap.add_argument('--max-rotation-deg', type=float, default=0.5, help='skip a camera that rotated (degrees)')
     ap.add_argument('--max-floor-tilt-deg', type=float, default=2.,
@@ -464,7 +472,9 @@ def main():
     else:
         measured_pose = None
         top = float(upper[2]) + a.pad
-        outline = obj[:, :2]
+        outline = obj[obj[:, 2] >= upper[2] - a.top_band][:, :2] if a.top_band > 0 else obj[:, :2]
+        if a.top_band > 0:
+            print(f'footprint from the top {a.top_band*100:g} cm: {len(outline)} of {len(obj)} points')
         if a.min_neighbors > 0:
             from scipy.spatial import cKDTree
             counts = cKDTree(outline).query_ball_point(outline, a.neighbor_radius, return_length=True) - 1
@@ -473,6 +483,22 @@ def main():
                   f'{a.neighbor_radius*100:g} cm from above)')
             if len(outline) < 50:
                 raise SystemExit('--min-neighbors leaves too few points for a footprint')
+        if a.open_radius > 0:
+            origin = outline.min(0) - 2*a.open_radius
+            cells = np.floor((outline - origin)/a.grid).astype(np.intp)
+            grid = np.zeros(tuple(cells.max(0) + int(np.ceil(2*a.open_radius/a.grid)) + 2), bool)
+            grid[cells[:, 0], cells[:, 1]] = True
+            r = int(round(a.open_radius/a.grid))
+            yy, xx = np.mgrid[-r:r+1, -r:r+1]
+            solid = ndimage.binary_opening(grid, structure=xx**2 + yy**2 <= r*r)
+            labels, count = ndimage.label(solid)
+            if not count:
+                raise SystemExit('--open-radius removes the whole footprint: the object is thinner than 2 x the radius')
+            largest = labels == (np.argmax(np.bincount(labels.ravel())[1:]) + 1)
+            kept = largest[cells[:, 0], cells[:, 1]]
+            print(f'footprint from {kept.sum()} of {len(outline)} points: the largest solid region after removing '
+                  f'parts narrower than {2*a.open_radius*100:g} cm ({count} region(s))')
+            outline = outline[kept]
         try:
             foot = prism_footprint(outline, sides=a.sides, pad=a.pad)
         except QhullError as error:
