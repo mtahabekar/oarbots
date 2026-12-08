@@ -5,6 +5,7 @@
 #   fabric_run.sh recentre              the same move whatever the offset
 #   fabric_run.sh warmup-start [--check]  separate, narrower warm-up pose (warmup_grasp.yaml), through the deadman
 #   fabric_run.sh stop-go               end a running go from another terminal (as Ctrl+C there)
+#   fabric_run.sh restart [blue|silver|both]  after a camera/F-T cable drop: sessions, perception, bridges, check
 #   fabric_run.sh arm-start             restart both arms' Kinova velocity API (the driver's silent latch); start-pose does it
 #   fabric_run.sh arm-to <robot> <home|grasp|six joints> [--retreat]   ONE arm in joint space (grasp_joints.py), MoveIt-
 #                                       checked, 15 cm from the other arm, deadman held; --retreat when it is already
@@ -292,6 +293,22 @@ case "$cmd" in
             fi
         done
         echo "Logs on each host in /dev/shm/run_<camera>_$tag (fabric_run.sh save copies them)" ;;
+    restart)  # after a camera or F/T cable drop: restart <blue|silver|both> (default both). Each robot's session
+              # (camera driver, arm, guard; Silver's also runs both F/T sensors), then perception on all three cameras,
+              # the bridges, and a check. Silver's driver opens its fingers once at session start (hosts/silver.args).
+        case "${1:-both}" in blue|silver) robots=("$1") ;; both) robots=(blue silver) ;;
+            *) echo "restart <blue|silver|both>" >&2; exit 2 ;; esac
+        for r in "${robots[@]}"; do
+            timeout 120 scripts/hw/lab.sh session "$r" stop 2>&1 | grep -v QSocket | tail -1
+            timeout 180 scripts/hw/lab.sh session "$r" start 2>&1 | grep -v QSocket | tail -2
+        done
+        echo "waiting 20 s for the drivers ..."; sleep 20
+        bash "$0" perception 2>&1 | grep -E "publishing|no output|Logs on|could not"
+        bash "$0" bridges start 2>&1 | grep -v "already running"
+        ( ros_env; for r in blue silver; do
+              echo "$r F/T: $(timeout 8 ros2 topic hz -w 50 "/oarbot_$r/force_torque_raw" 2>/dev/null | grep -m1 'average rate' || echo 'NO DATA')"
+          done )
+        bash "$0" check 2>&1 | grep -E "^==|arm:|guard:|run_|image" ;;
     perception-stop)
         for m in nuc blue silver; do "$LAB_SSH" "${HOST[$m]}" 'pkill -INT -f "measure_live[.]py"; true'; done; echo stopped ;;
     bridges)
