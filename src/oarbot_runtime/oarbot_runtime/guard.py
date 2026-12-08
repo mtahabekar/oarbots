@@ -40,7 +40,9 @@ class Guard:
             self.release_seen = True
         if not value:
             self.armed = False
-            self.commands.clear()
+            # the tablet repeats "off" at 50 Hz: that must not wipe an unattended move's command (live 2026-12-08 18:36:
+            # Silver followed a quarter of its command and aborted)
+            self.commands = {k: v for k, v in self.commands.items() if k == 'unattended'}
         else:   # a press stops an unattended move until its stream pauses (a new move)
             self.commands.pop('unattended', None)
             self.unattended_latched = True

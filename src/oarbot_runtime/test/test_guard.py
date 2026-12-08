@@ -192,3 +192,13 @@ def test_unattended_joint_moves_stop_on_estop_stale_heartbeat_and_bad_values():
     g.unattended_joint_command((math.nan,0.,0.,0.,0.,0.), 1.01, 15.)
     g.unattended_joint_command((5.,0.,0.,0.,0.,0.), 1.02, 15.)
     assert g.unattended_output(1.02) is None                                      # latched by the bad value
+
+
+def test_unattended_command_survives_the_repeated_deadman_off_heartbeat():
+    g = Guard()
+    heartbeat(g, 1.)
+    for k in range(20):                                   # commands and 50 Hz "off" heartbeats interleaved
+        t = 1.01 + .02 * k
+        g.unattended_joint_command((5.,0.,0.,0.,0.,0.), t, 15.)
+        heartbeat(g, t + .005)
+        assert g.unattended_output(t + .01) == pytest.approx((5.,0.,0.,0.,0.,0.))
