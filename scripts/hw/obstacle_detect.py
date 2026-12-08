@@ -276,6 +276,10 @@ def main():
     ap.add_argument('--pad', type=float, default=0.01, help='added around the points (m)')
     ap.add_argument('--voxel', type=float, default=0.02)
     ap.add_argument('--sides', type=int, default=18, help='prism footprint sides (faces = sides + 2)')
+    ap.add_argument('--min-neighbors', type=int, default=30,
+                    help='footprint only from points with at least this many others within --neighbor-radius seen '
+                         'from above (0: all points; strays at the edges stretch the convex outline; 30 since 2026-12-07)')
+    ap.add_argument('--neighbor-radius', type=float, default=.015, help='for --min-neighbors (m)')
     ap.add_argument('--max-pose-change', type=float, default=0.005, help='skip a wrist camera that moved (m)')
     ap.add_argument('--max-rotation-deg', type=float, default=0.5, help='skip a camera that rotated (degrees)')
     ap.add_argument('--max-floor-tilt-deg', type=float, default=2.,
@@ -460,8 +464,17 @@ def main():
     else:
         measured_pose = None
         top = float(upper[2]) + a.pad
+        outline = obj[:, :2]
+        if a.min_neighbors > 0:
+            from scipy.spatial import cKDTree
+            counts = cKDTree(outline).query_ball_point(outline, a.neighbor_radius, return_length=True) - 1
+            outline = outline[counts >= a.min_neighbors]
+            print(f'footprint from {len(outline)} of {len(obj)} points (>= {a.min_neighbors} neighbours within '
+                  f'{a.neighbor_radius*100:g} cm from above)')
+            if len(outline) < 50:
+                raise SystemExit('--min-neighbors leaves too few points for a footprint')
         try:
-            foot = prism_footprint(obj[:, :2], sides=a.sides, pad=a.pad)
+            foot = prism_footprint(outline, sides=a.sides, pad=a.pad)
         except QhullError as error:
             raise SystemExit('Obstacle points do not describe a usable footprint') from error
     capsule = fit_capsule(foot, top)
