@@ -69,8 +69,7 @@ class Collector(rclpy.node.Node):
         self.world = obstacle_detect.read_camera_calibration(REPO / 'experiments/hardware/cell/calibration.yaml')
         self.tf = Buffer()
         TransformListener(self.tf, self)
-        self.recent = {k: [] for k in TOPICS}      # camera -> [(stamp s, hand, world xyz)]
-        self.pairs = {'blue': [], 'silver': []}    # robot -> [(wrist world xyz, overhead world xyz)]
+        self.seen = {k: [] for k in TOPICS}        # camera -> [(stamp s, hand, world xyz)]; paired at the end
         self.misses = 0
         for camera, topic in TOPICS.items():
             self.create_subscription(GloveObservations, topic, lambda m, c=camera: self.on_gloves(c, m),
@@ -84,16 +83,37 @@ class Collector(rclpy.node.Node):
         except TransformException:
             self.misses += 1
             return
-        seen = [(stamp, h.hand_id, world[:3, :3] @ [h.position.x, h.position.y, h.position.z] + world[:3, 3])
-                for h in msg.hands]
-        self.recent[camera] = [r for r in self.recent[camera] if stamp - r[0] < 1.] + seen
-        if camera == 'overhead':
-            return
-        for t, hand, p in seen:
-            match = [r for r in self.recent['overhead'] if r[1] == hand and abs(r[0] - t) <= MAX_SKEW_S]
-            if match:
-                best = min(match, key=lambda r: abs(r[0] - t))
-                self.pairs[camera].append((p, best[2]))
+        self.seen[camera] += [(stamp, h.hand_id, world[:3, :3] @ [h.position.x, h.position.y, h.position.z] + world[:3, 3])
+                              for h in msg.hands]
+
+    def static(self, camera):
+        """World pose of a camera's RGB frame now (the arms stand still; for --logs)."""
+        frame = {'overhead': 'nuc/rgb_camera_link'}.get(camera, f'oarbot_{camera}/rgb_camera_link')
+        return self.world[ROOTS[camera]] @ matrix(self.tf.lookup_transform(ROOTS[camera], frame, Time()))
+
+    def pairs(self, still_m=.01):
+        """Per wrist camera: (wrist world xyz, overhead world xyz) for the same hand within MAX_SKEW_S, matched after
+        collection (2026-12-07: matching on arrival lost every Blue sighting, which arrives ~40 ms before the
+        overhead's), and only while the overhead sees that hand still (within still_m over +-0.3 s)."""
+        out = {}
+        for camera in ('blue', 'silver'):
+            rows = []
+            for hand in ('human_left', 'human_right'):
+                ov = sorted((t, p) for t, h, p in self.seen['overhead'] if h == hand)
+                if not ov:
+                    continue
+                times, points = np.array([t for t, _ in ov]), np.array([p for _, p in ov])
+                for t, h, p in self.seen[camera]:
+                    if h != hand:
+                        continue
+                    i = int(np.argmin(abs(times - t)))
+                    if abs(times[i] - t) > MAX_SKEW_S:
+                        continue
+                    near = points[abs(times - t) <= .3]
+                    if np.linalg.norm(near.max(0) - near.min(0)) <= still_m:
+                        rows.append((p, points[i]))
+            out[camera] = rows
+        return out
 
     def camera_base(self, robot):
         return self.world[ROOTS[robot]] @ matrix(self.tf.lookup_transform(ROOTS[robot], f'oarbot_{robot}/camera_base', Time()))
@@ -124,6 +144,10 @@ def main():
     ap.add_argument('--placements', type=int, default=0, metavar='N',
                     help='still gloves: N spoken placements (move 8 s, ignored; hold 6 s, measured) instead of free motion')
     ap.add_argument('--out', type=Path, default=REPO / f'experiments/hardware/sessions/{time.strftime("%F")}_wrist_glove_fit')
+    ap.add_argument('--logs', type=Path, metavar='DIR',
+                    help='fit from saved perception glove logs (DIR/overhead.jsonl, blue.jsonl, silver.jsonl) instead of live')
+    ap.add_argument('--window', type=float, nargs=2, default=(0., 1e12), metavar=('START', 'STOP'),
+                    help='with --logs: only sightings stamped in this window (unix s)')
     ap.add_argument('--apply', type=Path, metavar='RESULT_JSON',
                     help='write the accepted mounts of a saved result into the robot models (no collection)')
     a = ap.parse_args()
@@ -147,15 +171,27 @@ def main():
     rclpy.init()
     node = Collector()
     def spin(seconds, keep=True):
-        counts = {r: len(p) for r, p in node.pairs.items()}
+        counts = {c: len(v) for c, v in node.seen.items()}
         end = time.monotonic() + seconds
         while time.monotonic() < end:
             rclpy.spin_once(node, timeout_sec=.05)
-        if not keep:   # pairs taken while the gloves were being moved are dropped
-            for r in node.pairs:
-                del node.pairs[r][counts[r]:]
+        if not keep:   # sightings taken while the gloves were being moved are dropped
+            for c in node.seen:
+                del node.seen[c][counts[c]:]
 
-    if a.placements:
+    still = .01
+    if a.logs:   # the perception runs' own glove logs (camera frame), with today's camera poses (arms still)
+        spin(2)
+        start, stop = a.window
+        for camera in TOPICS:
+            pose = node.static(camera)
+            for line in (a.logs / f'{camera}.jsonl').read_text().splitlines():
+                row = json.loads(line)
+                if start <= row['stamp'] <= stop:
+                    node.seen[camera] += [(row['stamp'], h['hand'], pose[:3, :3] @ h['camera_m'] + pose[:3, 3])
+                                          for h in row['hands']]
+        print('sightings ' + ', '.join(f'{c} {len(v)}' for c, v in node.seen.items()))
+    elif a.placements:
         say('Wrist camera check with still gloves. Lay both gloves flat, tags up, on the box or a stool under the '
             'sheet area, where the overhead and a wrist camera see them. I will say move and hold.')
         spin(10, keep=False)
@@ -164,9 +200,9 @@ def main():
                 'near and far, high and low.' if k == 0 else f'Spot {k + 1}: move.')
             spin(8, keep=False)
             say('Hold. Step back.')
-            before = {r: len(p) for r, p in node.pairs.items()}
+            before = {r: len(p) for r, p in node.pairs().items()}
             spin(6)
-            log = ', '.join(f'{r} {len(p) - before[r]}' for r, p in node.pairs.items())
+            log = ', '.join(f'{r} {len(p) - before[r]}' for r, p in node.pairs().items())
             print(f'{time.strftime("%H:%M:%S")} spot {k + 1}: pairs {log}', flush=True)
         say('Done.')
     else:
@@ -175,14 +211,15 @@ def main():
         spin(10, keep=False)
         say('Start moving now.')
         spin(a.seconds/2)
-        say(f'Halfway. Pairs: blue {len(node.pairs["blue"])}, silver {len(node.pairs["silver"])}. Keep moving slowly.')
+        pairs = node.pairs(still_m=1e9)
+        say(f'Halfway. Pairs: blue {len(pairs["blue"])}, silver {len(pairs["silver"])}. Keep moving slowly.')
         spin(a.seconds/2)
         say('Done. You can stop.')
-    bases = {robot: node.camera_base(robot) for robot in node.pairs}
+    bases = {robot: node.camera_base(robot) for robot in ('blue', 'silver')}
     a.out.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%H%M%S')
     report, ok = {}, True
-    for robot, pairs in node.pairs.items():
+    for robot, pairs in node.pairs(still).items():
         if len(pairs) < 60:
             print(f'{robot}: only {len(pairs)} pairs: not fitted (need 60; were both gloves in view of this wrist camera?)')
             ok = False

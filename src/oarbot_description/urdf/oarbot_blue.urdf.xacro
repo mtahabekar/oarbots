@@ -54,8 +54,8 @@
     <!-- Azure Kinect -->
     <xacro:include filename="$(find oarbot_description)/urdf/microsoft/azure_kinect.urdf.xacro"/>
     <xacro:azure_kinect prefix="${prefix}" parent_link="${prefix}right_mount">
-        <!-- Wrist mount: 2026-11-19 printed-tag calibration, tilt and height re-fitted to the floor on background_194721 (scripts/hw/wrist_floor_fit.py). Before: xyz="0.025412126 -0.004055556 -0.073691810" rpy="0.688600020 1.549227704 0.731215808" -->
-        <origin xyz="0.008116238 -0.007418746 -0.080730479" rpy="2.709946614 1.531178375 2.723578183" />
+        <!-- Wrist mount: tilt/height from the floor (wrist_floor_fit.py), turn about the vertical and sideways from the glove tags, result_202126.json (wrist_glove_fit.py). Before: xyz="0.008116238 -0.007418746 -0.080730479" rpy="2.709946614 1.531178375 2.723578183" -->
+        <origin xyz="0.009860318 0.001091064 -0.088805058" rpy="2.451721237 1.520879876 2.471802068" />
     </xacro:azure_kinect>
 
     <!-- Hokuyo LiDAR Sensors -->
