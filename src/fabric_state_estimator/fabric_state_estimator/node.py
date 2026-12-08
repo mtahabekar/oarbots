@@ -12,7 +12,7 @@ from rclpy.qos import qos_profile_sensor_data, QoSProfile, DurabilityPolicy
 from ament_index_python.packages import get_package_share_directory
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus, KeyValue
 from geometry_msgs.msg import Point, Point32, WrenchStamped
-from std_msgs.msg import Header
+from std_msgs.msg import Header, String
 from tf2_ros import Buffer, TransformListener, TransformException
 from fabric_state_msgs.msg import FabricModel, FabricState, FabricForecasts, FabricObservations, HandStates
 from .config import load_config
@@ -71,10 +71,25 @@ class FabricObserverNode(Node):
             for i, topic in enumerate(r.force_topics):
                 self.subscriptions_.append(self.create_subscription(WrenchStamped, topic,
                     lambda msg, index=i: self.force_history[index].append(msg), qos_profile_sensor_data))
+        # Respawn (2026-12-07, auto_start.py at the first deadman press): drop the ensemble and every capture taken
+        # before the press; the next capture initializes it again, so nothing from before the operator was ready
+        # (hands being matched, moved at random) stays in the estimate.
+        self.respawn_ns, self.respawns = None, 0
+        self.subscriptions_.append(self.create_subscription(String, '/fabric/respawn', self.respawn, 1))
         self.publish_model()
         self.create_timer(.01, self.flush)
         self.create_timer(1/r.publish_rate_hz, self.predict)
         self.create_timer(.5, self.diagnostics)
+
+    def respawn(self, msg):
+        self.respawn_ns, self.respawns = self.get_clock().now().nanoseconds, self.respawns+1
+        self.observer.q = None
+        self.observer.time_ns = None
+        self.monitor.reset()
+        self.prediction, self.last_success, self.failure = None, None, 'Respawning: waiting for a capture after the press'
+        self.queue = [item for item in self.queue if item[0] >= self.respawn_ns]
+        heapq.heapify(self.queue)
+        self.get_logger().warn(f'estimator respawn {self.respawns} ({msg.data or "no reason"})')
 
     def publish_model(self):
         spec = self.mesh.spec
@@ -214,7 +229,8 @@ class FabricObserverNode(Node):
         while self.queue:
             capture, _, arrival, msg = self.queue[0]
             age = (self.get_clock().now().nanoseconds-capture)/1e9
-            if self.observer.time_ns is not None and capture <= self.observer.time_ns or age > self.runtime.max_capture_age_sec:
+            if (self.observer.time_ns is not None and capture <= self.observer.time_ns or age > self.runtime.max_capture_age_sec
+                    or self.respawn_ns is not None and capture < self.respawn_ns):
                 heapq.heappop(self.queue); self.failure = 'Late or expired capture dropped'
                 self.drops[self.failure] += 1
                 continue
@@ -331,6 +347,7 @@ class FabricObserverNode(Node):
                     KeyValue(key='hand_age_sec', value=json.dumps(self.observer.status.get('hand_age_sec'))),
                     KeyValue(key='dropped_captures', value=json.dumps(dict(self.drops))),
                     KeyValue(key='physics', value=self.observer.physics.spec.backend),
+                    KeyValue(key='respawns', value=str(self.respawns)),
                     KeyValue(key='contact_assumption', value='four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision')])]))
 
 

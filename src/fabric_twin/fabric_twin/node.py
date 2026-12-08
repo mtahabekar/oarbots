@@ -43,6 +43,9 @@ from .vendor import fabric_sim_root
 from .stretch import StretchGuard, StretchSpec
 from .warmup import WarmupScript
 
+RESPAWN_TOPIC = '/fabric/respawn'   # std_msgs/String (a reason): twin and estimator start again from now
+RESPAWN_ESTIMATE_WAIT_SEC = 3.      # twin time past the press to wait for the restarted estimate, then start without it
+
 LATCHED = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL)
 STATE_FIELDS = ('x', 'y', 'z', 'vx', 'vy', 'vz', 'u', 'v')
 ROBOTS = ('blue', 'silver')
@@ -144,6 +147,10 @@ class FabricTwinNode(Node):
         self.twin_time, self.frame, self.history = None, 0, deque(maxlen=120)
         self.pending_estimates = deque(maxlen=60)
         self.last_analysis_ns, self.feedback_info = None, {}
+        # Respawn (2026-12-07): the operator settles their grip before pressing the deadman; anything the twin
+        # followed before that press (hands matched, moved at random) is thrown away and the twin is built
+        # again from the grips (and the restarted estimate) at the press. auto_start.py sends it.
+        self.spawn_after_ns, self.spawns = None, 0
         self.reach_shift, self.grip_variance = np.zeros(4), np.zeros(4)
         self.command = np.zeros((2, 3)); self.debug = {}
         self.leader_velocity = np.zeros((2, 3))
@@ -185,6 +192,7 @@ class FabricTwinNode(Node):
         self.create_subscription(FabricModel, '/fabric/model', self.set_model, LATCHED)
         self.create_subscription(FabricState, r['estimate_topic'], self.estimated, qos_profile_sensor_data)
         self.create_subscription(Bool, '/fabric/twin/enable_commands', self.enable, 1)
+        self.create_subscription(String, RESPAWN_TOPIC, self.respawn, 1)
         self.create_subscription(String, '/fabric/twin/warmup', self.start_warmup, 1)
         self.create_subscription(String, '/fabric/material_parameters', self.material_release, LATCHED)
         self.create_timer(self.spec.frame_dt/2, self.tick)
@@ -218,6 +226,22 @@ class FabricTwinNode(Node):
         self.model = msg
         if self.cloth is not None and (self.nudger is None or self.nudger.lift.shape[1] != msg.rows*msg.columns):
             self.nudger = Nudger(self.cloth, msg.rows, msg.columns, self.feedback_spec)
+
+    def respawn(self, msg):
+        """Throw the running twin away and build it again from the grips now (commands stay off)."""
+        self.commands_enabled = False
+        self.command = np.zeros((2, 3))
+        if self.twin_time is not None:
+            self.publish_commands(self.twin_time)
+        self.cloth = self.cbf = self.nudger = self.mechanics = None
+        self.history.clear(); self.pending_estimates.clear()
+        self.last_analysis_ns, self.feedback_info, self.debug = None, {}, {}
+        self.leader_velocity = np.zeros((2, 3))
+        self.skipped = self.stale_grips = self.replaced = 0
+        self.frame_ms.clear(); self.cbf_ms.clear()
+        self.spawn_after_ns, self.spawns = self.get_clock().now().nanoseconds, self.spawns+1
+        self.fault = 'respawning'
+        self.get_logger().warn(f'twin respawn {self.spawns} requested ({msg.data or "no reason"})')
 
     def enable(self, msg):
         if msg.data and self.warmup_only:
@@ -505,13 +529,19 @@ class FabricTwinNode(Node):
                                                 np.isfinite(grips).all(axis=1)) if not ok]
             self.fault = 'waiting for '+', '.join(missing)
             return
+        estimate = self.estimate
+        fresh = (self.feedback_spec.enabled and estimate is not None and self.model is not None
+                 and estimate.model_id == self.model.model_id
+                 and abs(nanoseconds(estimate.measurement_stamp)-time_ns) < 1e9
+                 and (self.spawn_after_ns is None or nanoseconds(estimate.measurement_stamp) >= self.spawn_after_ns))
+        if (not fresh and self.feedback_spec.enabled and self.spawn_after_ns is not None
+                and time_ns < self.spawn_after_ns+int(RESPAWN_ESTIMATE_WAIT_SEC*1e9)):
+            self.fault = 'waiting for the restarted estimate'
+            return
         started = time.perf_counter()
         self.cloth = TwinCloth(self.spec, grips)
         self.cloth.set_material(self.material['bend'], self.material['shear'])  # before the CBF copies the stiffness
-        estimate = self.estimate
-        if (self.feedback_spec.enabled and estimate is not None and self.model is not None
-                and estimate.model_id == self.model.model_id
-                and abs(nanoseconds(estimate.measurement_stamp)-time_ns) < 1e9):
+        if fresh:
             self.cloth.place_from_mesh(np.array([[p.x, p.y, p.z] for p in estimate.positions]),
                                        self.model.rows, self.model.columns, grips)
             source = 'the estimated mesh'
@@ -743,7 +773,8 @@ class FabricTwinNode(Node):
                       virtual_collision=getattr(self, 'virtual_collision', False),
                       material=json.dumps(self.material), skipped_frames=self.skipped, stale_grip_frames=self.stale_grips,
                       replaced=self.replaced, warmup=self.warmup.describe(), warmup_profile=self.warmup.summary(),
-                      warmup_aborted=self.warmup.aborted,
+                      warmup_aborted=self.warmup.aborted, spawns=self.spawns,
+                      spawned=self.cloth is not None,
                       warmup_duration_sec=round(self.warmup.duration, 2),
                       warmup_plan=json.dumps([(round(a['end'], 2), round(b['start'], 2), b['label'])   # move, arrive, label
                                               for a, b in zip(self.warmup.plan()[:-1], self.warmup.plan()[1:])]))

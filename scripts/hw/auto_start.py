@@ -4,8 +4,11 @@
 `fabric_run.sh go` runs this after starting the twin (commands off). It disarms both bridges and keeps
 commands off, then waits. The laptop speaks (spd-say):
   - "twin ready" once the twin follows the measured grips (and what it waits for, every 30 s, until then);
-  - at the first deadman press while the twin is ready, it switches the twin's commands on (the formation is
-    captured at that moment: hold the sheet as you want it kept) and arms both bridges: "commands on";
+  - the first deadman press while the twin is ready starts everything (2026-12-07): the twin and the estimator
+    are thrown away and built again from that moment ("starting"), so the hand matching and settling before
+    the press never reach them; once the new twin follows the grips, commands go on (formation captured then)
+    and both bridges arm: "commands on". Pressing the deadman off before that cancels; no rebuild in
+    RESPAWN_TIMEOUT_SEC says why and waits for the next press;
   - a press while the twin is not ready does nothing but say why;
   - after that, "moving" / "stopped" at each press (toggle deadman since 2026-11-21: press once to stop, once to
     resume), and any bridge that stops, with its reason.
@@ -22,10 +25,12 @@ import rclpy
 import rclpy.signals
 from diagnostic_msgs.msg import DiagnosticArray
 from rclpy.node import Node
-from std_msgs.msg import Bool
+from std_msgs.msg import Bool, String
 
 READY = 'twin following the measured grips'
 ROBOTS = ('blue', 'silver')
+RESPAWN_TOPIC = '/fabric/respawn'
+RESPAWN_TIMEOUT_SEC = 8.
 
 
 class AutoStart(Node):
@@ -38,6 +43,8 @@ class AutoStart(Node):
         self.arm_pubs = {r: self.create_publisher(Bool, f'/oarbot_{r}/fabric_cbf/arm', 1) for r in ROBOTS}
         self.twin, self.twin_seen, self.bridges = '', 0., {}
         self.deadman, self.started = None, False
+        self.twin_spawns, self.spawning = 0, None   # (monotonic press time, the twin's spawn count to wait for)
+        self.respawn_pub = self.create_publisher(String, RESPAWN_TOPIC, 1)
         self.last_wait_say = 0.
         self.create_subscription(DiagnosticArray, '/fabric/twin/status', self.on_twin, 10)
         for r in ROBOTS:
@@ -66,11 +73,22 @@ class AutoStart(Node):
 
     def on_twin(self, msg):
         for s in msg.status:
+            values = {kv.key: kv.value for kv in s.values}
+            if 'spawns' in values:
+                self.twin_spawns = int(values['spawns'])
             if s.message != self.twin:
                 ready_say = ('twin ready. The deadman is on: press it once to turn it off, then once to start'
                              if self.deadman else 'twin ready. Press the deadman once when you hold the sheet')
-                self.event(f'twin: {s.message}', ready_say if s.message == READY and not self.started else None)
+                self.event(f'twin: {s.message}', ready_say if s.message == READY and not self.started and self.spawning is None else None)
             self.twin, self.twin_seen = s.message, time.monotonic()
+        if self.spawning is not None and self.twin_spawns >= self.spawning[1] and self.ready():
+            took = time.monotonic() - self.spawning[0]
+            self.spawning = None
+            self.send(True)
+            self.started = True
+            self.moving_since = time.monotonic()
+            self.event(f'twin rebuilt {took:.1f} s after the press: commands ON, bridges armed (formation captured now)',
+                       'commands on')
 
     def on_bridge(self, robot, msg):
         for s in msg.status:
@@ -85,12 +103,15 @@ class AutoStart(Node):
         self.deadman = pressed
         if was is None or pressed == was:
             return
-        if pressed and not self.started:
+        if not pressed and self.spawning is not None:
+            self.spawning = None
+            self.event('deadman off before the twin was rebuilt: start cancelled, press again when ready', 'cancelled')
+        elif pressed and not self.started:
             if self.ready():
-                self.send(True)
-                self.started = True
-                self.moving_since = time.monotonic()
-                self.event('deadman pressed: commands ON, bridges armed (formation captured now)', 'commands on')
+                self.spawning = (time.monotonic(), self.twin_spawns + 1)
+                for _ in range(3):
+                    self.respawn_pub.publish(String(data='first deadman press'))
+                self.event('deadman pressed: twin and estimator restart from now', 'starting')
             else:
                 why = self.twin or 'no twin status'
                 self.event(f'deadman pressed, twin not ready: {why}', f'not ready. {why}')
@@ -108,11 +129,15 @@ class AutoStart(Node):
         return self.moved + (time.monotonic() - self.moving_since if self.moving_since is not None else 0.)
 
     def tick(self):
+        if self.spawning is not None and time.monotonic() - self.spawning[0] > RESPAWN_TIMEOUT_SEC:
+            self.spawning = None
+            self.event(f'twin not rebuilt in {RESPAWN_TIMEOUT_SEC:.0f} s: {self.twin}. Press the deadman off, then on, to retry',
+                       f'not started. {self.twin}')
         if self.cue_seconds > 0 and not self.cued and self.motion() >= self.cue_seconds:
             self.cued = True
             self.event(f'{self.cue_seconds:.0f} s of motion', 'Two minutes. Press the deadman to end.'
                        if self.cue_seconds == 120 else f'{self.cue_seconds:.0f} seconds. Press the deadman to end.')
-        if not self.started and not self.ready() and time.monotonic() - self.last_wait_say > 30.:
+        if not self.started and self.spawning is None and not self.ready() and time.monotonic() - self.last_wait_say > 30.:
             self.last_wait_say = time.monotonic()
             self.event(f'waiting: {self.twin or "no twin status yet"}', 'waiting for the twin')
 

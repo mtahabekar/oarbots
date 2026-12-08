@@ -97,7 +97,8 @@ def deadman_intervals(run):
             continue
         t = _time.mktime(_time.strptime(f'{day} {m.group(1)}', '%Y-%m-%d %H:%M:%S'))
         msg = m.group(2)
-        if start is None and (msg.startswith('deadman pressed: commands ON') or msg.startswith('deadman on: moving')):
+        if start is None and (msg.startswith('deadman pressed: commands ON') or msg.startswith('deadman on: moving')
+                              or msg.startswith('twin rebuilt')):  # 2026-12-07: start after the respawn
             start = t
         elif start is not None and (msg.startswith('deadman off') or msg.startswith('commands off')):
             out.append((start, t+1.)); start = None
