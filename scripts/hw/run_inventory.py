@@ -27,7 +27,9 @@ from twin_audit import deadman_intervals  # noqa: E402
 CAMERAS = ('nuc', 'blue', 'silver')
 BAG_TOPICS = ('/oarbot_blue/fabric_cbf/cmd_world', '/oarbot_silver/fabric_cbf/cmd_world', '/fabric/twin/follower_cmd/blue',
               '/fabric/twin/follower_cmd/silver', '/tf', '/nuc/fabric/observations', '/oarbot_blue/azure_kinect/fabric/observations',
-              '/oarbot_silver/azure_kinect/fabric/observations', '/fabric/estimated_state', '/fabric/twin/state')
+              '/oarbot_silver/azure_kinect/fabric/observations', '/fabric/estimated_state', '/fabric/twin/state',
+              # recorded for evaluation only (user, 8 Dec: never used in a run)
+              '/oarbot_blue/force_torque_calibrated', '/oarbot_silver/force_torque_calibrated')
 SMALL = ('auto_start.log', 'condition.txt', 'compute.log', 'review.txt', 'audit.json', 'twin.cbf.jsonl.gz', 'twin.status.jsonl',
          'estimate.hands.npy', 'commit.txt', 'cell')
 LARGE = ('bag', 'cameras', 'estimate.npz', 'twin.npz', 'twin.depth.npz', 'MANIFEST.sha256')
@@ -78,6 +80,9 @@ def report(run, hashes):
     motion = sum(b-a for a, b in iv)
     issues = []
     print(f'== {run.name}  NUDGE={cond.get("NUDGE", "?")}  motion {motion:.0f} s in {len(iv)} interval(s)')
+    note = (run/'note.txt').read_text().strip() if (run/'note.txt').exists() else ''
+    if note.startswith('exclude:'):
+        print(f'   EXCLUDED ({note[8:].strip()})')
     missing = [f for f in SMALL if not (run/f).exists()] + [f'large/{f}' for f in LARGE if not (big/f).exists()]
     if missing:
         issues.append('missing ' + ', '.join(missing))
@@ -85,7 +90,7 @@ def report(run, hashes):
         issues.append('bag still in the session folder (run not saved)')
     if not iv:
         issues.append('no motion')
-        print('   ' + '; '.join(issues)); return
+        print('   ' + '; '.join(issues)); return issues
     if hashes:
         bad = (check_hashes(big, big/'MANIFEST.sha256') if (big/'MANIFEST.sha256').exists() else -1)
         print(f'   checksums: {"OK" if bad == 0 else f"{bad} BAD" if bad > 0 else "no manifest"}')
@@ -167,6 +172,7 @@ def report(run, hashes):
         if empty:
             issues.append('empty bag topics ' + ', '.join(empty))
     print('   ISSUES: ' + ('; '.join(issues) if issues else 'none'))
+    return issues
 
 
 def main():

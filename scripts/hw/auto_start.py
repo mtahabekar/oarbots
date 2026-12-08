@@ -46,6 +46,9 @@ class AutoStart(Node):
         self.twin_spawns, self.spawning = 0, None   # (monotonic press time, the twin's spawn count to wait for)
         self.respawn_pub = self.create_publisher(String, RESPAWN_TOPIC, 1)
         self.last_wait_say = 0.
+        # Guard mode per robot. The tablet sends fabric_cbf only while the deadman is on, so the Fabric Follow toggle
+        # can be judged only during motion (live_145805, 8 Dec: toggle off after a tablet restart, arms did not move).
+        self.guard_mode, self.mode_warned = {}, False
         self.create_subscription(DiagnosticArray, '/fabric/twin/status', self.on_twin, 10)
         for r in ROBOTS:
             self.create_subscription(DiagnosticArray, f'/oarbot_{r}/diagnostics', lambda m, r=r: self.on_bridge(r, m), 10)
@@ -92,6 +95,8 @@ class AutoStart(Node):
 
     def on_bridge(self, robot, msg):
         for s in msg.status:
+            if s.name.endswith('command_guard'):
+                self.guard_mode[robot] = {k.key: k.value for k in s.values}.get('mode')
             if not s.name.endswith('fabric_cbf_bridge') or self.bridges.get(robot) == s.message:
                 continue
             old, self.bridges[robot] = self.bridges.get(robot), s.message
@@ -129,6 +134,15 @@ class AutoStart(Node):
         return self.moved + (time.monotonic() - self.moving_since if self.moving_since is not None else 0.)
 
     def tick(self):
+        if self.started and self.moving_since is not None and time.monotonic() - self.moving_since > 1.5:
+            off = [r for r in ROBOTS if self.guard_mode.get(r) != 'fabric_cbf']
+            if off and not self.mode_warned:
+                self.mode_warned = True
+                self.event(f'{" and ".join(off)}: guard not in Fabric Follow while the deadman is on (modes '
+                           f'{[self.guard_mode.get(r) for r in off]}): Fabric Follow (CBF) Enabled on the tablet for it',
+                           f'Fabric Follow is off for {" and ".join(off)}.')
+        elif self.moving_since is None:
+            self.mode_warned = False
         if self.spawning is not None and time.monotonic() - self.spawning[0] > RESPAWN_TIMEOUT_SEC:
             self.spawning = None
             self.event(f'twin not rebuilt in {RESPAWN_TIMEOUT_SEC:.0f} s: {self.twin}. Press the deadman off, then on, to retry',

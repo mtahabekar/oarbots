@@ -31,7 +31,7 @@ from scipy.signal import butter, group_delay, sosfilt_zi, sos2tf
 
 class WristForceFilter:
     def __init__(self, cutoff_hz=1.5, order=2, rate_hz=100., hampel_window=1, hampel_k=3., hampel_floor_n=1.,
-                 max_gap_s=.1):
+                 max_gap_s=.1, restart_samples=9, settle_s=.3):
         values = [cutoff_hz, rate_hz, hampel_k, hampel_floor_n, max_gap_s]
         if (not np.isfinite(values).all() or min(values) <= 0 or cutoff_hz >= rate_hz/2 or int(order) < 1
                 or int(hampel_window) < 1):
@@ -40,6 +40,12 @@ class WristForceFilter:
         self.dt = 1./self.rate_hz
         self.hampel_k, self.hampel_floor = float(hampel_k), float(hampel_floor_n)
         self.max_gap = float(max_gap_s)
+        # A (re)start begins from the per-axis median of its first `restart_samples` samples, and the output is not
+        # ready until `settle_s` later: one spike at a restart must not become the filter's state (2026-12-08: the
+        # first sample after the twin's rebuild gap was the arm's start-up jerk, 10 N, and set the force offset).
+        self.restart_samples, self.settle = max(1, int(restart_samples)), float(settle_s)
+        self.pending = []
+        self.ready_t = None
         self.sos = butter(self.order, self.cutoff_hz, fs=self.rate_hz, output='sos')
         self.zi_unit = sosfilt_zi(self.sos)                 # (sections, 2) steady state for a unit input
         self.window = deque(maxlen=int(hampel_window))
@@ -73,7 +79,7 @@ class WristForceFilter:
         x = np.asarray(force, float).reshape(3)
         if not np.isfinite(x).all() or not np.isfinite(t) or (self.last_t is not None and t <= self.last_t):
             self.rejected += 1
-            return self.value
+            return self.value if self.value is not None and self.last_t >= self.ready_t else None
         self.samples += 1
         self.window.append(x)
         if len(self.window) >= 3:
@@ -84,10 +90,20 @@ class WristForceFilter:
             if spike.any():
                 self.spikes += 1
                 x = np.where(spike, median, x)
-        if self.last_t is None or t-self.last_t > self.max_gap:
-            if self.last_t is not None:
+        if self.last_t is None or t-self.last_t > self.max_gap or self.pending:
+            if self.last_t is not None and not self.pending:
                 self.resets += 1
-            self._start(t, x)
+            self.state = self.value = None
+            self.pending.append(x)
+            self.last_t, self.last_x = t, x
+            if len(self.pending) < self.restart_samples:
+                return None
+            start = np.median(np.array(self.pending), axis=0)
+            self.pending = []
+            self._start(t, start)
+            self.last_x = start
+            self.ready_t = t+self.settle
+            return None
         else:
             t0, x0 = self.last_t, self.last_x
             while self.grid_t+self.dt <= t+1e-9:
@@ -95,7 +111,7 @@ class WristForceFilter:
                 a = (self.grid_t-t0)/(t-t0)
                 self.value = self._step((1-a)*x0+a*x)
         self.last_t, self.last_x = t, x
-        return self.value
+        return self.value if t >= self.ready_t else None
 
     def stats(self):
         return dict(samples=self.samples, spikes=self.spikes, resets=self.resets, rejected=self.rejected)

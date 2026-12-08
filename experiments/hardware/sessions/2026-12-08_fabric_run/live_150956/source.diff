@@ -1,0 +1,688 @@
+diff --git a/scripts/hw/fabric_run.sh b/scripts/hw/fabric_run.sh
+index d42ac8d..cdcc85f 100755
+--- a/scripts/hw/fabric_run.sh
++++ b/scripts/hw/fabric_run.sh
+@@ -65,6 +65,10 @@
+ #   fabric_run.sh disable               twin commands off + both bridges disarmed
+ #   fabric_run.sh stop-twin             end the compute launch and every node it started (writes the recordings)
+ #   fabric_run.sh save <run_dir>        large recordings to /home/taha/fabric_hw_data, camera logs from the hosts
++#   fabric_run.sh preflight             what twin, go and warmup-twin run first (user 2026-12-08): every stream the run
++#                                       uses or records, clocks, perception's remaining time; restarts what is down
++#                                       (restart <robot>, nuc/tablet session, perception, bridges, clocks --fix), measures
++#                                       again; still down = no run (scripts/hw/preflight.py)
+ #   fabric_run.sh check                 read-only readiness: arms vs grasp and box, fingers, guards (state, joint
+ #                                       cap), bridges (state, force/box stop), perception output, camera frame age
+ #   fabric_run.sh clocks [--fix]        each host's clock against the laptop (target 5 ms, tablet 10); --fix restarts
+@@ -104,8 +108,8 @@
+ #                                       localhost only, no commands); PASS/FAIL per check (scripts/hw/replay_check.py)
+ #   Run conditions added 2026-12-06 (docs/fabric_hardware2_prep.md): TWIN=force (stretch_force.yaml); FORCE=on
+ #     FORCE_LIMIT_N=<N> (CBF tension + strain rows; TWIN=fitted or force); NUDGE=gated|gated_k25|legacy|off;
+-#     FT=on (2026-12-08, with FORCE=on: filtered measured wrist force in the robot-grip tension rows, no hand rows);
+-#     STRAIN=on|off (CBF strain rows; default off with FT=on);
++#     no FT option: the wrist F/T is recorded in every bag and used in no run (user, 2026-12-08: noisy, spikes, not trusted);
++#     STRAIN=on|off (CBF strain rows; default off); FORCE=on rows are at the robot grips only;
+ #     PROFILE=pull with warmup-twin (pull staircase; PULL_STEPS, PULL_ABORT_N). paper force|mismatch|pull|nudge: hw2 analyses
+ #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
+ #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
+@@ -231,6 +235,56 @@ save_run() {
+             && echo "Audit: $run/audit.json" || echo "Audit failed: $run/audit.log" >&2
+ }
+ 
++# Before every run (twin, go, warmup-twin; user 2026-12-08): everything the run uses or records must be up. Each
++# stream is measured (scripts/hw/preflight.py, plus clocks and perception's remaining time); whatever is down is
++# restarted with its own subcommand, then everything is measured again. Still down: the run does not start.
++preflight() {
++        local out="$state/preflight.txt" fixes fix robots=() again=0 until
++        echo "== Preflight: is everything the run needs up? (scripts/hw/preflight.py)"
++        python3 "$here/clock_offsets.py" oarbot_blue@192.168.1.71 oarbot_silver@192.168.1.110 nuc@192.168.1.90 tablet@192.168.1.99 2>/dev/null |
++            awk '$3 == "ms" {a = $2 < 0 ? -$2 : $2; l = ($1 ~ /^tablet/) ? 10 : 5; if (a > l) bad = bad " " $1 " " $2 " ms"}
++                 $3 != "ms" {bad = bad " " $1 " no offset"} END {if (bad) {print "  DOWN  clocks:" bad; exit 1} print "  OK    clocks (under 5 ms, tablet 10)"}'             || { echo "  fixing: clocks --fix"; bash "$0" clocks --fix 2>&1 | sed -n '/^after:/,$p' | sed 's/^/    /'; }
++        for pass in 1 2; do
++            ( ros_env; timeout 300 python3 "$here/preflight.py" --mode-wait 180 ) 2>&1 | tee "$out" | grep --line-buffered "^  WAIT"
++            grep -v -e '^FIX ' -e '^  OK  ' -e '^  WAIT' "$out" ; echo "  ($(grep -c '^  OK  ' "$out") streams OK)"
++            until="$(cat "$state/perception_until" 2>/dev/null || echo 0)"
++            if [ "$until" -lt $(( $(date +%s) + 1200 )) ] && ! grep -q '^FIX perception' "$out"; then
++                echo "  DOWN  perception ends within 20 min (or its end is unknown): restarted for 1 h"; echo 'FIX perception' >> "$out"; fi
++            fixes="$(sed -n 's/^FIX //p' "$out")"
++            [ -z "$fixes" ] && { echo "== Preflight OK"; return 0; }
++            [ "$pass" = 2 ] && break
++            robots=(); while read -r fix; do case "$fix" in "restart blue") robots+=(blue) ;; "restart silver") robots+=(silver) ;; esac; done <<< "$fixes"
++            if [ ${#robots[@]} -gt 0 ]; then
++                if [[ " ${robots[*]} " == *" silver "* ]]; then
++                    echo "  !! Silver's session restarts: its fingers OPEN. Put the corner back; the first deadman press closes them."
++                    spd-say -r -10 "Silver restarts. Its fingers open. Put the corner back." >/dev/null 2>&1; fi
++                target=both; [ ${#robots[@]} = 1 ] && target="${robots[0]}"
++                echo "  fixing: restart $target (session, perception, bridges)"; bash "$0" restart "$target" 2>&1 | sed 's/^/    /'
++                fixes="$(grep -v -e '^restart' -e '^perception$' -e '^bridges$' <<< "$fixes")"
++            fi
++            while read -r fix <&3; do   # fd 3: ssh and the subcommands below read stdin
++                case "$fix" in
++                    "session nuc"|"session tablet")
++                        m="${fix#session }"; echo "  fixing: $m session (stop, start)"
++                        [ "$m" = tablet ] && echo "    (close the stock tablet GUI if it is open: only one program can hold the deadman Arduino)"
++                        timeout 120 scripts/hw/lab.sh session "$m" stop 2>&1 | grep -v QSocket | tail -1 | sed 's/^/    /'
++                        timeout 180 scripts/hw/lab.sh session "$m" start 2>&1 | grep -v QSocket | tail -1 | sed 's/^/    /'
++                        if [ "$m" = nuc ]; then sleep 20; echo "  fixing: perception (after the camera)"; bash "$0" perception 2>&1 | sed 's/^/    /'; fi ;;
++                    perception) echo "  fixing: perception on all three cameras"; bash "$0" perception 2>&1 | sed 's/^/    /' ;;
++                    bridges) echo "  fixing: bridges start"; bash "$0" bridges start 2>&1 | sed 's/^/    /' ;;
++                    operator*) echo "  needs the operator: ${fix#operator }" ;;
++                    "") ;;
++                    *) echo "  no fix known for: $fix" ;;
++                esac
++            done 3<<< "$fixes"
++            echo "  measuring again in 15 s (discovery of restarted nodes)"; sleep 15
++        done
++        echo "== Preflight FAILED, the run does not start. Still down:" >&2
++        sed -n 's/^FIX /  needs: /p' "$out" >&2; grep '^  DOWN' "$out" >&2
++        spd-say -r -10 "Preflight failed. Look at the terminal." >/dev/null 2>&1
++        return 1
++}
++
+ cmd="${1:-}"; shift || true
+ case "$cmd" in
+     recentre) "$here/start_pose.sh" --force ;;   # both arms to grasp.yaml now, whatever their offset
+@@ -294,8 +348,9 @@ case "$cmd" in
+                 exit 1
+             fi
+         done
++        echo $(( $(date +%s) + seconds )) > "$state/perception_until"
+         echo "Logs on each host in /dev/shm/run_<camera>_$tag (fabric_run.sh save copies them)" ;;
+-    ft-rate)  # read only: raw and calibrated wrist F/T rates on both robots (FT=on needs the calibrated ones)
++    ft-rate)  # read only: raw and calibrated wrist F/T rates on both robots (recorded in every run)
+         ( ros_env; for r in blue silver; do for kind in raw calibrated; do
+               rate="$(timeout 8 ros2 topic hz -w 50 "/oarbot_$r/force_torque_$kind" 2>/dev/null | grep -m1 'average rate' || true)"
+               echo "$r F/T $kind: ${rate:-NO DATA}"
+@@ -345,17 +400,14 @@ case "$cmd" in
+         if [ "$force_mode" = on ] && { { [ "$twin_variant" != force ] && [ "$twin_variant" != fitted ]; } || [ "$cbf_mode" = off ] || [ "$cmd" = warmup-twin ]; }; then
+             echo "FORCE=on needs TWIN=fitted or TWIN=force, CBF=on, and a normal twin/go run" >&2; exit 1; fi
+         force_limit="${FORCE_LIMIT_N:-}"
+-        # FT=on (2026-12-08): the measured wrist force, filtered online (fabric_twin/force_filter.py, 2nd-order 1.5 Hz,
+-        # chosen in experiments/hardware/analysis/ft_online_design.py), replaces the twin's current force in the CBF's
+-        # tension rows at the two robot grips (offset taken when commands are enabled, then anchored to the twin's force
+-        # there); the hands get no tension rows (no sensor). STRAIN=on|off: the CBF strain rows (default on, off with
+-        # FT=on: on 8 Dec their learned margin exceeded the 2 % limit itself, infeasible on every update).
+-        ft_mode="${FT:-off}"
+-        case "$ft_mode" in on|off) ;; *) echo "FT must be on or off, not $ft_mode" >&2; exit 1 ;; esac
+-        if [ "$ft_mode" = on ] && [ "$force_mode" != on ]; then echo "FT=on needs FORCE=on (it feeds the force rows)" >&2; exit 1; fi
+-        strain_mode="${STRAIN:-$([ "$ft_mode" = on ] && echo off || echo on)}"
++        # The wrist F/T is recorded only, never used in a run (user, 2026-12-08: noisy while moving, spikes, not trusted;
++        # both in-the-loop designs of 8 Dec were withdrawn, lab log). condition.txt keeps FT=off for continuity.
++        # STRAIN=on|off: the CBF strain rows, default off (8 Dec: infeasible on every update at the 2 % limit).
++        if [ -n "${FT:-}" ] && [ "$FT" != off ]; then echo "FT=$FT: removed. The wrist F/T is recorded in the bag and used in no run." >&2; exit 1; fi
++        ft_mode=off
++        strain_mode="${STRAIN:-off}"
+         case "$strain_mode" in on|off) ;; *) echo "STRAIN must be on or off, not $strain_mode" >&2; exit 1 ;; esac
+-        export FABRIC_FT_MODE="$ft_mode" FABRIC_STRAIN_MODE="$strain_mode"
++        export FABRIC_STRAIN_MODE="$strain_mode"
+         if [ "$force_mode" = on ] && ! python3 -c 'import math, sys; values = [float(v) for v in sys.argv[1].split()]; sys.exit(0 if len(values) in (1, 2) and all(math.isfinite(v) and v > 0 for v in values) else 1)' "$force_limit" 2>/dev/null; then
+             echo "FORCE=on needs FORCE_LIMIT_N as one positive number or two positive numbers "Blue Silver" (newtons), chosen from the measured capacities" >&2; exit 1; fi
+         case "$cbf_mode" in on|off) ;; *) echo "CBF must be on or off, not $cbf_mode" >&2; exit 1 ;; esac
+@@ -377,6 +429,7 @@ case "$cmd" in
+         launcher="$repo/../../install/fabric_twin/lib/fabric_twin/twin"
+         if ! head -1 "$launcher" | grep -q venvs/fabric_ros; then
+             echo "The twin's launcher does not use ~/venvs/fabric_ros (it would die: no warp). Run: fabric_run.sh build-laptop" >&2; exit 1; fi
++        preflight || exit 1
+         if [ "$cmd" = go ] && [ "${NO_START_POSE:-0}" != 1 ]; then
+             "$here/start_pose.sh" || { echo "Not at the start pose: fix it or rerun (NO_START_POSE=1 skips this)" >&2; exit 1; }
+             for r in blue silver; do scripts/hw/lab.sh session "$r" start-cell-bridge "/home/oarbot_$r/fabric_ws/experiments/hardware/cell" >/dev/null 2>&1; done
+@@ -440,7 +493,7 @@ PY
+         # command goes to the arms unfiltered; clearance still computed and logged; stretch guard on). Only the run's own
+         # copy of the cell changes; condition.txt records it.
+         # GUARD=on (default) | off (E4, 2026-11-21: the stretch guard disabled, CBF on; refused with CBF=off, where nothing
+-        # model-based would limit the motion). Deadman (toggle), bridge force stop and workspace box are unchanged.
++        # model-based would limit the motion). Deadman (toggle) and workspace box are unchanged; the bridge F/T stop is off (bridge.yaml).
+         [ "$cmd" = warmup-twin ] && guard_mode=off   # the warm-up profile already runs without guard and CBF
+         if [ "$cmd" != warmup-twin ] && { [ "$twin_variant" != fitted ] || [ "$cbf_mode" = off ] || [ "$guard_mode" = off ] || [ "$force_mode" = on ] || [ "$nudge_mode" != gated ]; }; then
+             [ "$cell" = "$run/cell" ] || { cell="$run/cell"; cp experiments/hardware/cell/fabric_cell.rviz "$cell/"; }
+@@ -497,26 +550,21 @@ if force == 'on':
+     settings = json.loads(cbf_default.read_text())
+     # The 7-cell predictor has 12 cm cells. At point grasps, a 6 cm centroid band misses the
+     # adjacent triangles on two corners; 10 cm covers them while retaining the strain limits.
+-    ft, strain = os.environ.get('FABRIC_FT_MODE', 'off') == 'on', os.environ.get('FABRIC_STRAIN_MODE', 'on') == 'on'
+-    settings.update(tension_limit=min(force_limits), strain_enabled=strain, strain_band_radius=0.10)
++    strain = os.environ.get('FABRIC_STRAIN_MODE', 'off') == 'on'
++    settings.update(tension_limit=min(force_limits), strain_enabled=strain, strain_band_radius=0.10, tension_corners=[0, 1])
+     if len(force_limits) == 2:
+         settings['robot_tension_limits'] = force_limits
+-    if ft:
+-        settings['tension_corners'] = [0, 1]
+-        twin['wrist_force'] = dict(enabled=True, cutoff_hz=1.5, order=2, hampel_window=1, max_gap_s=0.1, max_age_s=0.25)
+     (cell / 'cbf_force.json').write_text(json.dumps(settings, indent=1))
+     twin.setdefault('cbf', {})['config'] = str(cell / 'cbf_force.json')
+-    notes.append(f'FORCE=on: CBF tension rows at {force_limits} N (one value for all grips or Blue/Silver, hands at the smaller limit)'
+-                 + (', measured wrist F/T at the robot grips (filtered 2nd-order 1.5 Hz, offset at enable), no hand rows' if ft
+-                    else ', twin model force') + (', strain rows in 10 cm grip bands' if strain else ', strain rows OFF')
+-                 + f' (cbf_force.json); model={variant}')
++    notes.append(f'FORCE=on: CBF twin-force rows at the robot grips, {force_limits} N (Blue/Silver; no hand rows)'
++                 + (', strain rows in 10 cm grip bands' if strain else ', strain rows OFF') + f' (cbf_force.json); model={variant}')
+ if cbf == 'off':
+     twin.setdefault('cbf', {})['controller'] = 'none'
+     notes.append('CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; '
+                  'stretch guard on)')
+ if guard == 'off':
+     twin.setdefault('stretch_guard', {})['enabled'] = False
+-    notes.append('GUARD=off: stretch guard disabled (CBF on; the deadman, force stop and workspace box unchanged)')
++    notes.append('GUARD=off: stretch guard disabled (CBF on; deadman and workspace box unchanged; no F/T stop)')
+ (cell / 'twin.yaml').write_text('# Run condition: ' + '; '.join(notes) + '\n' + yaml.safe_dump(twin, sort_keys=False))
+ print('\n'.join(notes))
+ PY
+@@ -608,6 +656,7 @@ REC
+         for r in blue silver; do pub_bool "/oarbot_$r/fabric_cbf/arm" false & done
+         wait; sleep 1; python3 "$here/twin_monitor.py" 5 | tail -1 ;;
+     stop-twin) stop_twin ;;
++    preflight) preflight ;;   # what twin, go and warmup-twin run first; fixes what is down
+     save) save_run "${1:?save <run_dir>}" ;;
+     check)
+         ros_env; python3 "$here/cell_check.py"
+diff --git a/scripts/hw/run_inventory.py b/scripts/hw/run_inventory.py
+index 8c4e957..9ebe67a 100644
+--- a/scripts/hw/run_inventory.py
++++ b/scripts/hw/run_inventory.py
+@@ -78,6 +78,9 @@ def report(run, hashes):
+     motion = sum(b-a for a, b in iv)
+     issues = []
+     print(f'== {run.name}  NUDGE={cond.get("NUDGE", "?")}  motion {motion:.0f} s in {len(iv)} interval(s)')
++    note = (run/'note.txt').read_text().strip() if (run/'note.txt').exists() else ''
++    if note.startswith('exclude:'):
++        print(f'   EXCLUDED ({note[8:].strip()})')
+     missing = [f for f in SMALL if not (run/f).exists()] + [f'large/{f}' for f in LARGE if not (big/f).exists()]
+     if missing:
+         issues.append('missing ' + ', '.join(missing))
+diff --git a/src/fabric_twin/fabric_twin/cbf.py b/src/fabric_twin/fabric_twin/cbf.py
+index 2304a41..5e74a05 100644
+--- a/src/fabric_twin/fabric_twin/cbf.py
++++ b/src/fabric_twin/fabric_twin/cbf.py
+@@ -17,6 +17,8 @@ from capsule_cbf.cloth_model import ClothMechanics  # noqa: E402
+ from capsule_cbf.cloth_state import ClothState  # noqa: E402
+ from capsule_cbf.reduced_cloth import ReducedCloth  # noqa: E402
+ from capsule_cbf.sensitivity_cbf import SensitivityCbfController  # noqa: E402
++
++SETTLE_S = 2.0  # s; see TwinCbf.settle
+ from capsule_cbf.settings import Settings, load_settings  # noqa: E402,F401
+ 
+ 
+@@ -95,6 +97,12 @@ class TwinCbf:
+                                                    cfg, self.control_dt)
+         if previous is not None:
+             self.controller.u_prev = previous.u_prev.copy()
++        self.settle()
++
++    def settle(self):
++        """Hold off learning and the stretch rows while a newly placed sheet rings (after every build and
++        re-placement). 2 s: the force transient lasted at most 1.2 s after the twin started (8 Dec 2026, 9 runs)."""
++        self.controller.settle(int(np.ceil(SETTLE_S/self.control_dt)))
+ 
+     def velocity_bounds(self, bounds):
+         """World per-axis velocity bounds ((2, 3) lower, (2, 3) upper) in the controller's (twin) frame, (6,) each.
+diff --git a/src/fabric_twin/fabric_twin/force_filter.py b/src/fabric_twin/fabric_twin/force_filter.py
+index 49d3faa..c43b405 100644
+--- a/src/fabric_twin/fabric_twin/force_filter.py
++++ b/src/fabric_twin/fabric_twin/force_filter.py
+@@ -31,7 +31,7 @@ from scipy.signal import butter, group_delay, sosfilt_zi, sos2tf
+ 
+ class WristForceFilter:
+     def __init__(self, cutoff_hz=1.5, order=2, rate_hz=100., hampel_window=1, hampel_k=3., hampel_floor_n=1.,
+-                 max_gap_s=.1):
++                 max_gap_s=.1, restart_samples=9, settle_s=.3):
+         values = [cutoff_hz, rate_hz, hampel_k, hampel_floor_n, max_gap_s]
+         if (not np.isfinite(values).all() or min(values) <= 0 or cutoff_hz >= rate_hz/2 or int(order) < 1
+                 or int(hampel_window) < 1):
+@@ -40,6 +40,12 @@ class WristForceFilter:
+         self.dt = 1./self.rate_hz
+         self.hampel_k, self.hampel_floor = float(hampel_k), float(hampel_floor_n)
+         self.max_gap = float(max_gap_s)
++        # A (re)start begins from the per-axis median of its first `restart_samples` samples, and the output is not
++        # ready until `settle_s` later: one spike at a restart must not become the filter's state (2026-12-08: the
++        # first sample after the twin's rebuild gap was the arm's start-up jerk, 10 N, and set the force offset).
++        self.restart_samples, self.settle = max(1, int(restart_samples)), float(settle_s)
++        self.pending = []
++        self.ready_t = None
+         self.sos = butter(self.order, self.cutoff_hz, fs=self.rate_hz, output='sos')
+         self.zi_unit = sosfilt_zi(self.sos)                 # (sections, 2) steady state for a unit input
+         self.window = deque(maxlen=int(hampel_window))
+@@ -73,7 +79,7 @@ class WristForceFilter:
+         x = np.asarray(force, float).reshape(3)
+         if not np.isfinite(x).all() or not np.isfinite(t) or (self.last_t is not None and t <= self.last_t):
+             self.rejected += 1
+-            return self.value
++            return self.value if self.value is not None and self.last_t >= self.ready_t else None
+         self.samples += 1
+         self.window.append(x)
+         if len(self.window) >= 3:
+@@ -84,10 +90,20 @@ class WristForceFilter:
+             if spike.any():
+                 self.spikes += 1
+                 x = np.where(spike, median, x)
+-        if self.last_t is None or t-self.last_t > self.max_gap:
+-            if self.last_t is not None:
++        if self.last_t is None or t-self.last_t > self.max_gap or self.pending:
++            if self.last_t is not None and not self.pending:
+                 self.resets += 1
+-            self._start(t, x)
++            self.state = self.value = None
++            self.pending.append(x)
++            self.last_t, self.last_x = t, x
++            if len(self.pending) < self.restart_samples:
++                return None
++            start = np.median(np.array(self.pending), axis=0)
++            self.pending = []
++            self._start(t, start)
++            self.last_x = start
++            self.ready_t = t+self.settle
++            return None
+         else:
+             t0, x0 = self.last_t, self.last_x
+             while self.grid_t+self.dt <= t+1e-9:
+@@ -95,7 +111,7 @@ class WristForceFilter:
+                 a = (self.grid_t-t0)/(t-t0)
+                 self.value = self._step((1-a)*x0+a*x)
+         self.last_t, self.last_x = t, x
+-        return self.value
++        return self.value if t >= self.ready_t else None
+ 
+     def stats(self):
+         return dict(samples=self.samples, spikes=self.spikes, resets=self.resets, rejected=self.rejected)
+diff --git a/src/fabric_twin/fabric_twin/node.py b/src/fabric_twin/fabric_twin/node.py
+index fefe01f..3d093a3 100644
+--- a/src/fabric_twin/fabric_twin/node.py
++++ b/src/fabric_twin/fabric_twin/node.py
+@@ -99,8 +99,9 @@ def load_twin_config(path):
+                   sign=float(stretch.pop('force_on_robot_sign', 1.)))
+     if forces['sign'] not in (-1., 1.) or len(forces['topics']) != 2:
+         raise ValueError('stretch.force_on_robot_sign must be +1 or -1, with two force topics')
+-    # Measured wrist force in the CBF's tension rows (2026-12-08, fabric_twin/force_filter.py; filter chosen by
+-    # experiments/hardware/analysis/ft_online_design.py on the 8 Dec carries).
++    # Online filter of the measured wrist force (2026-12-08, fabric_twin/force_filter.py; chosen by
++    # experiments/hardware/analysis/ft_online_design.py). Its output feeds the stretch guard's force backstop
++    # (stretch_guard.force_feedback). `enabled` (measured force in the CBF rows) was withdrawn the same day: ill-posed.
+     wrist = dict(enabled=False, cutoff_hz=1.5, order=2, hampel_window=1, max_gap_s=.1, max_age_s=.25)
+     unknown = set(value.get('wrist_force', {}))-set(wrist)
+     if unknown:
+@@ -146,16 +147,17 @@ class FabricTwinNode(Node):
+         self.force_history = [deque(maxlen=400), deque(maxlen=400)]   # (receipt monotonic s, world vector), ~4 s
+         self.forces = [None, None]  # newest cloth pull on each robot: (receipt monotonic s, world vector)
+         wrist = self.force_options['wrist']
+-        self.wrist_cbf = bool(wrist['enabled'])
++        if wrist['enabled']:
++            raise ValueError('wrist_force.enabled (measured force in the CBF rows) was withdrawn on 2026-12-08: use '
++                             'stretch_guard.force_feedback (fabric_run.sh FT=on)')
+         self.force_filters = [WristForceFilter(wrist['cutoff_hz'], wrist['order'], hampel_window=wrist['hampel_window'],
+                                                max_gap_s=wrist['max_gap_s']) for _ in ROBOTS]
+         self.filtered = [None, None]      # (receipt monotonic s, filtered world vector)
+-        self.wrist_tare = None            # (measured (2, 3), twin model (2, 3)) at the deadman press
+-        if self.wrist_cbf:
+-            self.get_logger().warn(f"wrist F/T in the CBF tension rows: Butterworth order {wrist['order']} at "
+-                                   f"{wrist['cutoff_hz']} Hz (delay {self.force_filters[0].delay_s():.3f} s), "
+-                                   'offset taken when commands are enabled')
+-        if stretch.force_feedback or self.wrist_cbf:
++        if stretch.force_feedback:
++            self.get_logger().warn(f"wrist F/T backstop in the stretch guard: Butterworth order {wrist['order']} at "
++                                   f"{wrist['cutoff_hz']} Hz (delay {self.force_filters[0].delay_s():.3f} s), no offset; "
++                                   f"gives way from {stretch.force_start_n} to {stretch.force_full_n} N (Blue, Silver)")
++        if stretch.force_feedback:
+             for k, topic in enumerate(self.force_options['topics']):
+                 self.create_subscription(WrenchStamped, topic, lambda m, k=k: self.wrench(k, m), qos_profile_sensor_data)
+         r = self.runtime
+@@ -188,7 +190,7 @@ class FabricTwinNode(Node):
+             self.get_logger().warn(f'starting material DISTORTED: bend x{start[0]:g}, shear x{start[1]:g} of twin.yaml')
+         self.warmup = WarmupScript(**warmup)
+         # The pull staircase (force test) ends on the measured wrist pull: subscribe even without force feedback.
+-        if self.warmup.pull and not (stretch.force_feedback or self.wrist_cbf):
++        if self.warmup.pull and not stretch.force_feedback:
+             for k, topic in enumerate(self.force_options['topics']):
+                 self.create_subscription(WrenchStamped, topic, lambda m, k=k: self.wrench(k, m), qos_profile_sensor_data)
+         self.pull_baseline = [None, None]
+@@ -279,8 +281,6 @@ class FabricTwinNode(Node):
+                 self.get_logger().error('robot commands NOT enabled: a grip is not measured now')
+                 return
+             self.set_formation(grips)
+-            if getattr(self, 'wrist_cbf', False):
+-                self.take_wrist_tare()
+         self.commands_enabled = bool(msg.data)
+         if not self.commands_enabled:
+             self.command = np.zeros((2, 3))
+@@ -415,6 +415,8 @@ class FabricTwinNode(Node):
+                 self.cloth.place_from_mesh(q, self.model.rows, self.model.columns, self.cloth.to_world(self.cloth.targets), v)
+                 self.nudger.reset(); self.cloth.set_external(np.zeros((self.cloth.count, 3)))
+                 self.history.clear(); self.replaced += 1
++                if self.cbf is not None:
++                    self.cbf.settle()
+                 continue
+             self.cloth.set_external(force)
+ 
+@@ -459,53 +461,6 @@ class FabricTwinNode(Node):
+         if filtered is not None:
+             self.filtered[k] = (self.forces[k][0], filtered.copy())
+ 
+-    def fresh_filtered(self):
+-        """Filtered world wrist force per robot (3,) or None when older than wrist_force.max_age_s."""
+-        now, limit = time.monotonic(), self.force_options['wrist']['max_age_s']
+-        return [None if f is None or now-f[0] > limit else f[1] for f in self.filtered]
+-
+-    def take_wrist_tare(self):
+-        """Offset at the deadman press (arms still): the filtered measurement then is replaced by the twin's own pull
+-        then, so the cable push and sensor bias drop out and the sheet's static load stays in."""
+-        measured = self.fresh_filtered()
+-        if self.mechanics is None or any(m is None for m in measured):
+-            self.wrist_tare = None
+-            self.get_logger().error('wrist force offset NOT taken (no fresh filtered force or no twin model): '
+-                                    'the CBF uses the model force until the next enable')
+-            return
+-        model = np.asarray(self.mechanics.world())[:2]
+-        self.wrist_tare = (np.array(measured), model)
+-        self.get_logger().info(f'wrist force offset: measured {np.round(measured, 2).tolist()} N -> twin '
+-                               f'{np.round(model, 2).tolist()} N (Blue, Silver, world)')
+-
+-    def wrist_forces(self):
+-        """Anchored measured force per robot (world, (2, 3), NaN rows when unavailable) and a report."""
+-        measured = self.fresh_filtered()
+-        used = np.full((2, 3), np.nan)
+-        if self.wrist_tare is not None:
+-            for k, m in enumerate(measured):
+-                if m is not None:
+-                    used[k] = m-self.wrist_tare[0][k]+self.wrist_tare[1][k]
+-        raw = [None if f is None else np.round(f[1], 3).tolist() for f in self.forces]
+-        report = dict(enabled=self.wrist_cbf, tared=self.wrist_tare is not None,
+-                      raw=raw, filtered=[None if m is None else np.round(m, 3).tolist() for m in measured],
+-                      used=[None if not np.isfinite(u).all() else np.round(u, 3).tolist() for u in used],
+-                      used_norm=[None if not np.isfinite(u).all() else round(float(np.linalg.norm(u)), 3) for u in used],
+-                      stats=[f.stats() for f in self.force_filters])
+-        if self.wrist_tare is not None:
+-            report['tare_measured'], report['tare_model'] = (np.round(x, 3).tolist() for x in self.wrist_tare)
+-        return used, report
+-
+-    def measured_to_cbf(self):
+-        """Hand the anchored wrist forces to the CBF (twin frame; hands unmeasured)."""
+-        used, report = self.wrist_forces()
+-        forces = np.full((4, 3), np.nan)
+-        ok = np.isfinite(used).all(axis=1)
+-        if ok.any():
+-            forces[:2][ok] = self.cloth.vector_to_twin(used[ok])
+-        self.cbf.controller.measured_forces = forces
+-        return report
+-
+     def measured_now(self):
+         """Newest robot grips (TF), hand grips and hand velocities (glove filter carried to now)."""
+         r, now = self.runtime, self.get_clock().now().nanoseconds
+@@ -551,8 +506,11 @@ class FabricTwinNode(Node):
+         robots, hands, velocity = self.measured_now()
+         if not (np.isfinite(robots).all() and np.isfinite(hands).all()):
+             return np.zeros((2, 3)), dict(status='missing grips')
+-        forces = [None if f is None or time.monotonic()-f[0] > self.guard.spec.force_max_age_sec else f[1]
+-                  for f in self.forces]
++        forces = None
++        if self.guard.spec.force_feedback:   # filtered size only; None when older than force_max_age_sec
++            now = time.monotonic()
++            forces = [None if f is None or now-f[0] > self.guard.spec.force_max_age_sec else float(np.linalg.norm(f[1]))
++                      for f in getattr(self, 'filtered', [None, None])]
+         return self.guard.filter(robots, hands, velocity, command, forces)
+ 
+     def follow_command(self):
+@@ -685,8 +643,6 @@ class FabricTwinNode(Node):
+             nominal = (self.warmup.command(time_ns, held[:2]) if self.warmup.active(time_ns) else
+                        np.zeros((2, 3)) if self.warmup_only else self.follow_command())
+             try:
+-                wrist = (self.measured_to_cbf() if getattr(self, 'wrist_cbf', False) and self.cbf is not None
+-                         and not self.direct_warmup else None)
+                 if self.direct_warmup:
+                     # Calibration uses only its measured-position trajectory. No obstacle
+                     # model, formation recovery, CBF smoothing or previous CBF command.
+@@ -702,8 +658,6 @@ class FabricTwinNode(Node):
+                 else:
+                     self.command, self.debug = self.cbf.update(self.leader_velocity, nominal, self.workspace_bounds())
+                     self.command, self.debug['stretch_guard'] = self.guarded(self.command)
+-                if wrist is not None:
+-                    self.debug['wrist_force'] = wrist
+                 if self.cbf is not None:
+                     self.cbf.applied(self.command, self.leader_velocity)
+                     self.cbf_ms.append(self.debug.get('controller_ms', 0.))
+diff --git a/src/fabric_twin/fabric_twin/stretch.py b/src/fabric_twin/fabric_twin/stretch.py
+index 0939392..84c7e57 100644
+--- a/src/fabric_twin/fabric_twin/stretch.py
++++ b/src/fabric_twin/fabric_twin/stretch.py
+@@ -29,10 +29,15 @@ It is the last layer before the command leaves the twin and takes priority over
+ clearance, which is the CBF's own stretch-first ordering. If the hands outrun the robots so that
+ no command satisfies every pair, the least-violating command is used and reported.
+ 
+-Optionally it also closes the loop on the measured wrist force: when the cloth's pull on a robot
+-exceeds `force_soft_n`, the robot is moved along that pull (toward the sheet) in proportion to
+-the excess. That uses no model at all and also covers what geometry cannot see, such as the sheet
+-lying on the obstacle or a grip offset error larger than the slack.
++Optionally it also closes the loop on the measured wrist force (force_feedback, 2026-12-08): the size of the
++filtered calibrated wrist force (fabric_twin/force_filter.py; no offset) moves the robot toward the middle of the
++four grips (measured positions), at a speed rising linearly from 0 at `force_start_n` to `force_max_speed_mps` at
++`force_full_n`, per robot. Only the size is measured: the direction is geometric and always loosens the sheet, so a
++wrong reading can make a robot give way, never pull. No offset is taken (the user's rule: better none than a wrong
++one; after the press the force moves 0.9-3.6 N within 0.5 s, before it the person moves). The calibrated force
++still carries a cable push (Blue ~2.4 N at rest), which only makes the robot give way earlier.
++Thresholds from data (2026-12-08 carries, filtered absolute force): Blue normal p95 4.2 N, p99 5.0 N, slips began
++at 5.1-6.2 N -> Blue 4.2 -> 5.0 N; Silver normal p99 4.4 N, slip ~13.9 N -> 7.0 -> 11.1 N (0.8 x slip).
+ """
+ from dataclasses import dataclass
+ import numpy as np
+@@ -53,8 +58,10 @@ class StretchSpec:
+     alpha_per_s: float = 2.         # how fast a pair may approach its limit
+     max_speed_mps: float = .1
+     force_feedback: bool = False    # needs calibrated wrist forces (gates H5/H6 on hardware)
+-    force_soft_n: float = 6.        # cloth pull above which the robot yields
+-    force_gain_mps_per_n: float = .004
++    force_start_n: tuple = (4.2, 7.0)   # per robot (Blue, Silver): filtered |F| where giving way starts
++    force_full_n: tuple = (5.0, 11.1)   # ... and where it reaches force_max_speed_mps
++    force_soft_n: float = 6.        # unused since 2026-12-08 (kept so older twin.yaml files load)
++    force_gain_mps_per_n: float = .004  # unused since 2026-12-08
+     force_max_speed_mps: float = .05
+     force_max_age_sec: float = .2
+     # 'guard': the guard filters the CBF's command (priority over clearance; the hardware runs). 'clearance': the guard
+@@ -68,6 +75,10 @@ class StretchSpec:
+                   self.force_gain_mps_per_n, self.force_max_speed_mps, self.force_max_age_sec]
+         if not np.isfinite(values).all() or min(values) < 0 or self.alpha_per_s <= 0 or self.max_speed_mps <= 0:
+             raise ValueError('Invalid stretch guard settings')
++        start, full = np.asarray(self.force_start_n, float), np.asarray(self.force_full_n, float)
++        if start.shape != (2,) or full.shape != (2,) or not np.isfinite([start, full]).all() or (start <= 0).any() \
++                or (full <= start).any():
++            raise ValueError('force_start_n and force_full_n: two positive values each (Blue, Silver), full > start')
+ 
+ 
+ class StretchGuard:
+@@ -85,26 +96,30 @@ class StretchGuard:
+                       (0, 1, rest[0, 1]-spec.edge_slack_m), (0, 3, rest[0, 3]-spec.diagonal_slack_m),
+                       (1, 2, rest[1, 2]-spec.diagonal_slack_m)]
+ 
+-    def force_term(self, forces):
+-        """Velocity (2, 3) that yields to the cloth's measured pull on each robot (world, N)."""
++    def force_term(self, forces, points):
++        """Velocity (2, 3) giving way to the measured wrist force: toward the middle of the four grips `points`
++        (4, 3, robots first), speed linear in the force size between force_start_n and force_full_n.
++        `forces`: per robot the filtered force size (N) or None (stale: no giving way)."""
+         s, out = self.spec, np.zeros((2, 3))
+         if forces is None:
+             return out
+-        for k, force in enumerate(forces):
+-            if force is None:
++        centre = points.mean(axis=0)
++        for k, size in enumerate(forces):
++            if size is None or not np.isfinite(size):
+                 continue
+-            force = np.asarray(force, float)
+-            magnitude = np.linalg.norm(force)
+-            excess = magnitude-s.force_soft_n
+-            if excess > 0:
+-                out[k] = min(s.force_gain_mps_per_n*excess, s.force_max_speed_mps)*force/magnitude
++            start, full = s.force_start_n[k], s.force_full_n[k]
++            level = min(max((float(size)-start)/(full-start), 0.), 1.)
++            inward = centre-points[k]
++            distance = np.linalg.norm(inward)
++            if level > 0 and distance > 1e-6:
++                out[k] = level*s.force_max_speed_mps*inward/distance
+         return out
+ 
+     def filter(self, robots, hands, hand_velocity, command, forces=None):
+         """The robot grip velocities (2, 3, world) closest to `command` that keep the sheet slack.
+ 
+-        robots, hands: measured grip positions (2, 3); hand_velocity: (2, 3); forces: per robot the
+-        cloth's pull on it (3,) in the world frame, or None. Returns (velocities, report).
++        robots, hands: measured grip positions (2, 3); hand_velocity: (2, 3); forces: per robot the filtered
++        wrist force size (N) or None. Returns (velocities, report).
+         """
+         s = self.spec
+         command = np.asarray(command, float).reshape(2, 3)
+@@ -114,7 +129,7 @@ class StretchGuard:
+         hand_velocity = np.asarray(hand_velocity, float).reshape(2, 3)
+         if not np.isfinite(points).all() or not np.isfinite(hand_velocity).all():
+             return np.zeros((2, 3)), dict(enabled=True, status='invalid input')
+-        yielding = self.force_term(forces) if s.force_feedback else np.zeros((2, 3))
++        yielding = self.force_term(forces, points) if s.force_feedback else np.zeros((2, 3))
+         target = command+yielding
+         speed = np.linalg.norm(target, axis=1, keepdims=True)
+         target = target*np.minimum(1., s.max_speed_mps/np.maximum(speed, 1e-12))
+@@ -148,5 +163,6 @@ class StretchGuard:
+         report.update(status=status, violation_mps=round(float(violation), 4),
+                       change_mps=round(float(np.linalg.norm(u-command)), 4),
+                       min_slack_m=round(min(report['pairs'].values()), 4),
+-                      force_yield_mps=np.round(np.linalg.norm(yielding, axis=1), 4).tolist())
++                      force_yield_mps=np.round(np.linalg.norm(yielding, axis=1), 4).tolist(),
++                      force_n=[None if f is None else round(float(f), 3) for f in (forces or [None, None])])
+         return u, report
+diff --git a/src/fabric_twin/test/test_force_filter.py b/src/fabric_twin/test/test_force_filter.py
+index ccbae02..a91f358 100644
+--- a/src/fabric_twin/test/test_force_filter.py
++++ b/src/fabric_twin/test/test_force_filter.py
+@@ -5,14 +5,18 @@ from fabric_twin.force_filter import WristForceFilter
+ 
+ 
+ def run(flt, t, x):
+-    return np.array([flt.update(ti, xi) for ti, xi in zip(t, x)])
++    out = [flt.update(ti, xi) for ti, xi in zip(t, x)]
++    return np.array([np.full(3, np.nan) if y is None else y for y in out])
+ 
+ 
+ def test_starts_in_steady_state_and_passes_a_constant():
+     flt = WristForceFilter()
+     t = np.arange(0, 2, .01)
+     y = run(flt, t, np.tile([1., -2., 3.], (len(t), 1)))
+-    np.testing.assert_allclose(y, np.tile([1., -2., 3.], (len(t), 1)), atol=1e-9)
++    ready = np.isfinite(y).all(axis=1)
++    assert not ready[:9].any() and ready[-1]
++    assert t[ready][0] >= t[8]+flt.settle-1e-9
++    np.testing.assert_allclose(y[ready], np.tile([1., -2., 3.], (ready.sum(), 1)), atol=1e-9)
+ 
+ 
+ def test_rejects_vibration_and_keeps_the_slow_load():
+@@ -37,15 +41,21 @@ def test_irregular_arrivals_match_regular_ones_on_a_smooth_signal():
+     np.testing.assert_allclose(regular, irregular, atol=2e-3)
+ 
+ 
+-def test_a_long_gap_restarts_at_the_new_sample():
++def test_a_spike_after_a_gap_does_not_become_the_state():
++    # live_125135: after the twin's rebuild gap the first sample was the arm's start-up jerk (10 N).
+     flt = WristForceFilter(max_gap_s=.1)
+-    run(flt, np.arange(0, 1, .01), np.zeros((100, 3)))
+-    assert np.allclose(flt.update(1.5, [4., 0., 0.]), [4., 0., 0.])
++    run(flt, np.arange(0, 1, .01), np.tile([2., 0., 0.], (100, 1)))
++    t = 1.8+np.arange(80)*.01
++    x = np.tile([2., 0., 0.], (80, 1)); x[0] = [10., -4.7, -.3]
++    y = run(flt, t, x)
+     assert flt.resets == 1
++    ready = np.isfinite(y).all(axis=1)
++    assert not ready[:9].any() and ready[-1]
++    np.testing.assert_allclose(y[ready], np.tile([2., 0., 0.], (ready.sum(), 1)), atol=1e-9)
+ 
+ 
+ def test_bad_samples_are_ignored():
+-    flt = WristForceFilter()
++    flt = WristForceFilter(restart_samples=1, settle_s=0.)
+     flt.update(1., [1., 1., 1.])
+     assert np.allclose(flt.update(.5, [9., 9., 9.]), [1., 1., 1.])        # out of order
+     assert np.allclose(flt.update(1.01, [np.nan, 0., 0.]), [1., 1., 1.])  # not finite
+@@ -59,28 +69,23 @@ def test_invalid_settings():
+         WristForceFilter(order=0)
+ 
+ 
+-def test_node_anchors_the_measured_change_to_the_twin_force_at_enable():
++def test_guard_gets_the_fresh_filtered_size_without_any_offset():
+     import time
+     from types import SimpleNamespace
+     pytest.importorskip('rclpy')
+     from fabric_twin.node import FabricTwinNode
+-    logger = SimpleNamespace(info=lambda *a: None, error=lambda *a: None)
+-    now = time.monotonic()
++    seen = []
++    spec = SimpleNamespace(enabled=True, force_feedback=True, force_max_age_sec=.2)
+     node = SimpleNamespace(
+-        force_options=dict(wrist=dict(max_age_s=.25)), force_filters=[WristForceFilter(), WristForceFilter()],
+-        filtered=[(now, np.array([2.5, -.5, -.9])), (now, np.array([-.5, 1., -1.]))],
+-        forces=[(now, np.zeros(3)), (now, np.zeros(3))], wrist_cbf=True, wrist_tare=None,
+-        mechanics=SimpleNamespace(world=lambda: np.array([[.5, .3, -.5], [-.2, 0., -.3], [0, 0, 0], [0, 0, 0]])),
+-        get_logger=lambda: logger,
+-        cloth=SimpleNamespace(vector_to_twin=lambda v: -np.asarray(v)),       # any fixed frame change
+-        cbf=SimpleNamespace(controller=SimpleNamespace(measured_forces=None)))
+-    for name in ('fresh_filtered', 'take_wrist_tare', 'wrist_forces'):
+-        setattr(node, name, getattr(FabricTwinNode, name).__get__(node))
+-    FabricTwinNode.take_wrist_tare(node)
+-    node.filtered[0] = (time.monotonic(), np.array([3.5, -.5, -.9]))    # +1 N along x on Blue after the press
+-    node.filtered[1] = (time.monotonic()-1., np.array([9., 9., 9.]))   # Silver stale -> model fallback
+-    report = FabricTwinNode.measured_to_cbf(node)
+-    forces = node.cbf.controller.measured_forces
+-    np.testing.assert_allclose(forces[0], -np.array([1.5, .3, -.5]))
+-    assert np.isnan(forces[1:]).all()
+-    assert report['tared'] and report['used'][1] is None
++        guard=SimpleNamespace(spec=spec, filter=lambda r, h, v, c, f: (seen.append(f), (c, {}))[1]),
++        measured_now=lambda: (np.zeros((2, 3)), np.zeros((2, 3)), np.zeros((2, 3))))
++    now = time.monotonic()
++    node.filtered = [(now, np.array([3., 4., 0.])), (now-1., np.array([9., 0., 0.]))]   # Silver stale
++    FabricTwinNode.guarded(node, np.zeros((2, 3)))
++    assert seen[-1][0] == pytest.approx(5.) and seen[-1][1] is None
++    node.filtered = [None, None]
++    FabricTwinNode.guarded(node, np.zeros((2, 3)))
++    assert seen[-1] == [None, None]
++    spec.force_feedback = False
++    FabricTwinNode.guarded(node, np.zeros((2, 3)))
++    assert seen[-1] is None
+diff --git a/src/fabric_twin/test/test_stretch.py b/src/fabric_twin/test/test_stretch.py
+index f545aaf..a0fa71a 100644
+--- a/src/fabric_twin/test/test_stretch.py
++++ b/src/fabric_twin/test/test_stretch.py
+@@ -50,15 +50,36 @@ def test_an_overstretched_sheet_is_actively_relieved_and_rising_is_limited():
+     assert report['status'] == 'speed_limited' and report['violation_mps'] < .002
+ 
+ 
+-def test_force_feedback_yields_along_the_pull_only_above_the_soft_limit():
+-    guard = StretchGuard(W, H, StretchSpec(force_feedback=True, force_soft_n=6., force_gain_mps_per_n=.004))
+-    pull = [np.array([0., 16., 0.]), np.array([0., 4., 0.])]  # 10 N over the soft limit on Blue only
+-    out, report = guard.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), pull)
+-    np.testing.assert_allclose(out[0], [0., .04, 0.], atol=1e-9)
++def test_force_feedback_gives_way_toward_the_sheet_by_force_size_only():
++    guard = StretchGuard(W, H, StretchSpec(force_feedback=True, force_start_n=(4., 7.), force_full_n=(5., 11.),
++                                           force_max_speed_mps=.05))
++    points = np.vstack((ROBOTS, HANDS))
++    inward = points.mean(axis=0)-points
++    inward = inward[:2]/np.linalg.norm(inward[:2], axis=1, keepdims=True)
++    # Blue halfway between start and full, Silver below its start.
++    out, report = guard.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), [4.5, 6.])
++    np.testing.assert_allclose(out[0], .025*inward[0], atol=1e-9)
++    np.testing.assert_allclose(out[1], 0., atol=1e-9)
++    assert report['force_yield_mps'] == pytest.approx([.025, 0.])
++    # Above full: capped; stale (None) or no feedback: nothing.
++    out, _ = guard.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), [50., None])
++    np.testing.assert_allclose(out[0], .05*inward[0], atol=1e-9)
+     np.testing.assert_allclose(out[1], 0., atol=1e-9)
+-    assert report['force_yield_mps'] == pytest.approx([.04, 0.])
+     off = StretchGuard(W, H, StretchSpec(force_feedback=False))
+-    np.testing.assert_allclose(off.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), pull)[0], 0.)
++    np.testing.assert_allclose(off.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), [50., 50.])[0], 0.)
++
++
++def test_giving_way_is_continuous_in_the_force():
++    guard = StretchGuard(W, H, StretchSpec(force_feedback=True, force_start_n=(4.2, 7.), force_full_n=(5., 11.1)))
++    points = np.vstack((ROBOTS, HANDS))
++    speeds = [np.linalg.norm(guard.force_term([f, f], points), axis=1) for f in np.linspace(3., 12., 901)]
++    assert np.abs(np.diff(speeds, axis=0)).max() < .05*.01/.8+1e-12    # 0.01 N step -> at most 0.6 mm/s change
++
++
++def test_force_thresholds_are_validated():
++    for start, full in (((4., 7.), (4., 11.)), ((4.,), (5.,)), ((-1., 7.), (5., 11.))):
++        with pytest.raises(ValueError):
++            StretchSpec(force_start_n=start, force_full_n=full).validate()
+ 
+ 
+ def test_speed_limit_and_invalid_input():

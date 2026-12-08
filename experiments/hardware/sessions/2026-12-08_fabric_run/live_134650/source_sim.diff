@@ -1,0 +1,89 @@
+diff --git a/capsule_cbf/sensitivity_cbf.py b/capsule_cbf/sensitivity_cbf.py
+index 98c22d9..bc81251 100644
+--- a/capsule_cbf/sensitivity_cbf.py
++++ b/capsule_cbf/sensitivity_cbf.py
+@@ -115,10 +115,6 @@ class SensitivityCbfController:
+                           STRAIN: ConformalBound(self.outputs, cfg.conformal_window, cfg.conformal_quantile,
+                                                  cfg.initial_strain_margin)}
+         self.u_prev = np.zeros((2, 3))
+-        # Optional measured corner forces (4, 3), world/twin frame, NaN rows where unmeasured; set by the caller
+-        # before update(). A measured row replaces the model's current force in the tension output and rows; the
+-        # model still supplies the force's response to the commands (sensitivities).
+-        self.measured_forces = None
+         self.bias = None
+         self.frame = 0
+         self.history = {}  # frame -> applied 4x3 corner velocities
+@@ -129,17 +125,11 @@ class SensitivityCbfController:
+     def _measure(self, q):
+         cfg = self.settings
+         d, normals, surfaces = self.capsule.distances(q, self.particle_radius)
+-        tension = np.array([np.linalg.norm(self._corner_force(q, c)) for c in range(4)])
++        tension = np.array([np.linalg.norm(self.red.fine.resultant(q, p)) for p in self.fine_patches])
+         strain = np.array([self.fine_strain.aggregate(q, b, cfg.ks_kappa)[0] if len(b) else 0.
+                            for b in self.fine_bands])
+         return d, surfaces, tension, strain
+ 
+-    def _corner_force(self, q, c):
+-        m = self.measured_forces
+-        if m is not None and np.isfinite(m[c]).all():
+-            return np.asarray(m[c], dtype=float)
+-        return self.red.fine.resultant(q, self.fine_patches[c])
+-
+     def _clearance_rows(self, q, h_now, qc, out):
+         cfg, red = self.settings, self.red
+         n_out = self.outputs
+@@ -186,7 +176,7 @@ class SensitivityCbfController:
+         values, grads = [], []
+         for c in cfg.tension_corners:
+             jac = red.coarse.resultant_jacobian(qc, self.coarse_patches[c]).reshape(3, -1)
+-            force0 = self._corner_force(self._q, c)
++            force0 = red.fine.resultant(self._q, self.fine_patches[c])
+             dforce = np.einsum('xm,nmc->nxc', jac, sens)
+             force = force0[None]+dforce@velocity
+             norm = np.maximum(np.linalg.norm(force, axis=1), 1e-12)
+@@ -282,8 +272,6 @@ class SensitivityCbfController:
+                         h_min=float(h_now.min()), initially_safe=bool(h_now.min() >= 0),
+                         tension=tension_now.tolist(), tension_limits=cfg.tension_limits.tolist(), strain_ks=strain_now.tolist(),
+                         tension_corners=list(cfg.tension_corners),
+-                        tension_measured=[bool(self.measured_forces is not None and np.isfinite(self.measured_forces[c]).all())
+-                                          for c in range(4)],
+                         nominal_velocity=nominal.tolist())
+         if cfg.controller == 'none':
+             self.u_prev = nominal.copy()
+diff --git a/capsule_cbf/tests/test_sensitivity_cbf.py b/capsule_cbf/tests/test_sensitivity_cbf.py
+index b3ef364..1cc5e3a 100644
+--- a/capsule_cbf/tests/test_sensitivity_cbf.py
++++ b/capsule_cbf/tests/test_sensitivity_cbf.py
+@@ -142,28 +142,15 @@ class ControllerOnNewtonTest(unittest.TestCase):
+         self.assertLess(max(debug['tension']), 1.2*self.settings.tension_limit)
+         self.assertGreater(command[:, 1].min(), -.05)
+ 
+-    def test_measured_follower_force_replaces_the_model_value_in_rows(self):
++    def test_tension_rows_only_at_the_selected_corners(self):
+         from dataclasses import replace
+         from capsule_cbf.cloth_state import ClothState
+         plant = self.build(.95)
+-        cfg = replace(self.settings, tension_limit=5., tension_corners=(0, 1), strain_enabled=False)
+-        model_only, measured = self.controller(plant, cfg), self.controller(plant, cfg)
++        ctrl = self.controller(plant, replace(self.settings, tension_limit=5., tension_corners=(0, 1), strain_enabled=False))
+         q, v = plant.state()
+-        corners, leaders = q[plant.corners], np.zeros((2, 3))
+-        _, reference = model_only.update(ClothState(q, v), corners, leaders, 1/60)
+-        direction = np.asarray(model_only.red.fine.resultant(q, model_only.fine_patches[0]))
+-        direction = direction/np.linalg.norm(direction)
+-        forces = np.full((4, 3), np.nan)
+-        forces[0] = 8.*direction                     # follower 0 measured above its limit
+-        measured.measured_forces = forces
+-        command, debug = measured.update(ClothState(q, v), corners, leaders, 1/60)
+-        self.assertAlmostEqual(debug['tension'][0], 8., places=6)
+-        np.testing.assert_allclose(debug['tension'][1:], reference['tension'][1:])
+-        self.assertEqual(debug['tension_measured'], [True, False, False, False])
++        _, debug = ctrl.update(ClothState(q, v), q[plant.corners], np.zeros((2, 3)), 1/60)
+         self.assertEqual(debug['tension_corners'], [0, 1])
+-        self.assertEqual(debug['generated_rows'], 2*measured.outputs)   # tension rows at the two followers only
+-        # Relieving the measured pull: follower 0 moves along the pull (toward the sheet), not against it.
+-        self.assertGreater(float(command[0] @ direction), 1e-4)
++        self.assertEqual(debug['generated_rows'], 2*ctrl.outputs)
+ 
+     def test_conflicting_descent_keeps_stretch_priority_and_reports_it(self):
+         # Starting 7 cm from the margin while leaders descend, avoiding the

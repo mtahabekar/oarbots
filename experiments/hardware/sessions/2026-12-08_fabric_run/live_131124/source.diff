@@ -1,0 +1,301 @@
+diff --git a/src/fabric_twin/fabric_twin/force_filter.py b/src/fabric_twin/fabric_twin/force_filter.py
+index 49d3faa..c43b405 100644
+--- a/src/fabric_twin/fabric_twin/force_filter.py
++++ b/src/fabric_twin/fabric_twin/force_filter.py
+@@ -31,7 +31,7 @@ from scipy.signal import butter, group_delay, sosfilt_zi, sos2tf
+ 
+ class WristForceFilter:
+     def __init__(self, cutoff_hz=1.5, order=2, rate_hz=100., hampel_window=1, hampel_k=3., hampel_floor_n=1.,
+-                 max_gap_s=.1):
++                 max_gap_s=.1, restart_samples=9, settle_s=.3):
+         values = [cutoff_hz, rate_hz, hampel_k, hampel_floor_n, max_gap_s]
+         if (not np.isfinite(values).all() or min(values) <= 0 or cutoff_hz >= rate_hz/2 or int(order) < 1
+                 or int(hampel_window) < 1):
+@@ -40,6 +40,12 @@ class WristForceFilter:
+         self.dt = 1./self.rate_hz
+         self.hampel_k, self.hampel_floor = float(hampel_k), float(hampel_floor_n)
+         self.max_gap = float(max_gap_s)
++        # A (re)start begins from the per-axis median of its first `restart_samples` samples, and the output is not
++        # ready until `settle_s` later: one spike at a restart must not become the filter's state (2026-12-08: the
++        # first sample after the twin's rebuild gap was the arm's start-up jerk, 10 N, and set the force offset).
++        self.restart_samples, self.settle = max(1, int(restart_samples)), float(settle_s)
++        self.pending = []
++        self.ready_t = None
+         self.sos = butter(self.order, self.cutoff_hz, fs=self.rate_hz, output='sos')
+         self.zi_unit = sosfilt_zi(self.sos)                 # (sections, 2) steady state for a unit input
+         self.window = deque(maxlen=int(hampel_window))
+@@ -73,7 +79,7 @@ class WristForceFilter:
+         x = np.asarray(force, float).reshape(3)
+         if not np.isfinite(x).all() or not np.isfinite(t) or (self.last_t is not None and t <= self.last_t):
+             self.rejected += 1
+-            return self.value
++            return self.value if self.value is not None and self.last_t >= self.ready_t else None
+         self.samples += 1
+         self.window.append(x)
+         if len(self.window) >= 3:
+@@ -84,10 +90,20 @@ class WristForceFilter:
+             if spike.any():
+                 self.spikes += 1
+                 x = np.where(spike, median, x)
+-        if self.last_t is None or t-self.last_t > self.max_gap:
+-            if self.last_t is not None:
++        if self.last_t is None or t-self.last_t > self.max_gap or self.pending:
++            if self.last_t is not None and not self.pending:
+                 self.resets += 1
+-            self._start(t, x)
++            self.state = self.value = None
++            self.pending.append(x)
++            self.last_t, self.last_x = t, x
++            if len(self.pending) < self.restart_samples:
++                return None
++            start = np.median(np.array(self.pending), axis=0)
++            self.pending = []
++            self._start(t, start)
++            self.last_x = start
++            self.ready_t = t+self.settle
++            return None
+         else:
+             t0, x0 = self.last_t, self.last_x
+             while self.grid_t+self.dt <= t+1e-9:
+@@ -95,7 +111,7 @@ class WristForceFilter:
+                 a = (self.grid_t-t0)/(t-t0)
+                 self.value = self._step((1-a)*x0+a*x)
+         self.last_t, self.last_x = t, x
+-        return self.value
++        return self.value if t >= self.ready_t else None
+ 
+     def stats(self):
+         return dict(samples=self.samples, spikes=self.spikes, resets=self.resets, rejected=self.rejected)
+diff --git a/src/fabric_twin/fabric_twin/node.py b/src/fabric_twin/fabric_twin/node.py
+index fefe01f..1191c91 100644
+--- a/src/fabric_twin/fabric_twin/node.py
++++ b/src/fabric_twin/fabric_twin/node.py
+@@ -53,6 +53,8 @@ ROBOTS = ('blue', 'silver')
+ 
+ 
+ STALE_HAND_VARIANCE = .02**2
++TARE_WINDOW_SEC, TARE_MIN_SAMPLES, TARE_SPREAD_N = 1., 40, .5   # wrist force offset before the press (take_wrist_tare)
++ROBOTS_NAMES = ('blue', 'silver')
+ PULL_FILTER_SEC = .5   # the staircase ends on the per-axis median force over this window: the arm's start-of-motion jerk
+                        # reads 8-17 N on the wrist for ~0.3 s (2026-12-07 pull_191225/191451) and <= 1.9 N after this filter
+ PULL_FORCE_MAX_AGE_SEC = .2   # a wrist force older than this ends the pull staircase (the sensor publishes at 100 Hz)  # a hand held at its last place (no filter estimate): 2 cm
+@@ -150,7 +152,9 @@ class FabricTwinNode(Node):
+         self.force_filters = [WristForceFilter(wrist['cutoff_hz'], wrist['order'], hampel_window=wrist['hampel_window'],
+                                                max_gap_s=wrist['max_gap_s']) for _ in ROBOTS]
+         self.filtered = [None, None]      # (receipt monotonic s, filtered world vector)
+-        self.wrist_tare = None            # (measured (2, 3), twin model (2, 3)) at the deadman press
++        self.filtered_history = [deque(maxlen=300), deque(maxlen=300)]   # ~3 s of (receipt monotonic s, vector)
++        self.wrist_tare = None            # (measured (2, 3), twin model (2, 3)); model part set after the rebuild
++        self.tare_measured = None         # filtered force before the deadman press, (2, 3)
+         if self.wrist_cbf:
+             self.get_logger().warn(f"wrist F/T in the CBF tension rows: Butterworth order {wrist['order']} at "
+                                    f"{wrist['cutoff_hz']} Hz (delay {self.force_filters[0].delay_s():.3f} s), "
+@@ -259,6 +263,8 @@ class FabricTwinNode(Node):
+         self.skipped = self.stale_grips = self.replaced = 0
+         self.frame_ms.clear(); self.cbf_ms.clear()
+         self.spawn_after_ns, self.spawns = self.get_clock().now().nanoseconds, self.spawns+1
++        if getattr(self, 'wrist_cbf', False):
++            self.take_wrist_tare()   # at the press, before the rebuild blocks the force callbacks
+         self.fault = 'respawning'
+         self.get_logger().warn(f'twin respawn {self.spawns} requested ({msg.data or "no reason"})')
+ 
+@@ -279,8 +285,6 @@ class FabricTwinNode(Node):
+                 self.get_logger().error('robot commands NOT enabled: a grip is not measured now')
+                 return
+             self.set_formation(grips)
+-            if getattr(self, 'wrist_cbf', False):
+-                self.take_wrist_tare()
+         self.commands_enabled = bool(msg.data)
+         if not self.commands_enabled:
+             self.command = np.zeros((2, 3))
+@@ -458,6 +462,7 @@ class FabricTwinNode(Node):
+         filtered = self.force_filters[k].update(nanoseconds(msg.header.stamp)/1e9, self.forces[k][1])
+         if filtered is not None:
+             self.filtered[k] = (self.forces[k][0], filtered.copy())
++            self.filtered_history[k].append(self.filtered[k])
+ 
+     def fresh_filtered(self):
+         """Filtered world wrist force per robot (3,) or None when older than wrist_force.max_age_s."""
+@@ -465,18 +470,32 @@ class FabricTwinNode(Node):
+         return [None if f is None or now-f[0] > limit else f[1] for f in self.filtered]
+ 
+     def take_wrist_tare(self):
+-        """Offset at the deadman press (arms still): the filtered measurement then is replaced by the twin's own pull
+-        then, so the cable push and sensor bias drop out and the sheet's static load stays in."""
+-        measured = self.fresh_filtered()
+-        if self.mechanics is None or any(m is None for m in measured):
+-            self.wrist_tare = None
+-            self.get_logger().error('wrist force offset NOT taken (no fresh filtered force or no twin model): '
+-                                    'the CBF uses the model force until the next enable')
++        """Measured part of the offset, at the deadman press (before the twin's rebuild, arms still): the per-axis
++        median of the filtered force over the last TARE_WINDOW_SEC, only if every axis stayed within TARE_SPREAD_N
++        (at rest the filtered force moves 0.07 N p50 / 0.13 N p95 per second, 8 Dec carries). Otherwise no offset:
++        the CBF keeps the model force for the whole run. The model part is taken at the first CBF update after the
++        rebuild (offset_model)."""
++        self.wrist_tare, self.tare_measured = None, None
++        now, vectors = time.monotonic(), []
++        for k, history in enumerate(self.filtered_history):
++            recent = np.array([v for t, v in history if now-t <= TARE_WINDOW_SEC])
++            spread = (recent.max(axis=0)-recent.min(axis=0)).max() if len(recent) else np.inf
++            if len(recent) < TARE_MIN_SAMPLES or spread > TARE_SPREAD_N:
++                self.get_logger().error(f'wrist force offset NOT taken for {ROBOTS_NAMES[k]} ({len(recent)} filtered samples in '
++                                        f'{TARE_WINDOW_SEC} s, spread {spread:.2f} N > {TARE_SPREAD_N} N or too few): the CBF '
++                                        'uses the model force this run. Hold the sheet still before pressing.')
++                return
++            vectors.append(np.median(recent, axis=0))
++        self.tare_measured = np.array(vectors)
++        self.get_logger().info(f'wrist force offset (still, before the press): measured {np.round(vectors, 2).tolist()} N')
++
++    def offset_model(self):
++        """Model part of the offset: the rebuilt twin's own force at the grips, at the first CBF update."""
++        if self.tare_measured is None or self.wrist_tare is not None or self.mechanics is None:
+             return
+         model = np.asarray(self.mechanics.world())[:2]
+-        self.wrist_tare = (np.array(measured), model)
+-        self.get_logger().info(f'wrist force offset: measured {np.round(measured, 2).tolist()} N -> twin '
+-                               f'{np.round(model, 2).tolist()} N (Blue, Silver, world)')
++        self.wrist_tare = (self.tare_measured, model)
++        self.get_logger().info(f'wrist force anchored to the twin at the start: {np.round(model, 2).tolist()} N (Blue, Silver)')
+ 
+     def wrist_forces(self):
+         """Anchored measured force per robot (world, (2, 3), NaN rows when unavailable) and a report."""
+@@ -497,13 +516,14 @@ class FabricTwinNode(Node):
+         return used, report
+ 
+     def measured_to_cbf(self):
+-        """Hand the anchored wrist forces to the CBF (twin frame; hands unmeasured)."""
++        """Hand the anchored wrist force magnitudes to the CBF (hands unmeasured). Magnitude only: the CBF keeps the
++        model's direction, so a wrong measurement cannot turn the rows into a pull (2026-12-08, live_125135)."""
++        self.offset_model()
+         used, report = self.wrist_forces()
+-        forces = np.full((4, 3), np.nan)
++        sizes = np.full(4, np.nan)
+         ok = np.isfinite(used).all(axis=1)
+-        if ok.any():
+-            forces[:2][ok] = self.cloth.vector_to_twin(used[ok])
+-        self.cbf.controller.measured_forces = forces
++        sizes[:2][ok] = np.linalg.norm(used[ok], axis=1)
++        self.cbf.controller.measured_tension = sizes
+         return report
+ 
+     def measured_now(self):
+diff --git a/src/fabric_twin/test/test_force_filter.py b/src/fabric_twin/test/test_force_filter.py
+index ccbae02..90e9fb7 100644
+--- a/src/fabric_twin/test/test_force_filter.py
++++ b/src/fabric_twin/test/test_force_filter.py
+@@ -5,14 +5,18 @@ from fabric_twin.force_filter import WristForceFilter
+ 
+ 
+ def run(flt, t, x):
+-    return np.array([flt.update(ti, xi) for ti, xi in zip(t, x)])
++    out = [flt.update(ti, xi) for ti, xi in zip(t, x)]
++    return np.array([np.full(3, np.nan) if y is None else y for y in out])
+ 
+ 
+ def test_starts_in_steady_state_and_passes_a_constant():
+     flt = WristForceFilter()
+     t = np.arange(0, 2, .01)
+     y = run(flt, t, np.tile([1., -2., 3.], (len(t), 1)))
+-    np.testing.assert_allclose(y, np.tile([1., -2., 3.], (len(t), 1)), atol=1e-9)
++    ready = np.isfinite(y).all(axis=1)
++    assert not ready[:9].any() and ready[-1]
++    assert t[ready][0] >= t[8]+flt.settle-1e-9
++    np.testing.assert_allclose(y[ready], np.tile([1., -2., 3.], (ready.sum(), 1)), atol=1e-9)
+ 
+ 
+ def test_rejects_vibration_and_keeps_the_slow_load():
+@@ -37,15 +41,21 @@ def test_irregular_arrivals_match_regular_ones_on_a_smooth_signal():
+     np.testing.assert_allclose(regular, irregular, atol=2e-3)
+ 
+ 
+-def test_a_long_gap_restarts_at_the_new_sample():
++def test_a_spike_after_a_gap_does_not_become_the_state():
++    # live_125135: after the twin's rebuild gap the first sample was the arm's start-up jerk (10 N).
+     flt = WristForceFilter(max_gap_s=.1)
+-    run(flt, np.arange(0, 1, .01), np.zeros((100, 3)))
+-    assert np.allclose(flt.update(1.5, [4., 0., 0.]), [4., 0., 0.])
++    run(flt, np.arange(0, 1, .01), np.tile([2., 0., 0.], (100, 1)))
++    t = 1.8+np.arange(80)*.01
++    x = np.tile([2., 0., 0.], (80, 1)); x[0] = [10., -4.7, -.3]
++    y = run(flt, t, x)
+     assert flt.resets == 1
++    ready = np.isfinite(y).all(axis=1)
++    assert not ready[:9].any() and ready[-1]
++    np.testing.assert_allclose(y[ready], np.tile([2., 0., 0.], (ready.sum(), 1)), atol=1e-9)
+ 
+ 
+ def test_bad_samples_are_ignored():
+-    flt = WristForceFilter()
++    flt = WristForceFilter(restart_samples=1, settle_s=0.)
+     flt.update(1., [1., 1., 1.])
+     assert np.allclose(flt.update(.5, [9., 9., 9.]), [1., 1., 1.])        # out of order
+     assert np.allclose(flt.update(1.01, [np.nan, 0., 0.]), [1., 1., 1.])  # not finite
+@@ -59,28 +69,49 @@ def test_invalid_settings():
+         WristForceFilter(order=0)
+ 
+ 
+-def test_node_anchors_the_measured_change_to_the_twin_force_at_enable():
++def node_stub(history, model):
+     import time
+     from types import SimpleNamespace
+-    pytest.importorskip('rclpy')
+     from fabric_twin.node import FabricTwinNode
+-    logger = SimpleNamespace(info=lambda *a: None, error=lambda *a: None)
+-    now = time.monotonic()
++    errors = []
++    logger = SimpleNamespace(info=lambda *a: None, error=lambda m: errors.append(m))
+     node = SimpleNamespace(
+         force_options=dict(wrist=dict(max_age_s=.25)), force_filters=[WristForceFilter(), WristForceFilter()],
+-        filtered=[(now, np.array([2.5, -.5, -.9])), (now, np.array([-.5, 1., -1.]))],
+-        forces=[(now, np.zeros(3)), (now, np.zeros(3))], wrist_cbf=True, wrist_tare=None,
+-        mechanics=SimpleNamespace(world=lambda: np.array([[.5, .3, -.5], [-.2, 0., -.3], [0, 0, 0], [0, 0, 0]])),
+-        get_logger=lambda: logger,
+-        cloth=SimpleNamespace(vector_to_twin=lambda v: -np.asarray(v)),       # any fixed frame change
+-        cbf=SimpleNamespace(controller=SimpleNamespace(measured_forces=None)))
+-    for name in ('fresh_filtered', 'take_wrist_tare', 'wrist_forces'):
++        filtered=[None, None], filtered_history=history, forces=[None, None], wrist_cbf=True,
++        wrist_tare=None, tare_measured=None, get_logger=lambda: logger,
++        mechanics=SimpleNamespace(world=lambda: np.vstack((model, np.zeros((2, 3))))),
++        cbf=SimpleNamespace(controller=SimpleNamespace(measured_tension=None)))
++    for name in ('fresh_filtered', 'take_wrist_tare', 'offset_model', 'wrist_forces', 'measured_to_cbf'):
+         setattr(node, name, getattr(FabricTwinNode, name).__get__(node))
+-    FabricTwinNode.take_wrist_tare(node)
+-    node.filtered[0] = (time.monotonic(), np.array([3.5, -.5, -.9]))    # +1 N along x on Blue after the press
+-    node.filtered[1] = (time.monotonic()-1., np.array([9., 9., 9.]))   # Silver stale -> model fallback
+-    report = FabricTwinNode.measured_to_cbf(node)
+-    forces = node.cbf.controller.measured_forces
+-    np.testing.assert_allclose(forces[0], -np.array([1.5, .3, -.5]))
+-    assert np.isnan(forces[1:]).all()
+-    assert report['tared'] and report['used'][1] is None
++    return node, errors
++
++
++def test_offset_from_the_still_second_before_the_press_then_magnitudes_to_the_cbf():
++    import time
++    pytest.importorskip('rclpy')
++    still = [np.array([2.3, -.6, -1.]), np.array([-.8, 1.2, -1.2])]
++    model = np.array([[.5, .3, -.5], [-.2, 0., -.3]])
++    node, errors = node_stub(None, model)
++    now = time.monotonic()
++    node.filtered_history = [[(now-1.+i/100, v+.02*np.sin(i)) for i in range(100)] for v in still]
++    node.take_wrist_tare()                                        # at the press
++    assert not errors
++    node.filtered = [(time.monotonic(), still[0]+[1., 0., 0.]), (time.monotonic()-1., still[1])]   # Silver stale
++    node.measured_to_cbf()                                        # first CBF update after the rebuild
++    sizes = node.cbf.controller.measured_tension
++    np.testing.assert_allclose(sizes[0], np.linalg.norm(model[0]+[1., 0., 0.]), atol=.03)
++    assert np.isnan(sizes[1:]).all()
++
++
++def test_no_offset_when_the_force_moved_before_the_press():
++    import time
++    pytest.importorskip('rclpy')
++    node, errors = node_stub(None, np.zeros((2, 3)))
++    now = time.monotonic()
++    node.filtered_history = [[(now-1.+i/100, np.array([2.+(8. if i > 90 else 0.), 0., 0.])) for i in range(100)],
++                             [(now-1.+i/100, np.zeros(3)) for i in range(100)]]
++    node.take_wrist_tare()
++    assert errors and node.tare_measured is None
++    node.filtered = [(time.monotonic(), np.array([10., 0., 0.])), (time.monotonic(), np.zeros(3))]
++    node.measured_to_cbf()
++    assert np.isnan(node.cbf.controller.measured_tension).all()   # model force for the whole run

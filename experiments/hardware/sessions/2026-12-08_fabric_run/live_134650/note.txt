@@ -1,0 +1,1 @@
+exclude: FORCE=on 5.5/11 N GUARD=off, before the settle fix: CBF tension margin inflated by the twin placement transient (120-160 N for <=1.2 s after the press; margin 120-148 N, decaying over 5-10 s), so the force rows were relaxed (not enforced) at the start; fixed by the 2 s settle window. Also Blue wrist camera lost at 60 s. Redo.

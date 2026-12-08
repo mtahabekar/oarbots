@@ -29,10 +29,15 @@ It is the last layer before the command leaves the twin and takes priority over 
 clearance, which is the CBF's own stretch-first ordering. If the hands outrun the robots so that
 no command satisfies every pair, the least-violating command is used and reported.
 
-Optionally it also closes the loop on the measured wrist force: when the cloth's pull on a robot
-exceeds `force_soft_n`, the robot is moved along that pull (toward the sheet) in proportion to
-the excess. That uses no model at all and also covers what geometry cannot see, such as the sheet
-lying on the obstacle or a grip offset error larger than the slack.
+Optionally it also closes the loop on the measured wrist force (force_feedback, 2026-12-08): the size of the
+filtered calibrated wrist force (fabric_twin/force_filter.py; no offset) moves the robot toward the middle of the
+four grips (measured positions), at a speed rising linearly from 0 at `force_start_n` to `force_max_speed_mps` at
+`force_full_n`, per robot. Only the size is measured: the direction is geometric and always loosens the sheet, so a
+wrong reading can make a robot give way, never pull. No offset is taken (the user's rule: better none than a wrong
+one; after the press the force moves 0.9-3.6 N within 0.5 s, before it the person moves). The calibrated force
+still carries a cable push (Blue ~2.4 N at rest), which only makes the robot give way earlier.
+Thresholds from data (2026-12-08 carries, filtered absolute force): Blue normal p95 4.2 N, p99 5.0 N, slips began
+at 5.1-6.2 N -> Blue 4.2 -> 5.0 N; Silver normal p99 4.4 N, slip ~13.9 N -> 7.0 -> 11.1 N (0.8 x slip).
 """
 from dataclasses import dataclass
 import numpy as np
@@ -53,8 +58,10 @@ class StretchSpec:
     alpha_per_s: float = 2.         # how fast a pair may approach its limit
     max_speed_mps: float = .1
     force_feedback: bool = False    # needs calibrated wrist forces (gates H5/H6 on hardware)
-    force_soft_n: float = 6.        # cloth pull above which the robot yields
-    force_gain_mps_per_n: float = .004
+    force_start_n: tuple = (4.2, 7.0)   # per robot (Blue, Silver): filtered |F| where giving way starts
+    force_full_n: tuple = (5.0, 11.1)   # ... and where it reaches force_max_speed_mps
+    force_soft_n: float = 6.        # unused since 2026-12-08 (kept so older twin.yaml files load)
+    force_gain_mps_per_n: float = .004  # unused since 2026-12-08
     force_max_speed_mps: float = .05
     force_max_age_sec: float = .2
     # 'guard': the guard filters the CBF's command (priority over clearance; the hardware runs). 'clearance': the guard
@@ -68,6 +75,10 @@ class StretchSpec:
                   self.force_gain_mps_per_n, self.force_max_speed_mps, self.force_max_age_sec]
         if not np.isfinite(values).all() or min(values) < 0 or self.alpha_per_s <= 0 or self.max_speed_mps <= 0:
             raise ValueError('Invalid stretch guard settings')
+        start, full = np.asarray(self.force_start_n, float), np.asarray(self.force_full_n, float)
+        if start.shape != (2,) or full.shape != (2,) or not np.isfinite([start, full]).all() or (start <= 0).any() \
+                or (full <= start).any():
+            raise ValueError('force_start_n and force_full_n: two positive values each (Blue, Silver), full > start')
 
 
 class StretchGuard:
@@ -85,26 +96,30 @@ class StretchGuard:
                       (0, 1, rest[0, 1]-spec.edge_slack_m), (0, 3, rest[0, 3]-spec.diagonal_slack_m),
                       (1, 2, rest[1, 2]-spec.diagonal_slack_m)]
 
-    def force_term(self, forces):
-        """Velocity (2, 3) that yields to the cloth's measured pull on each robot (world, N)."""
+    def force_term(self, forces, points):
+        """Velocity (2, 3) giving way to the measured wrist force: toward the middle of the four grips `points`
+        (4, 3, robots first), speed linear in the force size between force_start_n and force_full_n.
+        `forces`: per robot the filtered force size (N) or None (stale: no giving way)."""
         s, out = self.spec, np.zeros((2, 3))
         if forces is None:
             return out
-        for k, force in enumerate(forces):
-            if force is None:
+        centre = points.mean(axis=0)
+        for k, size in enumerate(forces):
+            if size is None or not np.isfinite(size):
                 continue
-            force = np.asarray(force, float)
-            magnitude = np.linalg.norm(force)
-            excess = magnitude-s.force_soft_n
-            if excess > 0:
-                out[k] = min(s.force_gain_mps_per_n*excess, s.force_max_speed_mps)*force/magnitude
+            start, full = s.force_start_n[k], s.force_full_n[k]
+            level = min(max((float(size)-start)/(full-start), 0.), 1.)
+            inward = centre-points[k]
+            distance = np.linalg.norm(inward)
+            if level > 0 and distance > 1e-6:
+                out[k] = level*s.force_max_speed_mps*inward/distance
         return out
 
     def filter(self, robots, hands, hand_velocity, command, forces=None):
         """The robot grip velocities (2, 3, world) closest to `command` that keep the sheet slack.
 
-        robots, hands: measured grip positions (2, 3); hand_velocity: (2, 3); forces: per robot the
-        cloth's pull on it (3,) in the world frame, or None. Returns (velocities, report).
+        robots, hands: measured grip positions (2, 3); hand_velocity: (2, 3); forces: per robot the filtered
+        wrist force size (N) or None. Returns (velocities, report).
         """
         s = self.spec
         command = np.asarray(command, float).reshape(2, 3)
@@ -114,7 +129,7 @@ class StretchGuard:
         hand_velocity = np.asarray(hand_velocity, float).reshape(2, 3)
         if not np.isfinite(points).all() or not np.isfinite(hand_velocity).all():
             return np.zeros((2, 3)), dict(enabled=True, status='invalid input')
-        yielding = self.force_term(forces) if s.force_feedback else np.zeros((2, 3))
+        yielding = self.force_term(forces, points) if s.force_feedback else np.zeros((2, 3))
         target = command+yielding
         speed = np.linalg.norm(target, axis=1, keepdims=True)
         target = target*np.minimum(1., s.max_speed_mps/np.maximum(speed, 1e-12))
@@ -148,5 +163,6 @@ class StretchGuard:
         report.update(status=status, violation_mps=round(float(violation), 4),
                       change_mps=round(float(np.linalg.norm(u-command)), 4),
                       min_slack_m=round(min(report['pairs'].values()), 4),
-                      force_yield_mps=np.round(np.linalg.norm(yielding, axis=1), 4).tolist())
+                      force_yield_mps=np.round(np.linalg.norm(yielding, axis=1), 4).tolist(),
+                      force_n=[None if f is None else round(float(f), 3) for f in (forces or [None, None])])
         return u, report

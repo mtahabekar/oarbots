@@ -1,0 +1,64 @@
+diff --git a/capsule_cbf/sensitivity_cbf.py b/capsule_cbf/sensitivity_cbf.py
+index 98c22d9..b8518e0 100644
+--- a/capsule_cbf/sensitivity_cbf.py
++++ b/capsule_cbf/sensitivity_cbf.py
+@@ -115,10 +115,12 @@ class SensitivityCbfController:
+                           STRAIN: ConformalBound(self.outputs, cfg.conformal_window, cfg.conformal_quantile,
+                                                  cfg.initial_strain_margin)}
+         self.u_prev = np.zeros((2, 3))
+-        # Optional measured corner forces (4, 3), world/twin frame, NaN rows where unmeasured; set by the caller
+-        # before update(). A measured row replaces the model's current force in the tension output and rows; the
+-        # model still supplies the force's response to the commands (sensitivities).
+-        self.measured_forces = None
++        # Optional measured corner force magnitudes (4,), N, NaN where unmeasured; set by the caller before update().
++        # A measured value replaces the size of the model's current force in the tension output and rows; the
++        # direction and the response to the commands stay the model's own. So a wrong measurement can only make
++        # the rows more or less strict along the model's relieving direction, never reverse it (2026-12-08: a
++        # measured force vector with a bad offset reversed the rows and the followers pulled the sheet).
++        self.measured_tension = None
+         self.bias = None
+         self.frame = 0
+         self.history = {}  # frame -> applied 4x3 corner velocities
+@@ -135,10 +137,14 @@ class SensitivityCbfController:
+         return d, surfaces, tension, strain
+ 
+     def _corner_force(self, q, c):
+-        m = self.measured_forces
+-        if m is not None and np.isfinite(m[c]).all():
+-            return np.asarray(m[c], dtype=float)
+-        return self.red.fine.resultant(q, self.fine_patches[c])
++        model = self.red.fine.resultant(q, self.fine_patches[c])
++        m = self.measured_tension
++        if m is None or not np.isfinite(m[c]):
++            return model
++        size = np.linalg.norm(model)
++        if size < 1e-9:
++            return model   # no model direction to scale: the model value
++        return model*(max(float(m[c]), 0.)/size)
+ 
+     def _clearance_rows(self, q, h_now, qc, out):
+         cfg, red = self.settings, self.red
+@@ -282,7 +288,7 @@ class SensitivityCbfController:
+                         h_min=float(h_now.min()), initially_safe=bool(h_now.min() >= 0),
+                         tension=tension_now.tolist(), tension_limits=cfg.tension_limits.tolist(), strain_ks=strain_now.tolist(),
+                         tension_corners=list(cfg.tension_corners),
+-                        tension_measured=[bool(self.measured_forces is not None and np.isfinite(self.measured_forces[c]).all())
++                        tension_measured=[bool(self.measured_tension is not None and np.isfinite(self.measured_tension[c]))
+                                           for c in range(4)],
+                         nominal_velocity=nominal.tolist())
+         if cfg.controller == 'none':
+diff --git a/capsule_cbf/tests/test_sensitivity_cbf.py b/capsule_cbf/tests/test_sensitivity_cbf.py
+index b3ef364..25b3dc1 100644
+--- a/capsule_cbf/tests/test_sensitivity_cbf.py
++++ b/capsule_cbf/tests/test_sensitivity_cbf.py
+@@ -153,9 +153,7 @@ class ControllerOnNewtonTest(unittest.TestCase):
+         _, reference = model_only.update(ClothState(q, v), corners, leaders, 1/60)
+         direction = np.asarray(model_only.red.fine.resultant(q, model_only.fine_patches[0]))
+         direction = direction/np.linalg.norm(direction)
+-        forces = np.full((4, 3), np.nan)
+-        forces[0] = 8.*direction                     # follower 0 measured above its limit
+-        measured.measured_forces = forces
++        measured.measured_tension = np.array([8., np.nan, np.nan, np.nan])   # follower 0 measured above its limit
+         command, debug = measured.update(ClothState(q, v), corners, leaders, 1/60)
+         self.assertAlmostEqual(debug['tension'][0], 8., places=6)
+         np.testing.assert_allclose(debug['tension'][1:], reference['tension'][1:])

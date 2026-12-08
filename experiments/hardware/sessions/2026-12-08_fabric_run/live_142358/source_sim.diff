@@ -1,0 +1,180 @@
+diff --git a/capsule_cbf/sensitivity_cbf.py b/capsule_cbf/sensitivity_cbf.py
+index 98c22d9..c666992 100644
+--- a/capsule_cbf/sensitivity_cbf.py
++++ b/capsule_cbf/sensitivity_cbf.py
+@@ -115,31 +115,37 @@ class SensitivityCbfController:
+                           STRAIN: ConformalBound(self.outputs, cfg.conformal_window, cfg.conformal_quantile,
+                                                  cfg.initial_strain_margin)}
+         self.u_prev = np.zeros((2, 3))
+-        # Optional measured corner forces (4, 3), world/twin frame, NaN rows where unmeasured; set by the caller
+-        # before update(). A measured row replaces the model's current force in the tension output and rows; the
+-        # model still supplies the force's response to the commands (sensitivities).
+-        self.measured_forces = None
+         self.bias = None
+         self.frame = 0
+         self.history = {}  # frame -> applied 4x3 corner velocities
+         self.pending = {}  # arrival frame -> predictions to score
+         self.observed = deque()
++        self.settle_until = 0  # frame; see settle()
++
++    def settle(self, frames):
++        """Hold off learning and the stretch rows for `frames` control frames.
++
++        A freshly placed sheet (twin start, re-placement) rings for about a second: on
++        hardware, 8 Dec 2026, the grip force read 120-160 N for up to 1.2 s after the twin
++        started from the estimated mesh, then ~1 N. Scored as prediction error, that
++        transient lifted the tension margin to 120-148 N, above the limits, and the hard
++        rows stayed infeasible for 5-10 s. During the settle window the clearance rows
++        stay active; no residual is scored and no prediction is stored, and predictions
++        made before the placement are dropped (they describe the old sheet).
++        """
++        self.settle_until = max(self.settle_until, self.frame+int(frames))
++        self.pending.clear()
++        self.observed.clear()
+ 
+     # ---------------------------------------------------------------- outputs
+     def _measure(self, q):
+         cfg = self.settings
+         d, normals, surfaces = self.capsule.distances(q, self.particle_radius)
+-        tension = np.array([np.linalg.norm(self._corner_force(q, c)) for c in range(4)])
++        tension = np.array([np.linalg.norm(self.red.fine.resultant(q, p)) for p in self.fine_patches])
+         strain = np.array([self.fine_strain.aggregate(q, b, cfg.ks_kappa)[0] if len(b) else 0.
+                            for b in self.fine_bands])
+         return d, surfaces, tension, strain
+ 
+-    def _corner_force(self, q, c):
+-        m = self.measured_forces
+-        if m is not None and np.isfinite(m[c]).all():
+-            return np.asarray(m[c], dtype=float)
+-        return self.red.fine.resultant(q, self.fine_patches[c])
+-
+     def _clearance_rows(self, q, h_now, qc, out):
+         cfg, red = self.settings, self.red
+         n_out = self.outputs
+@@ -186,7 +192,7 @@ class SensitivityCbfController:
+         values, grads = [], []
+         for c in cfg.tension_corners:
+             jac = red.coarse.resultant_jacobian(qc, self.coarse_patches[c]).reshape(3, -1)
+-            force0 = self._corner_force(self._q, c)
++            force0 = red.fine.resultant(self._q, self.fine_patches[c])
+             dforce = np.einsum('xm,nmc->nxc', jac, sens)
+             force = force0[None]+dforce@velocity
+             norm = np.maximum(np.linalg.norm(force, axis=1), 1e-12)
+@@ -282,8 +288,6 @@ class SensitivityCbfController:
+                         h_min=float(h_now.min()), initially_safe=bool(h_now.min() >= 0),
+                         tension=tension_now.tolist(), tension_limits=cfg.tension_limits.tolist(), strain_ks=strain_now.tolist(),
+                         tension_corners=list(cfg.tension_corners),
+-                        tension_measured=[bool(self.measured_forces is not None and np.isfinite(self.measured_forces[c]).all())
+-                                          for c in range(4)],
+                         nominal_velocity=nominal.tolist())
+         if cfg.controller == 'none':
+             self.u_prev = nominal.copy()
+@@ -293,7 +297,12 @@ class SensitivityCbfController:
+                 follower_velocity=nominal.tolist(), controller_ms=1000*(time.perf_counter()-started),
+                 candidate_indices=[], surfaces=np.empty((0, 3)), rows=np.empty((0, 6)), rhs=np.empty(0))
+         qc, vc = red.restrict(q), red.restrict(v)
+-        self._score(h_now, tension_now, strain_now, qc)
++        settling = self.frame < self.settle_until
++        measured['settling'] = settling
++        if settling:
++            self.pending.pop(self.frame, None)
++        else:
++            self._score(h_now, tension_now, strain_now, qc)
+         timing['measure_ms'] = 1000*(time.perf_counter()-started)
+ 
+         speed = cfg.max_speed if cfg.max_speed > 0 else np.inf
+@@ -315,11 +324,11 @@ class SensitivityCbfController:
+         blocks = []  # (kind, keys, y (rows, N), grad (rows, N, 12), y0, alpha, group)
+         if len(idx):
+             blocks.append((CLEARANCE, idx, y_clear, g_clear, h_now[idx], cfg.alpha, 0))
+-        if cfg.tension_limit > 0:
++        if cfg.tension_limit > 0 and not settling:
+             y_t, g_t = self._tension_rows(qc, out, velocity.ravel())
+             keys = np.asarray(cfg.tension_corners)
+             blocks.append((TENSION, keys, y_t, g_t, (cfg.tension_limits-tension_now)[keys], cfg.stretch_alpha, 1))
+-        if cfg.strain_enabled:
++        if cfg.strain_enabled and not settling:
+             y_s, g_s = self._strain_rows(qc, out, strain_now, velocity.ravel())
+             blocks.append((STRAIN, np.arange(4), y_s, g_s, 1.-strain_now, cfg.stretch_alpha, 1))
+         decay_t = self.times
+@@ -384,6 +393,10 @@ class SensitivityCbfController:
+         delta = u-u_ref.ravel()
+         predicted_min = None  # JSON null when no clearance rows (Infinity is not valid JSON)
+         for kind, keys, y, g in records:
++            if settling:
++                if kind == CLEARANCE:
++                    predicted_min = float((y+np.einsum('rnc,c->rn', g[..., :6], delta)).min())
++                continue
+             y_u = y+np.einsum('rnc,c->rn', g[..., :6], delta)
+             if kind == CLEARANCE:
+                 predicted_min = float(y_u.min())
+@@ -393,8 +406,9 @@ class SensitivityCbfController:
+                     self.pending.setdefault(arrival, []).append(
+                         (kind, int(key), k, self.frame, float(y_u[r, k]), g[r, k], applied))
+         first = out['q'][0]+np.einsum('mxc,c->mx', out['sq'][0][..., :6], delta)
+-        self.observed.append((self.frame+self.stride, self.frame, first,
+-                              out['sq'][0].reshape(-1, 12), applied))
++        if not settling:
++            self.observed.append((self.frame+self.stride, self.frame, first,
++                                  out['sq'][0].reshape(-1, 12), applied))
+         self.history[self.frame] = applied
+         self.history.pop(self.frame-4*cfg.horizon_frames, None)
+         self.u_prev = command.copy()
+diff --git a/capsule_cbf/tests/test_sensitivity_cbf.py b/capsule_cbf/tests/test_sensitivity_cbf.py
+index b3ef364..c853d41 100644
+--- a/capsule_cbf/tests/test_sensitivity_cbf.py
++++ b/capsule_cbf/tests/test_sensitivity_cbf.py
+@@ -142,28 +142,36 @@ class ControllerOnNewtonTest(unittest.TestCase):
+         self.assertLess(max(debug['tension']), 1.2*self.settings.tension_limit)
+         self.assertGreater(command[:, 1].min(), -.05)
+ 
+-    def test_measured_follower_force_replaces_the_model_value_in_rows(self):
++    def test_tension_rows_only_at_the_selected_corners(self):
+         from dataclasses import replace
+         from capsule_cbf.cloth_state import ClothState
+         plant = self.build(.95)
+-        cfg = replace(self.settings, tension_limit=5., tension_corners=(0, 1), strain_enabled=False)
+-        model_only, measured = self.controller(plant, cfg), self.controller(plant, cfg)
++        ctrl = self.controller(plant, replace(self.settings, tension_limit=5., tension_corners=(0, 1), strain_enabled=False))
+         q, v = plant.state()
+-        corners, leaders = q[plant.corners], np.zeros((2, 3))
+-        _, reference = model_only.update(ClothState(q, v), corners, leaders, 1/60)
+-        direction = np.asarray(model_only.red.fine.resultant(q, model_only.fine_patches[0]))
+-        direction = direction/np.linalg.norm(direction)
+-        forces = np.full((4, 3), np.nan)
+-        forces[0] = 8.*direction                     # follower 0 measured above its limit
+-        measured.measured_forces = forces
+-        command, debug = measured.update(ClothState(q, v), corners, leaders, 1/60)
+-        self.assertAlmostEqual(debug['tension'][0], 8., places=6)
+-        np.testing.assert_allclose(debug['tension'][1:], reference['tension'][1:])
+-        self.assertEqual(debug['tension_measured'], [True, False, False, False])
++        _, debug = ctrl.update(ClothState(q, v), q[plant.corners], np.zeros((2, 3)), 1/60)
+         self.assertEqual(debug['tension_corners'], [0, 1])
+-        self.assertEqual(debug['generated_rows'], 2*measured.outputs)   # tension rows at the two followers only
+-        # Relieving the measured pull: follower 0 moves along the pull (toward the sheet), not against it.
+-        self.assertGreater(float(command[0] @ direction), 1e-4)
++        self.assertEqual(debug['generated_rows'], 2*ctrl.outputs)
++
++    def test_settle_window_learns_nothing_and_keeps_only_clearance_rows(self):
++        from dataclasses import replace
++        from capsule_cbf.sensitivity_cbf import TENSION
++        plant = self.build(.95)
++        ctrl = self.controller(plant, replace(self.settings, tension_limit=5., tension_corners=(0, 1), strain_enabled=False))
++        for _ in range(3):
++            self.step(plant, ctrl, np.zeros((2, 3)))
++        scored = sum(len(b) for b in ctrl.conformal[TENSION].buffers)
++        self.assertGreater(len(ctrl.pending), 0)
++        ctrl.settle(ctrl.outputs+2)
++        self.assertEqual(len(ctrl.pending), 0)                  # predictions of the old sheet are dropped
++        for _ in range(ctrl.outputs+2):
++            _, debug = self.step(plant, ctrl, np.zeros((2, 3)))
++            self.assertTrue(debug['settling'])
++            self.assertEqual(debug['generated_rows'] % ctrl.outputs, 0)
++            self.assertNotIn('tension', debug['worst_row_residual'])
++        self.assertEqual(sum(len(b) for b in ctrl.conformal[TENSION].buffers), scored)   # nothing learned
++        _, debug = self.step(plant, ctrl, np.zeros((2, 3)))
++        self.assertFalse(debug['settling'])
++        self.assertIn('tension', debug['worst_row_residual'])  # tension rows are back
+ 
+     def test_conflicting_descent_keeps_stretch_priority_and_reports_it(self):
+         # Starting 7 cm from the margin while leaders descend, avoiding the

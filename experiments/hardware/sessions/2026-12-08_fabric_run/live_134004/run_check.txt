@@ -1,0 +1,5 @@
+== live_134004: FAIL  TWIN=fitted CBF=on GUARD=off FORCE=on FORCE_LIMIT_N=3.5 7.0 NUDGE=gated  motion 81 s
+   FAIL  flagged exclude: FORCE=on 3.5/7 N GUARD=off, before the settle fix: CBF tension margin inflated by the twin placement transient (120-160 N for <=1.2 s after the press; margin 120-148 N, decaying over 5-10 s), so the force rows were relaxed (not enforced) at the start; fixed by the 2 s settle window. Redo.
+   FAIL  no settle window in the log (run before the 8 Dec settle fix)
+   FAIL  twin grip force above [3.5, 7.0] N for 0.4 % of the motion (max [33.2, 13.0] N); relaxed 21 % of updates; tension margin max 119.83 N (margin at or above a limit: rows infeasible)
+   note  human_right unseen 1.2 s

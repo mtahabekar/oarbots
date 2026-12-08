@@ -17,6 +17,8 @@ from capsule_cbf.cloth_model import ClothMechanics  # noqa: E402
 from capsule_cbf.cloth_state import ClothState  # noqa: E402
 from capsule_cbf.reduced_cloth import ReducedCloth  # noqa: E402
 from capsule_cbf.sensitivity_cbf import SensitivityCbfController  # noqa: E402
+
+SETTLE_S = 2.0  # s; see TwinCbf.settle
 from capsule_cbf.settings import Settings, load_settings  # noqa: E402,F401
 
 
@@ -95,6 +97,12 @@ class TwinCbf:
                                                    cfg, self.control_dt)
         if previous is not None:
             self.controller.u_prev = previous.u_prev.copy()
+        self.settle()
+
+    def settle(self):
+        """Hold off learning and the stretch rows while a newly placed sheet rings (after every build and
+        re-placement). 2 s: the force transient lasted at most 1.2 s after the twin started (8 Dec 2026, 9 runs)."""
+        self.controller.settle(int(np.ceil(SETTLE_S/self.control_dt)))
 
     def velocity_bounds(self, bounds):
         """World per-axis velocity bounds ((2, 3) lower, (2, 3) upper) in the controller's (twin) frame, (6,) each.

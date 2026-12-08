@@ -1,0 +1,17 @@
+# Named base layouts for scripts/hw/base_goto.py (fabric_run.sh bases-goto plan|go --layout NAME).
+# Each robot: [x m, y m, yaw deg] of its base_link in the world frame (calibration.yaml's world: x toward the
+# overhead camera, y left to right in the overhead image, z up). `order`: who moves first.
+#
+# hw2: hardware session 2 (2026-12-07, user): start the experiment from Kinova Home's arm configuration, bases
+# further apart. Silver on the camera side (the person's left), Blue away from it (the person's right), both facing
+# the person (+y). With the near-Home start pose (experiments/hardware/sessions/2026-12-07_layout) the grips are
+# 77 cm apart at y -0.41, where the November grasp pose held them.
+hw2:
+  order: [blue, silver]
+  blue: [-0.7145, -0.884, 90.0]
+  silver: [0.6895, -0.903, 90.0]
+# november: the parked poses of 2026-11-17/18 (calibration.yaml before session 2).
+november:
+  order: [silver, blue]
+  blue: [-0.4223, -1.0607, 90.28]
+  silver: [0.4165, -1.0708, 90.16]

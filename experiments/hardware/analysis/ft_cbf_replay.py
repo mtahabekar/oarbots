@@ -10,6 +10,11 @@ leader and nominal velocities go into a fresh twin and two controllers built fro
 Open loop: the recorded arms did not respond to these commands, so this shows feasibility and the direction and size
 of the force rows' correction, not closed-loop behaviour. Read only; GPU or CPU.
 
+Since the live_125135 fix: measured force enters as a magnitude (the CBF keeps the model's direction) and the offset
+is the median filtered force over the 1 s before the first enable. Runs without world_forces.npz (FT=on runs) use
+the filtered force their twin logged (wrist_force.filtered, ~15 Hz). Also reported: each robot's velocity away from
+the sheet centre (mean of the four grips), m/s, for the nominal, the command actually sent and each replayed command.
+
 Usage: ~/venvs/fabric_ros/bin/python experiments/hardware/analysis/ft_cbf_replay.py live_111441 [every]
 """
 import gzip
@@ -37,6 +42,10 @@ ROBOTS = ('blue', 'silver')
 
 
 def main():
+    # WITHDRAWN (8 Dec afternoon): the measured-force path in the CBF (controller.measured_tension) was removed; the
+    # wrist F/T is recorded only. Kept as the record of the replay that showed the design was ill-posed (lab log).
+    if not hasattr(__import__('capsule_cbf.sensitivity_cbf', fromlist=['x']).SensitivityCbfController, 'measured_tension'):
+        sys.exit('ft_cbf_replay: the measured-force CBF path it replays was removed on 8 Dec (see the lab log)')
     name, every = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 1
     folder = REPO / 'experiments/hardware/sessions' / DAY / name
     data = Path('/home/taha/fabric_hw_data') / f'{DAY}_{name}'
@@ -51,8 +60,10 @@ def main():
     t_state = tw['times_ns']/1e9
     ct, cq = tw['corners_ns']/1e9, tw['corners'].astype(float)
     rows = [json.loads(line) for line in gzip.open(folder / 'twin.cbf.jsonl.gz', 'rt')]
+    logged = [r for r in rows if r.get('twin_time') is not None and (r.get('wrist_force') or {}).get('filtered')]
     rows = [r for r in rows if r.get('twin_time') is not None and r.get('commands_enabled') and r.get('leader_velocity')]
-    world = np.load(REPO / f'experiments/hardware/results/postfit_six/calibrated_ft/{name}/world_forces.npz')
+    world_path = REPO / f'experiments/hardware/results/postfit_six/calibrated_ft/{name}/world_forces.npz'
+    world = np.load(world_path) if world_path.exists() else None
     delay = float(twin_cfg.get('runtime', {}).get('delay_sec', .15))
 
     cl = TwinCloth(spec, cq[np.searchsorted(ct, rows[0]['twin_time'])])
@@ -62,12 +73,18 @@ def main():
 
     # Online filter over the whole stream; the controller at twin time t sees the newest output by t + delay.
     filt = {}
-    for r in ROBOTS:
+    for k, r in enumerate(ROBOTS):
+        if world is None:   # the twin's own logged filter output, at its twin time
+            ts = np.array([x['twin_time']-delay for x in logged if x['wrist_force']['filtered'][k] is not None])
+            ys = np.array([x['wrist_force']['filtered'][k] for x in logged if x['wrist_force']['filtered'][k] is not None])
+            filt[r] = (ts, ys)
+            continue
         f = WristForceFilter()
         ts, ys = [], []
         for ti, xi in zip(world[r+'_t'], world[r+'_world']):
             y = f.update(ti, xi)
-            ts.append(f.grid_t); ys.append(y.copy())
+            if y is not None:
+                ts.append(ti); ys.append(y.copy())
         filt[r] = (np.array(ts), np.array(ys))
 
     def measured(t):
@@ -78,7 +95,18 @@ def main():
             out.append(ys[i] if i >= 0 and t-ts[i] <= .25 else np.full(3, np.nan))
         return np.array(out)
 
-    log, tare = [], None
+    t_enable = rows[0]['twin_time']+delay
+    before = []
+    for r in ROBOTS:
+        ts, ys = filt[r]
+        m = (ts > t_enable-1.8) & (ts <= t_enable-.8)   # the second before the press (rebuild ~0.8 s)
+        before.append(np.median(ys[m], axis=0) if m.any() else np.full(3, np.nan))
+    tare_measured, tare = np.array(before), None
+
+    def away(corners, v):
+        centre = corners.mean(axis=0)
+        return [float((corners[k]-centre) @ v[k]/np.linalg.norm(corners[k]-centre)) for k in range(2)]
+    log = []
     for n, row in enumerate(rows[::every]):
         t = row['twin_time']
         i = int(np.clip(np.searchsorted(t_state, t), 0, len(t_state)-1))
@@ -87,19 +115,20 @@ def main():
         cl.set_state(tw['positions'][i].astype(float), tw['velocities'][i].astype(float))
         leader, nominal = np.array(row['leader_velocity']), np.array(row['nominal_velocity'])
         m = measured(t+delay)
-        if tare is None and np.isfinite(m).all():
-            tare = (m.copy(), np.asarray(mech.world())[:2])
+        if tare is None and np.isfinite(tare_measured).all():
+            tare = (tare_measured, np.asarray(mech.world())[:2])
         used = m-tare[0]+tare[1] if tare is not None else np.full((2, 3), np.nan)
-        forces = np.full((4, 3), np.nan)
+        sizes = np.full(4, np.nan)
         ok = np.isfinite(used).all(1)
-        forces[:2][ok] = cl.vector_to_twin(used[ok])
-        ctl['ft'].controller.measured_forces = forces
+        sizes[:2][ok] = np.linalg.norm(used[ok], axis=1)
+        ctl['ft'].controller.measured_tension = sizes
         entry = dict(t=t, used_norm=np.linalg.norm(used, axis=1).tolist(),
-                     model_norm=np.linalg.norm(np.asarray(mech.world())[:2], axis=1).tolist(), nominal=nominal.tolist())
+                     model_norm=np.linalg.norm(np.asarray(mech.world())[:2], axis=1).tolist(), nominal=nominal.tolist(),
+                     away_nominal=away(g, nominal), away_sent=away(g, np.array(row['follower_command'])))
         for k, c in ctl.items():
             cmd, dbg = c.update(leader, nominal)
             c.applied(np.array(row['follower_command']), leader)   # what the arms were actually sent
-            entry[k] = dict(status=dbg['status'], slack_hard=dbg['slack_hard'], command=cmd.tolist(),
+            entry[k] = dict(status=dbg['status'], slack_hard=dbg['slack_hard'], command=cmd.tolist(), away=away(g, cmd),
                             correction=float(np.linalg.norm(cmd-nominal)), tension=dbg['tension'][:2],
                             conformal_tension=dbg['conformal']['tension'], conformal_clearance=dbg['conformal']['clearance'],
                             worst=dbg.get('worst_row_residual'), min_clearance=dbg.get('min_clearance'))
@@ -114,6 +143,10 @@ def main():
         summary[k] = dict(updates=len(log), status={s: float(np.mean(st == s)) for s in np.unique(st)},
                           slack_hard_p50_p95=np.percentile(sh, [50, 95]).tolist(),
                           correction_mps_p50_p95=np.percentile(corr, [50, 95]).tolist())
+    for key in ('away_nominal', 'away_sent'):
+        a = np.array([e[key] for e in log]); summary[key+'_mean_p95'] = [a.mean(0).tolist(), np.percentile(a, 95, 0).tolist()]
+    for k in ctl:
+        a = np.array([e[k]['away'] for e in log]); summary[k]['away_mean_p95'] = [a.mean(0).tolist(), np.percentile(a, 95, 0).tolist()]
     used = np.array([e['used_norm'] for e in log])
     summary['measured_used_n_p50_p95_max'] = {r: np.nanpercentile(used[:, j], [50, 95, 100]).tolist() for j, r in enumerate(ROBOTS)}
     summary['tare'] = None if tare is None else dict(measured=tare[0].tolist(), model=tare[1].tolist())

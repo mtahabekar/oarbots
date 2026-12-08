@@ -50,15 +50,36 @@ def test_an_overstretched_sheet_is_actively_relieved_and_rising_is_limited():
     assert report['status'] == 'speed_limited' and report['violation_mps'] < .002
 
 
-def test_force_feedback_yields_along_the_pull_only_above_the_soft_limit():
-    guard = StretchGuard(W, H, StretchSpec(force_feedback=True, force_soft_n=6., force_gain_mps_per_n=.004))
-    pull = [np.array([0., 16., 0.]), np.array([0., 4., 0.])]  # 10 N over the soft limit on Blue only
-    out, report = guard.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), pull)
-    np.testing.assert_allclose(out[0], [0., .04, 0.], atol=1e-9)
+def test_force_feedback_gives_way_toward_the_sheet_by_force_size_only():
+    guard = StretchGuard(W, H, StretchSpec(force_feedback=True, force_start_n=(4., 7.), force_full_n=(5., 11.),
+                                           force_max_speed_mps=.05))
+    points = np.vstack((ROBOTS, HANDS))
+    inward = points.mean(axis=0)-points
+    inward = inward[:2]/np.linalg.norm(inward[:2], axis=1, keepdims=True)
+    # Blue halfway between start and full, Silver below its start.
+    out, report = guard.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), [4.5, 6.])
+    np.testing.assert_allclose(out[0], .025*inward[0], atol=1e-9)
     np.testing.assert_allclose(out[1], 0., atol=1e-9)
-    assert report['force_yield_mps'] == pytest.approx([.04, 0.])
+    assert report['force_yield_mps'] == pytest.approx([.025, 0.])
+    # Above full: capped; stale (None) or no feedback: nothing.
+    out, _ = guard.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), [50., None])
+    np.testing.assert_allclose(out[0], .05*inward[0], atol=1e-9)
+    np.testing.assert_allclose(out[1], 0., atol=1e-9)
     off = StretchGuard(W, H, StretchSpec(force_feedback=False))
-    np.testing.assert_allclose(off.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), pull)[0], 0.)
+    np.testing.assert_allclose(off.filter(ROBOTS, HANDS, np.zeros((2, 3)), np.zeros((2, 3)), [50., 50.])[0], 0.)
+
+
+def test_giving_way_is_continuous_in_the_force():
+    guard = StretchGuard(W, H, StretchSpec(force_feedback=True, force_start_n=(4.2, 7.), force_full_n=(5., 11.1)))
+    points = np.vstack((ROBOTS, HANDS))
+    speeds = [np.linalg.norm(guard.force_term([f, f], points), axis=1) for f in np.linspace(3., 12., 901)]
+    assert np.abs(np.diff(speeds, axis=0)).max() < .05*.01/.8+1e-12    # 0.01 N step -> at most 0.6 mm/s change
+
+
+def test_force_thresholds_are_validated():
+    for start, full in (((4., 7.), (4., 11.)), ((4.,), (5.,)), ((-1., 7.), (5., 11.))):
+        with pytest.raises(ValueError):
+            StretchSpec(force_start_n=start, force_full_n=full).validate()
 
 
 def test_speed_limit_and_invalid_input():
