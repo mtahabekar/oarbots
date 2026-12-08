@@ -121,25 +121,44 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('seconds', type=float, nargs='?', default=75.)
     ap.add_argument('--write', action='store_true')
+    ap.add_argument('--placements', type=int, default=0, metavar='N',
+                    help='still gloves: N spoken placements (move 8 s, ignored; hold 6 s, measured) instead of free motion')
     ap.add_argument('--out', type=Path, default=REPO / f'experiments/hardware/sessions/{time.strftime("%F")}_wrist_glove_fit')
     a = ap.parse_args()
     rclpy.init()
     node = Collector()
-    say('Wrist camera check. Take both gloves, tags toward the cameras, under the robots. In ten seconds, move them '
-        'slowly around the whole area under the sheet: left and right, near and far, high and low. Keep moving slowly.')
-    end = time.monotonic() + 10
-    while time.monotonic() < end:
-        rclpy.spin_once(node, timeout_sec=.05)
-    for robot in node.pairs:
-        node.pairs[robot].clear()
-    say('Start moving now.')
-    end, half = time.monotonic() + a.seconds, False
-    while time.monotonic() < end:
-        rclpy.spin_once(node, timeout_sec=.05)
-        if not half and time.monotonic() > end - a.seconds/2:
-            half = True
-            say(f'Halfway. Pairs: blue {len(node.pairs["blue"])}, silver {len(node.pairs["silver"])}. Keep moving slowly.')
-    say('Done. You can stop.')
+    def spin(seconds, keep=True):
+        counts = {r: len(p) for r, p in node.pairs.items()}
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            rclpy.spin_once(node, timeout_sec=.05)
+        if not keep:   # pairs taken while the gloves were being moved are dropped
+            for r in node.pairs:
+                del node.pairs[r][counts[r]:]
+
+    if a.placements:
+        say('Wrist camera check with still gloves. Lay both gloves flat, tags up, on the box or a stool under the '
+            'sheet area, where the overhead and a wrist camera see them. I will say move and hold.')
+        spin(10, keep=False)
+        for k in range(a.placements):
+            say(f'Spot {k + 1} of {a.placements}: move both gloves to a new place. Spread them: left and right, '
+                'near and far, high and low.' if k == 0 else f'Spot {k + 1}: move.')
+            spin(8, keep=False)
+            say('Hold. Step back.')
+            before = {r: len(p) for r, p in node.pairs.items()}
+            spin(6)
+            log = ', '.join(f'{r} {len(p) - before[r]}' for r, p in node.pairs.items())
+            print(f'{time.strftime("%H:%M:%S")} spot {k + 1}: pairs {log}', flush=True)
+        say('Done.')
+    else:
+        say('Wrist camera check. Take both gloves, tags toward the cameras, under the robots. In ten seconds, move them '
+            'slowly around the whole area under the sheet: left and right, near and far, high and low. Keep moving slowly.')
+        spin(10, keep=False)
+        say('Start moving now.')
+        spin(a.seconds/2)
+        say(f'Halfway. Pairs: blue {len(node.pairs["blue"])}, silver {len(node.pairs["silver"])}. Keep moving slowly.')
+        spin(a.seconds/2)
+        say('Done. You can stop.')
     bases = {robot: node.camera_base(robot) for robot in node.pairs}
     a.out.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime('%H%M%S')
