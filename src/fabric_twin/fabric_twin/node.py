@@ -36,6 +36,7 @@ from human_hand_tracking.fusion import HandTrack
 from human_hand_tracking.reach import DEFAULT_SLACK, project_into_reach
 
 from .cbf import GripPull, TwinCbf, default_settings_path, load_settings
+from .force_filter import WristForceFilter
 from .cloth import Obstacle, TwinCloth, TwinSpec, inset_grip_spans
 from .obstacle_shape import capsule_mesh, prism_mesh
 from .feedback import FeedbackSpec, Nudger
@@ -64,7 +65,7 @@ def nanoseconds(stamp):
 def load_twin_config(path):
     """Plain structured YAML: sections `sheet`, `obstacle`, `feedback`, `cbf`, `runtime`, `warmup`."""
     value = yaml.safe_load(Path(path).read_text()) or {}
-    unknown = set(value)-{'sheet', 'obstacle', 'feedback', 'cbf', 'runtime', 'warmup', 'stretch_guard'}
+    unknown = set(value)-{'sheet', 'obstacle', 'feedback', 'cbf', 'runtime', 'warmup', 'stretch_guard', 'wrist_force'}
     if unknown:
         raise ValueError(f'Unknown twin configuration sections: {sorted(unknown)}')
     sheet = dict(value.get('sheet', {}))
@@ -98,6 +99,14 @@ def load_twin_config(path):
                   sign=float(stretch.pop('force_on_robot_sign', 1.)))
     if forces['sign'] not in (-1., 1.) or len(forces['topics']) != 2:
         raise ValueError('stretch.force_on_robot_sign must be +1 or -1, with two force topics')
+    # Measured wrist force in the CBF's tension rows (2026-12-08, fabric_twin/force_filter.py; filter chosen by
+    # experiments/hardware/analysis/ft_online_design.py on the 8 Dec carries).
+    wrist = dict(enabled=False, cutoff_hz=1.5, order=2, hampel_window=1, max_gap_s=.1, max_age_s=.25)
+    unknown = set(value.get('wrist_force', {}))-set(wrist)
+    if unknown:
+        raise ValueError(f'Unknown twin wrist_force settings: {sorted(unknown)}')
+    wrist.update(value.get('wrist_force', {}))
+    forces['wrist'] = wrist
     feedback = dict(value.get('feedback', {}))
     # A feedback section without `mode` predates the gated nudging (2026-12-06): replay it as it ran.
     if feedback and 'mode' not in feedback:
@@ -136,7 +145,17 @@ class FabricTwinNode(Node):
                                   spans=inset_grip_spans(self.spec) if self.spec.grip_insets_m else None)
         self.force_history = [deque(maxlen=400), deque(maxlen=400)]   # (receipt monotonic s, world vector), ~4 s
         self.forces = [None, None]  # newest cloth pull on each robot: (receipt monotonic s, world vector)
-        if stretch.force_feedback:
+        wrist = self.force_options['wrist']
+        self.wrist_cbf = bool(wrist['enabled'])
+        self.force_filters = [WristForceFilter(wrist['cutoff_hz'], wrist['order'], hampel_window=wrist['hampel_window'],
+                                               max_gap_s=wrist['max_gap_s']) for _ in ROBOTS]
+        self.filtered = [None, None]      # (receipt monotonic s, filtered world vector)
+        self.wrist_tare = None            # (measured (2, 3), twin model (2, 3)) at the deadman press
+        if self.wrist_cbf:
+            self.get_logger().warn(f"wrist F/T in the CBF tension rows: Butterworth order {wrist['order']} at "
+                                   f"{wrist['cutoff_hz']} Hz (delay {self.force_filters[0].delay_s():.3f} s), "
+                                   'offset taken when commands are enabled')
+        if stretch.force_feedback or self.wrist_cbf:
             for k, topic in enumerate(self.force_options['topics']):
                 self.create_subscription(WrenchStamped, topic, lambda m, k=k: self.wrench(k, m), qos_profile_sensor_data)
         r = self.runtime
@@ -169,7 +188,7 @@ class FabricTwinNode(Node):
             self.get_logger().warn(f'starting material DISTORTED: bend x{start[0]:g}, shear x{start[1]:g} of twin.yaml')
         self.warmup = WarmupScript(**warmup)
         # The pull staircase (force test) ends on the measured wrist pull: subscribe even without force feedback.
-        if self.warmup.pull and not stretch.force_feedback:
+        if self.warmup.pull and not (stretch.force_feedback or self.wrist_cbf):
             for k, topic in enumerate(self.force_options['topics']):
                 self.create_subscription(WrenchStamped, topic, lambda m, k=k: self.wrench(k, m), qos_profile_sensor_data)
         self.pull_baseline = [None, None]
@@ -260,6 +279,8 @@ class FabricTwinNode(Node):
                 self.get_logger().error('robot commands NOT enabled: a grip is not measured now')
                 return
             self.set_formation(grips)
+            if getattr(self, 'wrist_cbf', False):
+                self.take_wrist_tare()
         self.commands_enabled = bool(msg.data)
         if not self.commands_enabled:
             self.command = np.zeros((2, 3))
@@ -434,6 +455,56 @@ class FabricTwinNode(Node):
         f = msg.wrench.force
         self.forces[k] = (time.monotonic(), self.force_options['sign']*(rotation @ [f.x, f.y, f.z]))
         self.force_history[k].append(self.forces[k])
+        filtered = self.force_filters[k].update(nanoseconds(msg.header.stamp)/1e9, self.forces[k][1])
+        if filtered is not None:
+            self.filtered[k] = (self.forces[k][0], filtered.copy())
+
+    def fresh_filtered(self):
+        """Filtered world wrist force per robot (3,) or None when older than wrist_force.max_age_s."""
+        now, limit = time.monotonic(), self.force_options['wrist']['max_age_s']
+        return [None if f is None or now-f[0] > limit else f[1] for f in self.filtered]
+
+    def take_wrist_tare(self):
+        """Offset at the deadman press (arms still): the filtered measurement then is replaced by the twin's own pull
+        then, so the cable push and sensor bias drop out and the sheet's static load stays in."""
+        measured = self.fresh_filtered()
+        if self.mechanics is None or any(m is None for m in measured):
+            self.wrist_tare = None
+            self.get_logger().error('wrist force offset NOT taken (no fresh filtered force or no twin model): '
+                                    'the CBF uses the model force until the next enable')
+            return
+        model = np.asarray(self.mechanics.world())[:2]
+        self.wrist_tare = (np.array(measured), model)
+        self.get_logger().info(f'wrist force offset: measured {np.round(measured, 2).tolist()} N -> twin '
+                               f'{np.round(model, 2).tolist()} N (Blue, Silver, world)')
+
+    def wrist_forces(self):
+        """Anchored measured force per robot (world, (2, 3), NaN rows when unavailable) and a report."""
+        measured = self.fresh_filtered()
+        used = np.full((2, 3), np.nan)
+        if self.wrist_tare is not None:
+            for k, m in enumerate(measured):
+                if m is not None:
+                    used[k] = m-self.wrist_tare[0][k]+self.wrist_tare[1][k]
+        raw = [None if f is None else np.round(f[1], 3).tolist() for f in self.forces]
+        report = dict(enabled=self.wrist_cbf, tared=self.wrist_tare is not None,
+                      raw=raw, filtered=[None if m is None else np.round(m, 3).tolist() for m in measured],
+                      used=[None if not np.isfinite(u).all() else np.round(u, 3).tolist() for u in used],
+                      used_norm=[None if not np.isfinite(u).all() else round(float(np.linalg.norm(u)), 3) for u in used],
+                      stats=[f.stats() for f in self.force_filters])
+        if self.wrist_tare is not None:
+            report['tare_measured'], report['tare_model'] = (np.round(x, 3).tolist() for x in self.wrist_tare)
+        return used, report
+
+    def measured_to_cbf(self):
+        """Hand the anchored wrist forces to the CBF (twin frame; hands unmeasured)."""
+        used, report = self.wrist_forces()
+        forces = np.full((4, 3), np.nan)
+        ok = np.isfinite(used).all(axis=1)
+        if ok.any():
+            forces[:2][ok] = self.cloth.vector_to_twin(used[ok])
+        self.cbf.controller.measured_forces = forces
+        return report
 
     def measured_now(self):
         """Newest robot grips (TF), hand grips and hand velocities (glove filter carried to now)."""
@@ -614,6 +685,8 @@ class FabricTwinNode(Node):
             nominal = (self.warmup.command(time_ns, held[:2]) if self.warmup.active(time_ns) else
                        np.zeros((2, 3)) if self.warmup_only else self.follow_command())
             try:
+                wrist = (self.measured_to_cbf() if getattr(self, 'wrist_cbf', False) and self.cbf is not None
+                         and not self.direct_warmup else None)
                 if self.direct_warmup:
                     # Calibration uses only its measured-position trajectory. No obstacle
                     # model, formation recovery, CBF smoothing or previous CBF command.
@@ -629,6 +702,8 @@ class FabricTwinNode(Node):
                 else:
                     self.command, self.debug = self.cbf.update(self.leader_velocity, nominal, self.workspace_bounds())
                     self.command, self.debug['stretch_guard'] = self.guarded(self.command)
+                if wrist is not None:
+                    self.debug['wrist_force'] = wrist
                 if self.cbf is not None:
                     self.cbf.applied(self.command, self.leader_velocity)
                     self.cbf_ms.append(self.debug.get('controller_ms', 0.))

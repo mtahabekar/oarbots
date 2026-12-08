@@ -48,3 +48,10 @@ experiments/**/*.usd
 
 # E5 cell-distort marker (transient; the record is in sessions/<date>_distort/)
 experiments/hardware/cell/distortion.txt
+
+# Analysis caches and derived per-run trace arrays (2026-12-08): regenerated from the recordings in
+# /home/taha/fabric_hw_data by the scripts in experiments/hardware/analysis. Summaries, figures and reports stay.
+experiments/hardware/results/**/cache/
+experiments/hardware/results/**/camera_cache/
+experiments/hardware/results/**/*.npz
+experiments/hardware/results/**/replay.json

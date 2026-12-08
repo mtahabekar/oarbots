@@ -103,7 +103,9 @@
 #   fabric_run.sh replay-check <run> [out]   offline: the laptop's live nodes on a recorded run's inputs (domain 44,
 #                                       localhost only, no commands); PASS/FAIL per check (scripts/hw/replay_check.py)
 #   Run conditions added 2026-12-06 (docs/fabric_hardware2_prep.md): TWIN=force (stretch_force.yaml); FORCE=on
-#     FORCE_LIMIT_N=<N> (CBF tension + strain rows; needs TWIN=force); NUDGE=gated|gated_k25|legacy|off;
+#     FORCE_LIMIT_N=<N> (CBF tension + strain rows; TWIN=fitted or force); NUDGE=gated|gated_k25|legacy|off;
+#     FT=on (2026-12-08, with FORCE=on: filtered measured wrist force in the robot-grip tension rows, no hand rows);
+#     STRAIN=on|off (CBF strain rows; default off with FT=on);
 #     PROFILE=pull with warmup-twin (pull staircase; PULL_STEPS, PULL_ABORT_N). paper force|mismatch|pull|nudge: hw2 analyses
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
@@ -293,6 +295,11 @@ case "$cmd" in
             fi
         done
         echo "Logs on each host in /dev/shm/run_<camera>_$tag (fabric_run.sh save copies them)" ;;
+    ft-rate)  # read only: raw and calibrated wrist F/T rates on both robots (FT=on needs the calibrated ones)
+        ( ros_env; for r in blue silver; do for kind in raw calibrated; do
+              rate="$(timeout 8 ros2 topic hz -w 50 "/oarbot_$r/force_torque_$kind" 2>/dev/null | grep -m1 'average rate' || true)"
+              echo "$r F/T $kind: ${rate:-NO DATA}"
+          done; done ) ;;
     restart)  # after a camera or F/T cable drop: restart <blue|silver|both> (default both). Each robot's session
               # (camera driver, arm, guard; Silver's also runs both F/T sensors), then perception on all three cameras,
               # the bridges, and a check. Silver's driver opens its fingers once at session start (hosts/silver.args).
@@ -306,7 +313,8 @@ case "$cmd" in
         bash "$0" perception 2>&1 | grep -E "publishing|no output|Logs on|could not"
         bash "$0" bridges start 2>&1 | grep -v "already running"
         ( ros_env; for r in blue silver; do
-              echo "$r F/T: $(timeout 8 ros2 topic hz -w 50 "/oarbot_$r/force_torque_raw" 2>/dev/null | grep -m1 'average rate' || echo 'NO DATA')"
+              rate="$(timeout 8 ros2 topic hz -w 50 "/oarbot_$r/force_torque_raw" 2>/dev/null | grep -m1 'average rate' || true)"
+              echo "$r F/T: ${rate:-NO DATA}"
           done )
         bash "$0" check 2>&1 | grep -E "^==|arm:|guard:|run_|image" ;;
     perception-stop)
@@ -328,18 +336,28 @@ case "$cmd" in
         case "$twin_variant" in fitted|nominal|old|force) ;; *) echo "TWIN must be fitted, nominal, old or force, not $twin_variant" >&2; exit 1 ;; esac
         case "$force_mode" in on|off) ;; *) echo "FORCE must be on or off, not $force_mode" >&2; exit 1 ;; esac
         case "$profile" in excite|pull) ;; *) echo "PROFILE must be excite or pull, not $profile" >&2; exit 1 ;; esac
-        # Force test (docs/fabric_hardware2_prep.md section 3). TWIN=force: the stretch identified from the wrist force
-        # (fabric_run.sh pull-apply, experiments/hardware/cell/stretch_force.yaml) instead of the shape fit. FORCE=on: the
-        # CBF's model-tension rows (limit FORCE_LIMIT_N) and strain rows on; only with TWIN=force (a tension row on the
-        # shape-fitted stretch, x0.034 of nominal, would bound a force the twin does not model).
+        # FORCE=on uses the chosen twin's calculated load. The 8 Dec carry protocol permits the existing
+        # shape fit as the initial model; wrist F/T remains the evaluation reference. TWIN=force optionally
+        # replaces stretch with a separately identified, sheet-specific fit.
         stretch_force="$repo/experiments/hardware/cell/stretch_force.yaml"
         if [ "$twin_variant" = force ] && [ ! -f "$stretch_force" ]; then
-            echo "TWIN=force needs $stretch_force: run the pull staircase, fabric_run.sh paper pull <run> --replay, then fabric_run.sh pull-apply <run>" >&2; exit 1; fi
-        if [ "$force_mode" = on ] && { [ "$twin_variant" != force ] || [ "$cbf_mode" = off ]; }; then
-            echo "FORCE=on needs TWIN=force and CBF=on" >&2; exit 1; fi
+            echo "TWIN=force needs $stretch_force. Use TWIN=fitted for the current shape fit, or apply a sheet-specific force fit." >&2; exit 1; fi
+        if [ "$force_mode" = on ] && { { [ "$twin_variant" != force ] && [ "$twin_variant" != fitted ]; } || [ "$cbf_mode" = off ] || [ "$cmd" = warmup-twin ]; }; then
+            echo "FORCE=on needs TWIN=fitted or TWIN=force, CBF=on, and a normal twin/go run" >&2; exit 1; fi
         force_limit="${FORCE_LIMIT_N:-}"
-        if [ "$force_mode" = on ] && [ -z "$force_limit" ]; then
-            echo "FORCE=on needs FORCE_LIMIT_N (newtons per robot grip): the smallest of the measured arm margin, half the grip slip force and the person's comfortable pull (fabric-hardware-test-guide.md section 3.4)" >&2; exit 1; fi
+        # FT=on (2026-12-08): the measured wrist force, filtered online (fabric_twin/force_filter.py, 2nd-order 1.5 Hz,
+        # chosen in experiments/hardware/analysis/ft_online_design.py), replaces the twin's current force in the CBF's
+        # tension rows at the two robot grips (offset taken when commands are enabled, then anchored to the twin's force
+        # there); the hands get no tension rows (no sensor). STRAIN=on|off: the CBF strain rows (default on, off with
+        # FT=on: on 8 Dec their learned margin exceeded the 2 % limit itself, infeasible on every update).
+        ft_mode="${FT:-off}"
+        case "$ft_mode" in on|off) ;; *) echo "FT must be on or off, not $ft_mode" >&2; exit 1 ;; esac
+        if [ "$ft_mode" = on ] && [ "$force_mode" != on ]; then echo "FT=on needs FORCE=on (it feeds the force rows)" >&2; exit 1; fi
+        strain_mode="${STRAIN:-$([ "$ft_mode" = on ] && echo off || echo on)}"
+        case "$strain_mode" in on|off) ;; *) echo "STRAIN must be on or off, not $strain_mode" >&2; exit 1 ;; esac
+        export FABRIC_FT_MODE="$ft_mode" FABRIC_STRAIN_MODE="$strain_mode"
+        if [ "$force_mode" = on ] && ! python3 -c 'import math, sys; values = [float(v) for v in sys.argv[1].split()]; sys.exit(0 if len(values) in (1, 2) and all(math.isfinite(v) and v > 0 for v in values) else 1)' "$force_limit" 2>/dev/null; then
+            echo "FORCE=on needs FORCE_LIMIT_N as one positive number or two positive numbers "Blue Silver" (newtons), chosen from the measured capacities" >&2; exit 1; fi
         case "$cbf_mode" in on|off) ;; *) echo "CBF must be on or off, not $cbf_mode" >&2; exit 1 ;; esac
         case "$guard_mode" in on|off) ;; *) echo "GUARD must be on or off, not $guard_mode" >&2; exit 1 ;; esac
         if [ "$guard_mode" = off ] && [ "$cbf_mode" = off ]; then echo "GUARD=off with CBF=off is refused: nothing would limit the motion but the deadman" >&2; exit 1; fi
@@ -371,7 +389,12 @@ case "$cmd" in
         [ "$cmd" = warmup-twin ] && [ "$profile" = pull ] && prefix=pull
         run="${1:-$repo/experiments/hardware/sessions/$(date +%F)_fabric_run/${prefix}_$(date +%H%M%S)}"
         mkdir -p "$run"; echo "$run" > "$state/last_run"
-        git rev-parse HEAD > "$run/commit.txt"; cp experiments/hardware/cell/*.yaml "$run/" 2>/dev/null; mkdir -p "$run/cell"; mv "$run"/*.yaml "$run/cell/"
+        git rev-parse HEAD > "$run/commit.txt"
+        # Uncommitted code ran too (2026-12-08): both repos' heads and working diffs, for replay.
+        { git diff HEAD -- src scripts; } > "$run/source.diff" 2>/dev/null
+        sim_repo="$repo/../fabric_sim_isaacsim_newton"
+        if [ -d "$sim_repo/.git" ]; then git -C "$sim_repo" rev-parse HEAD > "$run/commit_sim.txt"; git -C "$sim_repo" diff HEAD > "$run/source_sim.diff"; fi
+        cp experiments/hardware/cell/*.yaml "$run/" 2>/dev/null; mkdir -p "$run/cell"; mv "$run"/*.yaml "$run/cell/"
         cell="$repo/experiments/hardware/cell"
         if [ "$cmd" = warmup-twin ]; then
             cell="$run/cell"; rm -f "$cell/obstacle.yaml"; cp experiments/hardware/cell/fabric_cell.rviz "$cell/"
@@ -424,11 +447,12 @@ PY
             python3 - "$cell" "$twin_variant" "$cbf_mode" "$repo/experiments/hardware/sessions/2026-11-20_grip_calibration/cell_before_apply" "$guard_mode" \
                 "$force_mode" "${force_limit:-0}" "$stretch_force" "$repo/src/fabric_twin/config/cbf.json" "$nudge_mode" \
                 "$repo/experiments/hardware/sessions/2026-11-22_fabric_run/live_010204/cell/twin.yaml" <<'PY' || exit 1
-import json, re, shutil, sys
+import json, os, re, shutil, sys
 from pathlib import Path
 import yaml
 cell, variant, cbf, old, guard = Path(sys.argv[1]), sys.argv[2], sys.argv[3], Path(sys.argv[4]), sys.argv[5]
-force, force_limit, stretch_force, cbf_default = sys.argv[6], float(sys.argv[7]), Path(sys.argv[8]), Path(sys.argv[9])
+force, stretch_force, cbf_default = sys.argv[6], Path(sys.argv[8]), Path(sys.argv[9])
+force_limits = [float(value) for value in sys.argv[7].split()]
 nudge, november = sys.argv[10], Path(sys.argv[11])
 twin = yaml.safe_load((cell / 'twin.yaml').read_text())
 notes = []
@@ -471,10 +495,21 @@ elif nudge == 'gated_k25':
     notes.append('NUDGE=gated_k25: gated nudging with legacy-strength gain (stiffness 25, damping 10)')
 if force == 'on':
     settings = json.loads(cbf_default.read_text())
-    settings.update(tension_limit=force_limit, strain_enabled=True)
+    # The 7-cell predictor has 12 cm cells. At point grasps, a 6 cm centroid band misses the
+    # adjacent triangles on two corners; 10 cm covers them while retaining the strain limits.
+    ft, strain = os.environ.get('FABRIC_FT_MODE', 'off') == 'on', os.environ.get('FABRIC_STRAIN_MODE', 'on') == 'on'
+    settings.update(tension_limit=min(force_limits), strain_enabled=strain, strain_band_radius=0.10)
+    if len(force_limits) == 2:
+        settings['robot_tension_limits'] = force_limits
+    if ft:
+        settings['tension_corners'] = [0, 1]
+        twin['wrist_force'] = dict(enabled=True, cutoff_hz=1.5, order=2, hampel_window=1, max_gap_s=0.1, max_age_s=0.25)
     (cell / 'cbf_force.json').write_text(json.dumps(settings, indent=1))
     twin.setdefault('cbf', {})['config'] = str(cell / 'cbf_force.json')
-    notes.append(f'FORCE=on: CBF model-tension rows at {force_limit:g} N per grip and strain rows (cbf_force.json)')
+    notes.append(f'FORCE=on: CBF tension rows at {force_limits} N (one value for all grips or Blue/Silver, hands at the smaller limit)'
+                 + (', measured wrist F/T at the robot grips (filtered 2nd-order 1.5 Hz, offset at enable), no hand rows' if ft
+                    else ', twin model force') + (', strain rows in 10 cm grip bands' if strain else ', strain rows OFF')
+                 + f' (cbf_force.json); model={variant}')
 if cbf == 'off':
     twin.setdefault('cbf', {})['controller'] = 'none'
     notes.append('CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; '
@@ -487,8 +522,8 @@ print('\n'.join(notes))
 PY
         fi
         distort="$(sed -n 's/^spec=//p' "$repo/experiments/hardware/cell/distortion.txt" 2>/dev/null)"
-        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\nFORCE=%s\nFORCE_LIMIT_N=%s\nPROFILE=%s\nNUDGE=%s\nSHEET=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" "$force_mode" "${force_limit:-}" "$profile" "$nudge_mode" "$(sed -n 's/^name=//p' "$repo/experiments/hardware/cell/material.txt" 2>/dev/null || true)" > "$run/condition.txt"
-        echo "Condition: TWIN=$twin_variant CBF=$cbf_mode GUARD=$guard_mode FORCE=$force_mode NUDGE=$nudge_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')$([ "$guard_mode" = off ] && [ "$cmd" != warmup-twin ] && echo ' (STRETCH GUARD OFF: watch the sheet, press the deadman to stop)')"
+        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\nFORCE=%s\nFORCE_LIMIT_N=%s\nFT=%s\nSTRAIN=%s\nPROFILE=%s\nNUDGE=%s\nSHEET=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" "$force_mode" "${force_limit:-}" "$ft_mode" "$strain_mode" "$profile" "$nudge_mode" "$(sed -n 's/^name=//p' "$repo/experiments/hardware/cell/material.txt" 2>/dev/null || true)" > "$run/condition.txt"
+        echo "Condition: TWIN=$twin_variant CBF=$cbf_mode GUARD=$guard_mode FORCE=$force_mode FT=$ft_mode STRAIN=$strain_mode NUDGE=$nudge_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')$([ "$guard_mode" = off ] && [ "$cmd" != warmup-twin ] && echo ' (STRETCH GUARD OFF: watch the sheet, press the deadman to stop)')"
         [ -n "$distort" ] && echo "CELL DISTORTED ($distort): fabric_run.sh cell-restore when the E5 block is done"
         if [ -f "$cell/obstacle.yaml" ]; then   # the obstacle this run uses: its model plus the capture's mesh and picture
             obj="$(cat "$repo/experiments/hardware/cell/obstacle_source.txt" 2>/dev/null)"
