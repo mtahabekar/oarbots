@@ -994,6 +994,11 @@ PY
                 [ "$robot" = silver ] && echo "Silver's session also hosts Blue's F/T node (fabric-ft-blue): it restarted with it." ;;
             *) echo "ft poses|calibrate|apply|validate|slip|session" >&2; exit 2 ;;
         esac ;;
+    camera-view)  # live picture of one camera: camera-view <blue|silver|overhead> (raw RGB over the network, ~1-2 frames/s)
+        ros_env; case "${1:?camera-view <blue|silver|overhead>}" in
+            blue|silver) topic="/oarbot_$1/azure_kinect/rgb/image_raw" ;; overhead) topic="/nuc/rgb/image_raw" ;;
+            *) echo "camera-view <blue|silver|overhead>" >&2; exit 2 ;; esac
+        echo "showing $topic"; ros2 run rqt_image_view rqt_image_view "$topic" >/dev/null 2>&1 & disown ;;
     review) ros_env; python3 "$here/run_review.py" "${1:?review <run_dir>}" ;;
     audit) offline_env; ~/venvs/fabric_ros/bin/python "$here/twin_audit.py" "${1:?audit <run_dir>}" "${@:2}" ;;
     identify) offline_env; fenced ~/venvs/fabric_ros/bin/python "$here/identify_replay.py" "${1:?identify <run_dir> [options]}" "${@:2}" ;;
