@@ -1,0 +1,22 @@
+blue: commands for 30 s, grip range from its start: x -8/+42 cm, y -15/+18 cm, z -5/+12 cm
+   median 12.0 cm/s; grip [-0.418, -0.427, 1.012] -> [-0.413, -0.453, 1.077]; at most 0.0 cm past the box
+   t+   0 s  commanded  8.3 cm/s (mean vector [1.8, 1.1, 0.9])  delivered  6.3 cm/s  faces []  past 0.0 cm
+   t+   5 s  commanded 12.5 cm/s (mean vector [-0.1, 0.3, 0.4])  delivered 11.2 cm/s  faces []  past 0.0 cm
+   t+  10 s  commanded 10.8 cm/s (mean vector [4.0, -1.2, -2.3])  delivered  9.1 cm/s  faces []  past 0.0 cm
+   t+  15 s  commanded 12.0 cm/s (mean vector [-2.5, 2.4, 1.7])  delivered 10.6 cm/s  faces []  past 0.0 cm
+   t+  20 s  commanded 10.6 cm/s (mean vector [0.8, -3.7, 0.2])  delivered  8.1 cm/s  faces []  past 0.0 cm
+   t+  25 s  commanded 10.9 cm/s (mean vector [-3.2, 2.9, 0.0])  delivered  9.8 cm/s  faces []  past 0.0 cm
+   t+  30 s  commanded  0.6 cm/s (mean vector [-0.1, 0.5, -0.2])  delivered  0.0 cm/s  faces []  past 0.0 cm
+silver: commands for 30 s, grip range from its start: x -16/+26 cm, y -7/+16 cm, z -6/+18 cm
+   median 12.8 cm/s; grip [0.359, -0.415, 1.028] -> [0.504, -0.465, 1.211]; at most 0.0 cm past the box
+   t+   0 s  commanded  6.2 cm/s (mean vector [0.1, 0.6, 0.4])  delivered  4.7 cm/s  faces []  past 0.0 cm
+   t+   5 s  commanded 12.8 cm/s (mean vector [-1.2, -0.4, 0.8])  delivered 11.3 cm/s  faces []  past 0.0 cm
+   t+  10 s  commanded 10.2 cm/s (mean vector [3.1, -0.2, -0.8])  delivered  8.6 cm/s  faces []  past 0.0 cm
+   t+  15 s  commanded 13.2 cm/s (mean vector [-3.7, 1.1, 2.3])  delivered  8.5 cm/s  faces []  past 0.0 cm
+   t+  20 s  commanded 12.1 cm/s (mean vector [4.3, -2.2, 1.5])  delivered  9.8 cm/s  faces []  past 0.0 cm
+   t+  25 s  commanded 13.2 cm/s (mean vector [-7.3, 3.6, 3.5])  delivered  4.1 cm/s  faces []  past 0.0 cm
+   t+  30 s  commanded  1.2 cm/s (mean vector [-1.1, 0.3, -0.3])  delivered  0.0 cm/s  faces []  past 0.0 cm
+twin while enabled: none (commands sent) 79 %, a grip measurement is missing 21 %
+== live_153903: FAIL  TWIN=fitted CBF=on GUARD=off FORCE=on FORCE_LIMIT_N=3.5 7.0 NUDGE=gated  motion 30 s
+   FAIL  motion 30 s (protocol ~1 min; at least 50 s)
+   FAIL  twin grip force above [3.5, 7.0] N for 3.3 % of the motion (max [8.4, 9.8] N); relaxed 11 % of updates; tension margin max 2.41 N (above the limit > 2 %)

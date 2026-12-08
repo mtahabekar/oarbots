@@ -95,6 +95,18 @@ def delta(q0, q1):
     return d
 
 
+def path_delta(q0, q1, unwrapped=None):
+    """The joint path to plan. Without `unwrapped`: the shortest wrapped difference. With it (the tracked true angles,
+    scripts/hw/winding.py): the true difference, so a wrist wound by turns since the untwisted start unwinds the way it
+    came (8 Dec 2026: the driver reports joints 1, 4, 5, 6 wrapped to +-180 deg; the shortest path left cable twist in)."""
+    if unwrapped is None:
+        return delta(q0, q1)
+    u = np.array(q0, float)
+    for i in CONTINUOUS:   # the tracked angle's whole turns, applied to the reading now
+        u[i] += 2 * math.pi * round((unwrapped[i] - q0[i]) / (2 * math.pi))
+    return np.array(q1, float) - u   # the target (grasp.yaml) is the untwisted angle itself (winding.py reset there)
+
+
 class GraspJoints(Node):
     def __init__(self, args):
         super().__init__(f'grasp_joints_{args.robot}')
@@ -219,7 +231,7 @@ class GraspJoints(Node):
             raise Abort(f'{self.driver_topic} is not silent before the move: another source is commanding joints')
         if self.count_publishers(self.command_topic):
             raise Abort(f'{self.command_topic} already has a publisher')
-        d = delta(q0, q1)
+        d = path_delta(q0, q1, self.args.unwrapped)
         steps = max(1, int(math.ceil(np.degrees(np.max(np.abs(d))))))
         W = base_in_world(self.robot)
         others = self.other_points()
@@ -279,7 +291,7 @@ class GraspJoints(Node):
         self.publisher.publish(JointVelocity(**{f'joint{i}': float(v) for i, v in enumerate(v_deg, 1)}))
 
     def drive(self, q0, q1):
-        d = delta(q0, q1)
+        d = path_delta(q0, q1, self.args.unwrapped)
         span = float(np.degrees(np.max(np.abs(d))))
         rate = self.args.speed / span            # path fraction per second at full speed
         s, sdot = 0.0, 0.0
@@ -402,6 +414,8 @@ def main():
     ap.add_argument('--speed', type=float, default=10.0, help='largest joint speed, deg/s (the guard allows 15)')
     ap.add_argument('--wait', type=float, default=WAIT_SEC, help='seconds to wait for the deadman before giving up')
     ap.add_argument('--check-only', action='store_true', help='run the preflight checks and send nothing')
+    ap.add_argument('--unwrapped', nargs=6, type=float, default=None,
+                    help='tracked true joint angles now (rad, scripts/hw/winding.py): unwind instead of the shortest path')
     ap.add_argument('--retreat', action='store_true',
                     help='allow a start closer than 15 cm to the other arm if the path only moves away from it '
                          'and ends at least 15 cm clear (after the arms came too close)')

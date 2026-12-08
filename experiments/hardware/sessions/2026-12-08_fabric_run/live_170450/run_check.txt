@@ -1,0 +1,5 @@
+== live_170450: FAIL  TWIN=fitted CBF=on GUARD=off FORCE=on FORCE_LIMIT_N=3.5 7.0 NUDGE=gated  motion 42 s
+   FAIL  motion 42 s (protocol ~1 min; at least 50 s)
+   FAIL  human_right unseen 2.2 s
+   FAIL  strain (KS/limit) at corners [0, 1] above the limit for 8.2 % of the motion (p95 0.94); strain margin max 0.67 of the limit (above the limit > 2 %)
+   note  twin grip force above [3.5, 7.0] N for 1.2 % of the motion (max [6.9, 6.7] N); relaxed 91 % of updates; tension margin max 1.89 N

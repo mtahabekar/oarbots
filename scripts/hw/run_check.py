@@ -10,6 +10,8 @@ Checks, each from the run's own logs and recordings:
     tension margin below the smallest limit after the settle window (8 Dec: 120-148 N before the settle fix, 1.4 N
     after). The share of relaxed updates is reported, not judged: the rows act on the predicted force, so an active
     limit relaxes often while the force stays under it (live_151229: 21 % relaxed, 0.9 % of the time above).
+  - CBF strain rows (STRAIN=on): the strain measure above its limit for at most 2 % of the motion, and the learned
+    strain margin below the limit (8 Dec morning: margin 3.8-5.7 x the 2 % placeholder, rows infeasible)
   - an exclude note (note.txt) is reported as FAIL
 Writes run_check.txt into the run folder.
 """
@@ -89,6 +91,24 @@ def check(run):
                 fails.append(line + f' (above the limit > {100*MAX_ABOVE_LIMIT:.0f} %)')
             elif margin >= limits[limits > 0].min():
                 fails.append(line + ' (margin at or above a limit: rows infeasible)')
+            else:
+                notes.append(line)
+    # CBF strain rows (STRAIN=on): strain_ks is the KS soft maximum of measure/limit, so above 1 = above the limit
+    if cond.get('STRAIN') == 'on' and cbf.exists() and intervals:
+        rows = [json.loads(line) for line in gzip.open(cbf, 'rt')]
+        rows = [r for r in rows if r.get('commands_enabled') and not r.get('settling') and not r.get('fault')
+                and any(a <= r.get('twin_time', -1) <= b for a, b in intervals)]
+        corners = rows[0].get('strain_corners', [0, 1, 2, 3]) if rows else []
+        if rows:
+            ks = np.array([[r['strain_ks'][c] for c in corners] for r in rows])
+            above = (ks > 1).any(axis=1).mean()
+            margin = max(max(r['conformal']['strain']) for r in rows)
+            line = (f'strain (KS/limit) at corners {corners} above the limit for {100*above:.1f} % of the motion '
+                    f'(p95 {np.percentile(ks, 95):.2f}); strain margin max {margin:.2f} of the limit')
+            if above > MAX_ABOVE_LIMIT:
+                fails.append(line + f' (above the limit > {100*MAX_ABOVE_LIMIT:.0f} %)')
+            elif margin >= 1:
+                fails.append(line + ' (margin at or above the limit: rows infeasible)')
             else:
                 notes.append(line)
     return cond, motion, fails, notes

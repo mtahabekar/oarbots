@@ -1,0 +1,108 @@
+diff --git a/capsule_cbf/config.json b/capsule_cbf/config.json
+index 35d42db..cdd3874 100644
+--- a/capsule_cbf/config.json
++++ b/capsule_cbf/config.json
+@@ -38,5 +38,6 @@
+   "initial_strain_margin": 0.05,
+   "observer_gain": 0.3,
+   "robot_tension_limits": null,
+-  "tension_corners": [0, 1, 2, 3]
++  "tension_corners": [0, 1, 2, 3],
++  "strain_corners": [0, 1, 2, 3]
+ }
+diff --git a/capsule_cbf/sensitivity_cbf.py b/capsule_cbf/sensitivity_cbf.py
+index c666992..7204353 100644
+--- a/capsule_cbf/sensitivity_cbf.py
++++ b/capsule_cbf/sensitivity_cbf.py
+@@ -203,7 +203,7 @@ class SensitivityCbfController:
+     def _strain_rows(self, qc, out, strain_now, velocity):
+         cfg = self.settings
+         values, grads = [], []
+-        for c in range(4):
++        for c in cfg.strain_corners:
+             grad = self.coarse_strain.aggregate(qc, self.coarse_bands[c], cfg.ks_kappa)[1]
+             dks = np.einsum('mx,nmxc->nc', grad, out['sq'])
+             values.append(1.-(strain_now[c]+dks@velocity))
+@@ -287,7 +287,7 @@ class SensitivityCbfController:
+         measured = dict(mode=cfg.controller, **state_debug, min_clearance=float(d.min()),
+                         h_min=float(h_now.min()), initially_safe=bool(h_now.min() >= 0),
+                         tension=tension_now.tolist(), tension_limits=cfg.tension_limits.tolist(), strain_ks=strain_now.tolist(),
+-                        tension_corners=list(cfg.tension_corners),
++                        tension_corners=list(cfg.tension_corners), strain_corners=list(cfg.strain_corners),
+                         nominal_velocity=nominal.tolist())
+         if cfg.controller == 'none':
+             self.u_prev = nominal.copy()
+@@ -330,7 +330,8 @@ class SensitivityCbfController:
+             blocks.append((TENSION, keys, y_t, g_t, (cfg.tension_limits-tension_now)[keys], cfg.stretch_alpha, 1))
+         if cfg.strain_enabled and not settling:
+             y_s, g_s = self._strain_rows(qc, out, strain_now, velocity.ravel())
+-            blocks.append((STRAIN, np.arange(4), y_s, g_s, 1.-strain_now, cfg.stretch_alpha, 1))
++            keys = np.asarray(cfg.strain_corners)
++            blocks.append((STRAIN, keys, y_s, g_s, (1.-strain_now)[keys], cfg.stretch_alpha, 1))
+         decay_t = self.times
+         leader_eps = .5*cfg.leader_max_accel*decay_t
+         rows, rhs, groups, records, kinds = [], [], [], [], []
+diff --git a/capsule_cbf/settings.py b/capsule_cbf/settings.py
+index 652b570..3a0e28b 100644
+--- a/capsule_cbf/settings.py
++++ b/capsule_cbf/settings.py
+@@ -57,6 +57,7 @@ class Settings:
+     # Corners that get tension rows (0, 1 followers; 2, 3 leaders). With measured follower forces (hardware wrist
+     # F/T) and no sensor at the leaders, (0, 1) keeps the rows to what is measured.
+     tension_corners: tuple[int, ...] = (0, 1, 2, 3)
++    strain_corners: tuple[int, ...] = (0, 1, 2, 3)  # hardware: (0, 1), the robot grips (8 Dec 2026)
+     strain_enabled: bool = True
+     weft_strain_limit: float = 0.02  # policy limits, not measured failure strains
+     warp_strain_limit: float = 0.02
+@@ -81,10 +82,11 @@ class Settings:
+         return limits
+ 
+     def __post_init__(self):
+-        corners = tuple(int(c) for c in self.tension_corners)
+-        if not corners or len(set(corners)) != len(corners) or min(corners) < 0 or max(corners) > 3:
+-            raise ValueError('tension_corners must list distinct corners from 0-3')
+-        self.tension_corners = tuple(sorted(corners))
++        for name in ('tension_corners', 'strain_corners'):
++            corners = tuple(int(c) for c in getattr(self, name))
++            if not corners or len(set(corners)) != len(corners) or min(corners) < 0 or max(corners) > 3:
++                raise ValueError(f'{name} must list distinct corners from 0-3')
++            setattr(self, name, tuple(sorted(corners)))
+         if self.robot_tension_limits is not None:
+             limits = np.asarray(self.robot_tension_limits, dtype=float)
+             if limits.shape != (2,) or not np.isfinite(limits).all() or (limits <= 0).any():
+diff --git a/capsule_cbf/tests/test_sensitivity_cbf.py b/capsule_cbf/tests/test_sensitivity_cbf.py
+index c853d41..a467da1 100644
+--- a/capsule_cbf/tests/test_sensitivity_cbf.py
++++ b/capsule_cbf/tests/test_sensitivity_cbf.py
+@@ -69,6 +69,12 @@ class PureHelpersTest(unittest.TestCase):
+             with self.assertRaises(ValueError):
+                 Settings(tension_corners=bad)
+ 
++    def test_strain_corners_are_validated_and_sorted(self):
++        self.assertEqual(Settings(strain_corners=[1, 0]).strain_corners, (0, 1))
++        for bad in ((), (0, 0), (4,), (-1, 1)):
++            with self.assertRaises(ValueError):
++                Settings(strain_corners=bad)
++
+ 
+ @unittest.skipIf(wp is None, 'Newton/Warp unavailable')
+ class ControllerOnNewtonTest(unittest.TestCase):
+@@ -152,6 +158,18 @@ class ControllerOnNewtonTest(unittest.TestCase):
+         self.assertEqual(debug['tension_corners'], [0, 1])
+         self.assertEqual(debug['generated_rows'], 2*ctrl.outputs)
+ 
++    def test_strain_rows_only_at_the_selected_corners(self):
++        from dataclasses import replace
++        from capsule_cbf.cloth_state import ClothState
++        plant = self.build(.95)
++        settings = replace(self.settings, tension_limit=0., strain_enabled=True, strain_band_radius=.10,
++                           weft_strain_limit=.07, warp_strain_limit=.07, strain_corners=(0, 1))
++        ctrl = self.controller(plant, settings)
++        q, v = plant.state()
++        _, debug = ctrl.update(ClothState(q, v), q[plant.corners], np.zeros((2, 3)), 1/60)
++        self.assertEqual(debug['strain_corners'], [0, 1])
++        self.assertEqual(debug['generated_rows'], 2*ctrl.outputs)
++
+     def test_settle_window_learns_nothing_and_keeps_only_clearance_rows(self):
+         from dataclasses import replace
+         from capsule_cbf.sensitivity_cbf import TENSION

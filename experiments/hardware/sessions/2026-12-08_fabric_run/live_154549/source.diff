@@ -1,0 +1,97 @@
+diff --git a/scripts/hw/fabric_run.sh b/scripts/hw/fabric_run.sh
+index ab22bb2..12b5ec2 100755
+--- a/scripts/hw/fabric_run.sh
++++ b/scripts/hw/fabric_run.sh
+@@ -111,7 +111,7 @@
+ #   Run conditions added 2026-12-06 (docs/fabric_hardware2_prep.md): TWIN=force (stretch_force.yaml); FORCE=on
+ #     FORCE_LIMIT_N=<N> (CBF tension + strain rows; TWIN=fitted or force); NUDGE=gated|gated_k25|legacy|off;
+ #     no FT option: the wrist F/T is recorded in every bag and used in no run (user, 2026-12-08: noisy, spikes, not trusted);
+-#     STRAIN=on|off (CBF strain rows; default off); FORCE=on rows are at the robot grips only;
++#     STRAIN=on|off (CBF strain rows, needs FORCE=on; STRAIN_LIMIT default 0.07 from data); FORCE=on rows are at the robot grips only;
+ #     PROFILE=pull with warmup-twin (pull staircase; PULL_STEPS, PULL_ABORT_N). paper force|mismatch|pull|nudge: hw2 analyses
+ #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
+ #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
+@@ -408,7 +408,13 @@ case "$cmd" in
+         ft_mode=off
+         strain_mode="${STRAIN:-off}"
+         case "$strain_mode" in on|off) ;; *) echo "STRAIN must be on or off, not $strain_mode" >&2; exit 1 ;; esac
+-        export FABRIC_STRAIN_MODE="$strain_mode"
++        # STRAIN=on (8 Dec, from data): strain rows at the robot grips only, weft/warp limit STRAIN_LIMIT (default 0.07 =
++        # p95 of the CBF's own strain measure at the robot grips in normal carries, 6 and 10 cm bands, 5 runs; the camera
++        # estimate gives p95 5.6-7.4 %; experiments/hardware/analysis/strain_limit.py). Shear 0.2 (twin p99 0.02).
++        strain_limit="${STRAIN_LIMIT:-0.07}"
++        if [ "$strain_mode" = on ] && [ "$force_mode" != on ]; then
++            echo "STRAIN=on needs FORCE=on (strain rows go in the force configuration; compare with FORCE=on STRAIN=off)" >&2; exit 1; fi
++        export FABRIC_STRAIN_MODE="$strain_mode" FABRIC_STRAIN_LIMIT="$strain_limit"
+         if [ "$force_mode" = on ] && ! python3 -c 'import math, sys; values = [float(v) for v in sys.argv[1].split()]; sys.exit(0 if len(values) in (1, 2) and all(math.isfinite(v) and v > 0 for v in values) else 1)' "$force_limit" 2>/dev/null; then
+             echo "FORCE=on needs FORCE_LIMIT_N as one positive number or two positive numbers "Blue Silver" (newtons), chosen from the measured capacities" >&2; exit 1; fi
+         case "$cbf_mode" in on|off) ;; *) echo "CBF must be on or off, not $cbf_mode" >&2; exit 1 ;; esac
+@@ -552,13 +558,19 @@ if force == 'on':
+     # The 7-cell predictor has 12 cm cells. At point grasps, a 6 cm centroid band misses the
+     # adjacent triangles on two corners; 10 cm covers them while retaining the strain limits.
+     strain = os.environ.get('FABRIC_STRAIN_MODE', 'off') == 'on'
+-    settings.update(tension_limit=min(force_limits), strain_enabled=strain, strain_band_radius=0.10, tension_corners=[0, 1])
++    settings.update(tension_limit=min(force_limits), strain_enabled=strain, strain_band_radius=0.10, tension_corners=[0, 1],
++                    strain_corners=[0, 1])
++    strain_limit = float(os.environ.get('FABRIC_STRAIN_LIMIT', '0.07'))
++    if strain:
++        if not 0 < strain_limit < 0.5:
++            sys.exit(f'STRAIN_LIMIT {strain_limit}: a stretch fraction in (0, 0.5)')
++        settings.update(weft_strain_limit=strain_limit, warp_strain_limit=strain_limit)
+     if len(force_limits) == 2:
+         settings['robot_tension_limits'] = force_limits
+     (cell / 'cbf_force.json').write_text(json.dumps(settings, indent=1))
+     twin.setdefault('cbf', {})['config'] = str(cell / 'cbf_force.json')
+     notes.append(f'FORCE=on: CBF twin-force rows at the robot grips, {force_limits} N (Blue/Silver; no hand rows)'
+-                 + (', strain rows in 10 cm grip bands' if strain else ', strain rows OFF') + f' (cbf_force.json); model={variant}')
++                 + (f', strain rows at the robot grips, 10 cm bands, weft/warp {strain_limit:.0%}' if strain else ', strain rows OFF') + f' (cbf_force.json); model={variant}')
+ if cbf == 'off':
+     twin.setdefault('cbf', {})['controller'] = 'none'
+     notes.append('CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; '
+@@ -571,7 +583,7 @@ print('\n'.join(notes))
+ PY
+         fi
+         distort="$(sed -n 's/^spec=//p' "$repo/experiments/hardware/cell/distortion.txt" 2>/dev/null)"
+-        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\nFORCE=%s\nFORCE_LIMIT_N=%s\nFT=%s\nSTRAIN=%s\nPROFILE=%s\nNUDGE=%s\nSHEET=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" "$force_mode" "${force_limit:-}" "$ft_mode" "$strain_mode" "$profile" "$nudge_mode" "$(sed -n 's/^name=//p' "$repo/experiments/hardware/cell/material.txt" 2>/dev/null || true)" > "$run/condition.txt"
++        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\nFORCE=%s\nFORCE_LIMIT_N=%s\nFT=%s\nSTRAIN=%s\nSTRAIN_LIMIT=%s\nPROFILE=%s\nNUDGE=%s\nSHEET=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" "$force_mode" "${force_limit:-}" "$ft_mode" "$strain_mode" "$([ "$strain_mode" = on ] && echo "$strain_limit")" "$profile" "$nudge_mode" "$(sed -n 's/^name=//p' "$repo/experiments/hardware/cell/material.txt" 2>/dev/null || true)" > "$run/condition.txt"
+         echo "Condition: TWIN=$twin_variant CBF=$cbf_mode GUARD=$guard_mode FORCE=$force_mode FT=$ft_mode STRAIN=$strain_mode NUDGE=$nudge_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')$([ "$guard_mode" = off ] && [ "$cmd" != warmup-twin ] && echo ' (STRETCH GUARD OFF: watch the sheet, press the deadman to stop)')"
+         [ -n "$distort" ] && echo "CELL DISTORTED ($distort): fabric_run.sh cell-restore when the E5 block is done"
+         if [ -f "$cell/obstacle.yaml" ]; then   # the obstacle this run uses: its model plus the capture's mesh and picture
+diff --git a/scripts/hw/run_check.py b/scripts/hw/run_check.py
+index 52b72cc..edfaaf9 100644
+--- a/scripts/hw/run_check.py
++++ b/scripts/hw/run_check.py
+@@ -10,6 +10,8 @@ Checks, each from the run's own logs and recordings:
+     tension margin below the smallest limit after the settle window (8 Dec: 120-148 N before the settle fix, 1.4 N
+     after). The share of relaxed updates is reported, not judged: the rows act on the predicted force, so an active
+     limit relaxes often while the force stays under it (live_151229: 21 % relaxed, 0.9 % of the time above).
++  - CBF strain rows (STRAIN=on): the strain measure above its limit for at most 2 % of the motion, and the learned
++    strain margin below the limit (8 Dec morning: margin 3.8-5.7 x the 2 % placeholder, rows infeasible)
+   - an exclude note (note.txt) is reported as FAIL
+ Writes run_check.txt into the run folder.
+ """
+@@ -91,6 +93,24 @@ def check(run):
+                 fails.append(line + ' (margin at or above a limit: rows infeasible)')
+             else:
+                 notes.append(line)
++    # CBF strain rows (STRAIN=on): strain_ks is the KS soft maximum of measure/limit, so above 1 = above the limit
++    if cond.get('STRAIN') == 'on' and cbf.exists() and intervals:
++        rows = [json.loads(line) for line in gzip.open(cbf, 'rt')]
++        rows = [r for r in rows if r.get('commands_enabled') and not r.get('settling') and not r.get('fault')
++                and any(a <= r.get('twin_time', -1) <= b for a, b in intervals)]
++        corners = rows[0].get('strain_corners', [0, 1, 2, 3]) if rows else []
++        if rows:
++            ks = np.array([[r['strain_ks'][c] for c in corners] for r in rows])
++            above = (ks > 1).any(axis=1).mean()
++            margin = max(max(r['conformal']['strain']) for r in rows)
++            line = (f'strain (KS/limit) at corners {corners} above the limit for {100*above:.1f} % of the motion '
++                    f'(p95 {np.percentile(ks, 95):.2f}); strain margin max {margin:.2f} of the limit')
++            if above > MAX_ABOVE_LIMIT:
++                fails.append(line + f' (above the limit > {100*MAX_ABOVE_LIMIT:.0f} %)')
++            elif margin >= 1:
++                fails.append(line + ' (margin at or above the limit: rows infeasible)')
++            else:
++                notes.append(line)
+     return cond, motion, fails, notes
+ 
+ 

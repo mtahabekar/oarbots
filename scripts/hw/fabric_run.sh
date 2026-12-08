@@ -21,7 +21,9 @@
 #                                       starts the twin (commands off) in the background, then switches commands
 #                                       on and arms the bridges at the FIRST DEADMAN PRESS once the twin is
 #                                       ready; speaks what happens (scripts/hw/auto_start.py). Ctrl+C: commands
-#                                       off, bridges disarmed, twin stopped, run saved and reviewed
+#                                       off, bridges disarmed, twin stopped, run saved and reviewed, cable winding
+#                                       updated, then both arms back to the start pose (deadman press per arm;
+#                                       wound wrists unwind). Same after twin / warmup-twin. NO_RETURN=1 skips it
 #   fabric_run.sh obstacle background   refresh the reusable empty-work-area reference from all three cameras
 #                                       at the grasp pose (sheet off or held away, nobody in view)
 #   fabric_run.sh obstacle detect [name] [detector options]   reuse the saved background with the object placed,
@@ -69,6 +71,8 @@
 #                                       uses or records, clocks, perception's remaining time; restarts what is down
 #                                       (restart <robot>, nuc/tablet session, perception, bridges, clocks --fix), measures
 #                                       again; still down = no run (scripts/hw/preflight.py)
+#   fabric_run.sh winding [show|reset|update <run>|replay <runs>]   wrist cable turns (scripts/hw/winding.py); start_pose
+#                                       unwinds a wound arm the way it came; reset only with the cables seen untwisted
 #   fabric_run.sh run-check <run>...    was the run done properly: PASS/FAIL with reasons (scripts/hw/run_check.py; go
 #                                       runs it at the end and says the verdict)
 #   fabric_run.sh check                 read-only readiness: arms vs grasp and box, fingers, guards (state, joint
@@ -111,7 +115,7 @@
 #   Run conditions added 2026-12-06 (docs/fabric_hardware2_prep.md): TWIN=force (stretch_force.yaml); FORCE=on
 #     FORCE_LIMIT_N=<N> (CBF tension + strain rows; TWIN=fitted or force); NUDGE=gated|gated_k25|legacy|off;
 #     no FT option: the wrist F/T is recorded in every bag and used in no run (user, 2026-12-08: noisy, spikes, not trusted);
-#     STRAIN=on|off (CBF strain rows; default off); FORCE=on rows are at the robot grips only;
+#     STRAIN=on|off (CBF strain rows, needs FORCE=on; STRAIN_LIMIT default 0.07 from data); FORCE=on rows are at the robot grips only;
 #     PROFILE=pull with warmup-twin (pull staircase; PULL_STEPS, PULL_ABORT_N). paper force|mismatch|pull|nudge: hw2 analyses
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
@@ -235,6 +239,17 @@ save_run() {
         # Every saved run is audited against the cameras (paper: the measured clearance, not the twin's; 2026-11-21).
         ( offline_env; ~/venvs/fabric_ros/bin/python "$here/twin_audit.py" "$run" > "$run/audit.log" 2>&1 ) \
             && echo "Audit: $run/audit.json" || echo "Audit failed: $run/audit.log" >&2
+}
+
+# After every run (go, twin, warmup-twin; user 2026-12-08): the cable turns from the run's joint_states, then both arms
+# back to the run's start pose with the deadman (press once per arm), unwinding the way they came (scripts/hw/winding.py).
+# NO_RETURN=1 leaves the arms where they are.
+return_to_pose() {
+        local run="$1" pose="$2"
+        python3 "$here/winding.py" update "$run" 2>&1 | sed 's/^/  winding: /'
+        [ "${NO_RETURN:-0}" = 1 ] && { echo "NO_RETURN=1: arms left where they are"; return 0; }
+        spd-say -r -10 "Back to the start pose: press the deadman for each arm." >/dev/null 2>&1
+        "$here/start_pose.sh" --pose "$pose" || echo "Return to the start pose did not finish: fabric_run.sh start-pose" >&2
 }
 
 # Before every run (twin, go, warmup-twin; user 2026-12-08): everything the run uses or records must be up. Each
@@ -408,7 +423,13 @@ case "$cmd" in
         ft_mode=off
         strain_mode="${STRAIN:-off}"
         case "$strain_mode" in on|off) ;; *) echo "STRAIN must be on or off, not $strain_mode" >&2; exit 1 ;; esac
-        export FABRIC_STRAIN_MODE="$strain_mode"
+        # STRAIN=on (8 Dec, from data): strain rows at the robot grips only, weft/warp limit STRAIN_LIMIT (default 0.07 =
+        # p95 of the CBF's own strain measure at the robot grips in normal carries, 6 and 10 cm bands, 5 runs; the camera
+        # estimate gives p95 5.6-7.4 %; experiments/hardware/analysis/strain_limit.py). Shear 0.2 (twin p99 0.02).
+        strain_limit="${STRAIN_LIMIT:-0.07}"
+        if [ "$strain_mode" = on ] && [ "$force_mode" != on ]; then
+            echo "STRAIN=on needs FORCE=on (strain rows go in the force configuration; compare with FORCE=on STRAIN=off)" >&2; exit 1; fi
+        export FABRIC_STRAIN_MODE="$strain_mode" FABRIC_STRAIN_LIMIT="$strain_limit"
         if [ "$force_mode" = on ] && ! python3 -c 'import math, sys; values = [float(v) for v in sys.argv[1].split()]; sys.exit(0 if len(values) in (1, 2) and all(math.isfinite(v) and v > 0 for v in values) else 1)' "$force_limit" 2>/dev/null; then
             echo "FORCE=on needs FORCE_LIMIT_N as one positive number or two positive numbers "Blue Silver" (newtons), chosen from the measured capacities" >&2; exit 1; fi
         case "$cbf_mode" in on|off) ;; *) echo "CBF must be on or off, not $cbf_mode" >&2; exit 1 ;; esac
@@ -552,13 +573,19 @@ if force == 'on':
     # The 7-cell predictor has 12 cm cells. At point grasps, a 6 cm centroid band misses the
     # adjacent triangles on two corners; 10 cm covers them while retaining the strain limits.
     strain = os.environ.get('FABRIC_STRAIN_MODE', 'off') == 'on'
-    settings.update(tension_limit=min(force_limits), strain_enabled=strain, strain_band_radius=0.10, tension_corners=[0, 1])
+    settings.update(tension_limit=min(force_limits), strain_enabled=strain, strain_band_radius=0.10, tension_corners=[0, 1],
+                    strain_corners=[0, 1])
+    strain_limit = float(os.environ.get('FABRIC_STRAIN_LIMIT', '0.07'))
+    if strain:
+        if not 0 < strain_limit < 0.5:
+            sys.exit(f'STRAIN_LIMIT {strain_limit}: a stretch fraction in (0, 0.5)')
+        settings.update(weft_strain_limit=strain_limit, warp_strain_limit=strain_limit)
     if len(force_limits) == 2:
         settings['robot_tension_limits'] = force_limits
     (cell / 'cbf_force.json').write_text(json.dumps(settings, indent=1))
     twin.setdefault('cbf', {})['config'] = str(cell / 'cbf_force.json')
     notes.append(f'FORCE=on: CBF twin-force rows at the robot grips, {force_limits} N (Blue/Silver; no hand rows)'
-                 + (', strain rows in 10 cm grip bands' if strain else ', strain rows OFF') + f' (cbf_force.json); model={variant}')
+                 + (f', strain rows at the robot grips, 10 cm bands, weft/warp {strain_limit:.0%}' if strain else ', strain rows OFF') + f' (cbf_force.json); model={variant}')
 if cbf == 'off':
     twin.setdefault('cbf', {})['controller'] = 'none'
     notes.append('CBF=off: following only, the nominal command unfiltered (clearance still computed and logged; '
@@ -571,7 +598,7 @@ print('\n'.join(notes))
 PY
         fi
         distort="$(sed -n 's/^spec=//p' "$repo/experiments/hardware/cell/distortion.txt" 2>/dev/null)"
-        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\nFORCE=%s\nFORCE_LIMIT_N=%s\nFT=%s\nSTRAIN=%s\nPROFILE=%s\nNUDGE=%s\nSHEET=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" "$force_mode" "${force_limit:-}" "$ft_mode" "$strain_mode" "$profile" "$nudge_mode" "$(sed -n 's/^name=//p' "$repo/experiments/hardware/cell/material.txt" 2>/dev/null || true)" > "$run/condition.txt"
+        printf 'TWIN=%s\nCBF=%s\nGUARD=%s\nNO_OBSTACLE=%s\nDISTORT=%s\nFORCE=%s\nFORCE_LIMIT_N=%s\nFT=%s\nSTRAIN=%s\nSTRAIN_LIMIT=%s\nPROFILE=%s\nNUDGE=%s\nSHEET=%s\n' "$twin_variant" "$cbf_mode" "$guard_mode" "${NO_OBSTACLE:-0}" "${distort:-none}" "$force_mode" "${force_limit:-}" "$ft_mode" "$strain_mode" "$([ "$strain_mode" = on ] && echo "$strain_limit")" "$profile" "$nudge_mode" "$(sed -n 's/^name=//p' "$repo/experiments/hardware/cell/material.txt" 2>/dev/null || true)" > "$run/condition.txt"
         echo "Condition: TWIN=$twin_variant CBF=$cbf_mode GUARD=$guard_mode FORCE=$force_mode FT=$ft_mode STRAIN=$strain_mode NUDGE=$nudge_mode$([ "$cbf_mode" = off ] && echo ' (FOLLOWING ONLY: nothing keeps the sheet off the obstacle)')$([ "$guard_mode" = off ] && [ "$cmd" != warmup-twin ] && echo ' (STRETCH GUARD OFF: watch the sheet, press the deadman to stop)')"
         [ -n "$distort" ] && echo "CELL DISTORTED ($distort): fabric_run.sh cell-restore when the E5 block is done"
         if [ -f "$cell/obstacle.yaml" ]; then   # the obstacle this run uses: its model plus the capture's mesh and picture
@@ -614,7 +641,14 @@ REC
         # warm-up: widen the bank's search to reach a one-decade start error (x19.9 instead of x6.73)
         [ "$cmd" = warmup-twin ] && launch+=(search_span:=8 search_rounds:=4 search_workers:="${BANK_WORKERS:-1}"
                                              search_max_seconds:="${BANK_MAX_SECONDS:-600}")
-        if [ "$cmd" != go ]; then "${launch[@]}" 2>&1 | tee "$run/compute.log"; exit; fi
+        start_yaml="$repo/experiments/hardware/cell/grasp.yaml"
+        [ "$cmd" = warmup-twin ] && start_yaml="$repo/experiments/hardware/cell/warmup_grasp.yaml"
+        if [ "$cmd" != go ]; then
+            trap 'true' INT TERM HUP   # Ctrl+C ends the launch, then the arms go back (return_to_pose)
+            "${launch[@]}" 2>&1 | tee "$run/compute.log"
+            trap - INT TERM HUP
+            return_to_pose "$run" "$start_yaml"; exit
+        fi
         setsid nohup "${launch[@]}" > "$run/compute.log" 2>&1 < /dev/null &
         sleep 20
         if grep -q "process has died" "$run/compute.log"; then
@@ -633,6 +667,8 @@ REC
         ( offline_env; ~/venvs/fabric_ros/bin/python "$here/run_check.py" "$run" ) 2>&1 | tee -a "$run/review.txt"
         grep -q ': PASS' "$run/run_check.txt" 2>/dev/null && spd-say -r -10 "Run passed its check." >/dev/null 2>&1 \
             || spd-say -r -10 "Run failed its check. Look at the terminal." >/dev/null 2>&1
+        trap - INT TERM HUP
+        return_to_pose "$run" "$start_yaml"
         echo "Done. Full review: $run/review.txt. fabric_run.sh go to run again." ;;
     status) ros_env; python3 "$here/twin_monitor.py" "${1:-15}" ;;
     watch)  ros_env; python3 "$here/twin_monitor.py" "${1:-60}" --every 5 ;;
@@ -663,6 +699,7 @@ REC
     preflight) preflight ;;
     run-check) offline_env; ~/venvs/fabric_ros/bin/python "$here/run_check.py" "${@:?run-check <run_dir> [...]}" ;;   # PASS/FAIL per run (go runs it at the end)   # what twin, go and warmup-twin run first; fixes what is down
     save) save_run "${1:?save <run_dir>}" ;;
+    winding) python3 "$here/winding.py" "${@:-show}" ;;   # show | reset (arms at start pose, cables untwisted) | update <run> | replay <runs>
     check)
         ros_env; python3 "$here/cell_check.py"
         echo "== perception (latest run on each camera host)"
