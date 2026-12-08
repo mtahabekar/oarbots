@@ -1,0 +1,25 @@
+{
+ "overhead": {
+  "changed_pixels": 2550,
+  "points_in_roi": 2213,
+  "floor_z_corrected_m": 0.0024,
+  "floor_points": 32622,
+  "floor_tilt_error_deg": 0.748
+ },
+ "blue_wrist": {
+  "changed_pixels": 9843,
+  "points_in_roi": 9788,
+  "floor_z_corrected_m": 0.0027,
+  "floor_points": 49209,
+  "floor_tilt_error_deg": 0.008
+ },
+ "silver_wrist": "skipped: floor changed since background by 0.41 deg, 1.8 cm; verify the mount and refresh the empty reference"
+}
+12001 foreground points, 1 supported clusters; the selected obstacle has 11893 points (99 %)
+overhead: 2130 points in the selected obstacle
+blue_wrist: 9763 points in the selected obstacle
+footprint from 11727 of 11893 points (>= 80 neighbours within 1.5 cm from above)
+/usr/lib/python3/dist-packages/scipy/optimize/_optimize.py:404: RuntimeWarning: Values in x were outside bounds during a minimize step, clipping to bounds
+  warnings.warn("Values in x were outside bounds during a "
+prism: 18 sides (20 faces), top 0.546 m; capsule: center [0.0586, 0.0964], radius 0.116 m, cylinder 0.546 m, cap 0.000 m (sphere 94.538 m), 23 L (the earlier box-based capsule: 44 L)
+written: /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_obstacle/refit_box_hw2_205841_210014_mXw5CY/obstacle.yaml, .urdf, .obj, .png, obstacle_points.npz

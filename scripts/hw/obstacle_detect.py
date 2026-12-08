@@ -276,9 +276,9 @@ def main():
     ap.add_argument('--pad', type=float, default=0.01, help='added around the points (m)')
     ap.add_argument('--voxel', type=float, default=0.02)
     ap.add_argument('--sides', type=int, default=18, help='prism footprint sides (faces = sides + 2)')
-    ap.add_argument('--min-neighbors', type=int, default=30,
+    ap.add_argument('--min-neighbors', type=int, default=80,
                     help='footprint only from points with at least this many others within --neighbor-radius seen '
-                         'from above (0: all points; strays at the edges stretch the convex outline; 30 since 2026-12-07)')
+                         'from above (0: all points; strays at the edges stretch the convex outline; 80 since 2026-12-07: 150 cut off box_hw2's end)')
     ap.add_argument('--neighbor-radius', type=float, default=.015, help='for --min-neighbors (m)')
     ap.add_argument('--max-pose-change', type=float, default=0.005, help='skip a wrist camera that moved (m)')
     ap.add_argument('--max-rotation-deg', type=float, default=0.5, help='skip a camera that rotated (degrees)')
