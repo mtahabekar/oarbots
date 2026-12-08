@@ -288,6 +288,9 @@ November: stretch ×1.07–×1.12 of the previous value.
 
 ## F. Pull staircase and identification (P1–P3)
 
+> **Reinstated 2026-12-07 ~22:55 (user):** every paper claim is tested on hardware. The staircase is rerun with the
+> human-side corners clamped to a fixed rig (the person is not the anchor). See the 2026-12-07 lab log, last section.
+
 > **Dropped 2026-12-07 (user).** The woven sheet barely stretches along its threads: no stretch stiffness to
 > identify. With a person holding the far edge, the staircase measured the person's arm (`pull_192518`: Blue
 > rose ~1.2 N/cm, no jump; Silver ~0.2 N over 4 cm, never taut). Over-stretch is detected from the jump in the
@@ -470,6 +473,9 @@ This is judged offline (L3), not in the lab. Until then, all later blocks run th
 
 ### G3. Force-identified twin
 
+> **Reinstated 2026-12-07 ~22:55 (user):** every paper claim is tested on hardware. The staircase is rerun with the
+> human-side corners clamped to a fixed rig (the person is not the anchor). See the 2026-12-07 lab log, last section.
+
 > Dropped 2026-12-07: no identified stretch (F note). G runs `TWIN=fitted`.
 
 Same carry, 5 + 5 runs, alternated `fitted, force, force, fitted, fitted, force, force, fitted, fitted, force`:
@@ -480,6 +486,9 @@ TWIN=force fr go
 `go` refuses `TWIN=force` without a `stretch_force.yaml` for the current sheet.
 
 ### G4. CBF on the modelled pull
+
+> **Reinstated 2026-12-07 ~22:55 (user):** every paper claim is tested on hardware. The staircase is rerun with the
+> human-side corners clamped to a fixed rig (the person is not the anchor). See the 2026-12-07 lab log, last section.
 
 > Dropped 2026-12-07: needs `TWIN=force` (F note). Over-stretch is caught by the stretch guard and the measured-force jump.
 
