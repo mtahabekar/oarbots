@@ -796,6 +796,8 @@ PY
     bases-apply) python3 "$here/base_apply.py" "$@" ;;
     wrist-floor-fit)  # wrist camera tilt + height from an empty-floor scan: <background_dir> [--write] (then commit, push, deploy-helpers)
         set +u; source /opt/ros/jazzy/setup.bash; python3 "$here/wrist_floor_fit.py" "$@" ;;
+    wrist-glove-fit)  # wrist camera turn + sideways from the glove tags vs the overhead: [seconds] [--write] (spoken)
+        ros_env; python3 "$here/wrist_glove_fit.py" "$@" ;;
     start-pose-solve) set +u; source /opt/ros/jazzy/setup.bash; python3 "$here/start_pose_solve.py" "$@" 2>&1 | grep -v 'Unknown tag' ;;
     bases-goto)
         # The tablet GUI publishes base commands, base_enable and the control mode: the guard trips on two publishers,
