@@ -735,6 +735,7 @@ class FabricTwinNode(Node):
                       virtual_collision=getattr(self, 'virtual_collision', False),
                       material=json.dumps(self.material), skipped_frames=self.skipped, stale_grip_frames=self.stale_grips,
                       replaced=self.replaced, warmup=self.warmup.describe(), warmup_profile=self.warmup.summary(),
+                      warmup_aborted=self.warmup.aborted,
                       warmup_duration_sec=round(self.warmup.duration, 2),
                       warmup_plan=json.dumps([(round(a['end'], 2), round(b['start'], 2), b['label'])   # move, arrive, label
                                               for a, b in zip(self.warmup.plan()[:-1], self.warmup.plan()[1:])]))

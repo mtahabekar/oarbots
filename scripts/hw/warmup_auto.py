@@ -23,6 +23,10 @@ Perception on the cameras runs for a set time and then stops silently (2026-11-2
 for hands that no camera reported). Before the first run and while waiting for the hands, no glove frames
 from any camera means it is restarted (`fabric_run.sh perception 7200`, no motion).
 
+`--pull [N]` (block F, 2026-12-07): N pull-staircase runs (default 2) on the cell's own material (PROFILE=pull):
+the person draws the sheet just taut and holds still; the robots step away and back; the staircase ends early on
+a robot's measured pull change above PULL_ABORT_N (spoken). Run folders pull_<time>.
+
 Ctrl+C at any time: commands off, bridges disarmed, twin stopped and saved. Releasing the deadman always
 stops both arms. Uses warmup_grasp.yaml (77 cm robot span), checked again before enabling. Needs the
 area under the sheet clear (warmup-twin's
@@ -57,6 +61,7 @@ FRESH_SEC = .3       # a hand counts as seen if the fusion reported it with a ca
 STEADY_SEC = 3.      # both hands seen this long before commands go on
 REACH_SEC = 15.      # the operator's walk to the sheet (user, 2026-11-20)
 GLOVE_TOPICS = ('/nuc/fabric/gloves', '/oarbot_blue/azure_kinect/fabric/gloves', '/oarbot_silver/azure_kinect/fabric/gloves')
+PULL = False         # --pull: block F pull staircase (set in main)
 PERCEPTION_SEC = 7200  # a restarted perception run lasts this long (fabric_run.sh perception); it expires silently
 
 
@@ -309,7 +314,13 @@ def excite(node):
             node.commands(False)
             say('Deadman pressed: warm-up stopped. Commands are off.', wait=False)
             raise Abort('stopped with the deadman during the excitation')
-        for k, (at, label) in enumerate(cues or [(4., 'slack 2 cm'), (10., 'slack 4 cm'), (15.5, 'return')]):
+        aborted = node.twin.get('warmup_aborted', '')
+        if aborted and 'aborted' not in spoken:
+            spoken.add('aborted'); cues = []
+            log(f'staircase ended early: {aborted}')
+            say(f'Staircase ended: {aborted}. The robots return to the start. Keep still.', wait=False)
+        for k, (at, label) in enumerate(cues if 'aborted' in spoken else
+                                        cues or [(4., 'slack 2 cm'), (10., 'slack 4 cm'), (15.5, 'return')]):
             if t >= at and k not in spoken:
                 spoken.add(k); say(label.replace(' cm', ' centimetres'), wait=False)
         if t > limit:
@@ -321,7 +332,7 @@ def excite(node):
     log(f'excitation over; peak commanded ' + ', '.join(f'{r} {peak[r]:.1f} cm/s' for r in ROBOTS))
     if max(peak.values()) == 0:
         raise Retry('no robot was commanded during the excitation')
-    say('Warm-up motion done. Press the deadman once to end. You can relax; keep the sheet off the floor.')
+    say(('Staircase' if PULL else 'Warm-up') + ' motion done. Press the deadman once to end. You can relax; keep the sheet off the floor.')
 
 
 def check_start_pose(restore=False):
@@ -397,13 +408,14 @@ def one_run(node, material, index, total, attempt=1):
     node.commands(False)
     check_start_pose(restore=True)
     start = tuple(float(x) for x in material.split())
-    run = reusable(node, start) if attempt == 1 else None
+    run = reusable(node, start) if attempt == 1 and not PULL else None
     if run:
         log(f'run {index}/{total}: reusing the running twin at the requested start -> {run}')
     else:
         stop_twin()
         day = datetime.date.today().isoformat()
-        run = REPO / 'experiments/hardware/sessions' / f'{day}_fabric_run' / f'warmup_{start[0]:g}_{start[1]:g}_{time.strftime("%H%M%S")}'
+        name = f'pull_{time.strftime("%H%M%S")}' if PULL else f'warmup_{start[0]:g}_{start[1]:g}_{time.strftime("%H%M%S")}'
+        run = REPO / 'experiments/hardware/sessions' / f'{day}_fabric_run' / name
         log(f'run {index}/{total}: MATERIAL="{material}" -> {run}')
         subprocess.Popen(['bash', RUN_SH, 'warmup-twin', str(run)],
                          env=dict(os.environ, MATERIAL=material, **({'NOMINAL': '1'} if material.split() == ['1', '1'] else {})),
@@ -411,16 +423,25 @@ def one_run(node, material, index, total, attempt=1):
                          start_new_session=True)
         node.twin = {}
     node.seen, node.bank, node.window, node.release = {}, [], None, None
-    say(f'Warm-up run {index} of {total}: bend {words(start[0])}, shear {words(start[1])}. '
-        f'You have {int(REACH_SEC)} seconds to take the fabric.')
+    if PULL:
+        say(f'Pull staircase, run {index} of {total}. The twin starts now, about two minutes. '
+            f'You have {int(REACH_SEC)} seconds to take the fabric.')
+    else:
+        say(f'Warm-up run {index} of {total}: bend {words(start[0])}, shear {words(start[1])}. '
+            f'You have {int(REACH_SEC)} seconds to take the fabric.')
     t_end = time.monotonic() + REACH_SEC
     while time.monotonic() < t_end - 5:
         node.spin(.2)
     say('Five seconds.', wait=False)
     node.spin(max(0., t_end - time.monotonic()))
-    say('Hold both free corners with the gloves, tags toward the overhead camera, the sheet clearly slack: '
-        'stand about ten centimetres closer to the robots than where it would be tight. '
-        'Keep still. I will tell you each step.')
+    if PULL:
+        say('Hold both free corners with the gloves, tags toward the overhead camera. Draw the sheet just taut: '
+            'straight sides, no sag, no visible stretch. Then keep your hands completely still until I say it is over. '
+            'The robots will step away from you and back.')
+    else:
+        say('Hold both free corners with the gloves, tags toward the overhead camera, the sheet clearly slack: '
+            'stand about ten centimetres closer to the robots than where it would be tight. '
+            'Keep still. I will tell you each step.')
     try:
         wait_ready(node, run, start)
         # The operator may have spent minutes waiting for visibility. Recheck at the
@@ -453,8 +474,16 @@ def main():
     ap.add_argument('--nominal', action='store_true',
                     help='one warm-up at the twin\'s own material ("1 1"): a recording for the still-hold grip/stretch '
                          'fit (fabric_run.sh fit-apply), not a test of the online bank (2026-11-21)')
+    ap.add_argument('--pull', type=int, nargs='?', const=2, default=0, metavar='N',
+                    help='block F: N pull-staircase runs (default 2) at the cell material, PROFILE=pull')
     a = ap.parse_args()
-    if a.nominal:
+    global PULL
+    if a.pull:
+        PULL = True
+        os.environ['PROFILE'] = 'pull'
+        os.environ.setdefault('BANK_MAX_SECONDS', '30')
+        a.nominal, a.materials = True, ['1 1'] * a.pull
+    elif a.nominal:
         a.materials = ['1 1']
     for m in a.materials:
         parts = m.split()
@@ -470,9 +499,12 @@ def main():
         for i, m in enumerate(a.materials, 1):
             results.append((m, one_run(node, m, i, len(a.materials))))
             if i < len(a.materials):
-                say(f'Run {i} saved. Next run in a moment; you can rest until I call you.')
+                say(f'Run {i} saved. Release the sheet and rest. Next run in a moment; I will call you.'
+                    if PULL else f'Run {i} saved. Next run in a moment; you can rest until I call you.')
         fits = [(m, r) for m, r in results if r]
-        if len(fits) >= 2:
+        if PULL:
+            say('All pull runs done. Saved and reviewed.')
+        elif len(fits) >= 2:
             shears = [r['shear'] for _, r in fits]
             spread = max(shears) / min(shears)
             valid = all(r.get('converged') and r['released'] for _, r in fits)

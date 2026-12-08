@@ -543,7 +543,7 @@ REC
         for r in blue silver; do pub_bool "/oarbot_$r/fabric_cbf/arm" true; done
         sleep 2; python3 "$here/twin_monitor.py" 6 | tail -1
         echo "Armed. Deadman: release, press, hold. Release stops both arms. fabric_run.sh disable to end." ;;
-    warmup-auto) # the whole warm-up test for one operator at the sheet, spoken: both runs, waits for them
+    warmup-auto) # the whole warm-up test for one operator at the sheet, spoken: both runs, waits for them; --pull [N]: block F
         ros_env; python3 "$here/warmup_auto.py" "$@" ;;
     warmup)      # warm-up calibration: only with commands on, both bridges armed and the deadman held
         ros_env; python3 "$here/warmup.py" start "$@" ;;

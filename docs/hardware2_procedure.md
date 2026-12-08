@@ -298,6 +298,10 @@ It does not start without a fresh force on both wrists.
 
 ### F1. Run the staircase (two repetitions)
 
+**One person, spoken (2026-12-07):** `fr warmup-start --check`, then `fr warmup-auto --pull` runs both repetitions
+end to end (twin start, enable, deadman prompts, staircase, save, review), like block E. The steps below are the
+manual equivalent.
+
 Terminal 1, the twin (foreground, warm-up profile: CBF and guard off, the cell's own material):
 ```bash
 fr warmup-start --check                                # warm-up pose = the start pose
