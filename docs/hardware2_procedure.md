@@ -27,9 +27,9 @@ All commands run from the repository root on the compute laptop: `scripts/hw/fab
 | C | Wrist F/T calibration and checks (F1–F3) | one at a time, sheet off | 3 h | new `oarbot_*_ft.yaml`; H5 pass |
 | D | Capacities (P0) | both, sheet on | 45 min | sheet mass, slip force, arm margin, comfort → `PULL_ABORT_N`, `FORCE_LIMIT_N` |
 | E | Shape fit for sheet A | both | 30 min | fitted cell |
-| F | Pull staircase ×2 + identification (P1–P3) | both | 30 min + 45 min offline | `stretch_force.yaml` for sheet A |
+| F | ~~Pull staircase ×2 + identification (P1–P3)~~ dropped 2026-12-07 (F note) | both | — | two pull runs as data |
 | G | Carries over an obstacle: nudging, force twin, force CBF | both | 3 h | ~30 runs |
-| H | Sheet B: shape fit, staircase, identification, carries (P5) | both | 3 h | `stretch_force` for sheet B, runs |
+| H | Sheet B: bending, shape fit, slip, carries (P5; no staircase since 2026-12-07) | both | 2 h | runs |
 | I | Optional: moving bases (B1–B3) | one at a time | 1–2 h | `base_mode` decision |
 | J | End of day | | 15 min | stock system back |
 
@@ -288,6 +288,12 @@ November: stretch ×1.07–×1.12 of the previous value.
 
 ## F. Pull staircase and identification (P1–P3)
 
+> **Dropped 2026-12-07 (user).** The woven sheet barely stretches along its threads: no stretch stiffness to
+> identify. With a person holding the far edge, the staircase measured the person's arm (`pull_192518`: Blue
+> rose ~1.2 N/cm, no jump; Silver ~0.2 N over 4 cm, never taut). Over-stretch is detected from the jump in the
+> measured force instead (unloaded 0.05-0.4 N, start-of-motion jolt <= 1.9 N after the 0.5 s filter, limits
+> 5.5 / 11.1 N). F1 runs kept as data: `pull_192238` (ended at 15 s, stale force), `pull_192518` (complete).
+
 **What it does:** the person holds the free corners just taut and still. Both robot grips step **away** from the hands
 (0.5, 1, 1.5, 2, 3, 4 cm at 1 cm/s, 4 s holds), then back down the same steps, then return. The twin logs its
 predicted pull on each grip (`grip_pull_n`); the wrist sensors give the measured pull. The staircase ends early, and
@@ -344,6 +350,8 @@ reached.
 
 ### F2. Identify the stretch (offline, the GPU must be free: no twin running)
 
+> Dropped 2026-12-07 (see the F note).
+
 ```bash
 fr paper pull experiments/hardware/sessions/<date>_fabric_run/pull_<rep1> --replay
 ```
@@ -373,6 +381,8 @@ Use 8×6, the live twin's solver: the identified stretch is an effective value f
 | Hysteresis (loading − unloading) larger than `best_rms_n` | Pre-registered as evidence **against** the claim (the elastic twin cannot match both). Note it; do not tune around it. Continue: block G still tests the identified twin. |
 
 ### F3. Held-out check on repetition 2
+
+> Dropped 2026-12-07 (see the F note).
 
 ```bash
 fr paper pull <rep2 run> --replay --solvers 8x6 --scales 1,<s* of rep1>
@@ -460,6 +470,8 @@ This is judged offline (L3), not in the lab. Until then, all later blocks run th
 
 ### G3. Force-identified twin
 
+> Dropped 2026-12-07: no identified stretch (F note). G runs `TWIN=fitted`.
+
 Same carry, 5 + 5 runs, alternated `fitted, force, force, fitted, fitted, force, force, fitted, fitted, force`:
 ```bash
 TWIN=fitted fr go
@@ -468,6 +480,8 @@ TWIN=force fr go
 `go` refuses `TWIN=force` without a `stretch_force.yaml` for the current sheet.
 
 ### G4. CBF on the modelled pull
+
+> Dropped 2026-12-07: needs `TWIN=force` (F note). Over-stretch is caught by the stretch guard and the measured-force jump.
 
 `FORCE=on` turns on the CBF's model-tension rows at `FORCE_LIMIT_N`, plus the strain rows. It needs `TWIN=force`,
 `CBF=on` and an explicit limit.
@@ -525,11 +539,11 @@ fr results                                              # all audited runs -> ex
   ```
 - **Grip slip** (D step 2) for sheet B: 3 pulls per direction, per robot. A different fabric slips differently. Set
   `PULL_ABORT_N` for B.
-- **Staircase** ×2 (F1), then **identification** (F2, F3) with `pull-apply` on B's rep 1.
+- ~~**Staircase** ×2 (F1), then **identification** (F2, F3)~~ dropped 2026-12-07 (F note).
 
 ### H3. Carries
 
-TWIN=fitted vs TWIN=force, 3 + 3, alternated (G3).
+Carries with `TWIN=fitted` (G1); the force-twin comparison is dropped (F note).
 
 ### H4. Back to sheet A
 
