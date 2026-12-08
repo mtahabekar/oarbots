@@ -124,7 +124,26 @@ def main():
     ap.add_argument('--placements', type=int, default=0, metavar='N',
                     help='still gloves: N spoken placements (move 8 s, ignored; hold 6 s, measured) instead of free motion')
     ap.add_argument('--out', type=Path, default=REPO / f'experiments/hardware/sessions/{time.strftime("%F")}_wrist_glove_fit')
+    ap.add_argument('--apply', type=Path, metavar='RESULT_JSON',
+                    help='write the accepted mounts of a saved result into the robot models (no collection)')
     a = ap.parse_args()
+    if a.apply:
+        for robot, row in json.loads(a.apply.read_text()).items():
+            path = REPO / f'src/oarbot_description/urdf/oarbot_{robot}.urdf.xacro'
+            text = path.read_text()
+            match = ORIGIN.search(text)
+            if not row['accepted'] or [match.group(2), match.group(3)] != row['mount_before']:
+                print(f'{robot}: not applied (not accepted, or the model changed since that run)')
+                continue
+            xyz, rpy = row['mount_after']
+            head = match.group(1).replace(
+                match.group(1).strip().splitlines()[-1].strip(),
+                f'<!-- Wrist mount: tilt/height from the floor (wrist_floor_fit.py), turn about the vertical and sideways '
+                f'from the glove tags, {a.apply.name} (wrist_glove_fit.py). Before: xyz="{match.group(2)}" '
+                f'rpy="{match.group(3)}" -->')
+            path.write_text(text[:match.start()] + head + f'<origin xyz="{xyz}" rpy="{rpy}" />' + text[match.end():])
+            print(f'{robot}: written {path.relative_to(REPO)}')
+        return 0
     rclpy.init()
     node = Collector()
     def spin(seconds, keep=True):
