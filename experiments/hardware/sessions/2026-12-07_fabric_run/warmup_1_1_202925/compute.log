@@ -1,0 +1,228 @@
+[INFO] [launch]: All log files can be found below /home/taha/.ros/log/2026-12-07-20-29-26-600415-taha-Legion-7-16IAX10-189509
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Using nominal grip transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_202925/cell/calibration.yaml (shadow run, no commands).
+[INFO] [calibration_publisher-1]: process started with pid [189513]
+[INFO] [fusion-2]: process started with pid [189514]
+[INFO] [observer-3]: process started with pid [189515]
+[INFO] [twin-4]: process started with pid [189516]
+[INFO] [parameter_bank-5]: process started with pid [189517]
+[INFO] [demo_markers-6]: process started with pid [189518]
+[INFO] [closed_fingers-7]: process started with pid [189519]
+[INFO] [rviz2-8]: process started with pid [189520]
+[INFO] [recorder-9]: process started with pid [189521]
+[INFO] [twin_recorder-10]: process started with pid [189522]
+[INFO] [run_bag-11]: process started with pid [189523]
+[run_bag-11] stdin is not a terminal device. Keyboard handling disabled.[INFO] [1796693367.055956911] [rosbag2_recorder]: Press SPACE for pausing/resuming
+[run_bag-11] [INFO] [1796693367.055974173] [rosbag2_recorder]: Event publisher thread: Started
+[rviz2-8] [INFO] [1796693367.057111657] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-8] [INFO] [1796693367.057203240] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[run_bag-11] [INFO] [1796693367.058072458] [rosbag2_recorder]: Starting recording to '/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_202925/bag'
+[run_bag-11] [INFO] [1796693367.059908105] [rosbag2_recorder]: Listening for topics...
+[run_bag-11] [INFO] [1796693367.059929439] [rosbag2_recorder]: Recording...
+[run_bag-11] [INFO] [1796693367.059963016] [rosbag2_recorder]: Topics discovery started.
+[run_bag-11] [INFO] [1796693367.065723123] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/enable_commands'
+[run_bag-11] [INFO] [1796693367.066244152] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/warmup'
+[run_bag-11] [INFO] [1796693367.066602561] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/fabric_cbf/arm'
+[run_bag-11] [INFO] [1796693367.066942267] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/fabric_cbf/arm'
+[rviz2-8] [INFO] [1796693367.081399340] [rviz2]: Stereo is NOT SUPPORTED
+[run_bag-11] [INFO] [1796693367.098611156] [rosbag2_recorder]: Subscribed to topic '/tf_static'
+[calibration_publisher-1] [INFO] [1796693367.104336973] [cell_calibration]: published 5 calibration transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_202925/cell/calibration.yaml
+[run_bag-11] [INFO] [1796693367.152159787] [rosbag2_recorder]: Subscribed to topic '/nuc/preview/rgb/camera_info'
+[run_bag-11] [INFO] [1796693367.152804561] [rosbag2_recorder]: Subscribed to topic '/nuc/preview/rgb/image_raw'
+[run_bag-11] [INFO] [1796693367.172077897] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/diagnostics'
+[run_bag-11] [WARN] [1796693367.173892959] [ROSBAG2_TRANSPORT]: Topic '/oarbot_blue/kinova/j2n6s300_driver/in/joint_velocity' has unknown type 'kinova_msgs/msg/JointVelocity' . Only topics with known type are supported. Reason: 'package 'kinova_msgs' not found, searching: [/home/taha/ros2_colcon_ws/install/fabric_cell, /home/taha/ros2_colcon_ws/install/fabric_sim_cell, /home/taha/ros2_colcon_ws/install/rokubi_force_torque_publisher, /home/taha/ros2_colcon_ws/install/oarbot_runtime, /home/taha/ros2_colcon_ws/install/oarbot_description, /home/taha/ros2_colcon_ws/install/joint_state_renamer, /home/taha/ros2_colcon_ws/install/fabric_twin, /home/taha/ros2_colcon_ws/install/fabric_reference_reconstruction, /home/taha/ros2_colcon_ws/install/fabric_state_estimator, /home/taha/ros2_colcon_ws/install/fabric_perception, /home/taha/ros2_colcon_ws/install/human_hand_tracking, /home/taha/ros2_colcon_ws/install/fabric_sim_experiments, /home/taha/ros2_colcon_ws/install/fabric_sim_bringup, /home/taha/ros2_colcon_ws/install/fabric_teleop, /home/taha/ros2_colcon_ws/install/fabric_state_msgs, /opt/ros/jazzy]
+[run_bag-11] [INFO] [1796693367.174982818] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/diagnostics'
+[run_bag-11] [WARN] [1796693367.176421340] [ROSBAG2_TRANSPORT]: Topic '/oarbot_blue/commands/fabric_cbf/arm' has unknown type 'kinova_msgs/msg/PoseVelocity' . Only topics with known type are supported. Reason: 'package 'kinova_msgs' not found
+[run_bag-11] [INFO] [1796693367.202096363] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/azure_kinect/fabric/gloves'
+[run_bag-11] [INFO] [1796693367.203208691] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/azure_kinect/fabric/observations'
+[run_bag-11] [INFO] [1796693367.207088049] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/joint_states'
+[run_bag-11] [INFO] [1796693367.214091060] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/azure_kinect/fabric/diagnostics'
+[run_bag-11] [INFO] [1796693367.218472552] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/force_torque_raw'
+[run_bag-11] [INFO] [1796693367.218837711] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/force_torque_calibrated'
+[run_bag-11] [INFO] [1796693367.266280056] [rosbag2_recorder]: Subscribed to topic '/tf'
+[run_bag-11] [INFO] [1796693367.273550288] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/gloves'
+[run_bag-11] [INFO] [1796693367.277593962] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/observations'
+[run_bag-11] [INFO] [1796693367.277941228] [rosbag2_recorder]: Subscribed to topic '/nuc/fabric/diagnostics'
+[run_bag-11] [INFO] [1796693367.330701171] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/gloves'
+[run_bag-11] [INFO] [1796693367.336306075] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/observations'
+[rviz2-8] [INFO] [1796693367.345645190] [rviz2]: Stereo is NOT SUPPORTED
+[run_bag-11] [INFO] [1796693367.357974755] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/azure_kinect/fabric/diagnostics'
+[run_bag-11] [INFO] [1796693367.373959600] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/joint_states'
+[run_bag-11] [INFO] [1796693367.380289051] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/dingo/platform/emergency_stop'
+[run_bag-11] [INFO] [1796693367.399246887] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/dingo/platform/emergency_stop'
+[run_bag-11] [INFO] [1796693367.417061292] [rosbag2_recorder]: Subscribed to topic '/tablet_gui/deadman'
+[run_bag-11] [INFO] [1796693367.427785431] [rosbag2_recorder]: Subscribed to topic '/tablet_gui/e_stop'
+[run_bag-11] [INFO] [1796693367.445426356] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/force_torque_calibrated'
+[run_bag-11] [INFO] [1796693367.460749153] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/force_torque_raw'
+[closed_fingers-7] [INFO] [1796693367.816091661] [blue_closed_fingers]: oarbot_blue: 6 finger links drawn closed in RViz (fingers [1.416, 1.541, 1.526], tips [0.0, 0.0, 0.0]; joint states untouched)
+[run_bag-11] [INFO] [1796693367.881552935] [rosbag2_recorder]: Subscribed to topic '/fabric/hand_states'
+[run_bag-11] [INFO] [1796693367.905388131] [rosbag2_recorder]: Subscribed to topic '/fabric/hand_tracking_status'
+[run_bag-11] [INFO] [1796693368.112913497] [rosbag2_recorder]: Subscribed to topic '/oarbot_blue/fabric_cbf/cmd_world'
+[run_bag-11] [INFO] [1796693368.113351181] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/warmup_window'
+[run_bag-11] [INFO] [1796693368.117883929] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/cbf_debug'
+[run_bag-11] [INFO] [1796693368.125397195] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/follower_cmd/blue'
+[run_bag-11] [INFO] [1796693368.130262505] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/follower_cmd/silver'
+[run_bag-11] [INFO] [1796693368.136499562] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/status'
+[run_bag-11] [INFO] [1796693368.143777723] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/state'
+[run_bag-11] [INFO] [1796693368.151979834] [rosbag2_recorder]: Subscribed to topic '/fabric/twin/corners'
+[run_bag-11] [INFO] [1796693368.159126536] [rosbag2_recorder]: Subscribed to topic '/oarbot_silver/fabric_cbf/cmd_world'
+[run_bag-11] [INFO] [1796693368.269268950] [rosbag2_recorder]: Subscribed to topic '/fabric/bank/status'
+[run_bag-11] [INFO] [1796693368.275141896] [rosbag2_recorder]: Subscribed to topic '/fabric/material_parameters'
+[twin-4] [INFO] [1796693368.326474715] [fabric_twin]: fabric twin waiting for four grips; cloth library at /home/taha/ros2_colcon_ws/src/fabric_sim_isaacsim_newton
+[parameter_bank-5] [INFO] [1796693368.451476894] [fabric_parameter_bank]: parameter bank ready; depth from 2 cameras; starting scales bend x1, shear x1; search reach x19.9
+[observer-3] [INFO] [1796693368.518109685] [fabric_state_estimator]: Preparing physics backend before accepting live captures
+[run_bag-11] [INFO] [1796693369.157600148] [rosbag2_recorder]: Subscribed to topic '/fabric/estimated_state'
+[run_bag-11] [INFO] [1796693369.162783015] [rosbag2_recorder]: Subscribed to topic '/fabric/model'
+[run_bag-11] [INFO] [1796693369.163240834] [rosbag2_recorder]: Subscribed to topic '/fabric/predicted_states'
+[run_bag-11] [INFO] [1796693369.174122193] [rosbag2_recorder]: Subscribed to topic '/fabric/estimator_status'
+[twin-4] [INFO] [1796693386.278312500] [fabric_twin]: twin started from a surface between the grips in 0.8 s: 841 particles, obstacle clearance 50.437 m
+[twin-4] [WARN] [1796693415.942314831] [fabric_twin]: robot commands ENABLED
+[twin-4] [INFO] [1796693434.960608932] [fabric_twin]: warm-up excitation started: insets [0.04, 0.08] m, narrow 8 cm, lift 6 cm, shift 8 cm, hands up 25 cm, hands down 25 cm, hands toward 25 cm, hands together 20 cm, hands side 15 cm at 0.03 m/s, 194 s, started at 1796693434.80 s
+[twin-4] [WARN] [1796693629.288547060] [fabric_twin]: warm-up excitation complete: robot commands disabled; no hand following
+[twin-4] [WARN] [1796693629.399048797] [fabric_twin]: robot commands disabled
+[parameter_bank-5] [INFO] [1796693629.488587584] [fabric_parameter_bank]: calibration started
+[twin-4] [WARN] [1796693629.607632718] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1796693629.808533721] [fabric_twin]: robot commands disabled
+[parameter_bank-5] [INFO] [1796693637.633506213] [fabric_parameter_bank]: calibration progress
+[parameter_bank-5] [INFO] [1796693645.128376020] [fabric_parameter_bank]: calibration progress
+[parameter_bank-5] [INFO] [1796693652.666379388] [fabric_parameter_bank]: calibration progress
+[parameter_bank-5] [INFO] [1796693660.254140036] [fabric_parameter_bank]: calibration progress
+[parameter_bank-5] [INFO] [1796693660.255724430] [fabric_parameter_bank]: calibration stopped
+[parameter_bank-5] [WARN] [1796693660.255950001] [fabric_parameter_bank]: calibration did not converge (time_limit); coefficients kept
+[twin-4] [WARN] [1796693674.623318549] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1796693674.824721014] [fabric_twin]: robot commands disabled
+[twin-4] [WARN] [1796693675.031410961] [fabric_twin]: robot commands disabled
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [run_bag-11]: sending signal 'SIGINT' to process[run_bag-11]
+[INFO] [twin_recorder-10]: sending signal 'SIGINT' to process[twin_recorder-10]
+[INFO] [recorder-9]: sending signal 'SIGINT' to process[recorder-9]
+[INFO] [rviz2-8]: sending signal 'SIGINT' to process[rviz2-8]
+[INFO] [closed_fingers-7]: sending signal 'SIGINT' to process[closed_fingers-7]
+[INFO] [demo_markers-6]: sending signal 'SIGINT' to process[demo_markers-6]
+[INFO] [parameter_bank-5]: sending signal 'SIGINT' to process[parameter_bank-5]
+[INFO] [twin-4]: sending signal 'SIGINT' to process[twin-4]
+[INFO] [observer-3]: sending signal 'SIGINT' to process[observer-3]
+[INFO] [fusion-2]: sending signal 'SIGINT' to process[fusion-2]
+[INFO] [calibration_publisher-1]: sending signal 'SIGINT' to process[calibration_publisher-1]
+[run_bag-11] [INFO] [1796693675.286498801] [rosbag2_recorder]: Topics discovery stopped.
+[run_bag-11] [INFO] [1796693675.286855029] [rosbag2_recorder]: Pausing recording.
+[run_bag-11] [INFO] [1796693675.286879893] [rosbag2_cpp]: Writing remaining messages from cache to the bag. It may take a while
+[rviz2-8] [INFO] [1796693675.288343529] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[run_bag-11] [INFO] [1796693675.302126138] [rosbag2_recorder]: Recording stopped
+[INFO] [closed_fingers-7]: process has finished cleanly [pid 189519]
+[run_bag-11] [INFO] [1796693675.800225754] [rosbag2_recorder]: Event publisher thread: Exited
+[INFO] [calibration_publisher-1]: process has finished cleanly [pid 189513]
+[observer-3] Warp 1.17.0 initialized:
+[observer-3]    CUDA Toolkit 12.9, Driver 13.0
+[observer-3]    Devices:
+[observer-3]      "cpu"      : "x86_64"
+[observer-3]      "cuda:0"   : "NVIDIA GeForce RTX 5070 Laptop GPU" (8 GiB, sm_120, mempool enabled)
+[observer-3]    Kernel cache:
+[observer-3]      /tmp/oarbots-fabric-audit-gpu/1.17.0
+[observer-3] Module newton._src.utils.mesh 92b663b load on device 'cpu' took 0.77 ms  (cached)
+[observer-3] Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.91 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.kernels 6e609e0 load on device 'cuda:0' took 4.79 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.collision.bvh.kernels eed0ece load on device 'cuda:0' took 0.98 ms  (cached)
+[observer-3]     Module newton._src.solvers.style3d.builder eb1b915 load on device 'cpu' took 0.14 ms  (cached)
+[observer-3]     Module newton._src.solvers.style3d.builder 013f25b load on device 'cuda:0' took 2.17 ms  (cached)
+[observer-3] SolverStyle3D::precompute() took 7.56 ms
+[observer-3] Module fabric_state_estimator.newton_backend ac93137 load on device 'cuda:0' took 0.40 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.linear_solver f457b3c load on device 'cuda:0' took 3.60 ms  (cached)
+[observer-3] Traceback (most recent call last):
+[observer-3]   File "/home/taha/ros2_colcon_ws/install/fabric_state_estimator/lib/fabric_state_estimator/observer", line 33, in <module>
+[observer-3]     sys.exit(load_entry_point('fabric-state-estimator==0.1.0', 'console_scripts', 'observer')())
+[observer-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/fabric_state_estimator/fabric_state_estimator/node.py", line 341, in main
+[observer-3]     rclpy.spin(node)
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[observer-3]     executor.spin_once()
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[observer-3]     self._spin_once_impl(timeout_sec)
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[observer-3]     handler, entity, node = self.wait_for_ready_callbacks(
+[observer-3]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[observer-3]     return next(self._cb_iter)
+[observer-3]            ^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 789, in _wait_for_ready_callbacks
+[observer-3]     wait_set.wait(timeout_nsec)
+[observer-3] KeyboardInterrupt
+[fusion-2] Traceback (most recent call last):
+[fusion-2]   File "/home/taha/ros2_colcon_ws/install/human_hand_tracking/lib/human_hand_tracking/fusion", line 33, in <module>
+[fusion-2]     sys.exit(load_entry_point('human-hand-tracking==0.1.0', 'console_scripts', 'fusion')())
+[fusion-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[fusion-2]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/human_hand_tracking/human_hand_tracking/node.py", line 214, in main
+[fusion-2]     rclpy.spin(node)
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[fusion-2]     executor.spin_once()
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[fusion-2]     self._spin_once_impl(timeout_sec)
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[fusion-2]     handler, entity, node = self.wait_for_ready_callbacks(
+[fusion-2]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[fusion-2]     return next(self._cb_iter)
+[fusion-2]            ^^^^^^^^^^^^^^^^^^^
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 789, in _wait_for_ready_callbacks
+[fusion-2]     wait_set.wait(timeout_nsec)
+[fusion-2] KeyboardInterrupt
+[INFO] [recorder-9]: process has finished cleanly [pid 189521]
+[parameter_bank-5] Warp 1.17.0 initialized:
+[parameter_bank-5]    CUDA Toolkit 12.9, Driver 13.0
+[parameter_bank-5]    Devices:
+[parameter_bank-5]      "cpu"      : "x86_64"
+[parameter_bank-5]      "cuda:0"   : "NVIDIA GeForce RTX 5070 Laptop GPU" (8 GiB, sm_120, mempool enabled)
+[parameter_bank-5]    Kernel cache:
+[parameter_bank-5]      /tmp/oarbots-fabric-audit-gpu/1.17.0
+[parameter_bank-5] Module newton._src.utils.mesh 92b663b load on device 'cpu' took 0.85 ms  (cached)
+[parameter_bank-5] Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.96 ms  (cached)
+[parameter_bank-5] Module newton._src.solvers.style3d.kernels 6e609e0 load on device 'cuda:0' took 1.39 ms  (cached)
+[parameter_bank-5] Module newton._src.solvers.style3d.collision.bvh.kernels eed0ece load on device 'cuda:0' took 0.99 ms  (cached)
+[parameter_bank-5]     Module newton._src.solvers.style3d.builder eb1b915 load on device 'cpu' took 0.19 ms  (cached)
+[parameter_bank-5]     Module newton._src.solvers.style3d.builder 013f25b load on device 'cuda:0' took 2.31 ms  (cached)
+[parameter_bank-5] SolverStyle3D::precompute() took 8.07 ms
+[parameter_bank-5] Module fabric_twin.cloth 2b29def load on device 'cuda:0' took 0.27 ms  (cached)
+[parameter_bank-5] Module capsule_cbf.newton_runtime 8379e06 load on device 'cuda:0' took 0.31 ms  (cached)
+[parameter_bank-5] Module newton._src.sim.collide f369c1a load on device 'cuda:0' took 0.66 ms  (cached)
+[parameter_bank-5] Module narrow_phase_primitive_write_contact_False_False_False 6b2fd5c load on device 'cuda:0' took 0.69 ms  (cached)
+[parameter_bank-5] Module newton._src.geometry.narrow_phase 3519ebf load on device 'cuda:0' took 0.67 ms  (cached)
+[parameter_bank-5] Module newton._src.geometry.kernels d546c9d load on device 'cuda:0' took 5.75 ms  (cached)
+[parameter_bank-5] Module newton._src.solvers.style3d.collision.bvh.kernels ebf1724 load on device 'cuda:0' took 0.78 ms  (cached)
+[parameter_bank-5] Module newton._src.solvers.style3d.collision.kernels f54ca9e load on device 'cuda:0' took 1.60 ms  (cached)
+[parameter_bank-5] Module newton._src.solvers.style3d.linear_solver f457b3c load on device 'cuda:0' took 1.29 ms  (cached)
+[parameter_bank-5] SolverStyle3D::precompute() took 4.62 ms
+[parameter_bank-5] SolverStyle3D::precompute() took 5.28 ms
+[parameter_bank-5] SolverStyle3D::precompute() took 3.86 ms
+[parameter_bank-5] SolverStyle3D::precompute() took 4.14 ms
+[ERROR] [fusion-2]: process has died [pid 189514, exit code -2, cmd '/home/taha/ros2_colcon_ws/install/human_hand_tracking/lib/human_hand_tracking/fusion --ros-args -r __node:=hand_fusion --params-file /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_202925/cell/fusion.yaml'].
+[INFO] [demo_markers-6]: process has finished cleanly [pid 189518]
+[twin-4] Warp 1.17.0 initialized:
+[twin-4]    CUDA Toolkit 12.9, Driver 13.0
+[twin-4]    Devices:
+[twin-4]      "cpu"      : "x86_64"
+[twin-4]      "cuda:0"   : "NVIDIA GeForce RTX 5070 Laptop GPU" (8 GiB, sm_120, mempool enabled)
+[twin-4]    Kernel cache:
+[twin-4]      /tmp/oarbots-fabric-audit-gpu/1.17.0
+[twin-4] Module newton._src.utils.mesh 92b663b load on device 'cpu' took 0.79 ms  (cached)
+[twin-4] Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 0.95 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.kernels 6e609e0 load on device 'cuda:0' took 4.85 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.collision.bvh.kernels eed0ece load on device 'cuda:0' took 0.98 ms  (cached)
+[twin-4]     Module newton._src.solvers.style3d.builder eb1b915 load on device 'cpu' took 0.13 ms  (cached)
+[twin-4]     Module newton._src.solvers.style3d.builder 013f25b load on device 'cuda:0' took 2.07 ms  (cached)
+[twin-4] SolverStyle3D::precompute() took 6.74 ms
+[twin-4] Module fabric_twin.cloth 2b29def load on device 'cuda:0' took 0.26 ms  (cached)
+[twin-4] Module capsule_cbf.newton_runtime 8379e06 load on device 'cuda:0' took 0.28 ms  (cached)
+[twin-4] Module newton._src.sim.collide f369c1a load on device 'cuda:0' took 0.58 ms  (cached)
+[twin-4] Module narrow_phase_primitive_write_contact_False_False_False 6b2fd5c load on device 'cuda:0' took 0.68 ms  (cached)
+[twin-4] Module newton._src.geometry.narrow_phase 3519ebf load on device 'cuda:0' took 0.84 ms  (cached)
+[twin-4] Module newton._src.geometry.kernels d546c9d load on device 'cuda:0' took 3.51 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.collision.bvh.kernels ebf1724 load on device 'cuda:0' took 0.75 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.collision.kernels f54ca9e load on device 'cuda:0' took 1.52 ms  (cached)
+[twin-4] Module newton._src.solvers.style3d.linear_solver f457b3c load on device 'cuda:0' took 1.35 ms  (cached)
+[twin-4] SolverStyle3D::precompute() took 4.49 ms
+[ERROR] [rviz2-8]: process has died [pid 189520, exit code -11, cmd '/opt/ros/jazzy/lib/rviz2/rviz2 -d /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-07_fabric_run/warmup_1_1_202925/cell/fabric_cell.rviz --ros-args -r __node:=fabric_cell_rviz'].
+[INFO] [twin_recorder-10]: process has finished cleanly [pid 189522]
+[INFO] [run_bag-11]: process has finished cleanly [pid 189523]
+[ERROR] [observer-3]: process has died [pid 189515, exit code -2, cmd '/home/taha/ros2_colcon_ws/install/fabric_state_estimator/lib/fabric_state_estimator/observer --ros-args -r __node:=fabric_state_estimator --params-file /tmp/launch_params_l_mqr3d4'].
+[INFO] [parameter_bank-5]: process has finished cleanly [pid 189517]
+[INFO] [twin-4]: process has finished cleanly [pid 189516]
