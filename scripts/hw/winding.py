@@ -111,6 +111,9 @@ def main():
     elif cmd == 'neutral':
         q = live_joints()
         for r in ROBOTS:
+            if r not in state:   # never assume untwisted: only `reset` (the operator's word) starts tracking
+                print(f'{r}: not tracked (fabric_run.sh winding reset once the cables are seen untwisted)')
+                continue
             if r in state:
                 u, k = turns(state, r, q[r])
                 if np.any(np.abs(k[list(CONTINUOUS)]) > .5):
