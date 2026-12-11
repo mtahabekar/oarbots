@@ -1,0 +1,242 @@
+{
+  "environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": null
+  },
+  "samples": 32,
+  "p50_p95": {
+    "workspace_ms": [
+      12.791,
+      17.392
+    ],
+    "evidence_ms": [
+      32.541,
+      49.883
+    ],
+    "total_ms": [
+      44.168,
+      62.832
+    ]
+  },
+  "signatures": {
+    "0": {
+      "digest": "fade144e84b6b0cbb591e7a5a500b23c5c8eab28f650d907e6bc7f4f1a1cecf2",
+      "depth_samples": 256,
+      "boundary_points": 236,
+      "depth_fraction": 0.03574627225240699
+    },
+    "1": {
+      "digest": "b00b42fa855957c9b3818a3a9402949f95237623d56a33ad625ba325a7692126",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12199793671826424
+    },
+    "2": {
+      "digest": "f9f2f93bd50927afeaed7e771a1ae2ff5a673338edb85cf4254fe9041a826a79",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.22695667580055587
+    },
+    "3": {
+      "digest": "c3d767f04de3727e52e4ccadb7ce32b9dcb2ea2c864210537694e0c232269bf5",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12335985029350556
+    }
+  },
+  "rows": [
+    {
+      "case": 0,
+      "workspace_ms": 10.117669000464957,
+      "evidence_ms": 34.857580998505,
+      "total_ms": 44.97524999896996
+    },
+    {
+      "case": 1,
+      "workspace_ms": 14.435905999562237,
+      "evidence_ms": 28.547040004923474,
+      "total_ms": 42.98294600448571
+    },
+    {
+      "case": 2,
+      "workspace_ms": 16.285853998851962,
+      "evidence_ms": 42.244110998581164,
+      "total_ms": 58.529964997433126
+    },
+    {
+      "case": 3,
+      "workspace_ms": 8.929506002459675,
+      "evidence_ms": 32.44929099309957,
+      "total_ms": 41.37879699555924
+    },
+    {
+      "case": 0,
+      "workspace_ms": 13.975447000120766,
+      "evidence_ms": 40.56294299516594,
+      "total_ms": 54.53838999528671
+    },
+    {
+      "case": 1,
+      "workspace_ms": 12.786731000232976,
+      "evidence_ms": 23.258836998138577,
+      "total_ms": 36.04556799837155
+    },
+    {
+      "case": 2,
+      "workspace_ms": 13.766242998826783,
+      "evidence_ms": 39.13230999751249,
+      "total_ms": 52.898552996339276
+    },
+    {
+      "case": 3,
+      "workspace_ms": 10.874911997234449,
+      "evidence_ms": 29.419159996905364,
+      "total_ms": 40.29407199413981
+    },
+    {
+      "case": 0,
+      "workspace_ms": 14.809238993620966,
+      "evidence_ms": 38.47344899986638,
+      "total_ms": 53.28268799348734
+    },
+    {
+      "case": 1,
+      "workspace_ms": 12.775991999660619,
+      "evidence_ms": 27.662130996759515,
+      "total_ms": 40.438122996420134
+    },
+    {
+      "case": 2,
+      "workspace_ms": 13.427363999653608,
+      "evidence_ms": 37.817500000528526,
+      "total_ms": 51.24486400018213
+    },
+    {
+      "case": 3,
+      "workspace_ms": 11.681290001433808,
+      "evidence_ms": 26.9923009982449,
+      "total_ms": 38.67359099967871
+    },
+    {
+      "case": 0,
+      "workspace_ms": 19.7259939959622,
+      "evidence_ms": 42.27461400296306,
+      "total_ms": 62.00060799892526
+    },
+    {
+      "case": 1,
+      "workspace_ms": 12.959320003574248,
+      "evidence_ms": 28.412031999323517,
+      "total_ms": 41.371352002897765
+    },
+    {
+      "case": 2,
+      "workspace_ms": 13.857552999979816,
+      "evidence_ms": 37.210686001344584,
+      "total_ms": 51.0682390013244
+    },
+    {
+      "case": 3,
+      "workspace_ms": 8.642998000141233,
+      "evidence_ms": 19.80872399872169,
+      "total_ms": 28.451721998862922
+    },
+    {
+      "case": 0,
+      "workspace_ms": 9.99721400148701,
+      "evidence_ms": 39.65205099666491,
+      "total_ms": 49.64926499815192
+    },
+    {
+      "case": 1,
+      "workspace_ms": 8.272762002889067,
+      "evidence_ms": 30.464547999144997,
+      "total_ms": 38.737310002034064
+    },
+    {
+      "case": 2,
+      "workspace_ms": 16.854148998390883,
+      "evidence_ms": 26.198979001492262,
+      "total_ms": 43.053127999883145
+    },
+    {
+      "case": 3,
+      "workspace_ms": 7.507016998715699,
+      "evidence_ms": 32.63344099832466,
+      "total_ms": 40.14045799704036
+    },
+    {
+      "case": 0,
+      "workspace_ms": 13.652317000378389,
+      "evidence_ms": 51.873053998860996,
+      "total_ms": 65.52537099923939
+    },
+    {
+      "case": 1,
+      "workspace_ms": 12.426692999724764,
+      "evidence_ms": 34.44182100065518,
+      "total_ms": 46.868514000379946
+    },
+    {
+      "case": 2,
+      "workspace_ms": 16.024213000491727,
+      "evidence_ms": 27.29284999804804,
+      "total_ms": 43.31706299853977
+    },
+    {
+      "case": 3,
+      "workspace_ms": 8.554450003430247,
+      "evidence_ms": 32.267413997033145,
+      "total_ms": 40.82186400046339
+    },
+    {
+      "case": 0,
+      "workspace_ms": 12.649243995838333,
+      "evidence_ms": 49.07579900464043,
+      "total_ms": 61.72504300047876
+    },
+    {
+      "case": 1,
+      "workspace_ms": 11.82053200318478,
+      "evidence_ms": 33.01565300353104,
+      "total_ms": 44.83618500671582
+    },
+    {
+      "case": 2,
+      "workspace_ms": 18.050026999844704,
+      "evidence_ms": 26.77858999959426,
+      "total_ms": 44.828616999438964
+    },
+    {
+      "case": 3,
+      "workspace_ms": 9.201378998113796,
+      "evidence_ms": 32.113968001795,
+      "total_ms": 41.3153469999088
+    },
+    {
+      "case": 0,
+      "workspace_ms": 12.977799997315742,
+      "evidence_ms": 50.869236001744866,
+      "total_ms": 63.84703599906061
+    },
+    {
+      "case": 1,
+      "workspace_ms": 12.794443005986977,
+      "evidence_ms": 33.37091799767222,
+      "total_ms": 46.1653610036592
+    },
+    {
+      "case": 2,
+      "workspace_ms": 15.648920998501126,
+      "evidence_ms": 26.504663997911848,
+      "total_ms": 42.153584996412974
+    },
+    {
+      "case": 3,
+      "workspace_ms": 11.122559997602366,
+      "evidence_ms": 32.38539199810475,
+      "total_ms": 43.50795199570712
+    }
+  ]
+}

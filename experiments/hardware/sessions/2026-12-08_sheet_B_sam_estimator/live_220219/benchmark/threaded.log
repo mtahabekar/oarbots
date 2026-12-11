@@ -1,0 +1,7 @@
+overhead initialized in 0.35s
+blue_wrist initialized in 0.07s
+silver_wrist initialized in 0.06s
+round 10: 224.1ms; tracking 194.2; CPU/wait 29.6
+round 20: 211.9ms; tracking 181.1; CPU/wait 30.5
+round 30: 209.4ms; tracking 179.4; CPU/wait 29.7
+{"optimized": false, "threaded": true, "initialisation_sec": {"overhead": 0.35009369299950777, "blue_wrist": 0.06729271400399739, "silver_wrist": 0.06163532699429197}, "frames_compared": 117, "min_reference_iou": 1.0, "mean_reference_iou": 1.0, "timing_p50_p95": {"round_ms": [211.32, 215.98], "preprocess_wait_ms": [30.26, 32.47], "tracking_ms": [180.83, 184.69]}, "peak_allocated_mib": 705.8134765625, "peak_reserved_mib": 890.0}

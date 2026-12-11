@@ -1,0 +1,137 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_fabric_run/live_193348",
+ "twin_vs_depth": {
+  "2": {
+   "points": 69459,
+   "median_mm": 7.2,
+   "mad_mm": 24.4,
+   "p95_abs_mm": 77.4,
+   "over_30mm": 0.418
+  },
+  "1": {
+   "points": 168826,
+   "median_mm": 0.6,
+   "mad_mm": 26.6,
+   "p95_abs_mm": 101.0,
+   "over_30mm": 0.448
+  },
+  "0": {
+   "points": 106030,
+   "median_mm": 9.1,
+   "mad_mm": 24.1,
+   "p95_abs_mm": 74.3,
+   "over_30mm": 0.415
+  }
+ },
+ "twin_vs_depth_map_mm": [
+  [
+   24,
+   12,
+   -36,
+   -9,
+   -90,
+   -52
+  ],
+  [
+   5,
+   -6,
+   -29,
+   -46,
+   27,
+   -106
+  ],
+  [
+   18,
+   -11,
+   -31,
+   -23,
+   15,
+   27
+  ],
+  [
+   22,
+   1,
+   -32,
+   -31,
+   -8,
+   20
+  ],
+  [
+   17,
+   30,
+   -2,
+   -24,
+   3,
+   19
+  ],
+  [
+   23,
+   42,
+   20,
+   3,
+   25,
+   36
+  ]
+ ],
+ "estimate_vs_depth": {
+  "1": {
+   "points": 159923,
+   "median_mm": -10.6,
+   "mad_mm": 12.3,
+   "p95_abs_mm": 115.6,
+   "over_30mm": 0.259
+  },
+  "0": {
+   "points": 107075,
+   "median_mm": 0.9,
+   "mad_mm": 7.1,
+   "p95_abs_mm": 32.6,
+   "over_30mm": 0.06
+  },
+  "2": {
+   "points": 70636,
+   "median_mm": -1.2,
+   "mad_mm": 6.5,
+   "p95_abs_mm": 34.9,
+   "over_30mm": 0.065
+  }
+ },
+ "estimate_edge_strain_p95": 0.072,
+ "clearance_all_frames": {
+  "frames": 1981,
+  "twin_min_m": -0.042,
+  "real_p5_m": -0.08,
+  "real_min_m": -0.108,
+  "real_minus_twin_median_m": 0.016,
+  "real_minus_twin_p5_m": -0.068
+ },
+ "clearance_commands_on": {
+  "frames": 1801,
+  "twin_min_m": -0.042,
+  "real_p5_m": -0.081,
+  "real_min_m": -0.108,
+  "real_minus_twin_median_m": 0.017,
+  "real_minus_twin_p5_m": -0.07,
+  "frames_real_below_zero": 381,
+  "frames_with_depth_inside_prism": 328,
+  "note": "real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact"
+ },
+ "clearance_moving": {
+  "seconds": 76.0,
+  "frames": 995,
+  "twin_min_m": -0.042,
+  "real_p5_m": -0.083,
+  "real_min_m": -0.108,
+  "real_minus_twin_median_m": -0.023,
+  "real_minus_twin_p5_m": -0.078,
+  "frames_real_below_zero": 381,
+  "frames_real_within_margin": 705,
+  "margin_m": 0.095,
+  "frames_with_depth_inside_prism": 328,
+  "note": "deadman on and commands on (auto_start.log, 1 s resolution)"
+ },
+ "estimate_clearance_commands_on": {
+  "p5_m": -0.11,
+  "minus_twin_median_m": 0.073
+ }
+}

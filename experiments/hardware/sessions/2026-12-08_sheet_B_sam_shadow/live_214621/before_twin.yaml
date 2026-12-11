@@ -1,0 +1,50 @@
+header:
+  stamp:
+    sec: 1796784443
+    nanosec: 613264414
+  frame_id: ''
+status:
+- level: "\x01"
+  name: /fabric_twin
+  message: waiting for left hand, right hand
+  hardware_id: fabric_twin
+  values:
+  - key: fault
+    value: waiting for left hand, right hand
+  - key: commands_enabled
+    value: 'False'
+  - key: warmup_only
+    value: 'False'
+  - key: frame
+    value: '0'
+  - key: cbf_enabled
+    value: 'True'
+  - key: stretch_guard_enabled
+    value: 'True'
+  - key: command_mode
+    value: shadow
+  - key: virtual_collision
+    value: 'False'
+  - key: material
+    value: '{"version": 0, "bend": 1.0, "shear": 1.0}'
+  - key: skipped_frames
+    value: '0'
+  - key: stale_grip_frames
+    value: '0'
+  - key: replaced
+    value: '0'
+  - key: warmup
+    value: idle
+  - key: warmup_profile
+    value: insets [0.04, 0.08] m, narrow 8 cm, lift 6 cm, shift 8 cm, hands up 25 cm, hands down 25 cm, hands toward 25 cm, hands together ...
+  - key: warmup_aborted
+    value: ''
+  - key: spawns
+    value: '0'
+  - key: spawned
+    value: 'False'
+  - key: warmup_duration_sec
+    value: '194.33'
+  - key: warmup_plan
+    value: '[[3.0, 4.33, "slack 4 cm"], [9.33, 10.67, "slack 8 cm"], [15.67, 18.33, "narrow 8 cm"], [23.33, 26.0, "back"], [31.0, 33.0, "lif...'
+---

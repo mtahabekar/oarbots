@@ -1,0 +1,222 @@
+{
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+  "torch": "2.11.0+cu130",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "peak_memory_mib": 501.7,
+  "prompts": {
+    "overhead": {
+      "points": [
+        [
+          1150,
+          400
+        ],
+        [
+          1290,
+          405
+        ],
+        [
+          1180,
+          515
+        ],
+        [
+          1545,
+          420
+        ],
+        [
+          1490,
+          625
+        ],
+        [
+          970,
+          640
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        1000,
+        300,
+        1440,
+        730
+      ]
+    },
+    "blue_wrist": {
+      "points": [
+        [
+          660,
+          750
+        ],
+        [
+          1320,
+          590
+        ],
+        [
+          1650,
+          920
+        ],
+        [
+          760,
+          455
+        ],
+        [
+          790,
+          260
+        ],
+        [
+          210,
+          560
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        400,
+        230,
+        1920,
+        1080
+      ]
+    },
+    "silver_wrist": {
+      "points": [
+        [
+          180,
+          600
+        ],
+        [
+          550,
+          820
+        ],
+        [
+          1000,
+          900
+        ],
+        [
+          1000,
+          200
+        ],
+        [
+          1650,
+          600
+        ],
+        [
+          1680,
+          130
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        0,
+        200,
+        1380,
+        1080
+      ]
+    }
+  },
+  "results": [
+    {
+      "camera": "overhead",
+      "frame": "overhead/overhead_20261208_210144/frame_000_color.png",
+      "mask_pixels": 61627,
+      "model_predicted_iou": 0.93359375,
+      "elapsed_ms": 331.2
+    },
+    {
+      "camera": "overhead",
+      "frame": "overhead/overhead_20261208_210144/frame_001_color.png",
+      "mask_pixels": 64515,
+      "model_predicted_iou": 0.93359375,
+      "elapsed_ms": 40.06
+    },
+    {
+      "camera": "overhead",
+      "frame": "overhead/overhead_20261208_210144/frame_002_color.png",
+      "mask_pixels": 58881,
+      "model_predicted_iou": 0.9296875,
+      "elapsed_ms": 37.23
+    },
+    {
+      "camera": "overhead",
+      "frame": "overhead/overhead_20261208_210144/frame_003_color.png",
+      "mask_pixels": 42209,
+      "model_predicted_iou": 0.8359375,
+      "elapsed_ms": 35.69
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": "blue_wrist/blue_wrist_20261208_210142/frame_000_color.png",
+      "mask_pixels": 825402,
+      "model_predicted_iou": 0.984375,
+      "elapsed_ms": 33.14
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": "blue_wrist/blue_wrist_20261208_210142/frame_001_color.png",
+      "mask_pixels": 808382,
+      "model_predicted_iou": 0.984375,
+      "elapsed_ms": 39.09
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": "blue_wrist/blue_wrist_20261208_210142/frame_002_color.png",
+      "mask_pixels": 842357,
+      "model_predicted_iou": 0.984375,
+      "elapsed_ms": 36.01
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": "blue_wrist/blue_wrist_20261208_210142/frame_003_color.png",
+      "mask_pixels": 950133,
+      "model_predicted_iou": 0.97265625,
+      "elapsed_ms": 39.61
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": "silver_wrist/silver_wrist_20261208_210143/frame_000_color.png",
+      "mask_pixels": 766935,
+      "model_predicted_iou": 0.984375,
+      "elapsed_ms": 37.26
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": "silver_wrist/silver_wrist_20261208_210143/frame_001_color.png",
+      "mask_pixels": 750265,
+      "model_predicted_iou": 0.9765625,
+      "elapsed_ms": 44.59
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": "silver_wrist/silver_wrist_20261208_210143/frame_002_color.png",
+      "mask_pixels": 887734,
+      "model_predicted_iou": 0.9609375,
+      "elapsed_ms": 37.08
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": "silver_wrist/silver_wrist_20261208_210143/frame_003_color.png",
+      "mask_pixels": 494913,
+      "model_predicted_iou": 0.9375,
+      "elapsed_ms": 36.32
+    }
+  ],
+  "note": "Model score is its own estimate, not measured IoU. Prompted static images only; no held-out validation."
+}

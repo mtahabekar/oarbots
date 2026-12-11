@@ -1,0 +1,239 @@
+{
+  "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "prompts": {
+    "overhead": {
+      "points": [
+        [
+          1150,
+          400
+        ],
+        [
+          1290,
+          405
+        ],
+        [
+          1180,
+          515
+        ],
+        [
+          1545,
+          420
+        ],
+        [
+          1490,
+          625
+        ],
+        [
+          970,
+          640
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        1000,
+        300,
+        1440,
+        730
+      ]
+    },
+    "blue_wrist": {
+      "points": [
+        [
+          660,
+          750
+        ],
+        [
+          1320,
+          590
+        ],
+        [
+          1650,
+          920
+        ],
+        [
+          760,
+          455
+        ],
+        [
+          790,
+          260
+        ],
+        [
+          210,
+          560
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        400,
+        230,
+        1920,
+        1080
+      ]
+    },
+    "silver_wrist": {
+      "points": [
+        [
+          180,
+          600
+        ],
+        [
+          550,
+          820
+        ],
+        [
+          1000,
+          900
+        ],
+        [
+          1000,
+          200
+        ],
+        [
+          1650,
+          600
+        ],
+        [
+          1680,
+          130
+        ]
+      ],
+      "labels": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "box": [
+        0,
+        200,
+        1380,
+        1080
+      ]
+    }
+  },
+  "initialisation": {
+    "overhead": {
+      "seconds": 0.87,
+      "frames": 10
+    },
+    "blue_wrist": {
+      "seconds": 0.304,
+      "frames": 10
+    },
+    "silver_wrist": {
+      "seconds": 0.616,
+      "frames": 11
+    }
+  },
+  "inference_ms_p50_p95_p99": {
+    "overhead": [
+      52.27,
+      102.7,
+      128.29
+    ],
+    "blue_wrist": [
+      47.03,
+      55.62,
+      56.01
+    ],
+    "silver_wrist": [
+      46.93,
+      54.34,
+      54.51
+    ]
+  },
+  "three_view_inference_ms_p50_p95_p99": [
+    151.9,
+    189.8,
+    203.92
+  ],
+  "cycles": [
+    {
+      "index": 0,
+      "views": 3,
+      "inference_ms": 31.689,
+      "wall_including_save_ms": 190.678
+    },
+    {
+      "index": 1,
+      "views": 3,
+      "inference_ms": 207.455,
+      "wall_including_save_ms": 367.438
+    },
+    {
+      "index": 2,
+      "views": 3,
+      "inference_ms": 114.853,
+      "wall_including_save_ms": 387.471
+    },
+    {
+      "index": 3,
+      "views": 3,
+      "inference_ms": 124.897,
+      "wall_including_save_ms": 301.471
+    },
+    {
+      "index": 4,
+      "views": 3,
+      "inference_ms": 136.102,
+      "wall_including_save_ms": 348.237
+    },
+    {
+      "index": 5,
+      "views": 3,
+      "inference_ms": 143.86,
+      "wall_including_save_ms": 297.054
+    },
+    {
+      "index": 6,
+      "views": 3,
+      "inference_ms": 151.896,
+      "wall_including_save_ms": 308.048
+    },
+    {
+      "index": 7,
+      "views": 3,
+      "inference_ms": 157.212,
+      "wall_including_save_ms": 305.476
+    },
+    {
+      "index": 8,
+      "views": 3,
+      "inference_ms": 163.321,
+      "wall_including_save_ms": 314.017
+    },
+    {
+      "index": 9,
+      "views": 3,
+      "inference_ms": 160.213,
+      "wall_including_save_ms": 312.521
+    },
+    {
+      "index": 10,
+      "views": 1,
+      "inference_ms": 54.554,
+      "wall_including_save_ms": 116.628
+    }
+  ],
+  "peak_gpu_allocated_mib": 730.0,
+  "peak_gpu_reserved_mib": 940.0,
+  "note": "First-frame prompts only. Offline decoded/preloaded frames; excludes camera/ROS transfer and twin/estimator load. No accuracy ground truth."
+}

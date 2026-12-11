@@ -1,0 +1,24 @@
+== SAM 1/4 relay + observation adapter on each camera host (age limit 0.35 s)
+== SAM 2/4 tracker warm-up on the laptop GPU (about a minute)
+== SAM 3/4 first images (hands-free; operator holds the sheet)
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. Picture in 20 seconds.
+   3
+   2
+   1
+== SAM: Picture taken. Keep holding still while it is checked.
+  overhead      FAIL score 0.61 fill 27% spill 2%  (score 0.61 < 0.9; 1 green point(s) off the mask; fills 27% of the box < 30%)
+  blue_wrist    FAIL score 0.91 fill 52% spill 0%  (1 green point(s) off the mask)
+  silver_wrist  FAIL score 0.81 fill 44% spill 0%  (score 0.81 < 0.9)
+PROMPT CHECK FAIL
+== SAM: Sheet not found where expected. Hold it up and open between the robots, tags visible.
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. Picture in 10 seconds.
+   3
+   2
+   1
+== SAM: Picture taken. Keep holding still while it is checked.
+  overhead      FAIL score 0.74 fill 23% spill 0%  (score 0.74 < 0.9; 1 green point(s) off the mask; fills 23% of the box < 30%)
+  blue_wrist    FAIL score 0.87 fill 46% spill 0%  (score 0.87 < 0.9; 1 green point(s) off the mask)
+  silver_wrist  FAIL score 0.80 fill 37% spill 0%  (score 0.80 < 0.9)
+PROMPT CHECK FAIL
+== SAM: Sheet not found where expected. Hold it up and open between the robots, tags visible.
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. Picture in 10 seconds.

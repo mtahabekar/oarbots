@@ -1,0 +1,17 @@
+== SAM 1/4 relay + observation adapter on each camera host (age limit 0.35 s)
+== SAM 2/4 tracker warm-up on the laptop GPU (about a minute)
+grep: /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/live_100703/sam/tracker.log: No such file or directory
+== SAM 3/4 first images (hands-free; operator holds the sheet)
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. Picture in 20 seconds.
+   3
+   2
+   1
+== SAM: Picture taken. Keep holding still while it is checked.
+  overhead      ok   score 0.95 fill 47% spill 0%
+  blue_wrist    ok   score 0.96 fill 62% spill 0%
+  silver_wrist  ok   score 0.98 fill 74% spill 0%
+PROMPT CHECK PASS
+== SAM: Segmentation running. Keep holding the sheet; the twin starts next.
+== SAM 4/4 waiting for SAM observations from all three cameras
+  SAM observations: {'overhead': 5, 'blue_wrist': 5, 'silver_wrist': 5}
+SAM observations flowing from all three cameras

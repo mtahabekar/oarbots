@@ -1,0 +1,36 @@
+== SAM 1/4 relay + observation adapter on each camera host (age limit 0.35 s)
+== SAM 2/4 tracker warm-up on the laptop GPU (about a minute)
+== SAM 3/4 first images (hands-free; operator holds the sheet)
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. Picture in 20 seconds.
+   3
+   2
+   1
+== SAM: Picture taken. Keep holding still while it is checked.
+  overhead      FAIL score 0.45 fill 25% spill 0%  (score 0.45 < 0.9; 2 green point(s) off the mask; fills 25% of the box < 30%)
+  blue_wrist    ok   score 0.95 fill 32% spill 0%
+  silver_wrist  FAIL score 0.67 fill 33% spill 0%  (score 0.67 < 0.9; 1 green point(s) off the mask)
+PROMPT CHECK FAIL
+== SAM: Sheet not found where expected. Hold it up and open between the robots, tags visible.
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. Picture in 10 seconds.
+   3
+   2
+   1
+== SAM: Picture taken. Keep holding still while it is checked.
+  overhead      FAIL score 0.59 fill 29% spill 0%  (score 0.59 < 0.9; 1 green point(s) off the mask; fills 29% of the box < 30%)
+  blue_wrist    FAIL score 0.50 fill 19% spill 0%  (score 0.50 < 0.9; fills 19% of the box < 30%)
+  silver_wrist  FAIL score 0.73 fill 49% spill 0%  (score 0.73 < 0.9)
+PROMPT CHECK FAIL
+== SAM: Sheet not found where expected. Hold it up and open between the robots, tags visible.
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. Picture in 10 seconds.
+   3
+   2
+   1
+== SAM: Picture taken. Keep holding still while it is checked.
+  overhead      ok   score 0.95 fill 48% spill 0%
+  blue_wrist    ok   score 0.99 fill 68% spill 0%
+  silver_wrist  ok   score 0.98 fill 79% spill 0%
+PROMPT CHECK PASS
+== SAM: Segmentation running. Keep holding the sheet; the twin starts next.
+== SAM 4/4 waiting for SAM observations from all three cameras
+  SAM observations: {'overhead': 5, 'blue_wrist': 6, 'silver_wrist': 5}
+SAM observations flowing from all three cameras

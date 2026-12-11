@@ -1,0 +1,347 @@
+diff --git a/scripts/hw/fabric_run.sh b/scripts/hw/fabric_run.sh
+index 26a87d6..01d3b27 100755
+--- a/scripts/hw/fabric_run.sh
++++ b/scripts/hw/fabric_run.sh
+@@ -21,9 +21,9 @@
+ #                                       starts the twin (commands off) in the background, then switches commands
+ #                                       on and arms the bridges at the FIRST DEADMAN PRESS once the twin is
+ #                                       ready; speaks what happens (scripts/hw/auto_start.py). Ctrl+C: commands
+-#                                       off, bridges disarmed, twin stopped, run saved and reviewed, cable winding
+-#                                       updated, then both arms back to the start pose without the deadman (a press
+-#                                       stops it; wound wrists unwind). Same after twin / warmup-twin. NO_RETURN=1 skips it
++#                                       off, bridges disarmed, twin stopped, run saved and reviewed, then both arms
++#                                       back to the start pose without the deadman (a press stops it). Same after
++#                                       twin / warmup-twin. NO_RETURN=1 skips it
+ #   fabric_run.sh obstacle background   refresh the reusable empty-work-area reference from all three cameras
+ #                                       at the grasp pose (sheet off or held away, nobody in view)
+ #   fabric_run.sh obstacle detect [name] [detector options]   reuse the saved background with the object placed,
+@@ -71,8 +71,6 @@
+ #                                       uses or records, clocks, perception's remaining time; restarts what is down
+ #                                       (restart <robot>, nuc/tablet session, perception, bridges, clocks --fix), measures
+ #                                       again; still down = no run (scripts/hw/preflight.py)
+-#   fabric_run.sh winding [show|reset|update <run>|replay <runs>]   wrist cable turns (scripts/hw/winding.py); start_pose
+-#                                       unwinds a wound arm the way it came; reset only with the cables seen untwisted
+ #   fabric_run.sh run-check <run>...    was the run done properly: PASS/FAIL with reasons (scripts/hw/run_check.py; go
+ #                                       runs it at the end and says the verdict)
+ #   fabric_run.sh check                 read-only readiness: arms vs grasp and box, fingers, guards (state, joint
+@@ -241,13 +239,11 @@ save_run() {
+             && echo "Audit: $run/audit.json" || echo "Audit failed: $run/audit.log" >&2
+ }
+ 
+-# After every run (go, twin, warmup-twin; user 2026-12-08): the cable turns from the run's joint_states, then both arms
+-# back to the run's start pose WITHOUT the deadman (user 2026-12-08; deadman off, a press stops it), one at a time,
+-# unwinding the way they came (scripts/hw/winding.py).
++# After every run (go, twin, warmup-twin; user 2026-12-08): both arms back to the run's start pose WITHOUT the deadman
++# (deadman off, a press stops it), one at a time, the shortest way (user 2026-12-08: no cable-turn tracking).
+ # NO_RETURN=1 leaves the arms where they are.
+ return_to_pose() {
+         local run="$1" pose="$2"
+-        python3 "$here/winding.py" update "$run" 2>&1 | sed 's/^/  winding: /'
+         [ "${NO_RETURN:-0}" = 1 ] && { echo "NO_RETURN=1: arms left where they are"; return 0; }
+         spd-say -r -10 "Arms going back to the start pose. Deadman off; press it to stop." >/dev/null 2>&1
+         "$here/start_pose.sh" --pose "$pose" --no-deadman || echo "Return to the start pose did not finish: fabric_run.sh start-pose" >&2
+@@ -700,7 +696,6 @@ REC
+     preflight) preflight ;;
+     run-check) offline_env; ~/venvs/fabric_ros/bin/python "$here/run_check.py" "${@:?run-check <run_dir> [...]}" ;;   # PASS/FAIL per run (go runs it at the end)   # what twin, go and warmup-twin run first; fixes what is down
+     save) save_run "${1:?save <run_dir>}" ;;
+-    winding) python3 "$here/winding.py" "${@:-show}" ;;   # show | reset (arms at start pose, cables untwisted) | update <run> | replay <runs>
+     check)
+         ros_env; python3 "$here/cell_check.py"
+         echo "== perception (latest run on each camera host)"
+diff --git a/scripts/hw/run_check.py b/scripts/hw/run_check.py
+index edfaaf9..a2c25bf 100644
+--- a/scripts/hw/run_check.py
++++ b/scripts/hw/run_check.py
+@@ -12,7 +12,8 @@ Checks, each from the run's own logs and recordings:
+     limit relaxes often while the force stays under it (live_151229: 21 % relaxed, 0.9 % of the time above).
+   - CBF strain rows (STRAIN=on): the strain measure above its limit for at most 2 % of the motion, and the learned
+     strain margin below the limit (8 Dec morning: margin 3.8-5.7 x the 2 % placeholder, rows infeasible)
+-  - an exclude note (note.txt) is reported as FAIL
++  - an exclude note (note.txt) is reported as FAIL; a keep note (note.txt "keep: <why>", the user's decision for that run)
++    turns every failure into a note: the run counts, the reasons stay visible
+ Writes run_check.txt into the run folder.
+ """
+ import contextlib
+@@ -111,6 +112,9 @@ def check(run):
+                 fails.append(line + ' (margin at or above the limit: rows infeasible)')
+             else:
+                 notes.append(line)
++    if note.startswith('keep:'):
++        notes = [f'kept ({note[5:].strip()}): {f}' for f in fails] + notes
++        fails = []
+     return cond, motion, fails, notes
+ 
+ 
+@@ -118,7 +122,7 @@ def main():
+     for arg in sys.argv[1:]:
+         run = Path(arg).resolve()
+         cond, motion, fails, notes = check(run)
+-        keys = ('TWIN', 'CBF', 'GUARD', 'FORCE', 'FORCE_LIMIT_N', 'NUDGE')
++        keys = ('TWIN', 'CBF', 'GUARD', 'FORCE', 'FORCE_LIMIT_N', 'STRAIN', 'NUDGE')
+         lines = [f'== {run.name}: {"PASS" if not fails else "FAIL"}  ' + ' '.join(f'{k}={cond.get(k, "")}' for k in keys)
+                  + f'  motion {motion:.0f} s']
+         lines += [f'   FAIL  {f}' for f in fails] + [f'   note  {n}' for n in notes]
+diff --git a/scripts/hw/start_pose.sh b/scripts/hw/start_pose.sh
+index 29c77ec..a3974c7 100755
+--- a/scripts/hw/start_pose.sh
++++ b/scripts/hw/start_pose.sh
+@@ -59,24 +59,6 @@ fi
+ offsets="$(python3 "$here/cell_check.py" --arm-offsets --pose "$pose")" || exit 1
+ echo "$offsets" | sed 's/^/  off the start pose (largest joint, deg): /'
+ if echo "$offsets" | grep -q none; then echo "No joint states from an arm: is its session running? (cell_up.sh)" >&2; exit 1; fi
+-# Cable winding (8 Dec 2026, scripts/hw/winding.py): the driver reports joints 1, 4, 5, 6 wrapped to +-180 deg, so an
+-# arm a whole turn wound looks at the start pose. An arm half a turn or more from untwisted moves too, the way it came.
+-declare -A wound=() unwrapped=()
+-for r in blue silver; do
+-    turns="$(python3 "$here/winding.py" max-turns "$r" 2>/dev/null)"
+-    if [ "$turns" = unknown ] || [ -z "$turns" ]; then
+-        echo "  $r winding: NOT TRACKED. Look at the wrist cables; if untwisted at the start pose: fabric_run.sh winding reset" >&2
+-        unwrapped[$r]=""
+-    else
+-        unwrapped[$r]="--unwrapped $(python3 "$here/winding.py" unwrapped "$r")"
+-        echo "  $r winding: $turns turns from untwisted (largest of joints 1/4/5/6)"
+-        awk -v t="$turns" 'BEGIN {exit !(t >= .5)}' && wound[$r]=1
+-    fi
+-done
+-if [ ${#wound[@]} -gt 0 ]; then
+-    offsets="$(echo "$offsets" | awk -v w=" ${!wound[*]} " 'index(w, " " $1 " ") {$2 = 999} {print}')"
+-    say "Cables wound on ${!wound[*]}: the start pose unwinds them."
+-fi
+ if [ $force = 0 ] && echo "$offsets" | awk -v t="$tol" '$2 > t {bad=1} END {exit bad}'; then
+     echo "Both arms at the start pose (within $tol deg)."; exit 0
+ fi
+@@ -92,7 +74,7 @@ for r in blue silver; do scripts/hw/lab.sh session "$r" exec systemctl --user st
+ restart_bridges() { for b in blue silver; do scripts/hw/lab.sh session "$b" start-cell-bridge "/home/oarbot_$b/fabric_ws/experiments/hardware/cell" >/dev/null 2>&1; done; }
+ preflight() {  # preflight <robot>: prints the clearance to the other arm (m); fails if MoveIt or the 15 cm check fails
+     local out
+-    out="$(scripts/hw/lab.sh session "$1" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$1" --to ${target[$1]} ${unwrapped[$1]} --check-only 2>&1 | grep -E 'Preflight|ABORT')"
++    out="$(scripts/hw/lab.sh session "$1" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$1" --to ${target[$1]} --check-only 2>&1 | grep -E 'Preflight|ABORT')"
+     echo "  $1 preflight: $(sed -E 's/.*"joint_change_deg": (\[[^]]*\]).*"closest_to_other_arm_m": ([0-9.]*).*/joint change \1 deg, other arm \2 m away/' <<< "$out")" >&2
+     if ! grep -q 'Preflight passed' <<< "$out" || grep -q ABORT <<< "$out"; then say "Start pose: $1 failed its check" >&2; return 1; fi
+     sed -E 's/.*"closest_to_other_arm_m": ([0-9.]*).*/\1/' <<< "$out"
+@@ -101,7 +83,7 @@ move_arm() {  # move_arm <robot>: deadman-supervised move of one arm; fails on a
+     local r="$1" name="${1^}" pid told=0
+     if [ -n "$nodead" ]; then say "Moving $name back to the start pose. Press the deadman to stop."
+     else say "Moving $name only. Press the deadman once to start. Press again to stop."; fi
+-    scripts/hw/lab.sh session "$r" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$r" --to ${target[$r]} ${unwrapped[$r]} $nodead --wait 600 > "$state/start_pose_$r.log" 2>&1 &
++    scripts/hw/lab.sh session "$r" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$r" --to ${target[$r]} $nodead --wait 600 > "$state/start_pose_$r.log" 2>&1 &
+     pid=$!
+     while kill -0 "$pid" 2>/dev/null; do
+         if [ $told = 0 ] && [ -z "$nodead" ] && grep -q Arrived "$state/start_pose_$r.log" 2>/dev/null; then say "$name at the start pose. Press the deadman once to end."; told=1; fi
+@@ -130,7 +112,6 @@ offsets="$(python3 "$here/cell_check.py" --arm-offsets --pose "$pose")" || {
+     say "Could not verify the start pose"; exit 1; }
+ echo "$offsets" | sed 's/^/  now off the start pose (deg): /'
+ if echo "$offsets" | awk -v t="$tol" '$2 == "none" || $2 > t {bad=1} END {exit bad}'; then
+-    python3 "$here/winding.py" neutral 2>&1 | sed 's/^/  winding: /'
+     say "Start pose reached"; exit 0
+ fi
+ say "An arm is still off the start pose"; exit 1
+diff --git a/scripts/hw/warmup_auto.py b/scripts/hw/warmup_auto.py
+index f69f632..9b2f6c0 100755
+--- a/scripts/hw/warmup_auto.py
++++ b/scripts/hw/warmup_auto.py
+@@ -418,7 +418,10 @@ def one_run(node, material, index, total, attempt=1):
+         run = REPO / 'experiments/hardware/sessions' / f'{day}_fabric_run' / name
+         log(f'run {index}/{total}: MATERIAL="{material}" -> {run}')
+         subprocess.Popen(['bash', RUN_SH, 'warmup-twin', str(run)],
+-                         env=dict(os.environ, MATERIAL=material, **({'NOMINAL': '1'} if material.split() == ['1', '1'] else {})),
++                         # NO_RETURN: no unattended return to the start pose when stop-twin ends this launch; the
++                         # warm-up's robot steps come back themselves and the next run may already be starting
++                         env=dict(os.environ, MATERIAL=material, NO_RETURN='1',
++                                  **({'NOMINAL': '1'} if material.split() == ['1', '1'] else {})),
+                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                          start_new_session=True)
+         node.twin = {}
+diff --git a/scripts/hw/winding.py b/scripts/hw/winding.py
+deleted file mode 100644
+index fa35a64..0000000
+--- a/scripts/hw/winding.py
++++ /dev/null
+@@ -1,187 +0,0 @@
+-#!/usr/bin/env python3
+-"""Wrist cable winding: each arm's true (unwrapped) joint angles, tracked across runs (fabric_run.sh winding ...).
+-
+-Why (8 Dec 2026): the Kinova driver publishes joints 1, 4, 5, 6 normalised to +-180 deg (kinova-ros2
+-kinova_arm.cpp: angles::normalize_angle). Near the wrist singularity (joint 5 ~ 0) joints 4 and 6 counter-rotate:
+-in live_155534 Blue's joint 4 turned +390 deg and joint 6 -402 deg while the gripper kept its orientation, a full
+-turn of cable twist that the wrapped angles do not show. The start-pose move then took the shortest wrapped path:
+-it left the twist in, and from more than 180 deg away it spun further the same way.
+-
+-State: /home/taha/fabric_hw_data/winding.json, per robot the unwrapped joint angles (rad) and the reported angles
+-they belong to. The neutral (untwisted) winding is the one where the unwrapped angles equal the reported ones at
+-the start pose (grasp.yaml), set by `reset` after the operator has checked that the cables are not twisted.
+-  reset              both arms at the start pose with untwisted cables: unwrapped := reported (live)
+-  update <run>       add a run's motion from its bag (/oarbot_<robot>/joint_states at 50 Hz, unwrapped)
+-  neutral            after a start-pose move that unwound: unwrapped := reported (live)
+-  show               turns per joint now (live reported vs tracked), exit 1 if any arm is a turn or more off
+-  unwrapped <robot>  the six unwrapped angles now (rad), for grasp_joints.py --unwrapped
+-  max-turns <robot>  the largest |turns| from untwisted over joints 1/4/5/6 now ("unknown" without a state)
+-  replay <run>...    estimate the winding after a sequence of runs from neutral, each followed by a shortest-path
+-                     start pose (the behaviour before this fix); does not change the state
+-"""
+-import json
+-import math
+-import sys
+-import time
+-from pathlib import Path
+-
+-import numpy as np
+-
+-STATE = Path('/home/taha/fabric_hw_data/winding.json')
+-STORE = Path('/home/taha/fabric_hw_data')
+-ROBOTS = ('blue', 'silver')
+-CONTINUOUS = (0, 3, 4, 5)   # joints 1, 4, 5, 6 (grasp_joints.py)
+-TAU = 2*math.pi
+-
+-
+-def load():
+-    return json.loads(STATE.read_text()) if STATE.exists() else {}
+-
+-
+-def save(state):
+-    STATE.write_text(json.dumps(state, indent=1))
+-
+-
+-def live_joints(seconds=4.):
+-    import rclpy
+-    from rclpy.node import Node
+-    from sensor_msgs.msg import JointState
+-    rclpy.init()
+-    node, q = Node('winding'), {}
+-    for r in ROBOTS:
+-        node.create_subscription(JointState, f'/oarbot_{r}/joint_states', lambda m, r=r: q.__setitem__(r, list(m.position[:6])), 10)
+-    end = time.time()+seconds
+-    while time.time() < end and len(q) < 2:
+-        rclpy.spin_once(node, timeout_sec=.05)
+-    node.destroy_node()
+-    rclpy.shutdown()
+-    missing = [r for r in ROBOTS if r not in q]
+-    if missing:
+-        sys.exit(f'winding: no joint states from {missing}')
+-    return {r: np.array(v) for r, v in q.items()}
+-
+-
+-def carry(unwrapped, reported_now):
+-    """Unwrapped angles for a new reported reading, continuing a tracked state (nearest turn per joint)."""
+-    u = np.array(reported_now, float)
+-    for j in CONTINUOUS:
+-        u[j] += TAU*round((unwrapped[j]-reported_now[j])/TAU)
+-    return u
+-
+-
+-def turns(state, robot, reported):
+-    s = state[robot]
+-    u = carry(np.array(s['unwrapped']), np.array(reported))
+-    neutral = np.array(s['neutral'])
+-    return u, (u-neutral)/TAU
+-
+-
+-def bag_joints(run):
+-    import rosbag2_py
+-    from rclpy.serialization import deserialize_message
+-    from sensor_msgs.msg import JointState
+-    bag = STORE/f'{run.parent.name}_{run.name}'/'bag'
+-    if not bag.exists():
+-        bag = run/'bag'
+-    reader = rosbag2_py.SequentialReader()
+-    reader.open(rosbag2_py.StorageOptions(uri=str(bag), storage_id=''), rosbag2_py.ConverterOptions('', ''))
+-    reader.set_filter(rosbag2_py.StorageFilter(topics=[f'/oarbot_{r}/joint_states' for r in ROBOTS]))
+-    out = {r: [] for r in ROBOTS}
+-    while reader.has_next():
+-        topic, raw, _ = reader.read_next()
+-        out[topic.split('/')[1][len('oarbot_'):]].append(deserialize_message(raw, JointState).position[:6])
+-    return {r: np.array(v) for r, v in out.items() if len(v)}
+-
+-
+-def motion(q):
+-    """Unwrapped change from the first to the last sample; joints step < 3 deg per 20 ms sample."""
+-    return np.unwrap(q, axis=0)[-1]-np.unwrap(q, axis=0)[0], q[0], q[-1]
+-
+-
+-def main():
+-    cmd = sys.argv[1] if len(sys.argv) > 1 else 'show'
+-    state = load()
+-    if cmd == 'reset':
+-        q = live_joints()
+-        for r in ROBOTS:
+-            state[r] = dict(unwrapped=q[r].tolist(), reported=q[r].tolist(), neutral=q[r].tolist(), time=time.time(),
+-                            source='reset (operator: cables untwisted)')
+-        save(state)
+-        print('winding reset: the current angles are the untwisted ones')
+-    elif cmd == 'neutral':
+-        q = live_joints()
+-        for r in ROBOTS:
+-            if r not in state:   # never assume untwisted: only `reset` (the operator's word) starts tracking
+-                print(f'{r}: not tracked (fabric_run.sh winding reset once the cables are seen untwisted)')
+-                continue
+-            if r in state:
+-                u, k = turns(state, r, q[r])
+-                if np.any(np.abs(k[list(CONTINUOUS)]) > .5):
+-                    print(f'{r}: still {np.round(k[list(CONTINUOUS)], 2).tolist()} turns off: not marked neutral')
+-                    continue
+-            state[r] = dict(unwrapped=q[r].tolist(), reported=q[r].tolist(),
+-                            neutral=state.get(r, {}).get('neutral', q[r].tolist()), time=time.time(), source='start pose')
+-        save(state)
+-    elif cmd == 'update':
+-        run = Path(sys.argv[2]).resolve()
+-        if not state:
+-            print('winding: no state (fabric_run.sh winding reset with untwisted cables): run not added'); return 1
+-        for r, q in bag_joints(run).items():
+-            d, first, last = motion(q)
+-            u0 = carry(np.array(state[r]['unwrapped']), first)
+-            state[r].update(unwrapped=(u0+d).tolist(), reported=last.tolist(), time=time.time(), source=run.name)
+-            k = (u0+d-np.array(state[r]['neutral']))/TAU
+-            print(f'winding after {run.name}: {r} joints 1/4/5/6 {np.round(k[list(CONTINUOUS)], 2).tolist()} turns')
+-        save(state)
+-    elif cmd == 'show':
+-        if not state:
+-            print('winding: no state. With both arms at the start pose and the cables untwisted: fabric_run.sh winding reset')
+-            return 1
+-        q, bad = live_joints(), False
+-        for r in ROBOTS:
+-            u, k = turns(state, r, q[r])
+-            kc = k[list(CONTINUOUS)]
+-            bad |= bool(np.any(np.abs(kc) >= .5))
+-            print(f'{r}: joints 1/4/5/6 {np.round(kc, 2).tolist()} turns from untwisted (last update: {state[r]["source"]})')
+-        return 1 if bad else 0
+-    elif cmd == 'unwrapped':
+-        r = sys.argv[2]
+-        if r not in state:
+-            return 1
+-        u, _ = turns(state, r, live_joints()[r])
+-        # grasp_joints.py takes the start pose (within +-180 deg) as untwisted: count turns from the untwisted angles
+-        n = np.array(state[r]['neutral'])
+-        u[list(CONTINUOUS)] -= TAU*np.round((n-np.angle(np.exp(1j*n)))/TAU)[list(CONTINUOUS)]
+-        print(' '.join(f'{v:.6f}' for v in u))
+-    elif cmd == 'max-turns':
+-        r = sys.argv[2]
+-        if r not in state:
+-            print('unknown'); return 1
+-        _, k = turns(state, r, live_joints()[r])
+-        print(f'{float(np.max(np.abs(k[list(CONTINUOUS)]))):.2f}')
+-    elif cmd == 'replay':
+-        import yaml
+-        target = {r: np.array(v, float) for r, v in yaml.safe_load(
+-            (Path(__file__).resolve().parents[2]/'experiments/hardware/cell/grasp.yaml').read_text()).items() if r in ROBOTS}
+-        k = {r: np.zeros(6) for r in ROBOTS}   # turns from neutral at the start of each run
+-        for arg in sys.argv[2:]:
+-            run = Path(arg).resolve()
+-            try:
+-                joints = bag_joints(run)
+-            except Exception as error:  # noqa: BLE001
+-                print(f'{run.name}: no bag ({error.__class__.__name__})'); continue
+-            parts = []
+-            for r, q in joints.items():
+-                d, first, last = motion(q)
+-                u_end = target[r]+TAU*k[r]+(np.unwrap(q, axis=0)[-1]-np.unwrap(q, axis=0)[0])+(first-target[r])
+-                # the shortest-path start pose afterwards: ends at the target, the nearest whole turn
+-                k[r] = np.round((u_end-target[r])/TAU)
+-                parts.append(f'{r} {k[r][list(CONTINUOUS)].astype(int).tolist()}')
+-            print(f'{run.name}: after its start pose, turns joints 1/4/5/6: ' + '; '.join(parts))
+-    else:
+-        print(__doc__); return 2
+-    return 0
+-
+-
+-if __name__ == '__main__':
+-    sys.exit(main())

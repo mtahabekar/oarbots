@@ -1,7 +1,7 @@
 # Fabric twin configuration (plain structured YAML, one `config_file` parameter).
-# The stand-in sheet (not carbon): dimensions, density and bending measured (2026-11-17 lab log). The carbon
-# values stay in the package defaults (src/fabric_twin/config, fabric_sim_cell, the Isaac plant). Shear and
-# stretch are uncalibrated; obstacle geometry is a starting value for hardware validation.
+# Sheet B: real woven carbon fibre, 84 x 84 cm, 144 g. Mass and isotropic bending measured on 2026-12-07.
+# Carbon stretch/shear prior retained from src/fabric_twin/config/twin.yaml; fit on B before evaluation.
+# Historical Sheet A calibration notes below describe earlier sessions.
 sheet:
   width_m: 0.84
   height_m: 0.84
@@ -13,7 +13,7 @@ sheet:
   # Timed 7.5 ms/frame at 28 x 28, 16 x 10 (twin-timing, 2026-11-20 lab log), within the 16.7 ms budget beside the CBF.
   cells_x: 28
   cells_y: 28
-  areal_density_kg_m2: 0.215  # 152 g / (0.84 m × 0.84 m), sheet only
+  areal_density_kg_m2: 0.2041  # 144 g / (0.84 m x 0.84 m), sheet B (fabric_run.sh material set 2026-12-08 20:37:39)
   # Stretch is an effective value for the solver settings (2026-11-21, scripts/hw/static_fit.py on both warm-up still
   # holds, 28 x 28, grips fitted first): at 16 x 10 the best was x0.036 / x0.040 (RMS 26.0 / 29.2 mm); at 12 x 8 it is
   # x0.93 / x1.13 (25.6 / 28.8 mm), i.e. the nominal; at 8 x 6 x1.04 / x0.80 (28.9 / 31.9 mm). More iterations make the
@@ -21,11 +21,11 @@ sheet:
   # 2026-11-21 14:20: point grips at 28 x 28, 8 x 6 (the grip-model comparison, lab log 14:05): stretch fitted on both still
   # holds after the grips, x0.034 and x0.034 (RMS 27.7 / 31.4 mm; 2 x 2 patches 35.3 / 38.9, 3 x 3 42.6 / 46.4). Fits were
   # made with self-contact off (repeatable objective); the live twin keeps it on (user).
-  stretch: [767.2, 767.2, 6000]   # Style3D weft, warp, shear (x0.034 of 30000; shear not fitted)
+  stretch: [30000.0, 30000.0, 6000.0]  # Sheet B: nominal carbon prior; fit on B next
   # Cantilever (Peirce / ASTM D1388), 2026-11-17: G = 1.4e-5 N m (1.1-1.8e-5), bending length 1.9 cm, no
   # difference between strips (directions not recorded): isotropic. Style3D's edge stiffness is in N m (Bergou
   # quadratic bending); taken as G. Was the carbon placeholder [0.002, 0.001, 0.0005], ~140x stiffer (2026-11-20).
-  bend: [7.19e-05, 7.19e-05, 7.19e-05]
+  bend: [2.5880e-03, 2.5880e-03, 2.5880e-03]
   patch_m: 0.03          # used only when grip_insets_m is empty (square patches at the corner tips)
   # Calibrated grip points (2026-11-21): ONE held particle per corner, at the corner (no inset was supported). The 3 cm
   # square patches kept the sheet 57-77 mm too high (a rigid 2 x 2 square held flat). The pinch offsets themselves are in

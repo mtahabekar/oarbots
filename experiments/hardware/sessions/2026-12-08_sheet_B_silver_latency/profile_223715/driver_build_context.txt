@@ -1,0 +1,25 @@
+# /run/user/1000/systemd/transient/fabric-camera-recovery.service
+# This is a transient unit file, created programmatically via the systemd API. Do not edit.
+[Unit]
+Description=/usr/bin/bash -c "source /opt/ros/jazzy/setup.bash; source /home/oarbot_silver/fabric_ws/install/setup.bash; exec \"\$@\"" camera /home/oarbot_silver/fabric_ws/install/azure_kinect_ros_driver/lib/azure_kinect_ros_driver/node --ros-args -r __ns:=/oarbot_silver/azure_kinect --params-file /dev/shm/sheet_B_wfov_20261208/original.yaml
+CollectMode=inactive-or-failed
+BindsTo=fabric-stack.service
+After=fabric-stack.service
+
+[Service]
+KillMode=control-group
+TimeoutStopSec=15s
+StandardOutput=append:/dev/shm/sheet_B_wfov_20261208/restore.log
+StandardError=append:/dev/shm/sheet_B_wfov_20261208/restore.log
+Environment="RMW_IMPLEMENTATION=rmw_cyclonedds_cpp" "ROS_DOMAIN_ID=17" "CYCLONEDDS_URI=file:///home/oarbot_silver/fabric_ws/run/cyclonedds.xml" "ROS_LOG_DIR=/home/oarbot_silver/fabric_ws/run/ros_log" "DISPLAY=:2" "__GLX_VENDOR_LIBRARY_NAME=nvidia" "__NV_PRIME_RENDER_OFFLOAD=1" "__VK_LAYER_NV_optimus=NVIDIA_only"
+ExecStart=
+ExecStart="/usr/bin/bash" "-c" "source /opt/ros/jazzy/setup.bash; source /home/oarbot_silver/fabric_ws/install/setup.bash; exec \"$$@\"" "camera" "/home/oarbot_silver/fabric_ws/install/azure_kinect_ros_driver/lib/azure_kinect_ros_driver/node" "--ros-args" "-r" "__ns:=/oarbot_silver/azure_kinect" "--params-file" "/dev/shm/sheet_B_wfov_20261208/original.yaml"
+-rwxr-xr-x 1 oarbot_silver oarbot_silver 4840456 Nov 16 19:56 /home/oarbot_silver/fabric_ws/install/azure_kinect_ros_driver/lib/azure_kinect_ros_driver/node
+70:message("Finding K4A SDK binaries")
+72:# Disable cached locations for K4A SDK binaries.
+83:set(K4A_LIBS k4a::k4a;k4a::k4arecord)
+88:  list(APPEND K4A_LIBS k4abt::k4abt)
+90:  target_compile_definitions(${PROJECT_NAME}_node PUBLIC K4A_BODY_TRACKING)
+95:# This reads the K4A_LIBS and K4A_INSTALL_REQUIRED variables and decides how to install
+105:  ${K4A_LIBS}
+CMAKE_BUILD_TYPE:STRING=

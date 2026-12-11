@@ -1,0 +1,129 @@
+[INFO] [1796781713.832808922] [oarbot_silver.azure_kinect.k4a_ros_device_node]: K4A Parameters:
+[INFO] [1796781713.832878829] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: sensor_sn - std::string : 
+[INFO] [1796781713.832888469] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: depth_enabled - bool : 1
+[INFO] [1796781713.832892394] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: depth_unit - std::string : 16UC1
+[INFO] [1796781713.832895788] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: depth_mode - std::string : NFOV_UNBINNED
+[INFO] [1796781713.832898853] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: color_enabled - bool : 1
+[INFO] [1796781713.832901891] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: color_format - std::string : bgra
+[INFO] [1796781713.832905077] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: color_resolution - std::string : 1080P
+[INFO] [1796781713.832909065] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: fps - int : 15
+[INFO] [1796781713.832912352] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: point_cloud - bool : 0
+[INFO] [1796781713.832915515] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: rgb_point_cloud - bool : 0
+[INFO] [1796781713.832918616] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: point_cloud_in_depth_frame - bool : 1
+[INFO] [1796781713.832921721] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: tf_prefix - std::string : oarbot_silver/
+[INFO] [1796781713.832924784] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: recording_file - std::string : 
+[INFO] [1796781713.832927800] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: recording_loop_enabled - bool : 0
+[INFO] [1796781713.832930929] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: body_tracking_enabled - bool : 0
+[INFO] [1796781713.832940087] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: body_tracking_smoothing_factor - float : 0
+[INFO] [1796781713.832943944] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: imu_rate_target - int : 100
+[INFO] [1796781713.832947198] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: rescale_ir_to_mono8 - bool : 0
+[INFO] [1796781713.832950647] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: ir_mono8_scaling_factor - float : 1
+[INFO] [1796781713.832953782] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: depth_delay_off_color_usec - int : 0
+[INFO] [1796781713.832956933] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: color_exposure_usec - int : 0
+[INFO] [1796781713.832960001] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: wired_sync_mode - int : 0
+[INFO] [1796781713.832963106] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: subordinate_delay_off_master_usec - int : 0
+[INFO] [1796781713.837511141] [oarbot_silver.azure_kinect.k4a_ros_device_node]: Found 1 sensors
+[INFO] [1796781713.837531156] [oarbot_silver.azure_kinect.k4a_ros_device_node]: No serial number provided: picking first sensor
+[INFO] [1796781713.980598865] [oarbot_silver.azure_kinect.k4a_ros_device_node]: K4A[0] : 000238194012
+[INFO] [1796781714.031122391] [oarbot_silver.azure_kinect.k4a_ros_device_node]: K4A Serial Number: 000238194012
+[INFO] [1796781714.036584892] [oarbot_silver.azure_kinect.k4a_ros_device_node]: RGB Version: 1.6.110
+[INFO] [1796781714.036601158] [oarbot_silver.azure_kinect.k4a_ros_device_node]: Depth Version: 1.6.79
+[INFO] [1796781714.036604389] [oarbot_silver.azure_kinect.k4a_ros_device_node]: Audio Version: 1.6.14
+[INFO] [1796781714.036607220] [oarbot_silver.azure_kinect.k4a_ros_device_node]: Depth Sensor Version: 6109.7.0
+[INFO] [1796781714.043321901] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: Setting wired sync mode: 0
+[INFO] [1796781714.043338610] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: Setting subordinate delay: 0
+[INFO] [1796781714.043342343] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: Setting RGB Camera Format: bgra
+[INFO] [1796781714.043345987] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: Setting RGB Camera Resolution: 1080P
+[INFO] [1796781714.043382062] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: Setting Depth Camera Mode: NFOV_UNBINNED
+[INFO] [1796781714.043386304] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: Setting Camera FPS: 15
+[INFO] [1796781714.043392137] [oarbot_silver.azure_kinect.k4a_ros_device_params_node]: Setting Target IMU rate to 100 (desired: 100)
+[INFO] [1796781714.431749677] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: K4A Calibration Blob:
+[INFO] [1796781714.431826022] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 	 Depth:
+[INFO] [1796781714.431831405] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Extrinsics:
+[INFO] [1796781714.431842071] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Translation: 0, 0, 0
+[INFO] [1796781714.431846716] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[0]: 1, 0, 0
+[INFO] [1796781714.431850420] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[1]: 0, 1, 0
+[INFO] [1796781714.431854184] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[2]: 0, 0, 1
+[INFO] [1796781714.431856891] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Resolution:
+[INFO] [1796781714.431860594] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Width: 640
+[INFO] [1796781714.431863549] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Height: 576
+[INFO] [1796781714.431866344] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Intrinsics:
+[INFO] [1796781714.431869141] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Model Type: 4
+[INFO] [1796781714.431872666] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Parameter Count: 14
+[INFO] [1796781714.431876445] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 cx: 331.118
+[INFO] [1796781714.431879801] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 cy: 340.222
+[INFO] [1796781714.431883089] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 fx: 504.415
+[INFO] [1796781714.431886365] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 fy: 504.551
+[INFO] [1796781714.431889505] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k1: 1.36711
+[INFO] [1796781714.431892853] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k2: 0.834091
+[INFO] [1796781714.431896365] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k3: 0.0455918
+[INFO] [1796781714.431899667] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k4: 1.70079
+[INFO] [1796781714.431902874] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k5: 1.24234
+[INFO] [1796781714.431906084] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k6: 0.235453
+[INFO] [1796781714.431909283] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 codx: 0
+[INFO] [1796781714.431912485] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 cody: 0
+[INFO] [1796781714.431915856] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 p2: 4.22031e-05
+[INFO] [1796781714.431919184] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 p1: -0.000149179
+[INFO] [1796781714.431922474] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 metric_radius: 0
+[INFO] [1796781714.431925097] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 	 Color:
+[INFO] [1796781714.431927727] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Extrinsics:
+[INFO] [1796781714.431931626] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Translation: -32.039, -2.21359, 3.94686
+[INFO] [1796781714.431936185] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[0]: 0.999983, 0.00572394, -0.00142484
+[INFO] [1796781714.431940440] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[1]: -0.00557497, 0.996041, 0.0887165
+[INFO] [1796781714.431963396] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[2]: 0.00192701, -0.088707, 0.996056
+[INFO] [1796781714.431967132] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Resolution:
+[INFO] [1796781714.431970111] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Width: 1920
+[INFO] [1796781714.431973014] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Height: 1080
+[INFO] [1796781714.431975874] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Intrinsics:
+[INFO] [1796781714.431978601] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Model Type: 4
+[INFO] [1796781714.431981502] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Parameter Count: 14
+[INFO] [1796781714.431984705] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 cx: 958.927
+[INFO] [1796781714.431987850] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 cy: 550.472
+[INFO] [1796781714.431991032] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 fx: 914.81
+[INFO] [1796781714.431994209] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 fy: 914.864
+[INFO] [1796781714.431997338] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k1: 0.636569
+[INFO] [1796781714.432000461] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k2: -2.58239
+[INFO] [1796781714.432003507] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k3: 1.38176
+[INFO] [1796781714.432006702] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k4: 0.514113
+[INFO] [1796781714.432009798] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k5: -2.41811
+[INFO] [1796781714.432012833] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 k6: 1.31984
+[INFO] [1796781714.432015855] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 codx: 0
+[INFO] [1796781714.432018853] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 cody: 0
+[INFO] [1796781714.432022003] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 p2: -5.30162e-05
+[INFO] [1796781714.432025180] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 p1: 0.000696313
+[INFO] [1796781714.432028211] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 metric_radius: 0
+[INFO] [1796781714.432030860] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 	 IMU (Depth to Color):
+[INFO] [1796781714.432033436] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Extrinsics:
+[INFO] [1796781714.432037047] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Translation: -32.039, -2.21359, 3.94686
+[INFO] [1796781714.432041164] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[0]: 0.999983, 0.00572394, -0.00142484
+[INFO] [1796781714.432045265] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[1]: -0.00557497, 0.996041, 0.0887165
+[INFO] [1796781714.432049424] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[2]: 0.00192701, -0.088707, 0.996056
+[INFO] [1796781714.432052615] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 	 IMU (Depth to IMU):
+[INFO] [1796781714.432055110] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Extrinsics:
+[INFO] [1796781714.432058610] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Translation: -51.246, 3.97864, 1.69714
+[INFO] [1796781714.432062599] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[0]: -0.00326752, 0.108572, -0.994083
+[INFO] [1796781714.432067000] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[1]: -0.999982, -0.0052825, 0.00270997
+[INFO] [1796781714.432070901] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[2]: -0.00495702, 0.994075, 0.108587
+[INFO] [1796781714.432073880] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 	 IMU (IMU to Depth):
+[INFO] [1796781714.432076411] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Extrinsics:
+[INFO] [1796781714.432083173] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Translation: 3.81953, 3.89779, -51.1379
+[INFO] [1796781714.432087325] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[0]: -0.00326752, -0.999982, -0.00495702
+[INFO] [1796781714.432091259] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[1]: 0.108572, -0.0052825, 0.994075
+[INFO] [1796781714.432094990] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[2]: -0.994083, 0.00270997, 0.108587
+[INFO] [1796781714.432097889] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 	 IMU (Color to IMU):
+[INFO] [1796781714.432100417] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Extrinsics:
+[INFO] [1796781714.432103967] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Translation: -47.2951, -28.064, 3.85001
+[INFO] [1796781714.432107780] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[0]: -0.00122959, 0.0199684, -0.9998
+[INFO] [1796781714.432111597] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[1]: -0.999999, 0.000553706, 0.0012409
+[INFO] [1796781714.432115388] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[2]: 0.000578373, 0.9998, 0.0199677
+[INFO] [1796781714.432118276] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 	 IMU (IMU to Color):
+[INFO] [1796781714.432120697] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 		 Extrinsics:
+[INFO] [1796781714.432124383] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Translation: -28.1244, -2.8893, -47.3277
+[INFO] [1796781714.432128244] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[0]: -0.00122959, -0.999999, 0.000578373
+[INFO] [1796781714.432132104] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[1]: 0.0199684, 0.000553706, 0.9998
+[INFO] [1796781714.432135811] [oarbot_silver.azure_kinect.k4a_calibration_transform_data]: 			 Rotation[2]: -0.9998, 0.0012409, 0.0199677
+[INFO] [1796781714.432318748] [oarbot_silver.azure_kinect.k4a_ros_device_node]: STARTING CAMERAS
+[INFO] [1796781714.859316964] [oarbot_silver.azure_kinect.k4a_ros_device_node]: STARTING IMU
+[INFO] [1796781714.862015374] [oarbot_silver.azure_kinect.k4a_bridge]: K4A Started
+[WARN] [1796781714.932169346] [oarbot_silver.azure_kinect.k4a_ros_device_node]: Initializing the device to realtime offset based on wall clock: 1796781714722881787 ns
+[WARN] [1796781715.175240762] [oarbot_silver.azure_kinect.k4a_ros_device_node]: Initializing or re-initializing the device to realtime offset: 1796781714746713210 ns

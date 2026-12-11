@@ -1,0 +1,25 @@
+/**:
+  ros__parameters:
+    body_tracking_enabled: false
+    body_tracking_smoothing_factor: 0.0
+    color_enabled: true
+    color_exposure_usec: 0
+    color_format: bgra
+    color_resolution: 1080P
+    depth_delay_off_color_usec: 0
+    depth_enabled: true
+    depth_mode: NFOV_UNBINNED
+    depth_unit: 16UC1
+    fps: 15
+    imu_rate_target: 100
+    ir_mono8_scaling_factor: 1.0
+    point_cloud: false
+    point_cloud_in_depth_frame: true
+    recording_file: ''
+    recording_loop_enabled: false
+    rescale_ir_to_mono8: false
+    rgb_point_cloud: false
+    sensor_sn: ''
+    subordinate_delay_off_master_usec: 0
+    tf_prefix: oarbot_blue/
+    wired_sync_mode: 0

@@ -104,7 +104,8 @@ BAG_TOPICS = ('^/(fabric/.*|tf|tf_static|tablet_gui/(deadman|e_stop)|nuc/fabric/
               '|fabric_cbf/.*|commands/fabric_cbf/.*|commands/joint/arm|kinova/j2n6s300_driver/in/joint_velocity'
               '|dingo/platform/emergency_stop'
               '|azure_kinect/fabric/(gloves|diagnostics|observations)))$')
-BAG_EXCLUDE = '^/fabric/.*markers.*$'   # RViz drawings only
+BAG_EXCLUDE = '^/fabric/.*markers.*$|^/fabric/sam_shadow/[^/]+/(mask|rgb/.*|glove_mask/.*)$'   # RViz drawings; SAM's full-size
+# mask , its JPEG camera relay (~20 MB/s) and glove-mask relay. The SAM masks stay recorded as PNG (.../mask/compressed).
 
 
 def generate_launch_description():

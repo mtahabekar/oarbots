@@ -1,0 +1,29 @@
+silver_wrist: JPEG relay at up to 15 Hz for 7200 s
+{"frames": 1188, "stale": 0, "bytes": 637995759, "glove_masks": 150, "glove_cache_misses": 0}
+Traceback (most recent call last):
+  File "/dev/shm/sam_run/sam_rgb_relay.py", line 116, in <module>
+    main()
+  File "/dev/shm/sam_run/sam_rgb_relay.py", line 104, in main
+    rclpy.spin_once(node, timeout_sec=.05)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 600, in handler
+    await call_coroutine()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 488, in _execute
+    await await_or_execute(sub.callback, *msg_tuple)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 116, in await_or_execute
+    return callback(*args)
+           ^^^^^^^^^^^^^^^
+  File "/dev/shm/sam_run/sam_rgb_relay.py", line 88, in frame
+    pub.publish(CompressedImage(header=message.header, format='jpeg', data=data.tobytes()))
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+    self.__publisher.publish(msg)
+rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+{"\"world\" passed to lookupTransform argument target_frame does not exist. ": 149, "waiting_for_exact_rgb": 1}

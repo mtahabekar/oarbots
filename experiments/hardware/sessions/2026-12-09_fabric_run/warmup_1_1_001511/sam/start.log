@@ -1,0 +1,16 @@
+== SAM 1/4 relay + observation adapter on each camera host (age limit 0.35 s)
+== SAM 2/4 tracker warm-up on the laptop GPU (about a minute)
+== SAM 3/4 first images (hands-free; operator holds the sheet)
+== SAM: Hold sheet B up and open, your two corners in the gloves, tags visible. First picture in 20 seconds.
+   3
+   2
+   1
+== SAM: Picture taken. Keep holding still while it is checked.
+   CHECK /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/warmup_1_1_001511/sam/prompts_on_initial.jpg  (all three views: green dots on the sheet, red off it)
+   then: echo y > /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/warmup_1_1_001511/sam/CONFIRM   to start,   echo n > /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/warmup_1_1_001511/sam/CONFIRM   to capture again
+== SAM 4/4 waiting for SAM observations from all three cameras
+  SAM observations: {'overhead': 0, 'blue_wrist': 0, 'silver_wrist': 0}
+MODEL WARMUP COMPLETE
+WAITING FOR /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/warmup_1_1_001511/sam/GO
+LIVE TRACKING START 1796793370.667248, 7200 seconds
+SAM observations not flowing from all three cameras

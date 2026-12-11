@@ -1,3 +1,5 @@
+# Sheet B (2026-12-08): 144 g / 0.84^2 m2; measured bending 0.002588 N m; nominal carbon stretch/shear.
+# Historical Sheet A notes below refer to earlier measurements.
 # Estimator on the real cell: TEMPLATE. Start from the simulated cell's real-time profile
 # (8 x 8 mesh, 16 members, no image tracks). The mesh dimensions and density are
 # for the stand-in sheet measured on 2026-11-17. Before use, measure or check:
@@ -9,7 +11,7 @@ mesh:
   height_m: 0.84
   rows: 8
   columns: 8
-  areal_density_kg_m2: 0.215  # 152 g / (0.84 m × 0.84 m), sheet only
+  areal_density_kg_m2: 0.2041  # 144 g / (0.84 m x 0.84 m), sheet B (fabric_run.sh material set 2026-12-08 20:37:39)
 physics:
   backend: newton_style3d
   device: cuda:0
@@ -18,16 +20,10 @@ physics:
   - 0.0
   - 0.0
   - -9.81
-  newton_stretch:
-  - 30000.0
-  - 30000.0
-  - 6000.0
+  newton_stretch: [30000.0, 30000.0, 6000.0]
   # Measured stand-in bending (cantilever, 2026-11-17: G = 1.4e-5 N m, isotropic), as twin.yaml since 2026-11-20.
   # Was the carbon placeholder [0.002, 0.001, 0.0005], ~140x stiffer.
-  newton_bend:
-  - 1.4e-5
-  - 1.4e-5
-  - 1.4e-5
+  newton_bend: [2.5880e-03, 2.5880e-03, 2.5880e-03]
   iterations: 4
 observer:
   # Relaxation to prior spread: half of the spread an analysis removes is put back. On the
@@ -61,10 +57,14 @@ observations:
   use_uv: false
 runtime:
   world_frame: world
+  # Sheet B (2026-12-09, user: "SAM is good enough, just use it"): SAM 2.1 segmentation from all three cameras
+  # (scripts/hw/sam_run.sh, started by fabric_run.sh twin/go/warmup-twin when these topics are listed here). Colour
+  # threshold sources for sheet A: /oarbot_blue/azure_kinect/fabric/observations, /nuc/fabric/observations,
+  # /oarbot_silver/azure_kinect/fabric/observations.
   observation_topics:
-  - /oarbot_blue/azure_kinect/fabric/observations
-  - /nuc/fabric/observations
-  - /oarbot_silver/azure_kinect/fabric/observations
+  - /fabric/sam_shadow/blue_wrist/observations
+  - /fabric/sam_shadow/overhead/observations
+  - /fabric/sam_shadow/silver_wrist/observations
   # Keep this source list aligned with fusion.yaml. All available cameras, always (user, 2026-12-07); Silver's wrist
   # was re-fitted that day (floor 0.69 deg / 0.2 cm, gloves 0.3 cm against the overhead). Hardware G2 ran without it.
   hand_topic: /fabric/hand_states

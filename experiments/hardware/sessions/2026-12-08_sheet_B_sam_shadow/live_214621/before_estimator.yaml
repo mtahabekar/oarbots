@@ -1,0 +1,32 @@
+header:
+  stamp:
+    sec: 1796784444
+    nanosec: 675678920
+  frame_id: ''
+status:
+- level: "\x01"
+  name: /fabric_state_estimator
+  message: Missing causal, fresh human grip measurements for both corners (needed to start)
+  hardware_id: bee3bc6e21194cccedc3
+  values:
+  - key: monitor_mode
+    value: warmup
+  - key: measurement_ns
+    value: '0'
+  - key: prior_depth_p95_m
+    value: inf
+  - key: marginal_innovation_score
+    value: inf
+  - key: capture_to_analysis_ms
+    value: '0.0'
+  - key: hand_age_sec
+    value: 'null'
+  - key: dropped_captures
+    value: '{"ExtrapolationException: Lookup would require extrapolation into the past.  Requested": 3, "ValueError: Missing causal, fresh h...'
+  - key: physics
+    value: newton_style3d
+  - key: respawns
+    value: '0'
+  - key: contact_assumption
+    value: four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision
+---

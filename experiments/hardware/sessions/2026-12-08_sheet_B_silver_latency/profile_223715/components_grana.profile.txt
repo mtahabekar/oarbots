@@ -1,0 +1,33 @@
+         323 function calls in 0.060 seconds
+
+   Ordered by: cumulative time
+   List reduced from 129 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    0.060    0.060 /dev/shm/sheet_B_silver_latency_20261208/sam_observation_benchmark.py:39(run)
+        1    0.003    0.003    0.047    0.047 /dev/shm/sheet_B_silver_latency_20261208/sam_observation_core.py:43(evidence)
+        1    0.005    0.005    0.043    0.043 /dev/shm/sheet_B_silver_latency_20261208/sam_observation_core.py:74(_evidence)
+        1    0.015    0.015    0.022    0.022 /home/oarbot_silver/fabric_ws/install/fabric_perception/lib/python3.12/site-packages/fabric_perception/core.py:204(process)
+        1    0.009    0.009    0.011    0.011 /dev/shm/sheet_B_silver_latency_20261208/sam_observation_core.py:23(mask)
+        1    0.001    0.001    0.004    0.004 /home/oarbot_silver/fabric_ws/install/fabric_perception/lib/python3.12/site-packages/fabric_perception/core.py:109(boundaries)
+        1    0.000    0.000    0.004    0.004 /dev/shm/sheet_B_silver_latency_20261208/sam_observation_benchmark.py:27(<lambda>)
+        1    0.004    0.004    0.004    0.004 {connectedComponentsWithStatsWithAlgorithm}
+        3    0.003    0.001    0.003    0.001 {dilate}
+        5    0.000    0.000    0.003    0.001 /usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:53(_wrapfunc)
+        2    0.000    0.000    0.003    0.001 /usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:1881(nonzero)
+        2    0.003    0.001    0.003    0.001 {method 'nonzero' of 'numpy.ndarray' objects}
+        2    0.003    0.001    0.003    0.001 /usr/lib/python3/dist-packages/numpy/core/numeric.py:274(full)
+        3    0.003    0.001    0.003    0.001 {erode}
+        1    0.002    0.002    0.002    0.002 {cvtColor}
+        1    0.001    0.001    0.001    0.001 {findContours}
+        1    0.001    0.001    0.001    0.001 {built-in method _hashlib.openssl_sha256}
+        9    0.001    0.000    0.001    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+        4    0.000    0.000    0.001    0.000 /usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:2421(all)
+        4    0.000    0.000    0.001    0.000 /usr/lib/python3/dist-packages/numpy/core/fromnumeric.py:71(_wrapreduction)
+        6    0.001    0.000    0.001    0.000 {built-in method numpy.zeros}
+        1    0.001    0.001    0.001    0.001 {bitwise_and}
+        4    0.001    0.000    0.001    0.000 {method 'astype' of 'numpy.ndarray' objects}
+        1    0.001    0.001    0.001    0.001 {inRange}
+        4    0.000    0.000    0.001    0.000 /usr/lib/python3/dist-packages/numpy/core/numeric.py:415(count_nonzero)
+
+

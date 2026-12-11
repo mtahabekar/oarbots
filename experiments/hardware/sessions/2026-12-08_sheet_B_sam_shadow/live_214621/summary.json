@@ -1,0 +1,191 @@
+{
+  "live_interval": [
+    1796784583.0335433,
+    1796784643.2300708
+  ],
+  "safety_events": [],
+  "twin": {
+    "status_messages": 121,
+    "messages": [
+      "twin following the measured grips"
+    ],
+    "metrics": {
+      "frame": {
+        "first": 5106.0,
+        "last": 8706.0,
+        "minimum": 5106.0,
+        "maximum": 8706.0,
+        "p50_p95": [
+          6906.0,
+          8526.0
+        ]
+      },
+      "skipped_frames": {
+        "first": 69.0,
+        "last": 69.0,
+        "minimum": 69.0,
+        "maximum": 69.0,
+        "p50_p95": [
+          69.0,
+          69.0
+        ]
+      },
+      "stale_grip_frames": {
+        "first": 349.0,
+        "last": 349.0,
+        "minimum": 349.0,
+        "maximum": 349.0,
+        "p50_p95": [
+          349.0,
+          349.0
+        ]
+      },
+      "frame_ms_p50": {
+        "first": 4.470037001738092,
+        "last": 8.510712501447415,
+        "minimum": 4.470037001738092,
+        "maximum": 8.658003996970365,
+        "p50_p95": [
+          8.510712501447415,
+          8.610376498836558
+        ]
+      },
+      "frame_ms_p95": {
+        "first": 16.60374089660763,
+        "last": 22.001200849626912,
+        "minimum": 16.60374089660763,
+        "maximum": 22.23813445052655,
+        "p50_p95": [
+          20.684027952302127,
+          22.058424649003424
+        ]
+      },
+      "cbf_ms_p95": {
+        "first": 5.249239501063129,
+        "last": 6.937357501374208,
+        "minimum": 5.144797601678874,
+        "maximum": 6.937357501374208,
+        "p50_p95": [
+          6.460799446722374,
+          6.937357501374208
+        ]
+      },
+      "lag_sec": {
+        "first": 0.155400757,
+        "last": 0.157672926,
+        "minimum": 0.154760723,
+        "maximum": 0.199602099,
+        "p50_p95": [
+          0.165615234,
+          0.17217876
+        ]
+      }
+    },
+    "commands_enabled_values": [
+      "False"
+    ],
+    "spawned_values": [
+      "True"
+    ]
+  },
+  "estimator": {
+    "status_messages": 121,
+    "messages": [
+      "Late or expired capture dropped",
+      "edge strain bound violated",
+      "observations assimilated"
+    ],
+    "metrics": {
+      "measurement_ns": {
+        "first": 1.7967845826028815e+18,
+        "last": 1.7967846426257518e+18,
+        "minimum": 1.7967845826028815e+18,
+        "maximum": 1.7967846426257518e+18,
+        "p50_p95": [
+          1.7967846128644165e+18,
+          1.7967846398245993e+18
+        ]
+      },
+      "capture_to_analysis_ms": {
+        "first": 240.992654,
+        "last": 300.554109,
+        "minimum": 240.164268,
+        "maximum": 502.648036,
+        "p50_p95": [
+          310.292815,
+          479.387519
+        ]
+      }
+    },
+    "distinct_measurement_stamps": 121,
+    "diagnostic_levels": [
+      1
+    ]
+  },
+  "bridge_and_guard": {
+    "blue_fabric_cbf_bridge": {
+      "samples": 120,
+      "messages": [
+        "not armed"
+      ]
+    },
+    "blue_command_guard": {
+      "samples": 121,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    },
+    "silver_fabric_cbf_bridge": {
+      "samples": 121,
+      "messages": [
+        "not armed"
+      ]
+    },
+    "silver_command_guard": {
+      "samples": 121,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    }
+  },
+  "memory_bounds": {
+    "images": 3,
+    "outputs": 32
+  },
+  "overhead": {
+    "mask_pixels_range": [
+      56593,
+      63504
+    ],
+    "presence_min": 9.9375,
+    "output_gap_ms_p50_p95_p99": [
+      324.82,
+      395.42,
+      468.32
+    ]
+  },
+  "blue_wrist": {
+    "mask_pixels_range": [
+      680175,
+      817463
+    ],
+    "presence_min": 9.375,
+    "output_gap_ms_p50_p95_p99": [
+      328.81,
+      384.46,
+      417.93
+    ]
+  },
+  "silver_wrist": {
+    "mask_pixels_range": [
+      691447,
+      771823
+    ],
+    "presence_min": 7.75,
+    "output_gap_ms_p50_p95_p99": [
+      327.11,
+      388.28,
+      417.46
+    ]
+  }
+}

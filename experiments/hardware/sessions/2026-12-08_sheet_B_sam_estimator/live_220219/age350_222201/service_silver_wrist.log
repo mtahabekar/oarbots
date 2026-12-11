@@ -1,0 +1,12 @@
+Dec 08 22:29:25 oarbot-silver-P15 bash[72994]:            ^^^^^^^^^^^^^^^
+Dec 08 22:29:25 oarbot-silver-P15 bash[72994]:   File "/dev/shm/sheet_B_sam_estimator_350_20261208/sam_rgb_relay.py", line 48, in frame
+Dec 08 22:29:25 oarbot-silver-P15 bash[72994]:     pub.publish(CompressedImage(header=message.header, format='jpeg', data=data.tobytes()))
+Dec 08 22:29:25 oarbot-silver-P15 bash[72994]:   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+Dec 08 22:29:25 oarbot-silver-P15 bash[72994]:     self.__publisher.publish(msg)
+Dec 08 22:29:25 oarbot-silver-P15 bash[72994]: rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+Dec 08 22:29:25 oarbot-silver-P15 systemd[1815]: Stopped fabric-sam-observation-shadow.service - /usr/bin/bash /home/oarbot_silver/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_estimator_350_20261208/sam_observation.py --camera silver_wrist --cell-dir /dev/shm/sheet_B_sam_estimator_350_20261208/cell --out /dev/shm/sheet_B_sam_estimator_350_20261208/observations.jsonl --seconds 1200 --max-age .35.
+Dec 08 22:29:25 oarbot-silver-P15 systemd[1815]: fabric-sam-observation-shadow.service: Consumed 2min 36.228s CPU time.
+Dec 08 22:29:25 oarbot-silver-P15 systemd[1815]: fabric-sam-shadow-relay.service: Main process exited, code=exited, status=1/FAILURE
+Dec 08 22:29:25 oarbot-silver-P15 systemd[1815]: fabric-sam-shadow-relay.service: Failed with result 'exit-code'.
+Dec 08 22:29:25 oarbot-silver-P15 systemd[1815]: Stopped fabric-sam-shadow-relay.service - /usr/bin/bash /home/oarbot_silver/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_estimator_350_20261208/sam_rgb_relay.py --camera silver_wrist --seconds 1200.
+Dec 08 22:29:25 oarbot-silver-P15 systemd[1815]: fabric-sam-shadow-relay.service: Consumed 3min 38.689s CPU time.

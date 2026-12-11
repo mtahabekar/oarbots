@@ -44,6 +44,8 @@ import time
 from pathlib import Path
 
 import rclpy
+import rclpy.signals
+import signal
 from fabric_state_msgs.msg import GloveObservations, HandStates
 from rclpy.qos import qos_profile_sensor_data
 from std_msgs.msg import Bool, String
@@ -132,10 +134,25 @@ def twin_running():
     return subprocess.run(['pgrep', '-f', 'ros2 launch .*compute.launch.py'], stdout=subprocess.DEVNULL).returncode == 0
 
 
+TWIN_START = None   # the fabric_run.sh warmup-twin process started by this script (its own session)
+
+
 def stop_twin():
+    global TWIN_START
     if twin_running():
         log('stopping the compute launch (writes its recordings)')
         subprocess.run(['bash', RUN_SH, 'stop-twin'], stdin=subprocess.DEVNULL)
+    # A warmup-twin still starting (SAM first images, before the launch) is not a compute launch: end its session too,
+    # its EXIT trap stops SAM (9 Dec: after Ctrl+C an orphaned SAM start timed out 5 min later and stopped the next
+    # run's SAM).
+    if TWIN_START is not None and TWIN_START.poll() is None:
+        log('ending the warm-up twin start (and its SAM)')
+        try:
+            os.killpg(TWIN_START.pid, signal.SIGTERM)
+            TWIN_START.wait(timeout=60)
+        except (ProcessLookupError, subprocess.TimeoutExpired):
+            pass
+    TWIN_START = None
 
 
 def ensure_perception(node):
@@ -187,8 +204,8 @@ def wait_ready(node, run, start_scales):
     while True:
         node.spin(.25)
         now = time.monotonic()
-        if now - start > 420:
-            raise Abort('the twin did not start in 7 minutes')
+        if now - start > 600:   # SAM: ~1 min warm-up + up to 6 first-image tries before the twin launch
+            raise Abort('the twin did not start in 10 minutes')
         if now - last_log > 5 and (run / 'compute.log').exists():
             last_log = now
             if 'process has died' in (run / 'compute.log').read_text(errors='ignore'):
@@ -196,7 +213,9 @@ def wait_ready(node, run, start_scales):
         missing = node.unseen()
         if not node.perceiving() and now - start > 10:
             ensure_perception(node)  # expired during the run: restart it (no motion)
-        elif missing and node.perceiving() and now - last_hint > 8 and now - start > 5:
+        # Hand states come from the hand fusion inside the twin launch: no hint before the twin reports (9 Dec: SAM
+        # starts first, ~2 min, and "glove not seen" during it was wrong).
+        elif missing and node.perceiving() and node.twin and now - last_hint > 8 and now - start > 5:
             say(f'{" and ".join(missing)} glove not seen. Turn the tag toward the overhead camera.', wait=False)
             last_hint = now
         if node.following() and not missing:
@@ -227,7 +246,17 @@ def wait_ready(node, run, start_scales):
                 return
         else:
             steady_since = None
-        if now - last_note > 40 and not node.following():
+        # SAM (sheet B) runs before the twin launch: its output only goes to <run>/sam/start.log, so report it here
+        # (9 Dec: a missing SAM file and an unconfirmed prompts picture both looked like "Waiting for the twin").
+        sam = run / 'sam'
+        sam_log = (sam / 'start.log').read_text(errors='ignore') if (sam / 'start.log').exists() else ''
+        if not node.twin and re.search(r'^SAM: (missing|first-image check failed)|SAM warm-up failed|not captured|services not running',
+                                       sam_log, re.M):
+            raise Abort(f'SAM did not start; see {sam / "start.log"}')
+        # SAM speaks its own cues (picture countdown, automatic check, retries) until it starts tracking (GO file):
+        # no "waiting for the twin" over them.
+        sam_busy = sam.is_dir() and not (sam / 'GO').exists()
+        if now - last_note > 40 and not node.following() and not sam_busy:
             state = node.twin.get('message', 'starting') if node.twin else 'starting'
             say(f'Waiting for the twin: {state}. Keep holding still.', wait=False)
             last_note = now
@@ -417,8 +446,12 @@ def one_run(node, material, index, total, attempt=1):
         name = f'pull_{time.strftime("%H%M%S")}' if PULL else f'warmup_{start[0]:g}_{start[1]:g}_{time.strftime("%H%M%S")}'
         run = REPO / 'experiments/hardware/sessions' / f'{day}_fabric_run' / name
         log(f'run {index}/{total}: MATERIAL="{material}" -> {run}')
-        subprocess.Popen(['bash', RUN_SH, 'warmup-twin', str(run)],
-                         env=dict(os.environ, MATERIAL=material, **({'NOMINAL': '1'} if material.split() == ['1', '1'] else {})),
+        global TWIN_START
+        TWIN_START = subprocess.Popen(['bash', RUN_SH, 'warmup-twin', str(run)],
+                         # NO_RETURN: no unattended return to the start pose when stop-twin ends this launch; the
+                         # warm-up's robot steps come back themselves and the next run may already be starting
+                         env=dict(os.environ, MATERIAL=material, NO_RETURN='1',
+                                  **({'NOMINAL': '1'} if material.split() == ['1', '1'] else {})),
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          start_new_session=True)
         node.twin = {}
@@ -490,7 +523,9 @@ def main():
         if len(parts) != 2 or not all(1 / 16 <= float(x) <= 16 for x in parts) or (parts == ['1', '1'] and not a.nominal):
             sys.exit(f'each material must be two distorted scales in 1/16-16, e.g. "10 0.1"; not "{m}"')
     say('Warm-up script started. Go to the sheet; I will call you.', wait=False)
-    rclpy.init()
+    # No rclpy SIGINT handler: Ctrl+C raises KeyboardInterrupt with the context still valid, so the cleanup can
+    # still publish commands off (9 Dec: 'publisher's context is invalid' after Ctrl+C).
+    rclpy.init(signal_handler_options=rclpy.signals.SignalHandlerOptions.NO)
     node = Cell()
     results = []
     try:
@@ -522,6 +557,7 @@ def main():
         log(f'ABORT: {why}')
     finally:
         node.commands(False)
+        stop_twin()
         node.destroy_node()
         rclpy.try_shutdown()
 

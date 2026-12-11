@@ -1,0 +1,106 @@
+{
+  "frames": [
+    {
+      "camera": "overhead",
+      "frame": 0,
+      "ms": 228.45273699931568,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.3933840570698563
+    },
+    {
+      "camera": "overhead",
+      "frame": 50,
+      "ms": 53.26458000490675,
+      "depth_samples": 84,
+      "boundary_points": 239,
+      "depth_fraction": 0.07702063876398017
+    },
+    {
+      "camera": "overhead",
+      "frame": 100,
+      "ms": 47.914476999721956,
+      "depth_samples": 119,
+      "boundary_points": 240,
+      "depth_fraction": 0.11687959983432632
+    },
+    {
+      "camera": "overhead",
+      "frame": 149,
+      "ms": 49.967802995524835,
+      "depth_samples": 81,
+      "boundary_points": 240,
+      "depth_fraction": 0.08022749865554162
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": 2,
+      "ms": 242.98916499537881,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.026168718592421685
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": 52,
+      "ms": 58.19861400232185,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.07072339205191147
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": 101,
+      "ms": 63.2011470006546,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.14743650251734314
+    },
+    {
+      "camera": "blue_wrist",
+      "frame": 149,
+      "ms": 57.99625000508968,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.11167932117837298
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": 0,
+      "ms": 202.0001209966722,
+      "depth_samples": 256,
+      "boundary_points": 236,
+      "depth_fraction": 0.0382389953149844
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": 55,
+      "ms": 53.577179001877084,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12506724295724628
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": 101,
+      "ms": 47.920864999468904,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.2332576463261005
+    },
+    {
+      "camera": "silver_wrist",
+      "frame": 149,
+      "ms": 47.54152600071393,
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12652978749966215
+    }
+  ],
+  "recorded_frames_missing_capture_pose": {
+    "overhead": 0,
+    "blue_wrist": 4,
+    "silver_wrist": 30
+  },
+  "note": "Missing recorded poses are skipped, not interpolated. RGB tracking did not require poses."
+}

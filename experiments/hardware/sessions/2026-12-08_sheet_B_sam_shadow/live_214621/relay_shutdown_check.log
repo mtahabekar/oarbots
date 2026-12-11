@@ -1,0 +1,9 @@
+Result=success
+ExecMainCode=0
+ExecMainStatus=0
+Dec 08 21:52:46 oarbot-blue-P15 systemd[1848]: Started fabric-sam-shadow-relay-check.service - /usr/bin/bash /home/oarbot_blue/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_shadow_20261208/sam_rgb_relay_fixed.py --camera blue_wrist --seconds 20.
+Dec 08 21:52:47 oarbot-blue-P15 bash[74401]: blue_wrist: JPEG relay at up to 15 Hz for 20 s
+Dec 08 21:52:49 oarbot-blue-P15 systemd[1848]: Stopping fabric-sam-shadow-relay-check.service - /usr/bin/bash /home/oarbot_blue/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_shadow_20261208/sam_rgb_relay_fixed.py --camera blue_wrist --seconds 20...
+Dec 08 21:52:49 oarbot-blue-P15 bash[74401]: {"frames": 32, "stale": 0, "bytes": 13670920}
+Dec 08 21:52:50 oarbot-blue-P15 systemd[1848]: Stopped fabric-sam-shadow-relay-check.service - /usr/bin/bash /home/oarbot_blue/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_shadow_20261208/sam_rgb_relay_fixed.py --camera blue_wrist --seconds 20.
+Dec 08 21:52:50 oarbot-blue-P15 systemd[1848]: fabric-sam-shadow-relay-check.service: Consumed 1.865s CPU time.

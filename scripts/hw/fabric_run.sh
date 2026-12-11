@@ -21,9 +21,9 @@
 #                                       starts the twin (commands off) in the background, then switches commands
 #                                       on and arms the bridges at the FIRST DEADMAN PRESS once the twin is
 #                                       ready; speaks what happens (scripts/hw/auto_start.py). Ctrl+C: commands
-#                                       off, bridges disarmed, twin stopped, run saved and reviewed, cable winding
-#                                       updated, then both arms back to the start pose without the deadman (a press
-#                                       stops it; wound wrists unwind). Same after twin / warmup-twin. NO_RETURN=1 skips it
+#                                       off, bridges disarmed, twin stopped, run saved and reviewed, then both arms
+#                                       back to the start pose without the deadman (a press stops it). Same after
+#                                       twin / warmup-twin. NO_RETURN=1 skips it
 #   fabric_run.sh obstacle background   refresh the reusable empty-work-area reference from all three cameras
 #                                       at the grasp pose (sheet off or held away, nobody in view)
 #   fabric_run.sh obstacle detect [name] [detector options]   reuse the saved background with the object placed,
@@ -67,12 +67,12 @@
 #   fabric_run.sh disable               twin commands off + both bridges disarmed
 #   fabric_run.sh stop-twin             end the compute launch and every node it started (writes the recordings)
 #   fabric_run.sh save <run_dir>        large recordings to /home/taha/fabric_hw_data, camera logs from the hosts
+#   fabric_run.sh sam-shadow [seconds] [max_age]  SAM 2.1 shadow trial (scripts/hw/sam_shadow_trial.sh): SAM masks from all
+#                                       three cameras into a shadow twin + estimator, commands never published
 #   fabric_run.sh preflight             what twin, go and warmup-twin run first (user 2026-12-08): every stream the run
 #                                       uses or records, clocks, perception's remaining time; restarts what is down
 #                                       (restart <robot>, nuc/tablet session, perception, bridges, clocks --fix), measures
 #                                       again; still down = no run (scripts/hw/preflight.py)
-#   fabric_run.sh winding [show|reset|update <run>|replay <runs>]   wrist cable turns (scripts/hw/winding.py); start_pose
-#                                       unwinds a wound arm the way it came; reset only with the cables seen untwisted
 #   fabric_run.sh run-check <run>...    was the run done properly: PASS/FAIL with reasons (scripts/hw/run_check.py; go
 #                                       runs it at the end and says the verdict)
 #   fabric_run.sh check                 read-only readiness: arms vs grasp and box, fingers, guards (state, joint
@@ -120,6 +120,8 @@
 #   fabric_run.sh bases [seconds]       read-only: each Dingo base from its roof marker (overhead camera, on the NUC)
 #                                       against calibration.yaml; OK/WARN/FAIL by the grip shift it causes
 #                                       (scripts/hw/base_check.py; also cell_up.sh step 7)
+#   fabric_run.sh bases-b1 <blue|silver> [--odom-only]   B1 (procedure I): roof marker + odometry, the operator drives
+#                                       the base ~30 cm (teleop) and back; odometry vs marker per leg, pass within 1 cm, 1 deg
 #   fabric_run.sh bases-apply <bases json> [robot ...]   a `bases` measurement into calibration.yaml (scripts/hw/base_apply.py)
 #   fabric_run.sh start-pose-solve [--write]   the start pose in Kinova Home's arm configuration for the bases in
 #                                       calibration.yaml: grasp.yaml + warmup_grasp.yaml (scripts/hw/start_pose_solve.py)
@@ -146,6 +148,9 @@
 #   fabric_run.sh static-fit <run_dir> [<run_dir> ...] [options]   offline, GPU, ~minutes: grip points (corner-weighted)
 #                                       then stretch on each run's still hold, Levenberg-Marquardt with a parallel
 #                                       Jacobian (scripts/hw/static_fit.py); stretch should agree across runs
+#   SAM=off with twin/go/warmup-twin: no SAM segmentation (pair with NUDGE=off for a twin from the grips only)
+#   fabric_run.sh fingers <robot> close|open   driver finger action (bypasses the guard/deadman; corner in first)
+#   fabric_run.sh fit-revert <run_dir>  undo that run's fit-apply (cell files from <run>/fit_apply/cell_before)
 #   fabric_run.sh fit-apply <run_dir>   after a warm-up: static-fit at the twin's own mesh and solver (grips and stretch on
 #                                       the still hold, bending on the hand cues), then grip offsets into the cell
 #                                       (grip-apply --write, added to the recorded ones), the stretch scale into twin.yaml
@@ -241,13 +246,11 @@ save_run() {
             && echo "Audit: $run/audit.json" || echo "Audit failed: $run/audit.log" >&2
 }
 
-# After every run (go, twin, warmup-twin; user 2026-12-08): the cable turns from the run's joint_states, then both arms
-# back to the run's start pose WITHOUT the deadman (user 2026-12-08; deadman off, a press stops it), one at a time,
-# unwinding the way they came (scripts/hw/winding.py).
+# After every run (go, twin, warmup-twin; user 2026-12-08): both arms back to the run's start pose WITHOUT the deadman
+# (deadman off, a press stops it), one at a time, the shortest way (user 2026-12-08: no cable-turn tracking).
 # NO_RETURN=1 leaves the arms where they are.
 return_to_pose() {
         local run="$1" pose="$2"
-        python3 "$here/winding.py" update "$run" 2>&1 | sed 's/^/  winding: /'
         [ "${NO_RETURN:-0}" = 1 ] && { echo "NO_RETURN=1: arms left where they are"; return 0; }
         spd-say -r -10 "Arms going back to the start pose. Deadman off; press it to stop." >/dev/null 2>&1
         "$here/start_pose.sh" --pose "$pose" --no-deadman || echo "Return to the start pose did not finish: fabric_run.sh start-pose" >&2
@@ -257,14 +260,25 @@ return_to_pose() {
 # stream is measured (scripts/hw/preflight.py, plus clocks and perception's remaining time); whatever is down is
 # restarted with its own subcommand, then everything is measured again. Still down: the run does not start.
 preflight() {
-        local out="$state/preflight.txt" fixes fix robots=() again=0 until
+        local out="$state/preflight.txt" fixes fix robots=() again=0 until probe_rc clock_pass
         echo "== Preflight: is everything the run needs up? (scripts/hw/preflight.py)"
-        python3 "$here/clock_offsets.py" oarbot_blue@192.168.1.71 oarbot_silver@192.168.1.110 nuc@192.168.1.90 tablet@192.168.1.99 2>/dev/null |
+        for clock_pass in 1 2; do
+            if timeout 45 python3 "$here/clock_offsets.py" oarbot_blue@192.168.1.71 oarbot_silver@192.168.1.110 nuc@192.168.1.90 tablet@192.168.1.99 2>/dev/null |
             awk '$3 == "ms" {a = $2 < 0 ? -$2 : $2; l = ($1 ~ /^tablet/) ? 10 : 5; if (a > l) bad = bad " " $1 " " $2 " ms"}
-                 $3 != "ms" {bad = bad " " $1 " no offset"} END {if (bad) {print "  DOWN  clocks:" bad; exit 1} print "  OK    clocks (under 5 ms, tablet 10)"}'             || { echo "  fixing: clocks --fix"; bash "$0" clocks --fix 2>&1 | sed -n '/^after:/,$p' | sed 's/^/    /'; }
+                 $3 != "ms" {bad = bad " " $1 " no offset"} END {if (NR != 4) bad = bad " missing host offsets";
+                 if (bad) {print "  DOWN  clocks:" bad; exit 1} print "  OK    clocks (under 5 ms, tablet 10)"}'; then break; fi
+            if [ "$clock_pass" = 2 ]; then echo "== Preflight FAILED: clocks still unverified after repair" >&2; return 1; fi
+            echo "  fixing: clocks --fix"; bash "$0" clocks --fix 2>&1 | sed -n '/^after:/,$p' | sed 's/^/    /'
+        done
         for pass in 1 2; do
-            ( ros_env; timeout 90 python3 "$here/preflight.py" ) > "$out" 2>&1
+            probe_rc=0
+            ( ros_env; timeout 90 python3 "$here/preflight.py" ) > "$out" 2>&1 || probe_rc=$?
             grep -v -e '^FIX ' -e '^  OK  ' "$out" ; echo "  ($(grep -c '^  OK  ' "$out") streams OK)"
+            # A crash or timeout does not produce FIX lines. It must never count as a successful probe.
+            if [ "$probe_rc" -ne 0 ] && ! grep -q '^FIX ' "$out"; then
+                echo "== Preflight FAILED: stream check exited $probe_rc without a repair report ($out)" >&2
+                return 1
+            fi
             until="$(cat "$state/perception_until" 2>/dev/null || echo 0)"
             if [ "$until" -lt $(( $(date +%s) + 1200 )) ] && ! grep -q '^FIX perception' "$out"; then
                 echo "  DOWN  perception ends within 20 min (or its end is unknown): restarted for 1 h"; echo 'FIX perception' >> "$out"; fi
@@ -307,6 +321,7 @@ case "$cmd" in
     recentre) "$here/start_pose.sh" --force ;;   # both arms to grasp.yaml now, whatever their offset
     start-pose) "$here/start_pose.sh" "$@" ;;
     warmup-start) "$here/start_pose.sh" --pose "$repo/experiments/hardware/cell/warmup_grasp.yaml" "$@" ;;
+    sam-shadow)  exec "$here/sam_shadow_trial.sh" "$@" ;;   # SAM shadow trial on sheet B, no commands (see that script)
     stop-go)     # end a running `go` from another terminal: same as Ctrl+C there (commands off, bridges disarmed,
                  # then that go stops the twin, saves and reviews the run)
         pkill -INT -f "scripts/hw/auto_start.py" && echo "go is ending: commands off; the twin stops and the run is saved" || echo "no go running" ;;
@@ -635,6 +650,19 @@ REC
             echo "MATERIAL must be two scales in 1/16-16, \"bend shear\" (e.g. MATERIAL=\"10 0.1\"), not \"$MATERIAL\"" >&2; exit 1; fi
         echo "bend $start_bend shear $start_shear" > "$run/material_start.txt"
         [ "${MATERIAL:-1 1}" != "1 1" ] && echo "Twin and bank start DISTORTED: bend x$start_bend, shear x$start_shear (of twin.yaml)"
+        # SAM segmentation (sheet B, 2026-12-09): when the cell's estimator reads the SAM observation topics, start SAM
+        # first (hands-free first images, confirmed at the laptop: scripts/hw/sam_run.sh) and stop it when the run ends.
+        if [ "${SAM:-on}" = off ]; then
+            # SAM=off (user, 2026-12-09: "twin only"): no sheet segmentation; with NUDGE=off the twin uses only the
+            # measured grips (robot TF + gloves). The estimator still runs but gets no sheet observations.
+            echo "Segmentation: none (SAM=off; the estimator gets no sheet observations)" | tee "$run/segmentation.txt"
+        elif grep -q '/fabric/sam_shadow/.*/observations' "$cell/estimator.yaml"; then
+            echo "Segmentation: SAM (cell estimator.yaml reads /fabric/sam_shadow/*/observations)" | tee "$run/segmentation.txt"
+            trap '"$here/sam_run.sh" stop "$run"' EXIT
+            "$here/sam_run.sh" start "$run" || { echo "SAM did not start: run not started" >&2; exit 1; }
+        else
+            echo "Segmentation: colour threshold (normal perception)" | tee "$run/segmentation.txt"
+        fi
         ros_env
         launch=(ros2 launch "$repo/src/fabric_cell/launch/compute.launch.py" cell_dir:="$cell"
                 nominal_grips:=true twin:=true bank:="${BANK:-false}" commands:=false rviz:=true record:="$run" record_depth:=true
@@ -644,6 +672,9 @@ REC
                                              search_max_seconds:="${BANK_MAX_SECONDS:-600}")
         start_yaml="$repo/experiments/hardware/cell/grasp.yaml"
         [ "$cmd" = warmup-twin ] && start_yaml="$repo/experiments/hardware/cell/warmup_grasp.yaml"
+        # SAM's adapters need the world frame, which this launch publishes: check SAM once the launch is up (spoken
+        # warning if its observations do not reach the estimator; the twin then waits for observations, no motion).
+        [ -d "$run/sam" ] && { sleep 15; "$here/sam_run.sh" check "$run" > /dev/null 2>&1; } &
         if [ "$cmd" != go ]; then
             trap 'true' INT TERM HUP   # Ctrl+C ends the launch, then the arms go back (return_to_pose)
             "${launch[@]}" 2>&1 | tee "$run/compute.log"
@@ -663,7 +694,7 @@ REC
         trap 'true' INT TERM HUP   # a handler, not '' (ignored would be inherited: Ctrl+C would not reach auto_start); bash runs the wrap-up after it
         python3 "$here/auto_start.py" --run-dir "$run" --cue-seconds "${RUN_CUE_SECONDS:-60}"
         echo "Stopping the twin (writes the recordings), saving, reviewing ..."
-        stop_twin; save_run "$run"
+        stop_twin; [ -d "$run/sam" ] && "$here/sam_run.sh" stop "$run"; save_run "$run"
         python3 "$here/run_review.py" "$run" > "$run/review.txt" 2>&1; grep -E '^(blue|silver|twin)' "$run/review.txt"
         ( offline_env; ~/venvs/fabric_ros/bin/python "$here/run_check.py" "$run" ) 2>&1 | tee -a "$run/review.txt"
         grep -q ': PASS' "$run/run_check.txt" 2>/dev/null && spd-say -r -10 "Run passed its check." >/dev/null 2>&1 \
@@ -700,7 +731,6 @@ REC
     preflight) preflight ;;
     run-check) offline_env; ~/venvs/fabric_ros/bin/python "$here/run_check.py" "${@:?run-check <run_dir> [...]}" ;;   # PASS/FAIL per run (go runs it at the end)   # what twin, go and warmup-twin run first; fixes what is down
     save) save_run "${1:?save <run_dir>}" ;;
-    winding) python3 "$here/winding.py" "${@:-show}" ;;   # show | reset (arms at start pose, cables untwisted) | update <run> | replay <runs>
     check)
         ros_env; python3 "$here/cell_check.py"
         echo "== perception (latest run on each camera host)"
@@ -941,6 +971,7 @@ PY
         ~/venvs/fabric_ros/bin/python "$script" "$@" ;;
     bases) python3 "$here/base_check.py" "${1:-10}" ;;
     bases-apply) python3 "$here/base_apply.py" "$@" ;;
+    bases-b1) ros_env; python3 "$here/base_b1.py" "$@" ;;   # B1: odometry vs roof marker over a 30 cm teleop drive and back
     wrist-floor-fit)  # wrist camera tilt + height from an empty-floor scan: <background_dir> [--write] (then commit, push, deploy-helpers)
         set +u; source /opt/ros/jazzy/setup.bash; python3 "$here/wrist_floor_fit.py" "$@" ;;
     wrist-glove-fit)  # wrist camera turn + sideways from the glove tags vs the overhead: [seconds] [--write] (spoken)
@@ -974,36 +1005,50 @@ PY
             set)
                 name="${1:?material set <name> <mass_g> [bend_Nm]}"; mass="${2:?mass in grams}"; bend="${3:-}"
                 backup="$repo/experiments/hardware/sessions/$(date +%F)_material/${name}_$(date +%H%M%S)"; mkdir -p "$backup"
-                cp "$cellp/twin.yaml" "$cellp/estimator.yaml" "$backup/"; [ -f "$cellp/material.txt" ] && cp "$cellp/material.txt" "$backup/"
+                cp "$cellp/"{twin,estimator,calibration,fusion}.yaml "$backup/" || exit 1
+                [ -f "$cellp/material.txt" ] && cp "$cellp/material.txt" "$backup/"
                 [ -f "$cellp/stretch_force.yaml" ] && cp "$cellp/stretch_force.yaml" "$backup/"   # belongs to the old sheet
                 python3 - "$cellp" "$name" "$mass" "$bend" <<'PY' || exit 1
-import re, sys, time
+import math, re, sys, time
 from pathlib import Path
 cell, name, mass_g, bend = Path(sys.argv[1]), sys.argv[2], float(sys.argv[3]), sys.argv[4]
 import yaml
 sheet = yaml.safe_load((cell / 'twin.yaml').read_text())['sheet']
 w, h = float(sheet['width_m']), float(sheet['height_m'])
-if not 10 <= mass_g <= 2000:
+if not math.isfinite(mass_g) or not 10 <= mass_g <= 2000:
     sys.exit('mass in grams, 10-2000')
+if bend and (not math.isfinite(float(bend)) or float(bend) <= 0):
+    sys.exit('bend must be a finite positive value in N m')
 rho = mass_g / 1000 / (w * h)
 note = f'# {mass_g:g} g / ({w} m x {h} m), sheet {name} (fabric_run.sh material set {time.strftime("%F %T")})'
+updates = {}
 for f in ('twin.yaml', 'estimator.yaml'):
     text, n = re.subn(r'(\n  areal_density_kg_m2: )[^\n]*', lambda m: f'{m.group(1)}{rho:.4f}  {note}', (cell / f).read_text())
     if n != 1:
         sys.exit(f'{f}: areal_density_kg_m2 not found once')
-    if bend and f == 'twin.yaml':
+    if bend:
         b = float(bend)
-        text, n = re.subn(r'(\n  bend: )\[[^\]]*\]', lambda m: f'{m.group(1)}[{b:.4e}, {b:.4e}, {b:.4e}]', text)
+        values = f'[{b:.4e}, {b:.4e}, {b:.4e}]'
+        if f == 'twin.yaml':
+            text, n = re.subn(r'(\n  bend: )\[[^\]]*\]', lambda m: m.group(1) + values, text)
+        else:
+            # The estimator uses the same physical sheet. Support its block list and later flow-list updates.
+            pattern = r'(?m)^(  newton_bend:)(?:[ \t]*\[[^\n]*\][^\n]*|[ \t]*\n(?:  - [^\n]*\n){2}  - [^\n]*)'
+            text, n = re.subn(pattern, lambda m: m.group(1) + ' ' + values, text)
         if n != 1:
-            sys.exit('twin.yaml: sheet bend not found once')
+            sys.exit(f'{f}: bending not found once')
+    updates[f] = text
+for f, text in updates.items():
     (cell / f).write_text(text)
 (cell / 'material.txt').write_text(f'name={name}\nmass_g={mass_g:g}\nbend_Nm={bend or "unchanged"}\nset={time.strftime("%F %T")}\n')
 print(f'sheet {name}: areal density {rho:.4f} kg/m2' + (f', bend {float(bend):g} N m' if bend else ', bend unchanged'))
 PY
                 if [ -f "$cellp/stretch_force.yaml" ]; then rm "$cellp/stretch_force.yaml"; echo "stretch_force.yaml (previous sheet) moved to the backup; TWIN=force needs a new pull-apply"; fi
-                echo "backup: $backup. Next: warmup-auto + fit-apply (shape fit for this sheet), then the pull staircase." ;;
+                echo "backup: $backup. Next: warmup-auto --nominal + fit-apply (shape fit for this sheet); measure its grip slip before carries." ;;
             restore)
-                b="${1:?material restore <backup dir>}"; cp "$b/twin.yaml" "$b/estimator.yaml" "$cellp/"
+                b="${1:?material restore <backup dir>}"; cp "$b/twin.yaml" "$b/estimator.yaml" "$cellp/" || exit 1
+                # New backups also preserve the sheet's fitted grip points. Older backups remain usable.
+                for f in calibration.yaml fusion.yaml; do [ ! -f "$b/$f" ] || cp "$b/$f" "$cellp/" || exit 1; done
                 if [ -f "$b/material.txt" ]; then cp "$b/material.txt" "$cellp/"; else rm -f "$cellp/material.txt"; fi
                 if [ -f "$b/stretch_force.yaml" ]; then cp "$b/stretch_force.yaml" "$cellp/"; else rm -f "$cellp/stretch_force.yaml"; fi
                 echo "restored the cell's twin.yaml and estimator.yaml from $b" ;;
@@ -1043,6 +1088,7 @@ PY
             inputs=(/tf /tf_static /oarbot_blue/joint_states /oarbot_silver/joint_states
                     /oarbot_blue/force_torque_calibrated /oarbot_silver/force_torque_calibrated)
             for cam in /nuc /oarbot_blue/azure_kinect /oarbot_silver/azure_kinect; do inputs+=("$cam/fabric/observations" "$cam/fabric/gloves"); done
+            for cam in overhead blue_wrist silver_wrist; do inputs+=("/fabric/sam_shadow/$cam/observations"); done   # sheet B runs (SAM)
             echo "playing $data/bag (${REPLAY_SECONDS:-150} s from ${REPLAY_OFFSET:-0} s) into the compute nodes; out: $out"
             ros2 bag play "$data/bag" --clock 200 --start-offset "${REPLAY_OFFSET:-0}" --playback-duration "${REPLAY_SECONDS:-150}" \
                 --topics "${inputs[@]}" > "$out/play.log" 2>&1
@@ -1185,6 +1231,24 @@ PY
           fenced ~/venvs/fabric_ros/bin/python "$here/grip_point_search.py" "$run" "${common[@]}" --kinds "" --start \
               --material stretch --material-step 0.25 --fix-from "$run/grip_fit/grips/result.json" \
               --out "$run/grip_fit/material" "$@"; fi; } 2>&1 | tee -a "$run/grip_fit.log" ;;
+    fingers)   # fingers <blue|silver> close|open: the driver's finger action, run on the robot's helper. BYPASSES the
+               # command guard and the deadman (the guarded way: deadman press in Fabric Follow closes them); for a
+               # person alone at the sheet after a session restart opened them (user, 2026-12-09). Corner in first.
+        r="${1:?fingers <blue|silver> close|open}"; what="${2:?fingers <robot> close|open}"
+        case "$r" in blue|silver) ;; *) echo "robot must be blue or silver" >&2; exit 2 ;; esac
+        case "$what" in close) v=6800 ;; open) v=0 ;; *) echo "close or open" >&2; exit 2 ;; esac
+        echo "$r fingers -> $what ($v)"
+        timeout 40 scripts/hw/lab.sh session "$r" exec ros2 action send_goal "/oarbot_$r/kinova/j2n6s300_driver/finger_positions" \
+            kinova_msgs/action/SetFingersPosition "'{fingers: {finger1: $v.0, finger2: $v.0, finger3: $v.0}}'" 2>&1 | grep -v QSocket | grep -E "accepted|rejected|status|finger" | tail -6
+        timeout 30 scripts/hw/lab.sh session "$r" exec timeout 5 ros2 topic echo --once "/oarbot_$r/kinova/j2n6s300_driver/out/finger_position" 2>&1 | grep finger | tr '\n' ' '; echo ;;
+    fit-revert)   # undo one fit-apply: its three cell files back from <run>/fit_apply/cell_before (material.txt and
+                  # estimator.yaml are not touched by fit-apply, so they stay)
+        run="${1:?fit-revert <warmup_run_dir>}"; run="${run%/}"; b="$run/fit_apply/cell_before"
+        if [ -n "$(twin_pids)" ]; then echo "A twin (compute launch) is running: stop it first" >&2; exit 1; fi
+        for f in calibration.yaml fusion.yaml twin.yaml; do [ -f "$b/$f" ] || { echo "missing $b/$f" >&2; exit 1; }; done
+        for f in calibration.yaml fusion.yaml twin.yaml; do cp "$b/$f" "$repo/experiments/hardware/cell/$f"; done
+        echo "fit of $(basename "$run") reverted: cell calibration.yaml, fusion.yaml, twin.yaml from $b"
+        echo "$(date '+%F %T') fit-revert $run" >> "$run/fit_apply/reverted.txt" ;;
     fit-apply)
         run="${1:?fit-apply <warmup_run_dir>}"; run="${run%/}"
         if [ -n "$(twin_pids)" ]; then echo "A twin (compute launch) is running: stop it first" >&2; exit 1; fi

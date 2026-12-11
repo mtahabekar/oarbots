@@ -635,8 +635,11 @@ class FabricTwinNode(Node):
         # A virtual collision is reported, not a fault: it never stops the arms (user, 2026-11-19). The CBF
         # steers the sheet away from the obstacle; the deadman stops the arms.
         self.virtual_collision = bool(collision)
+        # The estimate matters only for the nudging (feedback). With NUDGE=off the twin runs on the measured grips alone
+        # (user, 2026-12-09 "twin only", SAM=off: no estimate at all, and the twin waited on "estimator output is stale").
         self.fault = ('a grip measurement is missing' if stale.any() else
-                      'estimator output is stale' if estimate_age is None or estimate_age > r['estimate_stale_sec'] else '')
+                      'estimator output is stale' if getattr(getattr(self, 'feedback_spec', None), 'enabled', True) and (
+                          estimate_age is None or estimate_age > r['estimate_stale_sec']) else '')
         self.finish_warmup(time_ns)
         if (self.cbf is not None or self.direct_warmup) and self.frame % self.cbf_options['period'] == 0:
             self.check_pull(time_ns)

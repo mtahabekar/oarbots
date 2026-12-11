@@ -1,0 +1,8 @@
+{
+  "seconds": 30,
+  "observation_max_age_sec": 0.35,
+  "commands": false,
+  "protocol": "10 s steady, 10 s gentle movement, 10 s steady",
+  "driver_fix": "SDK paces live capture; Rate sleep retained for playback",
+  "camera_parameters": "unchanged saved NFOV_UNBINNED, RGB1080p/15 Hz; camera-only restart; robot-stack PID unchanged"
+}

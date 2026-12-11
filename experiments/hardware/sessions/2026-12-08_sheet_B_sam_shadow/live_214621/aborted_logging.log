@@ -1,0 +1,51 @@
+Exception in thread Thread-1 (spin_node):
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/threading.py", line 1073, in _bootstrap_inner
+    self.run()
+  File "/usr/lib/python3.12/threading.py", line 1010, in run
+    self._target(*self._args, **self._kwargs)
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 80, in spin_node
+    rclpy.spin(node)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+    executor.spin_once()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 926, in _spin_once_impl
+    raise handler.exception()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/task.py", line 286, in _execute_coroutine_step
+    result = coro.send(None)
+             ^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 600, in handler
+    await call_coroutine()
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 488, in _execute
+    await await_or_execute(sub.callback, *msg_tuple)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 116, in await_or_execute
+    return callback(*args)
+           ^^^^^^^^^^^^^^^
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 58, in <lambda>
+    subs.append(node.create_subscription(DiagnosticArray, topic, lambda m, t=topic: diagnostic(t, m), 10))
+                                                                                    ^^^^^^^^^^^^^^^^
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 51, in diagnostic
+    logs.write(json.dumps(record)+'\n')
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/__init__.py", line 231, in dumps
+    return _default_encoder.encode(obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 200, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 258, in iterencode
+    return _iterencode(o, 0)
+           ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bytes is not JSON serializable
+LIVE TRACKING START 1796784538.311748, 60 seconds
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 198, in <module>
+    node.destroy_node()
+^^^^^^
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 174, in main
+    preview.save(a.out/f'{c}_{index:06d}.jpg')
+^^^^^^^^^^^^^^^^
+KeyboardInterrupt

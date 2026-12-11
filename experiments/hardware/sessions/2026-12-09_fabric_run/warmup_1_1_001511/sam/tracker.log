@@ -1,0 +1,13 @@
+MODEL WARMUP COMPLETE
+WAITING FOR /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/warmup_1_1_001511/sam/GO
+LIVE TRACKING START 1796793370.667248, 7200 seconds
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 308, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 242, in main
+    if publishers[c].get_subscription_count():
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 79, in get_subscription_count
+    return self.__publisher.get_subscription_count()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to get subscription count: publisher's context is invalid, at ./src/rcl/publisher.c:423

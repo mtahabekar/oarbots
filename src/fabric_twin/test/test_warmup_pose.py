@@ -12,18 +12,23 @@ REPO = Path(__file__).resolve().parents[3]
 CELL = REPO / 'experiments/hardware/cell'
 
 
-def test_prepared_pose_has_clearance_reserve_and_preserves_height_and_orientation():
+def test_prepared_pose_has_clearance_reserve_and_matches_recorded_start_pose():
     pose = yaml.safe_load((CELL / 'warmup_grasp.yaml').read_text())
-    report = __import__('json').loads((REPO / pose['validation_report']).read_text())
-    assert report['qualified'] and not report['commanded_motion']
-    assert pose['robot_span_m'] == pytest.approx(.77, abs=1e-5)
+    # Since 7 December the warm-up uses the same near-Home pose as carries, solved by start_pose_solve.py.
+    # The November validation_report (which preserved the old orientation) is deliberately removed by that solver.
+    report = __import__('json').loads((REPO / 'experiments/hardware/sessions/2026-12-07_layout/start_pose.json').read_text())
+    grasp = yaml.safe_load((CELL / 'grasp.yaml').read_text())
+    assert pose['robot_span_m'] == pytest.approx(report['args']['span'], abs=1e-4)
     assert pose['reserve_m'] >= .025
-    assert report['checked_link_clearance_m'] >= .15
+    assert pose['robot_span_m'] == pytest.approx(report['span_m'])
+    assert pose['reserve_m'] == pytest.approx(pose['guard_span_limit_m'] - report['span_m'])
     for robot in ('blue', 'silver'):
-        arm = report['validation'][robot]
-        assert abs(arm['grip_world_m'][2] - arm['original_grip_world_m'][2]) < 1e-5
-        assert arm['orientation_error_deg'] < .01
-        assert arm['minimum_directional_speed_mps'] > .03
+        arm = report[robot]
+        assert pose[robot] == pytest.approx(grasp[robot])
+        assert pose[robot] == pytest.approx(arm['joints'])
+        assert arm['grip_world'][2] == pytest.approx(report['args']['height'], abs=1e-5)
+        assert arm['sigma_min'] > .05
+        assert min(arm['reach_cm'].values()) >= 3
 
 
 @pytest.mark.parametrize('hands', [

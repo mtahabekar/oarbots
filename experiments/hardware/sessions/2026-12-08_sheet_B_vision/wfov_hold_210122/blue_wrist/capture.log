@@ -1,0 +1,10 @@
+blue_wrist: tags [21, 20] 0.08 m, HSV [90, 120, 40]..[99, 255, 255], support >= 0.08, depth on; output /dev/shm/sheet_B_vision_20261208_210122/capture/blue_wrist_20261208_210142
+[   0.1s] glove px   41043 regions  4 | 20 OK side 89.7 px support 0.35 around tag (p10,p50,p90) H[0, 93, 122] S[0, 6, 114] V[85, 220, 255] grip cam [-0.323, -0.068, 0.638]; 21 OK side 60.2 px support 0.27 around tag (p10,p50,p90) H[15, 92, 169] S[1, 12, 205] V[111, 217, 255] grip cam [0.331, -0.304, 0.917]
+[   1.2s] glove px   40900 regions  4 | 20 OK side 90.0 px support 0.35 around tag (p10,p50,p90) H[0, 93, 125] S[0, 6, 117] V[73, 220, 255] grip cam [-0.321, -0.067, 0.636]; 21 OK side 59.9 px support 0.27 around tag (p10,p50,p90) H[16, 92, 164] S[1, 9, 206] V[95, 237, 255] grip cam [0.333, -0.3, 0.918]
+[   2.2s] glove px   38740 regions  4 | 20 OK side 89.3 px support 0.34 around tag (p10,p50,p90) H[0, 93, 127] S[0, 8, 148] V[53, 218, 255] grip cam [-0.324, -0.055, 0.657]; 21 OK side 59.4 px support 0.27 around tag (p10,p50,p90) H[16, 91, 163] S[2, 11, 213] V[99, 219, 255] grip cam [0.322, -0.287, 0.937]
+[   3.2s] glove px   35396 regions  4 | 20 OK side 87.0 px support 0.32 around tag (p10,p50,p90) H[8, 94, 130] S[1, 9, 176] V[53, 216, 255] grip cam [-0.336, -0.04, 0.695]; 21 OK side 57.9 px support 0.28 around tag (p10,p50,p90) H[15, 92, 150] S[1, 10, 219] V[88, 232, 255] grip cam [0.309, -0.282, 0.972]
+[   4.2s] glove px   32766 regions  4 | 20 OK side 84.3 px support 0.33 around tag (p10,p50,p90) H[0, 93, 132] S[1, 8, 193] V[61, 219, 255] grip cam [-0.364, -0.036, 0.722]; 21 OK side 57.5 px support 0.27 around tag (p10,p50,p90) H[15, 93, 156] S[2, 13, 238] V[108, 210, 255] grip cam [0.296, -0.28, 1.013]
+[   5.2s] glove px   45404 regions  4 | no tags in frame
+[   6.3s] glove px   59398 regions  4 | no tags in frame
+[   7.3s] glove px   38848 regions  5 | 21 OK side 72.6 px support 0.25 around tag (p10,p50,p90) H[68, 92, 125] S[2, 7, 224] V[84, 252, 255] grip cam [0.374, -0.155, 0.907]
+summary: {"frames": 8, "detections": {"20": 5, "21": 6}, "saved": 4, "out": "/dev/shm/sheet_B_vision_20261208_210122/capture/blue_wrist_20261208_210142"}

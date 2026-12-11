@@ -113,6 +113,12 @@ def main():
     ap.add_argument('--bins', type=int, default=6, help='material-coordinate map size')
     a = ap.parse_args()
     run = a.run.resolve()
+    seg = (run / 'segmentation.txt').read_text() if (run / 'segmentation.txt').exists() else ''
+    if 'Segmentation: none' in seg and data_file(run, 'twin.depth.npz', required=False) is None:
+        # SAM=off (twin-only runs, 2026-12-09): no sheet depth was recorded, so there is nothing to compare the twin with
+        result = dict(skipped='no sheet depth: SAM=off (segmentation none); twin-vs-depth and estimator audits not available')
+        (run / 'audit.json').write_text(json.dumps(result, indent=1))
+        print(json.dumps(result)); return
     twin = np.load(data_file(run, 'twin.npz'))
     depth = dict(np.load(data_file(run, 'twin.depth.npz')))  # decompress each array once, not per frame
     estimate_path = data_file(run, 'estimate.npz', required=False)

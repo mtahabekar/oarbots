@@ -1,0 +1,12 @@
+[INFO] [launch]: All log files can be found below /home/taha/.ros/log/2026-12-08-22-22-26-127033-taha-Legion-7-16IAX10-395100
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Using nominal grip transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_sheet_B_sam_estimator/live_220219/age350_222201/cell/calibration.yaml (shadow run, no commands).
+[INFO] [calibration_publisher-1]: process started with pid [395103]
+[INFO] [fusion-2]: process started with pid [395104]
+[INFO] [observer-3]: process started with pid [395105]
+[INFO] [twin-4]: process started with pid [395106]
+[calibration_publisher-1] [INFO] [1796786546.489430297] [cell_calibration]: published 5 calibration transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_sheet_B_sam_estimator/live_220219/age350_222201/cell/calibration.yaml
+[observer-3] [INFO] [1796786547.807239087] [fabric_state_estimator]: Preparing physics backend before accepting live captures
+[twin-4] [WARN] [1796786547.857003560] [fabric_twin]: obstacle from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_sheet_B_sam_estimator/live_220219/age350_222201/cell/obstacle.yaml: 18-sided prism to 0.546 m; capsule center [0.0557, 0.1121], radius 0.121 m, cylinder 0.546 m, cap sphere 100.000 m (replaces twin.yaml)
+[twin-4] [INFO] [1796786547.870199738] [fabric_twin]: fabric twin waiting for four grips; cloth library at /home/taha/ros2_colcon_ws/src/fabric_sim_isaacsim_newton
+[twin-4] [INFO] [1796786803.561408989] [fabric_twin]: twin started from a surface between the grips in 1.2 s: 841 particles, obstacle clearance 0.387 m

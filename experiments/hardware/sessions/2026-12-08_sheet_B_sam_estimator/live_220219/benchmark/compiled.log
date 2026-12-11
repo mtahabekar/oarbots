@@ -1,0 +1,19 @@
+Image encoder compilation is enabled. First forward pass will be slow.
+Compiling all components for VOS setting. First time may be very slow.
+overhead initialized in 20.61s
+blue_wrist initialized in 0.07s
+silver_wrist initialized in 0.05s
+W1208 22:02:41.952000 382066 torch/_inductor/cudagraph_utils.py:343] [__cudagraphs] CUDAGraph supports dynamic shapes by recording a new graph for each distinct input size. Recording too many CUDAGraphs may lead to extra overhead. We have observed 9 distinct sizes. Please consider the following options for better performance: a) padding inputs to a few fixed number of shapes; or b) set torch._inductor.config.triton.cudagraph_skip_dynamic_graphs=True. Set torch._inductor.config.triton.cudagraph_dynamic_shape_warn_limit=None to silence this warning.
+round 10: 212.5ms; tracking 170.4; CPU/wait 41.7
+round 20: 180.9ms; tracking 152.6; CPU/wait 28.0
+round 30: 188.3ms; tracking 157.0; CPU/wait 31.0
+round 40: 181.7ms; tracking 151.3; CPU/wait 30.0
+round 50: 182.0ms; tracking 150.0; CPU/wait 31.7
+{"optimized": true, "threaded": true, "initialisation_sec": {"overhead": 20.607305201003328, "blue_wrist": 0.07447026500449283, "silver_wrist": 0.05055739099771017}, "frames_compared": 177, "min_reference_iou": 0.9858981860737274, "mean_reference_iou": 0.9987856650411293, "timing_p50_p95": {"round_ms": [184.53, 193.48], "preprocess_wait_ms": [30.35, 33.72], "tracking_ms": [153.33, 162.33]}, "peak_allocated_mib": 739.4189453125, "peak_reserved_mib": 890.0}
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream_benchmark.py", line 71, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream_benchmark.py", line 67, in main
+    assert min(comparisons) > .99, 'Compiled/threaded adapter changed reference masks excessively'
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Compiled/threaded adapter changed reference masks excessively

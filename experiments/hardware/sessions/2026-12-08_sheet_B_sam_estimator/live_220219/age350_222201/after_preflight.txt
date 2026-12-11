@@ -1,0 +1,20 @@
+  OK    blue arm joint states: 50.0 Hz (expected ~50; /oarbot_blue/joint_states)
+  OK    blue F/T raw: 96.8 Hz (expected ~97; /oarbot_blue/force_torque_raw)
+  OK    blue F/T calibrated: 82.2 Hz (expected ~80; /oarbot_blue/force_torque_calibrated)
+  OK    silver arm joint states: 50.2 Hz (expected ~50; /oarbot_silver/joint_states)
+  OK    silver F/T raw: 97.2 Hz (expected ~97; /oarbot_silver/force_torque_raw)
+  OK    silver F/T calibrated: 83.2 Hz (expected ~80; /oarbot_silver/force_torque_calibrated)
+  OK    overhead camera: 15.0 Hz (expected ~15; /nuc/rgb/camera_info)
+  OK    overhead perception gloves: 15.0 Hz (expected ~15; /nuc/fabric/gloves)
+  OK    overhead perception observations: 5.0 Hz (expected ~4; /nuc/fabric/observations)
+  OK    blue camera: 15.0 Hz (expected ~15; /oarbot_blue/azure_kinect/rgb/camera_info)
+  OK    blue perception gloves: 15.0 Hz (expected ~15; /oarbot_blue/azure_kinect/fabric/gloves)
+  OK    blue perception observations: 5.0 Hz (expected ~4; /oarbot_blue/azure_kinect/fabric/observations)
+  OK    silver camera: 15.0 Hz (expected ~15; /oarbot_silver/azure_kinect/rgb/camera_info)
+  OK    silver perception gloves: 15.0 Hz (expected ~15; /oarbot_silver/azure_kinect/fabric/gloves)
+  OK    silver perception observations: 3.2 Hz (expected ~4; /oarbot_silver/azure_kinect/fabric/observations)
+  OK    tablet deadman: 49.8 Hz (expected ~50; /tablet_gui/deadman)
+  OK    blue command guard: Stopped; fresh heartbeat and deadman release/press required
+  OK    blue fabric cbf bridge: not armed
+  OK    silver command guard: Stopped; fresh heartbeat and deadman release/press required
+  OK    silver fabric cbf bridge: not armed

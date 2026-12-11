@@ -376,6 +376,11 @@ class GraspJoints(Node):
                 elif self.deadman and not self.fresh_press:
                     print('    the deadman is still on from before: press it once to turn it off, then once to start',
                           flush=True)
+                elif self.go() and not forwarding:
+                    # 9 Dec: after a Silver session restart its tablet Fabric Follow was off; the guard (mode disabled)
+                    # dropped every joint command and this said "waiting for a deadman press" with the deadman on.
+                    print(f'    DEADMAN ON BUT THE GUARD FORWARDS NOTHING: on the tablet, turn on Fabric Follow (CBF) '
+                          f'for {self.args.robot} ({100*s:.0f} % of the path done)', flush=True)
                 else:
                     print(f'    waiting for a deadman press ({100*s:.0f} % of the path done)', flush=True)
                 waiting_note = tick
@@ -464,7 +469,7 @@ def main():
         Path(f'{stem}.json').write_text(json.dumps(report, indent=1))
         print(f'Saved {stem}.json', flush=True)
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
     return code
 
 

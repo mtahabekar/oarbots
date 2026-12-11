@@ -1,0 +1,244 @@
+{
+  "components": "default",
+  "precomputed_gloves": false,
+  "environment": {
+    "OPENBLAS_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "samples": 32,
+  "p50_p95": {
+    "workspace_ms": [
+      14.034,
+      19.685
+    ],
+    "evidence_ms": [
+      33.346,
+      42.252
+    ],
+    "total_ms": [
+      47.364,
+      60.758
+    ]
+  },
+  "signatures": {
+    "0": {
+      "digest": "fade144e84b6b0cbb591e7a5a500b23c5c8eab28f650d907e6bc7f4f1a1cecf2",
+      "depth_samples": 256,
+      "boundary_points": 236,
+      "depth_fraction": 0.03574627225240699
+    },
+    "1": {
+      "digest": "b00b42fa855957c9b3818a3a9402949f95237623d56a33ad625ba325a7692126",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12199793671826424
+    },
+    "2": {
+      "digest": "f9f2f93bd50927afeaed7e771a1ae2ff5a673338edb85cf4254fe9041a826a79",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.22695667580055587
+    },
+    "3": {
+      "digest": "c3d767f04de3727e52e4ccadb7ce32b9dcb2ea2c864210537694e0c232269bf5",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12335985029350556
+    }
+  },
+  "rows": [
+    {
+      "case": 0,
+      "workspace_ms": 10.67334600520553,
+      "evidence_ms": 36.64090899837902,
+      "total_ms": 47.31425500358455
+    },
+    {
+      "case": 1,
+      "workspace_ms": 15.193624996754806,
+      "evidence_ms": 29.522532000555657,
+      "total_ms": 44.71615699731046
+    },
+    {
+      "case": 2,
+      "workspace_ms": 26.24296399881132,
+      "evidence_ms": 34.20147900033044,
+      "total_ms": 60.444442999141756
+    },
+    {
+      "case": 3,
+      "workspace_ms": 7.740380002360325,
+      "evidence_ms": 31.714889999420848,
+      "total_ms": 39.45527000178117
+    },
+    {
+      "case": 0,
+      "workspace_ms": 10.717062999901827,
+      "evidence_ms": 35.637494998809416,
+      "total_ms": 46.35455799871124
+    },
+    {
+      "case": 1,
+      "workspace_ms": 15.261661996191833,
+      "evidence_ms": 30.206806004571263,
+      "total_ms": 45.468468000763096
+    },
+    {
+      "case": 2,
+      "workspace_ms": 19.61414700053865,
+      "evidence_ms": 38.28093299671309,
+      "total_ms": 57.89507999725174
+    },
+    {
+      "case": 3,
+      "workspace_ms": 7.642664000741206,
+      "evidence_ms": 27.0164300018223,
+      "total_ms": 34.659094002563506
+    },
+    {
+      "case": 0,
+      "workspace_ms": 15.963206999003887,
+      "evidence_ms": 32.910764995904174,
+      "total_ms": 48.87397199490806
+    },
+    {
+      "case": 1,
+      "workspace_ms": 13.72508399799699,
+      "evidence_ms": 33.48535700206412,
+      "total_ms": 47.21044100006111
+    },
+    {
+      "case": 2,
+      "workspace_ms": 19.699109994689934,
+      "evidence_ms": 40.04306400020141,
+      "total_ms": 59.742173994891346
+    },
+    {
+      "case": 3,
+      "workspace_ms": 7.794463002937846,
+      "evidence_ms": 27.75157999712974,
+      "total_ms": 35.546043000067584
+    },
+    {
+      "case": 0,
+      "workspace_ms": 12.560837996716145,
+      "evidence_ms": 32.394126006693114,
+      "total_ms": 44.95496400340926
+    },
+    {
+      "case": 1,
+      "workspace_ms": 13.371550005103927,
+      "evidence_ms": 36.1176689984859,
+      "total_ms": 49.489219003589824
+    },
+    {
+      "case": 2,
+      "workspace_ms": 18.307610000192653,
+      "evidence_ms": 42.832697996345814,
+      "total_ms": 61.14030799653847
+    },
+    {
+      "case": 3,
+      "workspace_ms": 7.671958999708295,
+      "evidence_ms": 28.44818100129487,
+      "total_ms": 36.120140001003165
+    },
+    {
+      "case": 0,
+      "workspace_ms": 13.303991006978322,
+      "evidence_ms": 32.149557999218814,
+      "total_ms": 45.453549006197136
+    },
+    {
+      "case": 1,
+      "workspace_ms": 13.673989997187164,
+      "evidence_ms": 35.23461800068617,
+      "total_ms": 48.90860799787333
+    },
+    {
+      "case": 2,
+      "workspace_ms": 17.82550300413277,
+      "evidence_ms": 41.9730889989296,
+      "total_ms": 59.79859200306237
+    },
+    {
+      "case": 3,
+      "workspace_ms": 8.003544004168361,
+      "evidence_ms": 28.9872369976365,
+      "total_ms": 36.99078100180486
+    },
+    {
+      "case": 0,
+      "workspace_ms": 14.356998006405775,
+      "evidence_ms": 33.207295993634034,
+      "total_ms": 47.56429400003981
+    },
+    {
+      "case": 1,
+      "workspace_ms": 15.613355004461482,
+      "evidence_ms": 33.49254999920959,
+      "total_ms": 49.10590500367107
+    },
+    {
+      "case": 2,
+      "workspace_ms": 17.747717000020202,
+      "evidence_ms": 38.55407399532851,
+      "total_ms": 56.30179099534871
+    },
+    {
+      "case": 3,
+      "workspace_ms": 8.291999001812655,
+      "evidence_ms": 26.164946997596417,
+      "total_ms": 34.45694599940907
+    },
+    {
+      "case": 0,
+      "workspace_ms": 16.23398000083398,
+      "evidence_ms": 32.20845599571476,
+      "total_ms": 48.44243599654874
+    },
+    {
+      "case": 1,
+      "workspace_ms": 11.774007994972635,
+      "evidence_ms": 35.640296002384275,
+      "total_ms": 47.41430399735691
+    },
+    {
+      "case": 2,
+      "workspace_ms": 17.678745003649965,
+      "evidence_ms": 41.06782699818723,
+      "total_ms": 58.746572001837194
+    },
+    {
+      "case": 3,
+      "workspace_ms": 11.451851001766045,
+      "evidence_ms": 28.81014399463311,
+      "total_ms": 40.26199499639915
+    },
+    {
+      "case": 0,
+      "workspace_ms": 15.614449999702629,
+      "evidence_ms": 31.65846200136002,
+      "total_ms": 47.27291200106265
+    },
+    {
+      "case": 1,
+      "workspace_ms": 14.342880000185687,
+      "evidence_ms": 35.83896400232334,
+      "total_ms": 50.181844002509024
+    },
+    {
+      "case": 2,
+      "workspace_ms": 19.673107999551576,
+      "evidence_ms": 42.593782003677916,
+      "total_ms": 62.26689000322949
+    },
+    {
+      "case": 3,
+      "workspace_ms": 8.06816999829607,
+      "evidence_ms": 28.899267002998386,
+      "total_ms": 36.967437001294456
+    }
+  ]
+}

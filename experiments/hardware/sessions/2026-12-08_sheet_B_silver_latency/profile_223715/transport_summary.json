@@ -1,0 +1,77 @@
+{
+  "note": "Passive Silver ingress comparison; no SAM inference/assimilation. Camera scene and processing load differ from operator validation.",
+  "baseline": {
+    "camera_info": {
+      "samples": 377,
+      "p50_p95_ms": [
+        44.242,
+        48.685
+      ]
+    },
+    "jpeg": {
+      "samples": 377,
+      "p50_p95_ms": [
+        65.453,
+        69.753
+      ]
+    }
+  },
+  "raw": {
+    "camera_info": {
+      "samples": 939,
+      "p50_p95_ms": [
+        64.221,
+        77.815
+      ]
+    },
+    "jpeg": {
+      "samples": 940,
+      "p50_p95_ms": [
+        92.707,
+        104.826
+      ]
+    }
+  },
+  "relay": {
+    "camera_info": {
+      "samples": 376,
+      "p50_p95_ms": [
+        48.971,
+        56.565
+      ]
+    },
+    "jpeg": {
+      "samples": 375,
+      "p50_p95_ms": [
+        71.4,
+        84.309
+      ]
+    }
+  },
+  "glove_mask": {
+    "camera_info": {
+      "samples": 374,
+      "p50_p95_ms": [
+        98.888,
+        149.268
+      ]
+    },
+    "jpeg": {
+      "samples": 375,
+      "p50_p95_ms": [
+        126.532,
+        176.392
+      ]
+    }
+  },
+  "raw_vs_lossless_evidence_identical": true,
+  "cpu_raw_ms_p50_p95": [
+    47.364,
+    60.758
+  ],
+  "cpu_precomputed_gloves_ms_p50_p95": [
+    46.748,
+    57.895
+  ],
+  "selection": "On-demand raw HSV glove mask; eager 15 Hz mask generation rejected because it adds backlog. Component algorithms and global thread settings unchanged."
+}

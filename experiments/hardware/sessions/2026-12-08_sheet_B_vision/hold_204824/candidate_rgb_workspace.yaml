@@ -1,0 +1,48 @@
+# Sheet B offline diagnostic only: RGB HSV without depth-based workspace; NOT qualified for live runs.
+/nuc/fabric_perception:
+  ros__parameters:
+    workspace_roi:
+    - 0.48
+    - 0.25
+    - 0.8
+    - 0.65
+    cloth_max_saturation: 60
+    cloth_max_value: 190
+    workspace_box_frame: ''
+    workspace_box_m:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    workspace_depth_fill_px: 31
+    cloth_dark_value: -1
+/oarbot_blue/azure_kinect/fabric_perception:
+  ros__parameters:
+    cloth_max_saturation: 70
+    cloth_max_value: 210
+    cloth_dark_value: -1
+    workspace_box_frame: ''
+    workspace_box_m:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    workspace_depth_fill_px: 31
+/oarbot_silver/azure_kinect/fabric_perception:
+  ros__parameters:
+    cloth_max_saturation: 70
+    cloth_max_value: 210
+    cloth_dark_value: -1
+    workspace_box_frame: ''
+    workspace_box_m:
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    - 0.0
+    workspace_depth_fill_px: 31

@@ -1,0 +1,480 @@
+W1208 21:57:09.819000 378147 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_inductor/select_algorithm.py:3686: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  current_out_size = out_base.storage().size()
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.2826240062713623}
+AUTOTUNE addmm(65536x288, 65536x96, 96x288)
+strides: [0, 1], [96, 1], [1, 96]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2826 ms 100.0% 
+  addmm 0.5587 ms 50.6% 
+SingleProcess AUTOTUNE benchmarking takes 0.0945 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.13052800297737122}
+AUTOTUNE addmm(65536x96, 65536x96, 96x96)
+strides: [0, 1], [96, 1], [1, 96]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1305 ms 100.0% 
+  addmm 0.1603 ms 81.4% 
+SingleProcess AUTOTUNE benchmarking takes 0.0752 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.3880639970302582}
+AUTOTUNE addmm(65536x384, 65536x96, 96x384)
+strides: [0, 1], [96, 1], [1, 96]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.3881 ms 100.0% 
+  addmm 0.5171 ms 75.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.0898 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.29286399483680725}
+AUTOTUNE addmm(65536x96, 65536x384, 384x96)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2929 ms 100.0% 
+  addmm 0.3236 ms 90.5% 
+SingleProcess AUTOTUNE benchmarking takes 0.0879 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.23900799453258514}
+AUTOTUNE addmm(65536x192, 65536x96, 96x192)
+strides: [0, 1], [96, 1], [1, 96]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2390 ms 100.0% 
+  addmm 0.3440 ms 69.5% 
+SingleProcess AUTOTUNE benchmarking takes 0.0849 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.7343680262565613}
+AUTOTUNE addmm(65536x576, 65536x96, 96x576)
+strides: [0, 1], [96, 1], [1, 96]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.7344 ms 100.0% 
+  addmm 0.9022 ms 81.4% 
+SingleProcess AUTOTUNE benchmarking takes 0.0873 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.08947200328111649}
+AUTOTUNE addmm(16384x192, 16384x192, 192x192)
+strides: [0, 1], [192, 1], [1, 192]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0895 ms 100.0% 
+  addmm 0.1096 ms 81.7% 
+SingleProcess AUTOTUNE benchmarking takes 0.0558 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.2062399983406067}
+AUTOTUNE addmm(16384x768, 16384x192, 192x768)
+strides: [0, 1], [192, 1], [1, 192]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2062 ms 100.0% 
+  addmm 0.2882 ms 71.6% 
+SingleProcess AUTOTUNE benchmarking takes 0.0829 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.171424001455307}
+AUTOTUNE addmm(16384x192, 16384x768, 768x192)
+strides: [0, 1], [768, 1], [1, 768]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1714 ms 100.0% 
+  addmm 0.3421 ms 50.1% 
+SingleProcess AUTOTUNE benchmarking takes 0.0950 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.3676159977912903}
+AUTOTUNE addmm(16384x576, 16384x192, 192x576)
+strides: [0, 1], [192, 1], [1, 192]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.3676 ms 100.0% 
+  addmm 0.4807 ms 76.5% 
+SingleProcess AUTOTUNE benchmarking takes 0.0842 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.2984960079193115}
+AUTOTUNE addmm(16384x384, 16384x192, 192x384)
+strides: [0, 1], [192, 1], [1, 192]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2985 ms 100.0% 
+  addmm 0.3687 ms 81.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.0927 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.6144000291824341}
+AUTOTUNE addmm(16384x1152, 16384x192, 192x1152)
+strides: [0, 1], [192, 1], [1, 192]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.6144 ms 100.0% 
+  addmm 0.8443 ms 72.8% 
+SingleProcess AUTOTUNE benchmarking takes 0.0827 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.07782399654388428}
+AUTOTUNE addmm(4096x384, 4096x384, 384x384)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0778 ms 100.0% 
+  addmm 0.0921 ms 84.5% 
+SingleProcess AUTOTUNE benchmarking takes 0.0578 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.20735999941825867}
+AUTOTUNE addmm(4096x1536, 4096x384, 384x1536)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2074 ms 100.0% 
+  addmm 0.2304 ms 90.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.0828 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.1714559942483902}
+AUTOTUNE addmm(4096x384, 4096x1536, 1536x384)
+strides: [0, 1], [1536, 1], [1, 1536]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1715 ms 100.0% 
+  addmm 0.1817 ms 94.4% 
+SingleProcess AUTOTUNE benchmarking takes 0.0724 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.158720001578331}
+AUTOTUNE addmm(4900x1152, 4900x384, 384x1152)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1587 ms 100.0% 
+  addmm 0.1986 ms 79.9% 
+SingleProcess AUTOTUNE benchmarking takes 0.0741 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.05939200147986412}
+AUTOTUNE addmm(4900x384, 4900x384, 384x384)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0594 ms 100.0% 
+  addmm 0.0716 ms 82.9% 
+SingleProcess AUTOTUNE benchmarking takes 0.0486 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.12415999919176102}
+AUTOTUNE addmm(4096x1152, 4096x384, 384x1152)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1242 ms 100.0% 
+  addmm 0.1536 ms 80.9% 
+SingleProcess AUTOTUNE benchmarking takes 0.0657 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.0854400023818016}
+AUTOTUNE addmm(4096x768, 4096x384, 384x768)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0854 ms 100.0% 
+  addmm 0.1058 ms 80.7% 
+SingleProcess AUTOTUNE benchmarking takes 0.0555 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.2847039997577667}
+AUTOTUNE addmm(4900x2304, 4900x384, 384x2304)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2847 ms 100.0% 
+  addmm 0.3953 ms 72.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.0878 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "addmm", "best_time": 0.07168000191450119}
+AUTOTUNE addmm(1225x768, 1225x768, 768x768)
+strides: [0, 1], [768, 1], [1, 768]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  addmm 0.0717 ms 100.0% 
+  bias_addmm 0.0798 ms 89.8% 
+SingleProcess AUTOTUNE benchmarking takes 0.0526 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.17238399386405945}
+AUTOTUNE addmm(1024x3072, 1024x768, 768x3072)
+strides: [0, 1], [768, 1], [1, 768]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1724 ms 100.0% 
+  addmm 0.2150 ms 80.2% 
+SingleProcess AUTOTUNE benchmarking takes 0.0822 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.22518399357795715}
+AUTOTUNE addmm(1024x768, 1024x3072, 3072x768)
+strides: [0, 1], [3072, 1], [1, 3072]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2252 ms 100.0% 
+  addmm 0.2355 ms 95.6% 
+SingleProcess AUTOTUNE benchmarking takes 0.0954 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.2799679934978485}
+AUTOTUNE addmm(1225x2304, 1225x768, 768x2304)
+strides: [0, 1], [768, 1], [1, 768]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.2800 ms 100.0% 
+  addmm 0.3174 ms 88.2% 
+SingleProcess AUTOTUNE benchmarking takes 0.0925 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.05734400078654289}
+AUTOTUNE addmm(4096x256, 4096x384, 384x256)
+strides: [0, 1], [384, 1], [1, 384]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0573 ms 100.0% 
+  addmm 0.0732 ms 78.4% 
+SingleProcess AUTOTUNE benchmarking takes 0.0574 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.03276799991726875}
+AUTOTUNE addmm(1024x256, 1024x768, 768x256)
+strides: [0, 1], [768, 1], [1, 768]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0328 ms 100.0% 
+  addmm 0.0402 ms 81.5% 
+SingleProcess AUTOTUNE benchmarking takes 0.0480 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.4169920086860657}
+AUTOTUNE addmm(65536x256, 65536x96, 96x256)
+strides: [0, 1], [96, 1], [1, 96]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.4170 ms 100.0% 
+  addmm 0.5959 ms 70.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.0886 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "addmm", "best_time": 0.1345600038766861}
+AUTOTUNE addmm(16384x256, 16384x192, 192x256)
+strides: [0, 1], [192, 1], [1, 192]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  addmm 0.1346 ms 100.0% 
+  bias_addmm 0.1556 ms 86.5% 
+SingleProcess AUTOTUNE benchmarking takes 0.0712 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.008191999979317188}
+AUTOTUNE addmm(15x2048, 15x256, 256x2048)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0082 ms 100.0% 
+  addmm 0.0143 ms 57.1% 
+SingleProcess AUTOTUNE benchmarking takes 0.0520 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.004991999827325344}
+AUTOTUNE addmm(1x256, 1x256, 256x256)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0050 ms 100.0% 
+  addmm 0.0081 ms 61.4% 
+SingleProcess AUTOTUNE benchmarking takes 0.0403 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.005247999913990498}
+AUTOTUNE addmm(1x4, 1x256, 256x4)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0052 ms 100.0% 
+  addmm 0.0082 ms 64.1% 
+SingleProcess AUTOTUNE benchmarking takes 0.0403 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.005280000157654285}
+AUTOTUNE addmm(15x256, 15x256, 256x256)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0053 ms 100.0% 
+  addmm 0.0082 ms 64.5% 
+SingleProcess AUTOTUNE benchmarking takes 0.0409 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.0055680000223219395}
+AUTOTUNE addmm(15x128, 15x256, 256x128)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0056 ms 100.0% 
+  addmm 0.0082 ms 68.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.0405 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.019936000928282738}
+AUTOTUNE addmm(4096x128, 4096x256, 256x128)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0199 ms 100.0% 
+  addmm 0.0245 ms 81.2% 
+SingleProcess AUTOTUNE benchmarking takes 0.0417 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.005247999913990498}
+AUTOTUNE addmm(15x256, 15x128, 128x256)
+strides: [0, 1], [128, 1], [1, 128]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0052 ms 100.0% 
+  addmm 0.0082 ms 64.3% 
+SingleProcess AUTOTUNE benchmarking takes 0.0402 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.011552000418305397}
+AUTOTUNE addmm(15x256, 15x2048, 2048x256)
+strides: [0, 1], [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0116 ms 100.0% 
+  addmm 0.0135 ms 85.3% 
+SingleProcess AUTOTUNE benchmarking takes 0.0409 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.017855999991297722}
+AUTOTUNE addmm(4096x256, 4096x128, 128x256)
+strides: [0, 1], [128, 1], [1, 128]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0179 ms 100.0% 
+  addmm 0.0266 ms 67.1% 
+SingleProcess AUTOTUNE benchmarking takes 0.0418 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.004127999767661095}
+AUTOTUNE addmm(1x32, 1x256, 256x32)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0041 ms 100.0% 
+  addmm 0.0075 ms 55.1% 
+SingleProcess AUTOTUNE benchmarking takes 0.0402 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.03417599946260452}
+AUTOTUNE addmm(4096x256, 4096x256, 256x256)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0342 ms 100.0% 
+  addmm 0.0461 ms 74.2% 
+SingleProcess AUTOTUNE benchmarking takes 0.0562 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.0859839990735054}
+AUTOTUNE addmm(4096x256, 4096x1024, 1024x256)
+strides: [0, 1], [1024, 1], [1, 1024]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0860 ms 100.0% 
+  addmm 0.0876 ms 98.2% 
+SingleProcess AUTOTUNE benchmarking takes 0.0634 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.01772800087928772}
+AUTOTUNE addmm(4096x64, 4096x256, 256x64)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0177 ms 100.0% 
+  addmm 0.0184 ms 96.2% 
+SingleProcess AUTOTUNE benchmarking takes 0.0529 seconds and 0.0001 seconds precompiling for 2 choices
+Image encoder compilation is enabled. First forward pass will be slow.
+Compiling all components for VOS setting. First time may be very slow.
+overhead initialized in 117.63s
+blue_wrist initialized in 0.13s
+silver_wrist initialized in 0.06s
+/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_inductor/lowering.py:2212: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+  warnings.warn(
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.1918720006942749}
+AUTOTUNE addmm(4096x2048, 4096x256, 256x2048)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1919 ms 100.0% 
+  addmm 0.2089 ms 91.9% 
+SingleProcess AUTOTUNE benchmarking takes 0.0911 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.011327999643981457}
+AUTOTUNE addmm(4100x256, 4100x64, 64x256)
+strides: [0, 1], [64, 1], [1, 64]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0113 ms 100.0% 
+  addmm 0.0205 ms 55.3% 
+SingleProcess AUTOTUNE benchmarking takes 0.0418 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.12806400656700134}
+AUTOTUNE addmm(4096x256, 4096x2048, 2048x256)
+strides: [0, 1], [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.1281 ms 100.0% 
+  addmm 0.1618 ms 79.2% 
+SingleProcess AUTOTUNE benchmarking takes 0.0670 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.009216000325977802}
+AUTOTUNE addmm(8x2048, 8x256, 256x2048)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0092 ms 100.0% 
+  addmm 0.0143 ms 64.3% 
+SingleProcess AUTOTUNE benchmarking takes 0.0560 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.005375999957323074}
+AUTOTUNE addmm(8x256, 8x256, 256x256)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0054 ms 100.0% 
+  addmm 0.0082 ms 65.9% 
+SingleProcess AUTOTUNE benchmarking takes 0.0410 seconds and 0.0001 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.0055680000223219395}
+AUTOTUNE addmm(8x128, 8x256, 256x128)
+strides: [0, 1], [256, 1], [1, 256]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0056 ms 100.0% 
+  addmm 0.0082 ms 68.0% 
+SingleProcess AUTOTUNE benchmarking takes 0.0409 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.004127999767661095}
+AUTOTUNE addmm(8x256, 8x128, 128x256)
+strides: [0, 1], [128, 1], [1, 128]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0041 ms 100.0% 
+  addmm 0.0082 ms 50.6% 
+SingleProcess AUTOTUNE benchmarking takes 0.0411 seconds and 0.0000 seconds precompiling for 2 choices
+Autotune Choices Stats:
+{"num_choices": 2, "num_triton_choices": 0, "best_kernel": "bias_addmm", "best_time": 0.010239999741315842}
+AUTOTUNE addmm(8x256, 8x2048, 2048x256)
+strides: [0, 1], [2048, 1], [1, 2048]
+dtypes: torch.bfloat16, torch.bfloat16, torch.bfloat16
+  bias_addmm 0.0102 ms 100.0% 
+  addmm 0.0136 ms 75.3% 
+SingleProcess AUTOTUNE benchmarking takes 0.0413 seconds and 0.0001 seconds precompiling for 2 choices
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream_benchmark.py", line 71, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream_benchmark.py", line 48, in main
+    masks[c], _, _ = stream.process_prepared(c, tensor)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream.py", line 94, in process_prepared
+    result = self._track(camera, index)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream.py", line 100, in _track
+    frame, ids, masks = next(self.predictor.propagate_in_video(
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 40, in generator_context
+    response = gen.send(None)
+               ^^^^^^^^^^^^^^
+  File "/tmp/sheet_b_sam2/source/sam2/sam2_video_predictor.py", line 603, in propagate_in_video
+    current_out, pred_masks = self._run_single_frame_inference(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sheet_b_sam2/source/sam2/sam2_video_predictor.py", line 762, in _run_single_frame_inference
+    current_out = self.track_step(
+                  ^^^^^^^^^^^^^^^^
+  File "/tmp/sheet_b_sam2/source/sam2/modeling/sam2_base.py", line 835, in track_step
+    current_out, sam_outputs, _, _ = self._track_step(
+                                     ^^^^^^^^^^^^^^^^^
+  File "/tmp/sheet_b_sam2/source/sam2/modeling/sam2_base.py", line 779, in _track_step
+    sam_outputs = self._forward_sam_heads(
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sheet_b_sam2/source/sam2/sam2_video_predictor.py", line 1099, in _forward_sam_heads
+    ) = self.sam_mask_decoder(
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1779, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1790, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1024, in compile_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sheet_b_sam2/source/sam2/modeling/sam/mask_decoder.py", line 110, in forward
+    def forward(
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_functorch/aot_autograd.py", line 1200, in forward
+    return compiled_fn(full_args)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 580, in runtime_wrapper
+    all_outs = call_func_at_runtime_with_args(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/utils.py", line 138, in call_func_at_runtime_with_args
+    out = normalize_as_list(f(args))
+                            ^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 2298, in __call__
+    return self.compiled_fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 783, in wrapper
+    return compiled_fn(runtime_args)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_functorch/_aot_autograd/runtime_wrappers.py", line 1011, in inner_fn
+    outs = compiled_fn(args)
+           ^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_inductor/output_code.py", line 656, in __call__
+    return self.current_callable(inputs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/sheet_b_sam2/inductor/a6/ca6cxt66bqxi5ohbyf2qd5inlvslbi4kmf6uh2uuucj5ujj3pe3z.py", line 3475, in call
+    (buf204, buf272, buf285, buf298) = self.partitions[0](partition0_args)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_inductor/compile_fx.py", line 1875, in run
+    return compiled_fn(new_inputs)  # type: ignore[arg-type]
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_inductor/cudagraph_trees.py", line 434, in deferred_cudagraphify
+    copy_misaligned_inputs(inputs, check_input_idxs)
+  File "/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_inductor/utils.py", line 3445, in copy_misaligned_inputs
+    if _inp.data_ptr() % ALIGNMENT:
+       ^^^^^^^^^^^^^^^
+RuntimeError: Error: accessing tensor output of CUDAGraphs that has been overwritten by a subsequent run. Stack trace: File "/tmp/sheet_b_sam2/source/sam2/modeling/memory_attention.py", line 166, in forward
+    normed_output = normed_output.transpose(0, 1). To prevent overwriting, clone the tensor outside of torch.compile() or call torch.compiler.cudagraph_mark_step_begin() before each model invocation.

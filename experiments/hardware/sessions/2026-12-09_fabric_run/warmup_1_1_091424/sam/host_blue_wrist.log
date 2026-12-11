@@ -1,0 +1,22 @@
+blue_wrist: JPEG relay at up to 15 Hz for 7200 s
+{"frames": 1251, "stale": 0, "bytes": 535997905, "glove_masks": 69, "glove_cache_misses": 0}
+Traceback (most recent call last):
+  File "/dev/shm/sam_run/sam_rgb_relay.py", line 116, in <module>
+    main()
+  File "/dev/shm/sam_run/sam_rgb_relay.py", line 104, in main
+    rclpy.spin_once(node, timeout_sec=.05)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 226, in spin_once
+    executor.spin_once(timeout_sec=timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+    self._spin_once_impl(timeout_sec)
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+    handler, entity, node = self.wait_for_ready_callbacks(
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+    return next(self._cb_iter)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 765, in _wait_for_ready_callbacks
+    wait_set = _rclpy.WaitSet(
+               ^^^^^^^^^^^^^^^
+rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+{"\"world\" passed to lookupTransform argument target_frame does not exist. ": 5, "processing_expired": 1, "published": 63}

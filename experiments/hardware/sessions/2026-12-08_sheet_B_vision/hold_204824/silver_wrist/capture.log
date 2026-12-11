@@ -1,0 +1,10 @@
+silver_wrist: tags [21, 20] 0.08 m, HSV [90, 120, 40]..[99, 255, 255], support >= 0.08, depth on; output /dev/shm/sheet_B_vision_20261208_204824/capture/silver_wrist_20261208_204843
+[   0.1s] glove px   22084 regions  3 | 12 missed: not a glove ID side 20.3 px support 0.00 around tag (p10,p50,p90) H[128, 133, 146] S[12, 22, 40] V[58, 90, 172]
+[   1.1s] glove px   23193 regions  5 | no tags in frame
+[   2.2s] glove px   28980 regions  6 | no tags in frame
+[   3.2s] glove px   30193 regions  6 | 37 missed: not a glove ID side 24.3 px support 0.00 around tag (p10,p50,p90) H[120, 126, 145] S[7, 18, 29] V[47, 78, 138]
+[   4.2s] glove px   36128 regions  4 | 20 OK side 45.2 px support 0.38 around tag (p10,p50,p90) H[84, 96, 126] S[1, 10, 183] V[76, 229, 255] grip cam [0.089, -0.17, 1.102]
+[   5.3s] glove px   31387 regions  4 | 21 missed: pose rejected (reprojection, ambiguity or depth) side 87.5 px support 0.32 around tag (p10,p50,p90) H[0, 90, 114] S[0, 6, 51] V[155, 194, 255]; 20 OK side 48.7 px support 0.27 around tag (p10,p50,p90) H[51, 96, 140] S[1, 7, 213] V[65, 233, 255] grip cam [0.075, -0.179, 1.089]
+[   6.3s] glove px   29480 regions  3 | 21 missed: pose rejected (reprojection, ambiguity or depth) side 88.4 px support 0.29 around tag (p10,p50,p90) H[25, 90, 115] S[1, 6, 73] V[136, 204, 255]; 20 OK side 47.6 px support 0.25 around tag (p10,p50,p90) H[50, 95, 128] S[1, 11, 215] V[61, 208, 255] grip cam [0.079, -0.179, 1.09]
+[   7.3s] glove px   27306 regions  3 | 20 OK side 46.4 px support 0.28 around tag (p10,p50,p90) H[30, 96, 130] S[1, 10, 179] V[83, 230, 255] grip cam [0.097, -0.181, 1.094]; 21 missed: pose rejected (reprojection, ambiguity or depth) side 88.7 px support 0.27 around tag (p10,p50,p90) H[0, 90, 115] S[0, 7, 104] V[122, 203, 255]
+summary: {"frames": 8, "detections": {"20": 4}, "saved": 4, "out": "/dev/shm/sheet_B_vision_20261208_204824/capture/silver_wrist_20261208_204843"}

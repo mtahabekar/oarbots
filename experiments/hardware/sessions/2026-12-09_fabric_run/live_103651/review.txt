@@ -1,0 +1,20 @@
+blue: commands for 23 s, grip range from its start: x -10/+9 cm, y -15/+24 cm, z -6/+27 cm
+   median 14.9 cm/s; grip [-0.424, -0.453, 1.006] -> [-0.379, -0.608, 1.195]; at most 0.0 cm past the box
+   t+   0 s  commanded  8.8 cm/s (mean vector [2.7, 1.7, 3.6])  delivered  4.0 cm/s  faces []  past 0.0 cm
+   t+   5 s  commanded  9.1 cm/s (mean vector [-5.0, 4.6, 4.0])  delivered  4.7 cm/s  faces []  past 0.0 cm
+   t+  10 s  commanded 11.6 cm/s (mean vector [5.5, -1.3, -6.3])  delivered  6.1 cm/s  faces []  past 0.0 cm
+   t+  15 s  commanded 10.4 cm/s (mean vector [1.6, -6.8, 1.9])  delivered  4.3 cm/s  faces []  past 0.0 cm
+   t+  20 s  commanded  9.7 cm/s (mean vector [-3.9, -7.4, -1.1])  delivered  8.2 cm/s  faces []  past 0.0 cm
+silver: commands for 23 s, grip range from its start: x -29/+10 cm, y -8/+16 cm, z -10/+18 cm
+   median 14.8 cm/s; grip [0.367, -0.417, 1.042] -> [0.286, -0.435, 1.054]; at most 0.0 cm past the box
+   t+   0 s  commanded  9.5 cm/s (mean vector [-1.3, -0.6, 0.1])  delivered  4.5 cm/s  faces []  past 0.0 cm
+   t+   5 s  commanded  9.3 cm/s (mean vector [3.6, 5.2, -2.6])  delivered  5.8 cm/s  faces []  past 0.0 cm
+   t+  10 s  commanded 11.8 cm/s (mean vector [-9.2, -0.7, 6.3])  delivered  6.5 cm/s  faces []  past 0.0 cm
+   t+  15 s  commanded  8.5 cm/s (mean vector [2.6, -1.5, -2.9])  delivered  6.6 cm/s  faces []  past 0.0 cm
+   t+  20 s  commanded  9.9 cm/s (mean vector [1.5, -7.6, -3.7])  delivered  7.2 cm/s  faces []  past 0.0 cm
+twin while enabled: a grip measurement is missing 88 %, none (commands sent) 12 %
+== live_103651: FAIL  TWIN=fitted CBF=on GUARD=on FORCE=off FORCE_LIMIT_N= STRAIN=off NUDGE=gated  motion 21 s
+   FAIL  motion 21 s (protocol ~1 min; at least 50 s)
+   FAIL  blue camera 92 %
+   FAIL  silver camera 80 %
+   note  human_right unseen 1.2 s

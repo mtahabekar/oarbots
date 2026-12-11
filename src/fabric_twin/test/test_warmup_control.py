@@ -126,6 +126,8 @@ def test_frame_loop_uses_only_the_requested_controller_and_stops_at_completion(d
     node.follow_command = lambda: pytest.fail('warm-up-only mode must not call hand following')
     node.cbf_options = {'period': 1}
     node.cbf = SimpleNamespace(update=lambda *args: (np.full((2, 3), .15), {}), applied=lambda *args: None)
+    node.guard = SimpleNamespace(spec=SimpleNamespace(priority='stretch'))
+    node.workspace_bounds = lambda: None
     if direct:
         node.cbf, node.direct_warmup = None, True
     node.guarded = lambda command: (command, {})

@@ -1,0 +1,224 @@
+{
+  "started": 1796792349.1096156,
+  "ended": 1796792379.262375,
+  "seconds": 30.152759552001953,
+  "safety_events": [],
+  "cameras": {
+    "overhead": {
+      "masks": 140,
+      "mask_hz": 4.643024455474918,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        237.13,
+        267.99,
+        272.85
+      ],
+      "accepted_observations": 140,
+      "observation_hz": 4.643024455474918,
+      "acceptance_fraction": 1.0,
+      "rejection_counts": {
+        "published": 140
+      },
+      "publication_age_ms_p50_p95": [
+        255.062,
+        291.314
+      ],
+      "depth_samples_p50_p95": [
+        109.5,
+        168.1
+      ],
+      "boundary_points_p50_p95": [
+        240.0,
+        240.0
+      ],
+      "depth_fraction_p50_p95": [
+        0.116,
+        0.176
+      ],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    },
+    "blue_wrist": {
+      "masks": 140,
+      "mask_hz": 4.643024455474918,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        231.24,
+        266.4,
+        271.77
+      ],
+      "accepted_observations": 140,
+      "observation_hz": 4.643024455474918,
+      "acceptance_fraction": 1.0,
+      "rejection_counts": {
+        "published": 140
+      },
+      "publication_age_ms_p50_p95": [
+        287.197,
+        317.517
+      ],
+      "depth_samples_p50_p95": [
+        256.0,
+        256.0
+      ],
+      "boundary_points_p50_p95": [
+        240.0,
+        240.0
+      ],
+      "depth_fraction_p50_p95": [
+        0.084,
+        0.095
+      ],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    },
+    "silver_wrist": {
+      "masks": 140,
+      "mask_hz": 4.643024455474918,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        227.6,
+        259.9,
+        270.16
+      ],
+      "accepted_observations": 139,
+      "observation_hz": 4.6098599950786685,
+      "acceptance_fraction": 0.9928571428571429,
+      "rejection_counts": {
+        "published": 139,
+        "waiting_for_exact_rgb": 1
+      },
+      "publication_age_ms_p50_p95": [
+        288.618,
+        320.142
+      ],
+      "depth_samples_p50_p95": [
+        256.0,
+        256.0
+      ],
+      "boundary_points_p50_p95": [
+        240.0,
+        240.0
+      ],
+      "depth_fraction_p50_p95": [
+        0.145,
+        0.165
+      ],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    }
+  },
+  "twin": {
+    "samples": 60,
+    "messages": {
+      "twin following the measured grips": 60
+    },
+    "metrics": {
+      "frame": {
+        "first": 2217.0,
+        "last": 3853.0,
+        "max": 3853.0,
+        "p50_p95": [
+          3036.0,
+          3770.4
+        ]
+      },
+      "skipped_frames": {
+        "first": 65.0,
+        "last": 189.0,
+        "max": 189.0,
+        "p50_p95": [
+          127.0,
+          189.0
+        ]
+      },
+      "stale_grip_frames": {
+        "first": 1.0,
+        "last": 1.0,
+        "max": 1.0,
+        "p50_p95": [
+          1.0,
+          1.0
+        ]
+      },
+      "frame_ms_p95": {
+        "first": 14.634032403046142,
+        "last": 24.274629499632283,
+        "max": 24.274629499632283,
+        "p50_p95": [
+          23.11907894400065,
+          24.07954342428638
+        ]
+      },
+      "cbf_ms_p95": {
+        "first": 5.090771200048039,
+        "last": 6.148744049642119,
+        "max": 7.067719402039072,
+        "p50_p95": [
+          6.043452523954329,
+          7.067719402039072
+        ]
+      },
+      "lag_sec": {
+        "first": 0.176492012,
+        "last": 0.51359327,
+        "max": 0.660503206,
+        "p50_p95": [
+          0.376321051,
+          0.6357995682500001
+        ]
+      }
+    },
+    "commands_enabled": [
+      "False"
+    ]
+  },
+  "estimator": {
+    "samples": 61,
+    "messages": {
+      "Waiting for observations, grips and capture-time TF": 1,
+      "observations assimilated": 60
+    },
+    "metrics": {
+      "capture_to_analysis_ms": {
+        "first": 0.0,
+        "last": 535.315276,
+        "max": 546.187046,
+        "p50_p95": [
+          461.045449,
+          536.599621
+        ]
+      }
+    },
+    "distinct_positive_measurement_stamps": 60,
+    "diagnostic_levels": {
+      "1": 61
+    }
+  },
+  "guards": {
+    "blue_command_guard": {
+      "samples": 60,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    },
+    "blue_fabric_cbf_bridge": {
+      "samples": 60,
+      "messages": [
+        "not armed"
+      ]
+    },
+    "silver_command_guard": {
+      "samples": 61,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    },
+    "silver_fabric_cbf_bridge": {
+      "samples": 61,
+      "messages": [
+        "not armed"
+      ]
+    }
+  }
+}

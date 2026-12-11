@@ -1,0 +1,37 @@
+{
+ "ok": true,
+ "views": {
+  "overhead": {
+   "ok": true,
+   "score": 0.95703125,
+   "fill": 0.4314264264264264,
+   "spill": 0.0,
+   "negatives_on_mask": [],
+   "positives_off_mask": [],
+   "why": []
+  },
+  "blue_wrist": {
+   "ok": true,
+   "score": 0.96484375,
+   "fill": 0.6067503703703704,
+   "spill": 0.0,
+   "negatives_on_mask": [],
+   "positives_off_mask": [],
+   "why": []
+  },
+  "silver_wrist": {
+   "ok": true,
+   "score": 0.98046875,
+   "fill": 0.6901606425702811,
+   "spill": 0.0,
+   "negatives_on_mask": [],
+   "positives_off_mask": [],
+   "why": []
+  }
+ },
+ "thresholds": {
+  "min_score": 0.9,
+  "min_fill": 0.3,
+  "max_spill": 0.25
+ }
+}

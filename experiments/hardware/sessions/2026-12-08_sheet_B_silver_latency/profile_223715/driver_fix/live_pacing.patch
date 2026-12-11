@@ -1,0 +1,18 @@
+diff --git a/src/k4a_ros_device.cpp b/src/k4a_ros_device.cpp
+--- a/src/k4a_ros_device.cpp
++++ b/src/k4a_ros_device.cpp
+@@ -1175,7 +1182,13 @@ void K4AROSDevice::framePublisherThread()
+     }
+ 
+     rclcpp::spin_some(shared_from_this());
+-    loop_rate.sleep();
++    // Hardware capture already paces a live stream. A second rate limiter can
++    // retain a full-frame backlog after a transient processing overrun.
++    // File playback still needs the explicit rate limit.
++    if (!k4a_device_)
++    {
++      loop_rate.sleep();
++    }
+   }
+ }
+ 

@@ -1,0 +1,2671 @@
+[
+ {
+  "stamp": 1796795702790302252,
+  "level": 1,
+  "message": "Missing causal, fresh human grip measurements for both corners (needed to start)",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "0",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "inf",
+   "capture_to_analysis_ms": "0.0",
+   "hand_age_sec": "null",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795703348216860,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795702882938138",
+   "prior_depth_p95_m": "0.04683405545011904",
+   "marginal_innovation_score": "1.5132126911069461",
+   "capture_to_analysis_ms": "463.732861",
+   "hand_age_sec": "[0.054703302, 0.054703302]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795703807097975,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795703349793827",
+   "prior_depth_p95_m": "0.031325617835223495",
+   "marginal_innovation_score": "0.8078152381826598",
+   "capture_to_analysis_ms": "455.836048",
+   "hand_age_sec": "[0.054753222, 0.054753222]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795704409888880,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795703949882593",
+   "prior_depth_p95_m": "0.02016104137515344",
+   "marginal_innovation_score": "3.382633443340097",
+   "capture_to_analysis_ms": "458.537328",
+   "hand_age_sec": "[0.121069316, 0.388028165]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795704790330089,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795704295654842",
+   "prior_depth_p95_m": "0.020253107967494136",
+   "marginal_innovation_score": "0.9711038431121308",
+   "capture_to_analysis_ms": "476.298557",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795705302508288,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795704762571321",
+   "prior_depth_p95_m": "0.010708030445060412",
+   "marginal_innovation_score": "0.359726973243072",
+   "capture_to_analysis_ms": "538.274989",
+   "hand_age_sec": "[0.066602345, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795705896532601,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795705350799062",
+   "prior_depth_p95_m": "0.037982203383375004",
+   "marginal_innovation_score": "1.3412540387894953",
+   "capture_to_analysis_ms": "543.854333",
+   "hand_age_sec": "[0.654830086, 0.054859645]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795706291607874,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795705817592312",
+   "prior_depth_p95_m": "0.04019160406826711",
+   "marginal_innovation_score": "1.5600101602723349",
+   "capture_to_analysis_ms": "467.904751",
+   "hand_age_sec": "[null, 0.054859095]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795706957028019,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795706484285066",
+   "prior_depth_p95_m": "0.031172229686881617",
+   "marginal_innovation_score": "0.5365093688691457",
+   "capture_to_analysis_ms": "471.21622",
+   "hand_age_sec": "[0.121309001, 0.054595813]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795707414165552,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795706951224905",
+   "prior_depth_p95_m": "0.04474244859515203",
+   "marginal_innovation_score": "1.236080337639672",
+   "capture_to_analysis_ms": "461.170252",
+   "hand_age_sec": "[0.187841017, 0.054440708]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795707795430641,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795707351456063",
+   "prior_depth_p95_m": "0.02618388168850843",
+   "marginal_innovation_score": "1.5129585418725424",
+   "capture_to_analysis_ms": "442.335198",
+   "hand_age_sec": "[0.054719075, 0.054719075]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795708321688895,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795707818387059",
+   "prior_depth_p95_m": "0.03176632889727908",
+   "marginal_innovation_score": "0.7576545366314485",
+   "capture_to_analysis_ms": "501.712598",
+   "hand_age_sec": "[0.054770184, 0.054770184]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795708845617844,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795708363971772",
+   "prior_depth_p95_m": "0.01573940879206066",
+   "marginal_innovation_score": "0.6920654514573567",
+   "capture_to_analysis_ms": "480.009906",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795709304055758,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795708830733402",
+   "prior_depth_p95_m": "0.022571528918403087",
+   "marginal_innovation_score": "2.7471809673363077",
+   "capture_to_analysis_ms": "471.623827",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795709819246066,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795709352072250",
+   "prior_depth_p95_m": "0.01526004156565744",
+   "marginal_innovation_score": "3.397813991158747",
+   "capture_to_analysis_ms": "465.128072",
+   "hand_age_sec": "[0.054496908, 0.054496908]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795710290329289,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795709818934134",
+   "prior_depth_p95_m": "0.023056322595280943",
+   "marginal_innovation_score": "3.5952837165725495",
+   "capture_to_analysis_ms": "454.508176",
+   "hand_age_sec": "[0.054509733, 0.054509733]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795710813242450,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795710352718251",
+   "prior_depth_p95_m": "0.03989017995481466",
+   "marginal_innovation_score": "1.4415333625499462",
+   "capture_to_analysis_ms": "459.025848",
+   "hand_age_sec": "[0.054641718, 0.054641718]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795711405958377,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795710952656951",
+   "prior_depth_p95_m": "0.01714060711475314",
+   "marginal_innovation_score": "2.530019060057924",
+   "capture_to_analysis_ms": "451.733706",
+   "hand_age_sec": "[0.054341873, 0.054341873]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795711790701521,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795711298252301",
+   "prior_depth_p95_m": "0.017424801267691845",
+   "marginal_innovation_score": "0.4915271476532617",
+   "capture_to_analysis_ms": "486.098874",
+   "hand_age_sec": "[0.066738053, 0.066738053]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795712308880191,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795711819941159",
+   "prior_depth_p95_m": "0.016040284035311627",
+   "marginal_innovation_score": "3.400582921773468",
+   "capture_to_analysis_ms": "487.138656",
+   "hand_age_sec": "[0.054919557, 0.054919557]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795712833765350,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795712353458540",
+   "prior_depth_p95_m": "0.028748432911521286",
+   "marginal_innovation_score": "0.7489128673125816",
+   "capture_to_analysis_ms": "478.349164",
+   "hand_age_sec": "[0.054921794, 0.054921794]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795713295315471,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795712820435797",
+   "prior_depth_p95_m": "0.04222329185416707",
+   "marginal_innovation_score": "1.1246307400582538",
+   "capture_to_analysis_ms": "472.268723",
+   "hand_age_sec": "[0.054798325, 0.054798325]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795713965668365,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795713487372102",
+   "prior_depth_p95_m": "0.028631920790581966",
+   "marginal_innovation_score": "1.0554622172846968",
+   "capture_to_analysis_ms": "476.709999",
+   "hand_age_sec": "[0.054923378, 0.054923378]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795714430681251,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795713954048078",
+   "prior_depth_p95_m": "0.028590974829242333",
+   "marginal_innovation_score": "0.8167059045232765",
+   "capture_to_analysis_ms": "474.434266",
+   "hand_age_sec": "[0.054782368, 0.054782368]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795714937861102,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795714420712450",
+   "prior_depth_p95_m": "0.03293679299999224",
+   "marginal_innovation_score": "0.9052075927674126",
+   "capture_to_analysis_ms": "515.692",
+   "hand_age_sec": "[0.054705113, 0.054705113]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795715428801663,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795714887531558",
+   "prior_depth_p95_m": "0.033615466269486714",
+   "marginal_innovation_score": "0.8744642651612978",
+   "capture_to_analysis_ms": "539.734838",
+   "hand_age_sec": "[0.054536784, 0.054536784]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795715885508622,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795715354556203",
+   "prior_depth_p95_m": "0.03474070794840292",
+   "marginal_innovation_score": "1.1882255133256212",
+   "capture_to_analysis_ms": "529.45464",
+   "hand_age_sec": "[0.054779199, 0.054779199]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795716415785121,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795715899846964",
+   "prior_depth_p95_m": "0.014600367403811787",
+   "marginal_innovation_score": "0.3963998252803848",
+   "capture_to_analysis_ms": "514.52262",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795716882464130,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795716300147172",
+   "prior_depth_p95_m": "0.023767812652889995",
+   "marginal_innovation_score": "0.9787694577703739",
+   "capture_to_analysis_ms": "580.702747",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795717339897293,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795716766935442",
+   "prior_depth_p95_m": "0.014202968850592742",
+   "marginal_innovation_score": "1.209876802270046",
+   "capture_to_analysis_ms": "571.563412",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795717801379884,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795717233816225",
+   "prior_depth_p95_m": "0.0182949112493499",
+   "marginal_innovation_score": "1.4712167472416944",
+   "capture_to_analysis_ms": "566.12087",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795718457003848,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795717967450442",
+   "prior_depth_p95_m": "0.030268792690295913",
+   "marginal_innovation_score": "2.3760007901712292",
+   "capture_to_analysis_ms": "487.846482",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795718929025731,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795718367630037",
+   "prior_depth_p95_m": "0.02290024164242936",
+   "marginal_innovation_score": "1.0575593722889458",
+   "capture_to_analysis_ms": "559.84863",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795719385198351,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795718834362246",
+   "prior_depth_p95_m": "0.022073730193871162",
+   "marginal_innovation_score": "3.264910771881761",
+   "capture_to_analysis_ms": "549.442561",
+   "hand_age_sec": "[0.06674389, 0.06674389]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795719845516139,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795719301217640",
+   "prior_depth_p95_m": "0.018851496600845535",
+   "marginal_innovation_score": "3.8521991360475543",
+   "capture_to_analysis_ms": "542.741181",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795720453005817,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795719889622637",
+   "prior_depth_p95_m": "0.02709726704813221",
+   "marginal_innovation_score": "0.7319375624039641",
+   "capture_to_analysis_ms": "561.549709",
+   "hand_age_sec": "[0.05471464, 0.05471464]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795720917863991,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795720356471932",
+   "prior_depth_p95_m": "0.029104724327167947",
+   "marginal_innovation_score": "0.7574257264121022",
+   "capture_to_analysis_ms": "560.027014",
+   "hand_age_sec": "[0.054727964, 0.054727964]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795721448887650,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795720901958021",
+   "prior_depth_p95_m": "0.028851694325762105",
+   "marginal_innovation_score": "1.1996670941614442",
+   "capture_to_analysis_ms": "545.437038",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795721908258897,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795721368935378",
+   "prior_depth_p95_m": "0.021955261332991128",
+   "marginal_innovation_score": "2.794315199230969",
+   "capture_to_analysis_ms": "537.61633",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795722371952583,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795721835646200",
+   "prior_depth_p95_m": "0.028403696999170256",
+   "marginal_innovation_score": "10.229499670624566",
+   "capture_to_analysis_ms": "534.399642",
+   "hand_age_sec": "[0.066694027, 0.066694027]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795722829719985,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795722302467214",
+   "prior_depth_p95_m": "0.020820278575002835",
+   "marginal_innovation_score": "3.357392694216045",
+   "capture_to_analysis_ms": "525.521552",
+   "hand_age_sec": "[0.133571032, 0.133571032]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795723296623000,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795722769202863",
+   "prior_depth_p95_m": "0.029448920505848075",
+   "marginal_innovation_score": "7.26036446977165",
+   "capture_to_analysis_ms": "525.722416",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795723790458800,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795723235926239",
+   "prior_depth_p95_m": "0.024792644311915565",
+   "marginal_innovation_score": "0.9577363341506205",
+   "capture_to_analysis_ms": "530.723095",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795724443508797,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795723903004162",
+   "prior_depth_p95_m": "0.019707531216857418",
+   "marginal_innovation_score": "1.6775915916929596",
+   "capture_to_analysis_ms": "538.707866",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795724902756002,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795724370459495",
+   "prior_depth_p95_m": "0.022791354138010506",
+   "marginal_innovation_score": "0.7416380601658914",
+   "capture_to_analysis_ms": "530.488826",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795725363456553,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795724837612857",
+   "prior_depth_p95_m": "0.028957645189528064",
+   "marginal_innovation_score": "1.5577063519411058",
+   "capture_to_analysis_ms": "524.318625",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795725935847992,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795725425367391",
+   "prior_depth_p95_m": "0.03174187661543343",
+   "marginal_innovation_score": "0.9293488058074683",
+   "capture_to_analysis_ms": "508.859455",
+   "hand_age_sec": "[0.054097961, 0.054097961]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795726419486279,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795725892197627",
+   "prior_depth_p95_m": "0.040341274928988355",
+   "marginal_innovation_score": "0.9062325572383513",
+   "capture_to_analysis_ms": "525.917651",
+   "hand_age_sec": "[0.053838744, 0.053838744]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795726808974663,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795726292213152",
+   "prior_depth_p95_m": "0.028100903933159872",
+   "marginal_innovation_score": "0.9775850977174614",
+   "capture_to_analysis_ms": "514.987087",
+   "hand_age_sec": "[0.05392939, 0.05392939]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795727416243338,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795726959041638",
+   "prior_depth_p95_m": "0.01586325333757113",
+   "marginal_innovation_score": "1.754941586994965",
+   "capture_to_analysis_ms": "455.591931",
+   "hand_age_sec": "[0.053731844, 0.053731844]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795727790397783,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795727305165796",
+   "prior_depth_p95_m": "0.012148415546410905",
+   "marginal_innovation_score": "0.37647148084460924",
+   "capture_to_analysis_ms": "479.755178",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795728311076127,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795727826244486",
+   "prior_depth_p95_m": "0.023088491710894336",
+   "marginal_innovation_score": "3.633817776938666",
+   "capture_to_analysis_ms": "483.15149",
+   "hand_age_sec": "[0.254448877, 0.054462551]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795728844918397,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795728359624830",
+   "prior_depth_p95_m": "0.046009893350234504",
+   "marginal_innovation_score": "1.0048875474068566",
+   "capture_to_analysis_ms": "483.471652",
+   "hand_age_sec": "[0.054200686, 0.054200686]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795729298852096,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795728826528530",
+   "prior_depth_p95_m": "0.048634609051705774",
+   "marginal_innovation_score": "1.254731182276704",
+   "capture_to_analysis_ms": "470.443905",
+   "hand_age_sec": "[0.054421108, 0.054421108]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 1}",
+   "physics": "newton_style3d",
+   "respawns": "0",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795729836823991,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795729426678546",
+   "prior_depth_p95_m": "0.032871402828457574",
+   "marginal_innovation_score": "0.6496728396821146",
+   "capture_to_analysis_ms": "408.271913",
+   "hand_age_sec": "[0.054217586, 0.120857685]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795730356446814,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795729893450759",
+   "prior_depth_p95_m": "0.031054138112443175",
+   "marginal_innovation_score": "1.480225999464742",
+   "capture_to_analysis_ms": "461.4468",
+   "hand_age_sec": "[0.054261906, 0.121086669]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795730880942313,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795730426869297",
+   "prior_depth_p95_m": "0.03407035351373876",
+   "marginal_innovation_score": "0.5346038900621007",
+   "capture_to_analysis_ms": "452.424212",
+   "hand_age_sec": "[0.053931688, 0.053931688]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795731481880245,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795730906273109",
+   "prior_depth_p95_m": "0.015446826659414313",
+   "marginal_innovation_score": "0.7468993625561242",
+   "capture_to_analysis_ms": "573.922132",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795731935848028,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795731372690435",
+   "prior_depth_p95_m": "0.013283390117537111",
+   "marginal_innovation_score": "0.8519379190882453",
+   "capture_to_analysis_ms": "561.730754",
+   "hand_age_sec": "[0.199929103, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795732398826163,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795731839482181",
+   "prior_depth_p95_m": "0.01877185588936413",
+   "marginal_innovation_score": "3.6158443398494646",
+   "capture_to_analysis_ms": "558.050358",
+   "hand_age_sec": "[0.011819109, 0.066609684]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795732790644801,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795732228017679",
+   "prior_depth_p95_m": "0.04532788394110944",
+   "marginal_innovation_score": "1.1294717907812775",
+   "capture_to_analysis_ms": "545.633083",
+   "hand_age_sec": "[0.188356127, 0.05496274]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795733473995311,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795732894758556",
+   "prior_depth_p95_m": "0.047238903519180996",
+   "marginal_innovation_score": "1.7848726146537066",
+   "capture_to_analysis_ms": "577.600082",
+   "hand_age_sec": "[0.12092579, 0.054378603]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795733872135815,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795733361514627",
+   "prior_depth_p95_m": "0.05810540918668385",
+   "marginal_innovation_score": "1.740368053068268",
+   "capture_to_analysis_ms": "509.177215",
+   "hand_age_sec": "[0.054384317, 0.054384317]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795734408998826,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795733906939844",
+   "prior_depth_p95_m": "0.02447159924696061",
+   "marginal_innovation_score": "0.2757857340664951",
+   "capture_to_analysis_ms": "500.451508",
+   "hand_age_sec": "[0.01178241, 0.1450056]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795734790618932,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795734295264242",
+   "prior_depth_p95_m": "0.046196219332173445",
+   "marginal_innovation_score": "3.406393229515075",
+   "capture_to_analysis_ms": "493.977277",
+   "hand_age_sec": "[0.05486789, 0.05486789]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795735398801197,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795734840740026",
+   "prior_depth_p95_m": "0.02325397658083254",
+   "marginal_innovation_score": "0.4964475212179603",
+   "capture_to_analysis_ms": "556.64392",
+   "hand_age_sec": "[0.07825941, 0.07825941]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795735862925262,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795735307783596",
+   "prior_depth_p95_m": "0.04364954808390014",
+   "marginal_innovation_score": "1.776178575693154",
+   "capture_to_analysis_ms": "553.700939",
+   "hand_age_sec": "[0.54530298, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795736290753635,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795735774868511",
+   "prior_depth_p95_m": "0.022986713174146856",
+   "marginal_innovation_score": "0.7831859458292717",
+   "capture_to_analysis_ms": "484.5609",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795736881526878,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795736362528959",
+   "prior_depth_p95_m": "0.058006151048433076",
+   "marginal_innovation_score": "3.0401497606242556",
+   "capture_to_analysis_ms": "517.560953",
+   "hand_age_sec": "[0.587660448, 0.587660448]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795737394560134,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795736829341208",
+   "prior_depth_p95_m": "0.07087155435738415",
+   "marginal_innovation_score": "3.0398233517940443",
+   "capture_to_analysis_ms": "563.50924",
+   "hand_age_sec": "[0.25427785, 0.054286842]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795737861025895,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795737296186332",
+   "prior_depth_p95_m": "0.04280794721256864",
+   "marginal_innovation_score": "1.1474268220042056",
+   "capture_to_analysis_ms": "563.249323",
+   "hand_age_sec": "[0.721122974, 0.187950328]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795738336659618,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795737842053903",
+   "prior_depth_p95_m": "0.02838533875538735",
+   "marginal_innovation_score": "1.6714551548640721",
+   "capture_to_analysis_ms": "493.110302",
+   "hand_age_sec": "[0.066590084, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795738937402907,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795738430034364",
+   "prior_depth_p95_m": "0.05714039721558215",
+   "marginal_innovation_score": "2.5312388786707944",
+   "capture_to_analysis_ms": "505.785871",
+   "hand_age_sec": "[0.054657747, 0.054657747]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795739290704813,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795738775591696",
+   "prior_depth_p95_m": "0.03904514377333987",
+   "marginal_innovation_score": "1.9459494252521041",
+   "capture_to_analysis_ms": "511.625131",
+   "hand_age_sec": "[0.0, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795739907436604,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795739363665866",
+   "prior_depth_p95_m": "0.05427367747267828",
+   "marginal_innovation_score": "2.99002438668371",
+   "capture_to_analysis_ms": "541.167839",
+   "hand_age_sec": "[0.388098535, 0.121260959]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795740362435354,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795739830639563",
+   "prior_depth_p95_m": "0.04544366651733778",
+   "marginal_innovation_score": "2.6834810897738954",
+   "capture_to_analysis_ms": "530.253896",
+   "hand_age_sec": "[0.054621007, 0.054621007]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795740908642986,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795740376090818",
+   "prior_depth_p95_m": "0.03037906231729419",
+   "marginal_innovation_score": "1.1571821313770323",
+   "capture_to_analysis_ms": "530.608418",
+   "hand_age_sec": "[0.400174633, 0.066672067]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795741498309792,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795740964320571",
+   "prior_depth_p95_m": "0.027102577787616048",
+   "marginal_innovation_score": "1.1400429735835131",
+   "capture_to_analysis_ms": "532.501042",
+   "hand_age_sec": "[0.988404386, 0.188106364]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795741971482606,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795741431137055",
+   "prior_depth_p95_m": "0.04210818808434332",
+   "marginal_innovation_score": "1.688757822343323",
+   "capture_to_analysis_ms": "538.667217",
+   "hand_age_sec": "[0.05452545, 0.05452545]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795742434051981,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795741898092333",
+   "prior_depth_p95_m": "0.057131048992862095",
+   "marginal_innovation_score": "2.8651407166732255",
+   "capture_to_analysis_ms": "534.229613",
+   "hand_age_sec": "[0.321394985, 0.054717992]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795742822465398,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795742298480392",
+   "prior_depth_p95_m": "0.052111620033294045",
+   "marginal_innovation_score": "5.820702249301533",
+   "capture_to_analysis_ms": "522.444245",
+   "hand_age_sec": "[0.721783044, 0.054937368]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795743290588915,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795742765311768",
+   "prior_depth_p95_m": "0.033304923372166576",
+   "marginal_innovation_score": "1.571435911622431",
+   "capture_to_analysis_ms": "519.386913",
+   "hand_age_sec": "[0.188300523, 0.188300523]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795743799968767,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795743231857404",
+   "prior_depth_p95_m": "0.02379672459730574",
+   "marginal_innovation_score": "3.0664777679335136",
+   "capture_to_analysis_ms": "566.475555",
+   "hand_age_sec": "[0.054547817, 0.054547817]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795744485233426,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795743898674830",
+   "prior_depth_p95_m": "0.04143713821750084",
+   "marginal_innovation_score": "4.258424575909987",
+   "capture_to_analysis_ms": "584.846249",
+   "hand_age_sec": "[0.054243941, 0.521261714]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795744947556179,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795744365397545",
+   "prior_depth_p95_m": "0.04340986689059009",
+   "marginal_innovation_score": "3.1086504499532275",
+   "capture_to_analysis_ms": "580.553417",
+   "hand_age_sec": "[0.187643829, 0.187643829]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795745414634523,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795744832194154",
+   "prior_depth_p95_m": "0.027947289560871308",
+   "marginal_innovation_score": "2.4835954750374816",
+   "capture_to_analysis_ms": "581.030891",
+   "hand_age_sec": "[0.054268358, 0.454521717]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795745858521286,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795745298890888",
+   "prior_depth_p95_m": "0.025396635590409614",
+   "marginal_innovation_score": "1.7919332402736736",
+   "capture_to_analysis_ms": "557.828227",
+   "hand_age_sec": "[0.120993566, 0.320928959]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795746302824285,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795745699519350",
+   "prior_depth_p95_m": "0.038772728040949",
+   "marginal_innovation_score": "1.5146987004781904",
+   "capture_to_analysis_ms": "601.000175",
+   "hand_age_sec": "[0.121437608, 0.721557421]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795746992039962,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795746432549920",
+   "prior_depth_p95_m": "0.047398655589069805",
+   "marginal_innovation_score": "1.3155376011894186",
+   "capture_to_analysis_ms": "558.003597",
+   "hand_age_sec": "[0.053752972, 0.053752972]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795747450470016,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795746899483078",
+   "prior_depth_p95_m": "0.05388861968915976",
+   "marginal_innovation_score": "0.7686474780425522",
+   "capture_to_analysis_ms": "549.60036",
+   "hand_age_sec": "[0.120664741, 0.120664741]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795747912360341,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795747366339328",
+   "prior_depth_p95_m": "0.03492474653496647",
+   "marginal_innovation_score": "1.520889944555324",
+   "capture_to_analysis_ms": "544.326397",
+   "hand_age_sec": "[0.054088249, 0.187578516]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795748291804243,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795747766499579",
+   "prior_depth_p95_m": "0.038728367424496535",
+   "marginal_innovation_score": "1.1801098575388758",
+   "capture_to_analysis_ms": "523.671151",
+   "hand_age_sec": "[0.054081948, 0.054081948]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795748988476132,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795748499989001",
+   "prior_depth_p95_m": "0.035480344120641494",
+   "marginal_innovation_score": "1.1852458927951035",
+   "capture_to_analysis_ms": "487.151615",
+   "hand_age_sec": "[0.054142142, 0.054142142]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795749440814447,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795748966878295",
+   "prior_depth_p95_m": "0.0749081386168173",
+   "marginal_innovation_score": "3.1830532369540006",
+   "capture_to_analysis_ms": "472.331675",
+   "hand_age_sec": "[0.054243332, 0.054243332]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795749867524838,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795749367716984",
+   "prior_depth_p95_m": "0.07148998295818512",
+   "marginal_innovation_score": "6.324455071610305",
+   "capture_to_analysis_ms": "498.315541",
+   "hand_age_sec": "[0.054772444, 0.054772444]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795750307275055,
+  "level": 1,
+  "message": "edge strain bound violated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795749834541050",
+   "prior_depth_p95_m": "0.05329058202278458",
+   "marginal_innovation_score": "1.6691974966947032",
+   "capture_to_analysis_ms": "470.971598",
+   "hand_age_sec": "[0.52159651, 0.054099385]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795750826586518,
+  "level": 1,
+  "message": "observations assimilated",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795750301667267",
+   "prior_depth_p95_m": "0.03061350613224563",
+   "marginal_innovation_score": "6.033898300707858",
+   "capture_to_analysis_ms": "523.121905",
+   "hand_age_sec": "[0.988722727, 0.054779563]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795751290481227,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795750768262602",
+   "prior_depth_p95_m": "0.07335019183491535",
+   "marginal_innovation_score": "18.345680692955558",
+   "capture_to_analysis_ms": "442.422703",
+   "hand_age_sec": "[null, 0.054852655]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795751802461996,
+  "level": 1,
+  "message": "no visual factors",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795751313322682",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "nan",
+   "capture_to_analysis_ms": "487.494296",
+   "hand_age_sec": "[null, 0.0]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795752400652816,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795751901269897",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "12.562461023771814",
+   "capture_to_analysis_ms": "497.802718",
+   "hand_age_sec": "[null, 0.054434399]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795752860848678,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795752368081475",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "10.995056009421777",
+   "capture_to_analysis_ms": "491.331628",
+   "hand_age_sec": "[null, 0.054534208]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795753311995629,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795752835085427",
+   "prior_depth_p95_m": "0.039558711664353326",
+   "marginal_innovation_score": "11.598824054872766",
+   "capture_to_analysis_ms": "475.578266",
+   "hand_age_sec": "[null, 0.121531959]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795753790390572,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795753301903919",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "6.148945076746482",
+   "capture_to_analysis_ms": "474.565775",
+   "hand_age_sec": "[null, 0.054803164]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795754440921310,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795753968844178",
+   "prior_depth_p95_m": "0.06235419103139454",
+   "marginal_innovation_score": "3.519097400478167",
+   "capture_to_analysis_ms": "470.520144",
+   "hand_age_sec": "[null, 0.05464772]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795754903715256,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795754435776657",
+   "prior_depth_p95_m": "0.04756107684126725",
+   "marginal_innovation_score": "5.080106610411297",
+   "capture_to_analysis_ms": "466.36939",
+   "hand_age_sec": "[null, 0.05449971]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795755303102741,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795754836959007",
+   "prior_depth_p95_m": "0.05357715805888943",
+   "marginal_innovation_score": "1.6544469247451918",
+   "capture_to_analysis_ms": "464.655531",
+   "hand_age_sec": "[null, 0.055650189]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795755790306089,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795755303713694",
+   "prior_depth_p95_m": "0.06823185052107565",
+   "marginal_innovation_score": "2.536414329617435",
+   "capture_to_analysis_ms": "450.926978",
+   "hand_age_sec": "[null, 0.055473906]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795756330699538,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795755769598415",
+   "prior_depth_p95_m": "0.0833846718513065",
+   "marginal_innovation_score": "3.3233389150725463",
+   "capture_to_analysis_ms": "559.661066",
+   "hand_age_sec": "[null, 0.054411761]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795756896584254,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795756437424902",
+   "prior_depth_p95_m": "0.045545754801915715",
+   "marginal_innovation_score": "2.126202886152803",
+   "capture_to_analysis_ms": "457.501542",
+   "hand_age_sec": "[null, 0.055365271]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795757392781877,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795756903510011",
+   "prior_depth_p95_m": "0.02903231713661142",
+   "marginal_innovation_score": "3.5063431924746657",
+   "capture_to_analysis_ms": "487.785289",
+   "hand_age_sec": "[null, 0.054948631]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795757859519601,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795757370294904",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "3.528440424709628",
+   "capture_to_analysis_ms": "487.613118",
+   "hand_age_sec": "[null, 0.05480208]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795758318030680,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795757836992921",
+   "prior_depth_p95_m": "0.02431808663963944",
+   "marginal_innovation_score": "4.585256124951924",
+   "capture_to_analysis_ms": "479.445263",
+   "hand_age_sec": "[null, 0.054677331]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795758790412413,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795758303844827",
+   "prior_depth_p95_m": "0.06976878721043422",
+   "marginal_innovation_score": "4.478048855147462",
+   "capture_to_analysis_ms": "469.835367",
+   "hand_age_sec": "[null, 0.054793201]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795759455625431,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795758970895387",
+   "prior_depth_p95_m": "0.021735211943420957",
+   "marginal_innovation_score": "3.351562927568819",
+   "capture_to_analysis_ms": "483.350897",
+   "hand_age_sec": "[null, 0.054728175]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795759874922079,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795759371758640",
+   "prior_depth_p95_m": "0.07591535495982717",
+   "marginal_innovation_score": "1.9912793111365843",
+   "capture_to_analysis_ms": "500.842493",
+   "hand_age_sec": "[null, 0.055395562]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795760302503594,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795759838475346",
+   "prior_depth_p95_m": "0.0733119664359846",
+   "marginal_innovation_score": "1.3146972413868527",
+   "capture_to_analysis_ms": "462.472207",
+   "hand_age_sec": "[null, 0.055181229]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795760790456943,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795760305411021",
+   "prior_depth_p95_m": "0.09913962182368312",
+   "marginal_innovation_score": "4.006903204687037",
+   "capture_to_analysis_ms": "450.024538",
+   "hand_age_sec": "[null, 0.054669102]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795761430486670,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795760972423317",
+   "prior_depth_p95_m": "0.09899167046558602",
+   "marginal_innovation_score": "2.869409382447978",
+   "capture_to_analysis_ms": "456.535597",
+   "hand_age_sec": "[null, 0.055018128]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795761885314971,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795761439062630",
+   "prior_depth_p95_m": "0.06564752094580607",
+   "marginal_innovation_score": "2.2464910742717192",
+   "capture_to_analysis_ms": "444.852471",
+   "hand_age_sec": "[null, 0.121211652]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795762391933891,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795761905375352",
+   "prior_depth_p95_m": "0.05288179820224814",
+   "marginal_innovation_score": "5.917956117826548",
+   "capture_to_analysis_ms": "485.124342",
+   "hand_age_sec": "[null, 0.12102322]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795762846025654,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795762372195136",
+   "prior_depth_p95_m": "0.11127095126736583",
+   "marginal_innovation_score": "5.46585820778066",
+   "capture_to_analysis_ms": "472.44331",
+   "hand_age_sec": "[null, 0.054546684]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795763297192332,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795762839010992",
+   "prior_depth_p95_m": "0.03243661756609684",
+   "marginal_innovation_score": "10.076646735249424",
+   "capture_to_analysis_ms": "456.498315",
+   "hand_age_sec": "[null, 0.388035362]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795764048706218,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795763505919284",
+   "prior_depth_p95_m": "0.08813173960688526",
+   "marginal_innovation_score": "8.898036557063213",
+   "capture_to_analysis_ms": "541.378088",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795764368034581,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795763906332442",
+   "prior_depth_p95_m": "0.050309752530246804",
+   "marginal_innovation_score": "4.763751992989605",
+   "capture_to_analysis_ms": "459.819184",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795764843196693,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795764373216966",
+   "prior_depth_p95_m": "0.07189643557260199",
+   "marginal_innovation_score": "4.514311695348847",
+   "capture_to_analysis_ms": "468.37028",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795765297180350,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795764839883049",
+   "prior_depth_p95_m": "0.06619708945778971",
+   "marginal_innovation_score": "5.042379494417953",
+   "capture_to_analysis_ms": "455.766551",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795765790756434,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795765306746117",
+   "prior_depth_p95_m": "0.06763254414480455",
+   "marginal_innovation_score": "5.987833119668545",
+   "capture_to_analysis_ms": "432.877951",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795766315313803,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795765773298766",
+   "prior_depth_p95_m": "0.06764215720176077",
+   "marginal_innovation_score": "17.91742879793672",
+   "capture_to_analysis_ms": "540.584753",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795766790407810,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795766240271660",
+   "prior_depth_p95_m": "0.05849672833814616",
+   "marginal_innovation_score": "13.88043684917843",
+   "capture_to_analysis_ms": "536.932733",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795767466977133,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795766907385038",
+   "prior_depth_p95_m": "0.06335999963121457",
+   "marginal_innovation_score": "10.68945510297385",
+   "capture_to_analysis_ms": "558.016087",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795767842725863,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795767374329672",
+   "prior_depth_p95_m": "0.09009852645941366",
+   "marginal_innovation_score": "12.843289936193829",
+   "capture_to_analysis_ms": "466.736745",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795768339543739,
+  "level": 1,
+  "message": "no visual factors",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795767919361054",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "nan",
+   "capture_to_analysis_ms": "418.664257",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795768976968119,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795768507924206",
+   "prior_depth_p95_m": "0.022594880059661156",
+   "marginal_innovation_score": "9.887673870931351",
+   "capture_to_analysis_ms": "466.949486",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795769378110528,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795768908059189",
+   "prior_depth_p95_m": "0.07463531660405782",
+   "marginal_innovation_score": "6.106040220549203",
+   "capture_to_analysis_ms": "468.004365",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795769911901527,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795769441582681",
+   "prior_depth_p95_m": "0.07497616139061444",
+   "marginal_innovation_score": "17.779191314951117",
+   "capture_to_analysis_ms": "468.836204",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795770297220350,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795769841631328",
+   "prior_depth_p95_m": "0.060861800054740546",
+   "marginal_innovation_score": "6.5300111891364265",
+   "capture_to_analysis_ms": "453.987327",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795770790535048,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795770308552562",
+   "prior_depth_p95_m": "0.07318861547739589",
+   "marginal_innovation_score": "6.567106391595807",
+   "capture_to_analysis_ms": "451.430351",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795771359233768,
+  "level": 1,
+  "message": "no visual factors",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795770853633830",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "nan",
+   "capture_to_analysis_ms": "503.940286",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795771910997147,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795771442314880",
+   "prior_depth_p95_m": "0.05930225133657535",
+   "marginal_innovation_score": "5.800835658430766",
+   "capture_to_analysis_ms": "466.943344",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795772290296992,
+  "level": 1,
+  "message": "no visual factors",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795771787680798",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "nan",
+   "capture_to_analysis_ms": "485.234155",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795772821109451,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795772376024372",
+   "prior_depth_p95_m": "0.057163973782422856",
+   "marginal_innovation_score": "6.402849340098221",
+   "capture_to_analysis_ms": "443.644729",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795773355126356,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795772842899318",
+   "prior_depth_p95_m": "0.05321084208473334",
+   "marginal_innovation_score": "10.57486867873229",
+   "capture_to_analysis_ms": "510.610569",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795773867644011,
+  "level": 1,
+  "message": "no visual factors",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795773388036526",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "nan",
+   "capture_to_analysis_ms": "478.174425",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795774330405462,
+  "level": 1,
+  "message": "no visual factors",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795773854908971",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "nan",
+   "capture_to_analysis_ms": "473.691109",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795774856809901,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795774376643171",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "1.061788850322487",
+   "capture_to_analysis_ms": "478.46179",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795775311141593,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795774843514352",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "0.8376159873150979",
+   "capture_to_analysis_ms": "466.009919",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795775790515748,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795775310353295",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "0.574987591279398",
+   "capture_to_analysis_ms": "461.332232",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795776319128684,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795775844353525",
+   "prior_depth_p95_m": "0.06243984900820211",
+   "marginal_innovation_score": "11.89133731260939",
+   "capture_to_analysis_ms": "473.010966",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795776790704218,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795776311078739",
+   "prior_depth_p95_m": "0.05486096004465521",
+   "marginal_innovation_score": "12.937371600403079",
+   "capture_to_analysis_ms": "476.531105",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795777340086577,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795776977883482",
+   "prior_depth_p95_m": "0.060692294452519086",
+   "marginal_innovation_score": "6.367570128845776",
+   "capture_to_analysis_ms": "360.580768",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795777931185188,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795777444695817",
+   "prior_depth_p95_m": "0.05735354990062587",
+   "marginal_innovation_score": "11.20030931299301",
+   "capture_to_analysis_ms": "484.981559",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795778388475116,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795777911593835",
+   "prior_depth_p95_m": "0.06019782595831211",
+   "marginal_innovation_score": "12.107291066399597",
+   "capture_to_analysis_ms": "475.274027",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795778860312619,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795778378457042",
+   "prior_depth_p95_m": "0.055811007408969826",
+   "marginal_innovation_score": "9.767852508295702",
+   "capture_to_analysis_ms": "480.190725",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795779303279809,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795778845372831",
+   "prior_depth_p95_m": "0.058165227154039136",
+   "marginal_innovation_score": "9.730253019055388",
+   "capture_to_analysis_ms": "455.905899",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795779821504485,
+  "level": 1,
+  "message": "no visual factors",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795779390527176",
+   "prior_depth_p95_m": "inf",
+   "marginal_innovation_score": "nan",
+   "capture_to_analysis_ms": "429.359882",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795780355335442,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795779912354079",
+   "prior_depth_p95_m": "0.061271918237502325",
+   "marginal_innovation_score": "5.432417701025821",
+   "capture_to_analysis_ms": "441.503841",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ },
+ {
+  "stamp": 1796795780842578426,
+  "level": 1,
+  "message": "human grip unobserved",
+  "values": {
+   "monitor_mode": "warmup",
+   "measurement_ns": "1796795780379222739",
+   "prior_depth_p95_m": "0.058535804863608355",
+   "marginal_innovation_score": "10.982835641252729",
+   "capture_to_analysis_ms": "461.043637",
+   "hand_age_sec": "[null, null]",
+   "dropped_captures": "{\"ExtrapolationException: Lookup would require extrapolation into the past.  Requested\": 3, \"ValueError: Missing causal, fresh human grip measurements for both corne\": 3, \"Late or expired capture dropped\": 5}",
+   "physics": "newton_style3d",
+   "respawns": "1",
+   "contact_assumption": "four prescribed corners (robot TF, propagated glove estimate); no self/obstacle collision"
+  }
+ }
+]

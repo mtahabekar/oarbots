@@ -31,6 +31,7 @@ READY = 'twin following the measured grips'
 ROBOTS = ('blue', 'silver')
 RESPAWN_TOPIC = '/fabric/respawn'
 RESPAWN_TIMEOUT_SEC = 8.
+ENABLE_TIMEOUT_SEC = 15.   # after the rebuild: grips must be measured by the restarted estimate before the twin enables
 
 
 class AutoStart(Node):
@@ -42,6 +43,9 @@ class AutoStart(Node):
         self.enable_pub = self.create_publisher(Bool, '/fabric/twin/enable_commands', 1)
         self.arm_pubs = {r: self.create_publisher(Bool, f'/oarbot_{r}/fabric_cbf/arm', 1) for r in ROBOTS}
         self.twin, self.twin_seen, self.bridges = '', 0., {}
+        # Commands are ON only when the twin says so (9 Dec live_095603: one enable 1.1 s after the respawn was refused,
+        # "a grip is not measured now", yet "commands ON" was announced and the arms never moved).
+        self.twin_enabled, self.enabling, self.last_enable = False, None, 0.   # enabling: monotonic time the enable requests started
         self.deadman, self.started = None, False
         self.twin_spawns, self.spawning = 0, None   # (monotonic press time, the twin's spawn count to wait for)
         self.respawn_pub = self.create_publisher(String, RESPAWN_TOPIC, 1)
@@ -79,6 +83,8 @@ class AutoStart(Node):
             values = {kv.key: kv.value for kv in s.values}
             if 'spawns' in values:
                 self.twin_spawns = int(values['spawns'])
+            if 'commands_enabled' in values:
+                self.twin_enabled = values['commands_enabled'] == 'True'
             if s.message != self.twin:
                 ready_say = ('twin ready. The deadman is on: press it once to turn it off, then once to start'
                              if self.deadman else 'twin ready. Press the deadman once when you hold the sheet')
@@ -87,11 +93,26 @@ class AutoStart(Node):
         if self.spawning is not None and self.twin_spawns >= self.spawning[1] and self.ready():
             took = time.monotonic() - self.spawning[0]
             self.spawning = None
+            self.enabling = time.monotonic()
+            self.event(f'twin rebuilt {took:.1f} s after the press: enabling commands (waiting for the twin to confirm)')
+            self.last_enable = time.monotonic()
             self.send(True)
-            self.started = True
-            self.moving_since = time.monotonic()
-            self.event(f'twin rebuilt {took:.1f} s after the press: commands ON, bridges armed (formation captured now)',
-                       'commands on')
+        if self.enabling is not None:
+            if self.twin_enabled:
+                waited = time.monotonic() - self.enabling
+                self.enabling = None
+                self.started = True
+                self.moving_since = time.monotonic()
+                self.event(f'commands ON (twin confirmed after {waited:.1f} s), bridges armed (formation captured now)',
+                           'commands on')
+            elif time.monotonic() - self.enabling > ENABLE_TIMEOUT_SEC:
+                self.enabling = None
+                self.send(False)
+                self.event(f'twin did not enable commands in {ENABLE_TIMEOUT_SEC:.0f} s ({self.twin}); see compute.log. '
+                           'Press the deadman off, then on, to retry', 'not started. Commands were refused.')
+            elif self.deadman and time.monotonic() - self.last_enable > 1.:
+                self.last_enable = time.monotonic()
+                self.send(True)   # refused while a grip is not measured yet: ask again until it is
 
     def on_bridge(self, robot, msg):
         for s in msg.status:
@@ -108,10 +129,14 @@ class AutoStart(Node):
         self.deadman = pressed
         if was is None or pressed == was:
             return
-        if not pressed and self.spawning is not None:
+        if not pressed and self.enabling is not None:
+            self.enabling = None
+            self.send(False)
+            self.event('deadman off before commands were enabled: start cancelled, press again when ready', 'cancelled')
+        elif not pressed and self.spawning is not None:
             self.spawning = None
             self.event('deadman off before the twin was rebuilt: start cancelled, press again when ready', 'cancelled')
-        elif pressed and not self.started:
+        elif pressed and not self.started and self.enabling is None:
             if self.ready():
                 self.spawning = (time.monotonic(), self.twin_spawns + 1)
                 for _ in range(3):

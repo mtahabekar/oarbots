@@ -1,0 +1,116 @@
+{
+  "started": 1796786017.8227522,
+  "ended": 1796786020.921923,
+  "received": {
+    "overhead": 46,
+    "blue_wrist": 46,
+    "silver_wrist": 46
+  },
+  "received_including_preparation": {
+    "overhead": 87,
+    "blue_wrist": 87,
+    "silver_wrist": 87
+  },
+  "events": [],
+  "optimized": false,
+  "mask_transport": "timestamped binary PNG; mono8 only on subscriber demand",
+  "peak_gpu_allocated_mib": 705.39453125,
+  "peak_gpu_reserved_mib": 890.0,
+  "observation_inputs": "existing",
+  "note": "Robot commands isolated. No ground truth mask accuracy.",
+  "sam_observations_received": {
+    "overhead": 0,
+    "blue_wrist": 0,
+    "silver_wrist": 0
+  },
+  "overhead": {
+    "frames": 15,
+    "hz": 4.840004480391517,
+    "empty": 0,
+    "received_age_ms_p50_p95_p99": [
+      0.96,
+      1.2,
+      1.26
+    ],
+    "selected_age_ms_p50_p95_p99": [
+      84.16,
+      97.8,
+      99.0
+    ],
+    "preprocess_ms_p50_p95_p99": [
+      31.95,
+      35.82,
+      39.02
+    ],
+    "processing_ms_p50_p95_p99": [
+      59.37,
+      64.02,
+      66.34
+    ],
+    "published_age_ms_p50_p95_p99": [
+      144.42,
+      167.55,
+      170.65
+    ]
+  },
+  "blue_wrist": {
+    "frames": 15,
+    "hz": 4.840004480391517,
+    "empty": 0,
+    "received_age_ms_p50_p95_p99": [
+      1.1,
+      1.62,
+      2.06
+    ],
+    "selected_age_ms_p50_p95_p99": [
+      78.79,
+      86.58,
+      88.11
+    ],
+    "preprocess_ms_p50_p95_p99": [
+      31.3,
+      34.65,
+      36.42
+    ],
+    "processing_ms_p50_p95_p99": [
+      59.92,
+      62.24,
+      62.32
+    ],
+    "published_age_ms_p50_p95_p99": [
+      130.32,
+      154.67,
+      154.89
+    ]
+  },
+  "silver_wrist": {
+    "frames": 15,
+    "hz": 4.840004480391517,
+    "empty": 0,
+    "received_age_ms_p50_p95_p99": [
+      0.99,
+      1.78,
+      2.73
+    ],
+    "selected_age_ms_p50_p95_p99": [
+      64.87,
+      90.26,
+      91.33
+    ],
+    "preprocess_ms_p50_p95_p99": [
+      31.6,
+      35.99,
+      37.76
+    ],
+    "processing_ms_p50_p95_p99": [
+      58.54,
+      62.62,
+      62.86
+    ],
+    "published_age_ms_p50_p95_p99": [
+      135.28,
+      159.64,
+      159.92
+    ]
+  }
+}

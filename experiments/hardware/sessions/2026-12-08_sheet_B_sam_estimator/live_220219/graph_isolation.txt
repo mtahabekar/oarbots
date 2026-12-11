@@ -1,0 +1,103 @@
+Type: geometry_msgs/msg/TwistStamped
+
+Publisher count: 0
+
+Subscription count: 2
+
+Node name: fabric_cbf_bridge
+Node namespace: /oarbot_blue
+Topic type: geometry_msgs/msg/TwistStamped
+Topic type hash: RIHS01_5f0fcd4f81d5d06ad9b4c4c63e3ea51b82d6ae4d0558f1d475229b1121db6f64
+Endpoint type: SUBSCRIPTION
+GID: 01.10.7c.fe.b6.9a.ba.ea.e9.f9.63.c7.00.00.1c.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (10)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: sam_live_shadow
+Node namespace: /
+Topic type: geometry_msgs/msg/TwistStamped
+Topic type hash: RIHS01_5f0fcd4f81d5d06ad9b4c4c63e3ea51b82d6ae4d0558f1d475229b1121db6f64
+Endpoint type: SUBSCRIPTION
+GID: 01.10.f9.4e.e1.4e.97.4d.d0.26.83.08.00.00.1e.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (10)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Type: geometry_msgs/msg/TwistStamped
+
+Publisher count: 0
+
+Subscription count: 2
+
+Node name: fabric_cbf_bridge
+Node namespace: /oarbot_silver
+Topic type: geometry_msgs/msg/TwistStamped
+Topic type hash: RIHS01_5f0fcd4f81d5d06ad9b4c4c63e3ea51b82d6ae4d0558f1d475229b1121db6f64
+Endpoint type: SUBSCRIPTION
+GID: 01.10.0f.b7.0c.d6.dc.fd.cd.88.82.db.00.00.1c.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (10)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: sam_live_shadow
+Node namespace: /
+Topic type: geometry_msgs/msg/TwistStamped
+Topic type hash: RIHS01_5f0fcd4f81d5d06ad9b4c4c63e3ea51b82d6ae4d0558f1d475229b1121db6f64
+Endpoint type: SUBSCRIPTION
+GID: 01.10.f9.4e.e1.4e.97.4d.d0.26.83.08.00.00.20.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): KEEP_LAST (10)
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+/fabric_state_estimator
+  Subscribers:
+    /fabric/hand_states: fabric_state_msgs/msg/HandStates
+    /fabric/respawn: std_msgs/msg/String
+    /fabric/sam_shadow/blue_wrist/observations: fabric_state_msgs/msg/FabricObservations
+    /fabric/sam_shadow/overhead/observations: fabric_state_msgs/msg/FabricObservations
+    /fabric/sam_shadow/silver_wrist/observations: fabric_state_msgs/msg/FabricObservations
+    /tf: tf2_msgs/msg/TFMessage
+    /tf_static: tf2_msgs/msg/TFMessage
+  Publishers:
+    /fabric/estimated_state: fabric_state_msgs/msg/FabricState
+    /fabric/estimator_status: diagnostic_msgs/msg/DiagnosticArray
+    /fabric/model: fabric_state_msgs/msg/FabricModel
+    /fabric/predicted_states: fabric_state_msgs/msg/FabricForecasts
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /fabric_state_estimator/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /fabric_state_estimator/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /fabric_state_estimator/get_parameters: rcl_interfaces/srv/GetParameters
+    /fabric_state_estimator/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /fabric_state_estimator/list_parameters: rcl_interfaces/srv/ListParameters
+    /fabric_state_estimator/set_parameters: rcl_interfaces/srv/SetParameters
+    /fabric_state_estimator/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+
+String value is: false

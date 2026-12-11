@@ -1,0 +1,129 @@
+[INFO] [launch]: All log files can be found below /home/taha/.ros/log/2026-12-08-23-17-48-054197-taha-Legion-7-16IAX10-418890
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Using nominal grip transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_sheet_B_silver_latency/profile_223715/driver_live_231746/cell/calibration.yaml (shadow run, no commands).
+[INFO] [calibration_publisher-1]: process started with pid [418973]
+[INFO] [fusion-2]: process started with pid [418974]
+[INFO] [observer-3]: process started with pid [418975]
+[INFO] [twin-4]: process started with pid [418976]
+[calibration_publisher-1] [INFO] [1796789868.395043565] [cell_calibration]: published 5 calibration transforms from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_sheet_B_silver_latency/profile_223715/driver_live_231746/cell/calibration.yaml
+[observer-3] [INFO] [1796789869.521615102] [fabric_state_estimator]: Preparing physics backend before accepting live captures
+[twin-4] [WARN] [1796789869.525173790] [fabric_twin]: obstacle from /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_sheet_B_silver_latency/profile_223715/driver_live_231746/cell/obstacle.yaml: 18-sided prism to 0.546 m; capsule center [0.0557, 0.1121], radius 0.121 m, cylinder 0.546 m, cap sphere 100.000 m (replaces twin.yaml)
+[twin-4] [INFO] [1796789869.538479830] [fabric_twin]: fabric twin waiting for four grips; cloth library at /home/taha/ros2_colcon_ws/src/fabric_sim_isaacsim_newton
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [twin-4]: sending signal 'SIGINT' to process[twin-4]
+[INFO] [observer-3]: sending signal 'SIGINT' to process[observer-3]
+[INFO] [fusion-2]: sending signal 'SIGINT' to process[fusion-2]
+[INFO] [calibration_publisher-1]: sending signal 'SIGINT' to process[calibration_publisher-1]
+[twin-4] Traceback (most recent call last):
+[twin-4]   File "/home/taha/ros2_colcon_ws/install/fabric_twin/lib/fabric_twin/twin", line 33, in <module>
+[twin-4]     sys.exit(load_entry_point('fabric-twin==0.1.0', 'console_scripts', 'twin')())
+[twin-4]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[twin-4]   File "/home/taha/ros2_colcon_ws/install/fabric_twin/lib/python3.12/site-packages/fabric_twin/node.py", line 837, in main
+[calibration_publisher-1] Traceback (most recent call last):
+[calibration_publisher-1]   File "/home/taha/ros2_colcon_ws/install/fabric_sim_cell/lib/fabric_sim_cell/calibration_publisher", line 33, in <module>
+[twin-4]     node.destroy_node()
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[calibration_publisher-1]     sys.exit(load_entry_point('fabric-sim-cell==0.1.0', 'console_scripts', 'calibration_publisher')())
+[calibration_publisher-1]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[calibration_publisher-1]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/fabric_sim_cell/fabric_sim_cell/nodes.py", line 310, in calibration_main
+[observer-3] Warp 1.17.0 initialized:
+[observer-3]    CUDA Toolkit 12.9, Driver 13.0
+[observer-3]    Devices:
+[observer-3]      "cpu"      : "x86_64"
+[observer-3]      "cuda:0"   : "NVIDIA GeForce RTX 5070 Laptop GPU" (8 GiB, sm_120, mempool enabled)
+[observer-3]    Kernel cache:
+[observer-3]      /tmp/oarbots-fabric-audit-gpu/1.17.0
+[observer-3] Module newton._src.utils.mesh 92b663b load on device 'cpu' took 0.85 ms  (cached)
+[observer-3] Module newton._src.geometry.bvh 58a3a49 load on device 'cuda:0' took 1.00 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.kernels 6e609e0 load on device 'cuda:0' took 1.58 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.collision.bvh.kernels eed0ece load on device 'cuda:0' took 0.98 ms  (cached)
+[observer-3]     Module newton._src.solvers.style3d.builder eb1b915 load on device 'cpu' took 0.16 ms  (cached)
+[observer-3]     Module newton._src.solvers.style3d.builder 013f25b load on device 'cuda:0' took 1.93 ms  (cached)
+[observer-3] SolverStyle3D::precompute() took 7.62 ms
+[observer-3] Module fabric_state_estimator.newton_backend ac93137 load on device 'cuda:0' took 0.40 ms  (cached)
+[observer-3] Module newton._src.solvers.style3d.linear_solver f457b3c load on device 'cuda:0' took 1.64 ms  (cached)
+[calibration_publisher-1]     _run(CalibrationPublisher)
+[calibration_publisher-1]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/fabric_sim_cell/fabric_sim_cell/nodes.py", line 302, in _run
+[calibration_publisher-1]     node.destroy_node()
+[calibration_publisher-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[observer-3] Traceback (most recent call last):
+[observer-3]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/fabric_state_estimator/fabric_state_estimator/node.py", line 358, in main
+[twin-4]     self.destroy_publisher(self._publishers[0])
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[observer-3]     rclpy.spin(node)
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[twin-4]     publisher.destroy()
+[twin-4]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[twin-4]     self.__publisher.destroy_when_not_in_use()
+[twin-4] KeyboardInterrupt
+[observer-3]     executor.spin_once()
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[calibration_publisher-1]     self.destroy_publisher(self._publishers[0])
+[calibration_publisher-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[observer-3]     self._spin_once_impl(timeout_sec)
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[observer-3]     handler, entity, node = self.wait_for_ready_callbacks(
+[observer-3]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[observer-3]     return next(self._cb_iter)
+[calibration_publisher-1]     publisher.destroy()
+[calibration_publisher-1]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[calibration_publisher-1]     self.__publisher.destroy_when_not_in_use()
+[calibration_publisher-1] KeyboardInterrupt
+[observer-3]            ^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 789, in _wait_for_ready_callbacks
+[observer-3]     wait_set.wait(timeout_nsec)
+[observer-3] KeyboardInterrupt
+[observer-3] 
+[observer-3] During handling of the above exception, another exception occurred:
+[observer-3] 
+[observer-3] Traceback (most recent call last):
+[observer-3]   File "/home/taha/ros2_colcon_ws/install/fabric_state_estimator/lib/fabric_state_estimator/observer", line 33, in <module>
+[observer-3]     sys.exit(load_entry_point('fabric-state-estimator==0.1.0', 'console_scripts', 'observer')())
+[observer-3]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/fabric_state_estimator/fabric_state_estimator/node.py", line 360, in main
+[observer-3]     node.destroy_node(); rclpy.try_shutdown()
+[observer-3]     ^^^^^^^^^^^^^^^^^^^
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[observer-3]     self.destroy_publisher(self._publishers[0])
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[observer-3]     publisher.destroy()
+[observer-3]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[observer-3]     self.__publisher.destroy_when_not_in_use()
+[observer-3] KeyboardInterrupt
+[fusion-2] Traceback (most recent call last):
+[fusion-2]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/human_hand_tracking/human_hand_tracking/node.py", line 214, in main
+[fusion-2]     rclpy.spin(node)
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/__init__.py", line 247, in spin
+[fusion-2]     executor.spin_once()
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 934, in spin_once
+[fusion-2]     self._spin_once_impl(timeout_sec)
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 915, in _spin_once_impl
+[fusion-2]     handler, entity, node = self.wait_for_ready_callbacks(
+[fusion-2]                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+[fusion-2]     return next(self._cb_iter)
+[fusion-2]            ^^^^^^^^^^^^^^^^^^^
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 789, in _wait_for_ready_callbacks
+[fusion-2]     wait_set.wait(timeout_nsec)
+[fusion-2] KeyboardInterrupt
+[fusion-2] 
+[fusion-2] During handling of the above exception, another exception occurred:
+[fusion-2] 
+[fusion-2] Traceback (most recent call last):
+[fusion-2]   File "/home/taha/ros2_colcon_ws/install/human_hand_tracking/lib/human_hand_tracking/fusion", line 33, in <module>
+[fusion-2]     sys.exit(load_entry_point('human-hand-tracking==0.1.0', 'console_scripts', 'fusion')())
+[fusion-2]              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[fusion-2]   File "/home/taha/ros2_colcon_ws/src/oarbots/src/human_hand_tracking/human_hand_tracking/node.py", line 216, in main
+[fusion-2]     node.destroy_node()
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1956, in destroy_node
+[fusion-2]     self.destroy_publisher(self._publishers[0])
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/node.py", line 1836, in destroy_publisher
+[fusion-2]     publisher.destroy()
+[fusion-2]   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 105, in destroy
+[fusion-2]     self.__publisher.destroy_when_not_in_use()
+[fusion-2] KeyboardInterrupt
+[ERROR] [fusion-2]: process has died [pid 418974, exit code -2, cmd '/home/taha/ros2_colcon_ws/install/human_hand_tracking/lib/human_hand_tracking/fusion --ros-args -r __node:=hand_fusion --params-file /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-08_sheet_B_silver_latency/profile_223715/driver_live_231746/cell/fusion.yaml -r /oarbot_blue/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/blue -r /oarbot_silver/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/silver -r /fabric/twin/enable_commands:=/fabric/sam_shadow/enable_commands -r /fabric/twin/warmup:=/fabric/sam_shadow/warmup'].
+[ERROR] [calibration_publisher-1]: process has died [pid 418973, exit code -2, cmd '/home/taha/ros2_colcon_ws/install/fabric_sim_cell/lib/fabric_sim_cell/calibration_publisher --ros-args -r __node:=cell_calibration --params-file /tmp/launch_params_d8inym6q -r /oarbot_blue/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/blue -r /oarbot_silver/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/silver -r /fabric/twin/enable_commands:=/fabric/sam_shadow/enable_commands -r /fabric/twin/warmup:=/fabric/sam_shadow/warmup'].
+[ERROR] [twin-4]: process has died [pid 418976, exit code -2, cmd '/home/taha/ros2_colcon_ws/install/fabric_twin/lib/fabric_twin/twin --ros-args -r __node:=fabric_twin --params-file /tmp/launch_params_hyc37q1u -r /oarbot_blue/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/blue -r /oarbot_silver/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/silver -r /fabric/twin/enable_commands:=/fabric/sam_shadow/enable_commands -r /fabric/twin/warmup:=/fabric/sam_shadow/warmup'].
+[ERROR] [observer-3]: process has died [pid 418975, exit code -2, cmd '/home/taha/ros2_colcon_ws/install/fabric_state_estimator/lib/fabric_state_estimator/observer --ros-args -r __node:=fabric_state_estimator --params-file /tmp/launch_params_ckolp5w1 -r /oarbot_blue/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/blue -r /oarbot_silver/fabric_cbf/cmd_world:=/fabric/sam_shadow/blocked_commands/silver -r /fabric/twin/enable_commands:=/fabric/sam_shadow/enable_commands -r /fabric/twin/warmup:=/fabric/sam_shadow/warmup'].

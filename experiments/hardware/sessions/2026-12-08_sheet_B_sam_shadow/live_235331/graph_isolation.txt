@@ -1,0 +1,38 @@
+/oarbot_blue/fabric_cbf/cmd_world
+Type: geometry_msgs/msg/TwistStamped
+Publisher count: 0
+Subscription count: 1
+/oarbot_silver/fabric_cbf/cmd_world
+Type: geometry_msgs/msg/TwistStamped
+Publisher count: 0
+Subscription count: 1
+/fabric_state_estimator
+  Subscribers:
+    /fabric/hand_states: fabric_state_msgs/msg/HandStates
+    /fabric/respawn: std_msgs/msg/String
+    /fabric/sam_shadow/blue_wrist/observations: fabric_state_msgs/msg/FabricObservations
+    /fabric/sam_shadow/overhead/observations: fabric_state_msgs/msg/FabricObservations
+    /fabric/sam_shadow/silver_wrist/observations: fabric_state_msgs/msg/FabricObservations
+    /tf: tf2_msgs/msg/TFMessage
+    /tf_static: tf2_msgs/msg/TFMessage
+  Publishers:
+    /fabric/estimated_state: fabric_state_msgs/msg/FabricState
+    /fabric/estimator_status: diagnostic_msgs/msg/DiagnosticArray
+    /fabric/model: fabric_state_msgs/msg/FabricModel
+    /fabric/predicted_states: fabric_state_msgs/msg/FabricForecasts
+    /parameter_events: rcl_interfaces/msg/ParameterEvent
+    /rosout: rcl_interfaces/msg/Log
+  Service Servers:
+    /fabric_state_estimator/describe_parameters: rcl_interfaces/srv/DescribeParameters
+    /fabric_state_estimator/get_parameter_types: rcl_interfaces/srv/GetParameterTypes
+    /fabric_state_estimator/get_parameters: rcl_interfaces/srv/GetParameters
+    /fabric_state_estimator/get_type_description: type_description_interfaces/srv/GetTypeDescription
+    /fabric_state_estimator/list_parameters: rcl_interfaces/srv/ListParameters
+    /fabric_state_estimator/set_parameters: rcl_interfaces/srv/SetParameters
+    /fabric_state_estimator/set_parameters_atomically: rcl_interfaces/srv/SetParametersAtomically
+  Service Clients:
+
+  Action Servers:
+
+  Action Clients:
+

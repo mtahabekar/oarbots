@@ -59,24 +59,6 @@ fi
 offsets="$(python3 "$here/cell_check.py" --arm-offsets --pose "$pose")" || exit 1
 echo "$offsets" | sed 's/^/  off the start pose (largest joint, deg): /'
 if echo "$offsets" | grep -q none; then echo "No joint states from an arm: is its session running? (cell_up.sh)" >&2; exit 1; fi
-# Cable winding (8 Dec 2026, scripts/hw/winding.py): the driver reports joints 1, 4, 5, 6 wrapped to +-180 deg, so an
-# arm a whole turn wound looks at the start pose. An arm half a turn or more from untwisted moves too, the way it came.
-declare -A wound=() unwrapped=()
-for r in blue silver; do
-    turns="$(python3 "$here/winding.py" max-turns "$r" 2>/dev/null)"
-    if [ "$turns" = unknown ] || [ -z "$turns" ]; then
-        echo "  $r winding: NOT TRACKED. Look at the wrist cables; if untwisted at the start pose: fabric_run.sh winding reset" >&2
-        unwrapped[$r]=""
-    else
-        unwrapped[$r]="--unwrapped $(python3 "$here/winding.py" unwrapped "$r")"
-        echo "  $r winding: $turns turns from untwisted (largest of joints 1/4/5/6)"
-        awk -v t="$turns" 'BEGIN {exit !(t >= .5)}' && wound[$r]=1
-    fi
-done
-if [ ${#wound[@]} -gt 0 ]; then
-    offsets="$(echo "$offsets" | awk -v w=" ${!wound[*]} " 'index(w, " " $1 " ") {$2 = 999} {print}')"
-    say "Cables wound on ${!wound[*]}: the start pose unwinds them."
-fi
 if [ $force = 0 ] && echo "$offsets" | awk -v t="$tol" '$2 > t {bad=1} END {exit bad}'; then
     echo "Both arms at the start pose (within $tol deg)."; exit 0
 fi
@@ -92,24 +74,40 @@ for r in blue silver; do scripts/hw/lab.sh session "$r" exec systemctl --user st
 restart_bridges() { for b in blue silver; do scripts/hw/lab.sh session "$b" start-cell-bridge "/home/oarbot_$b/fabric_ws/experiments/hardware/cell" >/dev/null 2>&1; done; }
 preflight() {  # preflight <robot>: prints the clearance to the other arm (m); fails if MoveIt or the 15 cm check fails
     local out
-    out="$(scripts/hw/lab.sh session "$1" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$1" --to ${target[$1]} ${unwrapped[$1]} --check-only 2>&1 | grep -E 'Preflight|ABORT')"
+    out="$(scripts/hw/lab.sh session "$1" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$1" --to ${target[$1]} --check-only 2>&1 | grep -E 'Preflight|ABORT')"
     echo "  $1 preflight: $(sed -E 's/.*"joint_change_deg": (\[[^]]*\]).*"closest_to_other_arm_m": ([0-9.]*).*/joint change \1 deg, other arm \2 m away/' <<< "$out")" >&2
     if ! grep -q 'Preflight passed' <<< "$out" || grep -q ABORT <<< "$out"; then say "Start pose: $1 failed its check" >&2; return 1; fi
     sed -E 's/.*"closest_to_other_arm_m": ([0-9.]*).*/\1/' <<< "$out"
 }
+# Ctrl+C / exit while an arm move runs: stop it on the robot too (9 Dec 10:42: an interrupted start pose left
+# grasp_joints running on Silver, waiting for the deadman; the next start pose was refused: "already has a publisher").
+moving=""
+stop_move() {
+    [ -n "$moving" ] || return 0
+    scripts/hw/lab.sh session "$moving" exec pkill -INT -f grasp_joints.py >/dev/null 2>&1 || true
+    echo "  $moving: start-pose move stopped" >&2; moving=""
+}
+trap 'stop_move; exit 130' INT TERM
+trap 'stop_move' EXIT
 move_arm() {  # move_arm <robot>: deadman-supervised move of one arm; fails on an abort
-    local r="$1" name="${1^}" pid told=0
+    local r="$1" name="${1^}" pid told=0 rc=0
     if [ -n "$nodead" ]; then say "Moving $name back to the start pose. Press the deadman to stop."
     else say "Moving $name only. Press the deadman once to start. Press again to stop."; fi
-    scripts/hw/lab.sh session "$r" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$r" --to ${target[$r]} ${unwrapped[$r]} $nodead --wait 600 > "$state/start_pose_$r.log" 2>&1 &
-    pid=$!
+    scripts/hw/lab.sh session "$r" exec python3 fabric_ws/scripts/hw/grasp_joints.py --robot "$r" --to ${target[$r]} $nodead --wait 600 > "$state/start_pose_$r.log" 2>&1 &
+    pid=$!; moving="$r"
     while kill -0 "$pid" 2>/dev/null; do
         if [ $told = 0 ] && [ -z "$nodead" ] && grep -q Arrived "$state/start_pose_$r.log" 2>/dev/null; then say "$name at the start pose. Press the deadman once to end."; told=1; fi
+        # guard in another mode (tablet Fabric Follow off, e.g. after a session restart): say so every 20 s
+        n_off="$(grep -c 'GUARD FORWARDS NOTHING' "$state/start_pose_$r.log" 2>/dev/null || true)"
+        if [ "${n_off:-0}" -gt "${said_off:-0}" ] && [ $(( $(date +%s) - ${last_off:-0} )) -ge 20 ]; then
+            say "$name does not move: turn on Fabric Follow for $name on the tablet."; said_off=$n_off; last_off=$(date +%s); fi
         sleep 0.5
     done
-    wait "$pid"
+    wait "$pid" || rc=$?; moving=""
     echo "  $r: $(grep -E 'Done|ABORT' "$state/start_pose_$r.log" | tail -1)"
-    if grep -q ABORT "$state/start_pose_$r.log"; then say "Start pose aborted on $name"; return 1; fi
+    if [ "$rc" -ne 0 ] || grep -q ABORT "$state/start_pose_$r.log" || ! grep -q '^Done:' "$state/start_pose_$r.log"; then
+        say "Start pose aborted on $name (exit $rc; see $state/start_pose_$r.log)"; return 1
+    fi
 }
 mapfile -t movers < <(echo "$offsets" | awk -v t="$tol" -v f="$force" '$2 > t || f == 1 {print $1}')
 if [ "${#movers[@]}" = 2 ]; then
@@ -130,7 +128,6 @@ offsets="$(python3 "$here/cell_check.py" --arm-offsets --pose "$pose")" || {
     say "Could not verify the start pose"; exit 1; }
 echo "$offsets" | sed 's/^/  now off the start pose (deg): /'
 if echo "$offsets" | awk -v t="$tol" '$2 == "none" || $2 > t {bad=1} END {exit bad}'; then
-    python3 "$here/winding.py" neutral 2>&1 | sed 's/^/  winding: /'
     say "Start pose reached"; exit 0
 fi
 say "An arm is still off the start pose"; exit 1

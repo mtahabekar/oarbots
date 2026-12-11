@@ -1,7 +1,10 @@
 {
   "Azure_Kinect_ROS_Driver": {
     "revision": "0eaaa5645c1f1307c5b580ae305eb323a57807d2",
-    "patch": "Azure_Kinect_ROS_Driver.patch"
+    "patch": "Azure_Kinect_ROS_Driver.patch",
+    "additional_patches": [
+      "Azure_Kinect_ROS_Driver_live_pacing.patch"
+    ]
   },
   "kinova-ros2": {
     "revision": "64c404b61e2897bddbe7e43a0442a1332852370c",

@@ -1,0 +1,12 @@
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]:     handler, entity, node = self.wait_for_ready_callbacks(
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]:   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]:     return next(self._cb_iter)
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]:            ^^^^^^^^^^^^^^^^^^^
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]:   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 793, in _wait_for_ready_callbacks
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]:     raise ExternalShutdownException()
+Dec 08 21:51:15 oarbot-blue-P15 bash[74196]: rclpy.executors.ExternalShutdownException
+Dec 08 21:51:15 oarbot-blue-P15 systemd[1848]: fabric-sam-shadow-relay.service: Main process exited, code=exited, status=1/FAILURE
+Dec 08 21:51:15 oarbot-blue-P15 systemd[1848]: fabric-sam-shadow-relay.service: Failed with result 'exit-code'.
+Dec 08 21:51:15 oarbot-blue-P15 systemd[1848]: Stopped fabric-sam-shadow-relay.service - /usr/bin/bash /home/oarbot_blue/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_shadow_20261208/sam_rgb_relay.py --camera blue_wrist --seconds 1200.
+Dec 08 21:51:15 oarbot-blue-P15 systemd[1848]: fabric-sam-shadow-relay.service: Consumed 1min 36.676s CPU time.

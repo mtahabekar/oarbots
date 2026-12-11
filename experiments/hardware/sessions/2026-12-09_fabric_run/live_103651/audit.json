@@ -1,0 +1,150 @@
+{
+ "run": "/home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/live_103651",
+ "twin_vs_depth": {
+  "1": {
+   "points": 41029,
+   "median_mm": -46.0,
+   "mad_mm": 21.2,
+   "p95_abs_mm": 115.9,
+   "over_30mm": 0.755
+  },
+  "0": {
+   "points": 32364,
+   "median_mm": -16.9,
+   "mad_mm": 16.0,
+   "p95_abs_mm": 68.5,
+   "over_30mm": 0.326
+  },
+  "2": {
+   "points": 48287,
+   "median_mm": -11.2,
+   "mad_mm": 21.6,
+   "p95_abs_mm": 82.7,
+   "over_30mm": 0.379
+  }
+ },
+ "twin_vs_depth_map_mm": [
+  [
+   6,
+   -46,
+   -96,
+   -55,
+   null,
+   null
+  ],
+  [
+   -26,
+   -51,
+   -84,
+   -62,
+   -30,
+   49
+  ],
+  [
+   -71,
+   -105,
+   -115,
+   -74,
+   -35,
+   -11
+  ],
+  [
+   -32,
+   -105,
+   -93,
+   -84,
+   -66,
+   -19
+  ],
+  [
+   -31,
+   -51,
+   -55,
+   -52,
+   -44,
+   -32
+  ],
+  [
+   -14,
+   -14,
+   -17,
+   -12,
+   5,
+   3
+  ]
+ ],
+ "estimate_vs_depth": {
+  "1": {
+   "points": 47002,
+   "median_mm": -4.0,
+   "mad_mm": 6.2,
+   "p95_abs_mm": 42.0,
+   "over_30mm": 0.093
+  },
+  "0": {
+   "points": 37555,
+   "median_mm": -3.3,
+   "mad_mm": 6.6,
+   "p95_abs_mm": 26.6,
+   "over_30mm": 0.038
+  },
+  "2": {
+   "points": 54227,
+   "median_mm": -0.5,
+   "mad_mm": 5.5,
+   "p95_abs_mm": 39.8,
+   "over_30mm": 0.087
+  }
+ },
+ "estimate_edge_strain_p95": 0.021,
+ "obstacle": {
+  "kind": "virtual box (twin.yaml)",
+  "center": [
+   0.0,
+   0.0,
+   0.16
+  ],
+  "half_extents": [
+   0.22,
+   0.22,
+   0.16
+  ]
+ },
+ "clearance_all_frames": {
+  "frames": 568,
+  "twin_min_m": 0.201,
+  "real_p5_m": 0.339,
+  "real_min_m": 0.175,
+  "real_minus_twin_median_m": -0.004,
+  "real_minus_twin_p5_m": -0.086
+ },
+ "clearance_commands_on": {
+  "frames": 190,
+  "twin_min_m": 0.201,
+  "real_p5_m": 0.35,
+  "real_min_m": 0.175,
+  "real_minus_twin_median_m": -0.027,
+  "real_minus_twin_p5_m": -0.095,
+  "frames_real_below_zero": 0,
+  "frames_with_depth_inside_prism": 0,
+  "note": "real = third-closest sheet depth point to the CBF capsule per frame; check images before calling contact"
+ },
+ "clearance_moving": {
+  "seconds": 21.0,
+  "frames": 167,
+  "twin_min_m": 0.374,
+  "real_p5_m": 0.377,
+  "real_min_m": 0.33,
+  "real_minus_twin_median_m": -0.025,
+  "real_minus_twin_p5_m": -0.098,
+  "frames_real_below_zero": 0,
+  "frames_real_within_margin": 0,
+  "margin_m": 0.095,
+  "frames_with_depth_inside_prism": 0,
+  "note": "deadman on and commands on (auto_start.log, 1 s resolution)"
+ },
+ "estimate_clearance_commands_on": {
+  "p5_m": 0.235,
+  "minus_twin_median_m": 0.202
+ }
+}

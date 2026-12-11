@@ -1,0 +1,28 @@
+{
+  "start_at": 1796782509.1915634,
+  "duration_sec": 30,
+  "rate_hz": 5,
+  "phases": [
+    [
+      0,
+      5,
+      "steady"
+    ],
+    [
+      5,
+      15,
+      "gentle free-corner motion with slack"
+    ],
+    [
+      15,
+      20,
+      "brief corner fold / local occlusion"
+    ],
+    [
+      20,
+      30,
+      "reopen and steady"
+    ]
+  ],
+  "robot_commands": false
+}

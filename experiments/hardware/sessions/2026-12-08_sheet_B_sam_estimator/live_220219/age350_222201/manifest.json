@@ -1,0 +1,10 @@
+{
+  "checkpoint_sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "sam2_source_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "selected_runtime": "uncompiled SAM2.1 Tiny; torch bfloat16; independent bounded camera histories",
+  "normal_observation_max_age_sec": 0.25,
+  "approved_trial_observation_max_age_sec": 0.35,
+  "robot_commands": "disabled and remapped to shadow topics",
+  "adapter_final_source_sha256": "07524c7c271e8087f4b1a8379cefff3313ffa8a649cd41b53ccc8a4bbc5dc07b",
+  "post_run_fix": "Added explicit full-resolution static-exclusion shape validation before cropping; no static exclusion was configured in measured trials."
+}

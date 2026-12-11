@@ -491,6 +491,14 @@ fr results                                              # all audited runs -> ex
 
 ### H1. Bending and mass
 
+**Sheet B measured on 7 December, selected on 8 December:** real woven carbon fibre, 84 × 84 cm, 144 g
+(0.2041 kg/m²). Overhangs (cm): 20, 24.6, 19.4, 22, 28, 21.5, 19, 19.8. Mean 21.79 cm,
+G = 0.002588 N·m (0.00188–0.00345 from the mean ±2 s.e.); see `sessions/2026-12-07_lab_log.md`, Sheet B.
+The user selected the existing nominal carbon stretch/shear `[30000, 30000, 6000]` with that measured isotropic
+bending for B's initial model, followed by B's own warm-up fit. Both twin and estimator use B's measured mass and
+bending. The initial cell snapshot is `sessions/2026-12-08_sheet_B_prep/203739/cell_B_initial`.
+Sheet A was restored before switching; its full material/grip backup is `sessions/2026-12-08_material/B_203739`.
+
 1. Weigh sheet B.
 2. Bending: on each of the two strips, read the overhang l (cm) at which the tip reaches the 41.5° line, at both ends
    and on both faces: 8 readings.
@@ -499,8 +507,23 @@ fr results                                              # all audited runs -> ex
    fr material set B <mass_g> <G>                                       # backup printed: write it in the log
    ```
    `material set` moves sheet A's `stretch_force.yaml` into its backup: `TWIN=force` now needs sheet B's own.
+   It also saves `calibration.yaml` and `fusion.yaml`, so `material restore` restores the fitted grip offsets.
+   The command retains stretch; reset it explicitly when selecting a different starting prior, as done for B above.
 
 ### H2. Shape fit, capacities and carry-based force validation
+
+**B vision check (8 December):** the active workspace HSV settings were tuned on A and miss most of B in the
+captured carrying views. Pretrained SAM 2.1 Tiny now feeds an isolated, commands-disabled estimator trial, with
+good qualitative tracking through a corner fold. Timing remains unqualified: the approved 350 ms shadow trial
+accepted observations at 3.63/2.38/0.43 Hz (overhead/Blue/Silver), and the estimate remained degraded with glove
+gaps. The normal configuration retains 250 ms; measured carbon depth remains sparse. Complete the vision work in
+`fabric-carbon-vision-review-2026-12-08.md` before treating the warm-up or carries as qualified B data.
+Stream preflight alone does not establish correct sheet segmentation.
+
+Current execution choices are in `sessions/2026-12-08_lab_log.md`: use B's own warm-up and shape fit, measure B's
+grip slip, freeze the model, then repeat the four chosen conditions (baseline, force, force+strain, CBF off), three
+carries each. The model-force limits remain Blue/Silver 3.5/7 N only if B's measured slip permits them; the common
+weft/warp strain limit is 7%. Wrist F/T is recorded for evaluation and is not used to stop normal carries.
 
 - **Shape fit:** block E with sheet B. If `fit-apply` refuses because B is far from A, widen the search and the
   acceptance, and note it:

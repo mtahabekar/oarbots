@@ -240,7 +240,7 @@ class Check(Node):
         self.use_depth = bool(params.get('tag_use_depth', False))
         self.calibration = args.calibration
         self.paper_widths = dict(zip(PAPER_TAG_IDS, np.asarray(args.paper_tag_width_mm or []) * .001))
-        if self.calibration:
+        if self.calibration or args.save_root_pose:
             self.tf = Buffer()
             self.tf_listener = TransformListener(self.tf, self)
         self.bridge = CvBridge()
@@ -339,6 +339,20 @@ class Check(Node):
             cv2.imwrite(str(self.out / f'{name}_color.png'), bgr)
             if raw_depth.dtype == np.uint16:
                 cv2.imwrite(str(self.out / f'{name}_depth.png'), raw_depth)
+            if self.args.save_root_pose:
+                root = ('nuc/camera_base' if self.args.camera == 'overhead'
+                        else f'oarbot_{self.args.camera.split("_")[0]}/base_link')
+                try:
+                    tf = self.tf.lookup_transform(root, rgb.header.frame_id, Time.from_msg(rgb.header.stamp)).transform
+                    q, t = tf.rotation, tf.translation
+                    matrix = np.eye(4)
+                    matrix[:3, :3] = rotation_matrix(q.x, q.y, q.z, q.w)
+                    matrix[:3, 3] = [t.x, t.y, t.z]
+                    pose = dict(root=root, frame_id=rgb.header.frame_id, stamp=frame['stamp'],
+                                T_root_rgb=matrix.tolist())
+                    (self.out / f'{name}_pose.json').write_text(json.dumps(pose, indent=1))
+                except TransformException as exc:
+                    frame['saved_pose_error'] = str(exc)
             view = annotate(bgr, mask, corners, ids, frame)
             cv2.imwrite(str(self.out / f'{name}_annotated.jpg'), cv2.resize(view, None, fx=0.5, fy=0.5),
                         [cv2.IMWRITE_JPEG_QUALITY, 85])
@@ -375,6 +389,8 @@ def main():
     parser.add_argument('--seconds', type=float, default=20.0)
     parser.add_argument('--rate', type=float, default=3.0, help='frames analysed per second (full-frame ArUco is slow)')
     parser.add_argument('--save-every', type=float, default=2.0, help='seconds between saved frames; 0 saves none')
+    parser.add_argument('--save-root-pose', action='store_true',
+                        help='save the capture-time surveyed camera/robot-root pose with each RGB-D pair')
     parser.add_argument('--out', default='~/fabric_ws/run/glove_check')
     parser.add_argument('--calibration', action='store_true',
                         help='emit timestamped tag centres and TF for wrist calibration')

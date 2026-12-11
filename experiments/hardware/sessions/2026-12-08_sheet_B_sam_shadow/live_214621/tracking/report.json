@@ -1,0 +1,88 @@
+{
+  "started": 1796784583.0335433,
+  "ended": 1796784643.2300708,
+  "received": {
+    "overhead": 932,
+    "blue_wrist": 932,
+    "silver_wrist": 932
+  },
+  "events": [],
+  "peak_gpu_allocated_mib": 706.4853515625,
+  "peak_gpu_reserved_mib": 938.0,
+  "note": "Shadow masks only; existing HSV/depth observations still feed estimator. No ground truth.",
+  "overhead": {
+    "frames": 182,
+    "hz": 3.0234302145951197,
+    "empty": 0,
+    "received_age_ms_p50_p95_p99": [
+      93.92,
+      100.96,
+      104.1
+    ],
+    "selected_age_ms_p50_p95_p99": [
+      130.51,
+      158.13,
+      164.65
+    ],
+    "processing_ms_p50_p95_p99": [
+      100.1,
+      124.17,
+      135.23
+    ],
+    "published_age_ms_p50_p95_p99": [
+      235.09,
+      271.96,
+      279.47
+    ]
+  },
+  "blue_wrist": {
+    "frames": 182,
+    "hz": 3.0234302145951197,
+    "empty": 0,
+    "received_age_ms_p50_p95_p99": [
+      76.56,
+      88.41,
+      91.92
+    ],
+    "selected_age_ms_p50_p95_p99": [
+      108.5,
+      142.77,
+      151.8
+    ],
+    "processing_ms_p50_p95_p99": [
+      102.7,
+      124.97,
+      129.93
+    ],
+    "published_age_ms_p50_p95_p99": [
+      215.78,
+      263.35,
+      271.76
+    ]
+  },
+  "silver_wrist": {
+    "frames": 182,
+    "hz": 3.0234302145951197,
+    "empty": 0,
+    "received_age_ms_p50_p95_p99": [
+      85.74,
+      95.81,
+      100.69
+    ],
+    "selected_age_ms_p50_p95_p99": [
+      120.87,
+      148.35,
+      155.99
+    ],
+    "processing_ms_p50_p95_p99": [
+      101.85,
+      126.29,
+      131.44
+    ],
+    "published_age_ms_p50_p95_p99": [
+      225.92,
+      260.68,
+      271.23
+    ]
+  }
+}

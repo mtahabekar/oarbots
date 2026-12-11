@@ -1,0 +1,55 @@
+{
+  "result": "Promising first tracking test; not a live deployment qualification",
+  "capture": "fresh_212519",
+  "duration_sec": 30,
+  "camera_frames": {
+    "overhead": 150,
+    "blue_wrist": 150,
+    "silver_wrist": 151
+  },
+  "first_prompt_only": true,
+  "corrective_prompts": 0,
+  "empty_masks": {
+    "overhead": 0,
+    "blue_wrist": 0,
+    "silver_wrist": 0
+  },
+  "visual_review": "27 sampled frames (9 per view) showed cloth tracking through local corner motion/folding and reopening; no measured segmentation accuracy.",
+  "full_occlusion_tested": false,
+  "inference_ms_p50_p95_p99": {
+    "overhead": [
+      53.52,
+      54.56,
+      55.03
+    ],
+    "blue_wrist": [
+      53.86,
+      55.15,
+      55.96
+    ],
+    "silver_wrist": [
+      53.6,
+      54.66,
+      55.09
+    ]
+  },
+  "three_view_inference_ms_p50_p95_p99": [
+    160.33,
+    162.94,
+    163.38
+  ],
+  "loop_with_output_save_ms_p50_p95": [
+    311.12,
+    332.03
+  ],
+  "peak_gpu_allocated_mib": 730.1,
+  "live_robot_commands": false,
+  "training_performed": false,
+  "remaining": [
+    "live acquisition-to-publication latency",
+    "shared twin/estimator GPU load",
+    "full disappearance and reacquisition",
+    "independently annotated mask accuracy",
+    "runtime SAM adapter / RGB boundary separation from depth validity"
+  ]
+}

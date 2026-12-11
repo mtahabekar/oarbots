@@ -1,0 +1,89 @@
+{
+ "robot": "blue",
+ "topic": "odom/filtered",
+ "odom_hz": 49.6730639116086,
+ "time": "2026-12-08T20:16:05",
+ "legs": {
+  "out": {
+   "marker_m": [
+    -0.0839,
+    0.2443
+   ],
+   "odom_world_m": [
+    -0.1801,
+    0.3609
+   ],
+   "marker_dist_m": 0.2583,
+   "odom_dist_m": 0.4033,
+   "error_m": 0.1512,
+   "marker_dyaw_deg": -5.78,
+   "odom_dyaw_deg": -6.23,
+   "yaw_error_deg": 0.45,
+   "passed": false
+  },
+  "back": {
+   "marker_m": [
+    0.0971,
+    -0.2548
+   ],
+   "odom_world_m": [
+    0.1832,
+    -0.3364
+   ],
+   "marker_dist_m": 0.2727,
+   "odom_dist_m": 0.383,
+   "error_m": 0.1186,
+   "marker_dyaw_deg": 1.71,
+   "odom_dyaw_deg": 0.91,
+   "yaw_error_deg": 0.8,
+   "passed": false
+  }
+ },
+ "start": {
+  "marker": [
+   -0.7294,
+   -0.8995,
+   90.68
+  ],
+  "odom": [
+   -3.895311922765749e-06,
+   -2.7265109680314016e-10,
+   0.008311485034220209
+  ],
+  "bases_json": "bases_201617.json"
+ },
+ "out": {
+  "marker": [
+   -0.8133,
+   -0.6552,
+   84.9
+  ],
+  "odom": [
+   0.36298758267484343,
+   0.17585660892269356,
+   -6.220211532530413
+  ],
+  "bases_json": "bases_201916.json"
+ },
+ "back": {
+  "marker": [
+   -0.7162,
+   -0.91,
+   86.61
+  ],
+  "odom": [
+   0.023115808002830373,
+   -0.0007816623257886501,
+   -5.312364143847491
+  ],
+  "bases_json": "bases_201953.json",
+  "vs_calibration": {
+   "dx_mm": 13.3,
+   "dy_mm": -10.7,
+   "dyaw_deg": -4.17,
+   "grip_shift_mm": 58.9,
+   "level": "FAIL"
+  }
+ },
+ "passed": false
+}

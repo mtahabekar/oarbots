@@ -1,0 +1,10 @@
+Dec 08 23:04:55 oarbot-silver-P15 bash[75792]:   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 478, in _take_subscription
+Dec 08 23:04:55 oarbot-silver-P15 bash[75792]:     msg_info = sub.handle.take_message(sub.msg_type, sub.raw)
+Dec 08 23:04:55 oarbot-silver-P15 bash[75792]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 08 23:04:55 oarbot-silver-P15 bash[75792]: RuntimeError: Unable to convert call argument '0' to Python object (#define PYBIND11_DETAILED_ERROR_MESSAGES or compile in debug mode for details)
+Dec 08 23:04:55 oarbot-silver-P15 systemd[1815]: Stopped fabric-sam-observation-shadow.service - /usr/bin/bash /home/oarbot_silver/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_silver_delay_live_20261208/sam_observation.py --camera silver_wrist --cell-dir /dev/shm/sheet_B_silver_delay_live_20261208/cell --out /dev/shm/sheet_B_silver_delay_live_20261208/observations.jsonl --seconds 1200 --max-age .35 --rgb-source glove-mask.
+Dec 08 23:04:55 oarbot-silver-P15 systemd[1815]: fabric-sam-observation-shadow.service: Consumed 1min 54.580s CPU time, 329.7M memory peak, 0B memory swap peak.
+Dec 08 23:04:55 oarbot-silver-P15 systemd[1815]: fabric-sam-shadow-relay.service: Main process exited, code=exited, status=1/FAILURE
+Dec 08 23:04:55 oarbot-silver-P15 systemd[1815]: fabric-sam-shadow-relay.service: Failed with result 'exit-code'.
+Dec 08 23:04:55 oarbot-silver-P15 systemd[1815]: Stopped fabric-sam-shadow-relay.service - /usr/bin/bash /home/oarbot_silver/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_silver_delay_live_20261208/sam_rgb_relay.py --camera silver_wrist --seconds 1200 --cell-dir /dev/shm/sheet_B_silver_delay_live_20261208/cell --out /dev/shm/sheet_B_silver_delay_live_20261208/relay.jsonl.
+Dec 08 23:04:55 oarbot-silver-P15 systemd[1815]: fabric-sam-shadow-relay.service: Consumed 4min 39.284s CPU time, 168.7M memory peak, 0B memory swap peak.

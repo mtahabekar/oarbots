@@ -1,0 +1,12 @@
+Dec 08 22:19:06 nuc-18 bash[31615]:                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Dec 08 22:19:06 nuc-18 bash[31615]:   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 885, in wait_for_ready_callbacks
+Dec 08 22:19:06 nuc-18 bash[31615]:     return next(self._cb_iter)
+Dec 08 22:19:06 nuc-18 bash[31615]:            ^^^^^^^^^^^^^^^^^^^
+Dec 08 22:19:06 nuc-18 bash[31615]:   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/executors.py", line 765, in _wait_for_ready_callbacks
+Dec 08 22:19:06 nuc-18 bash[31615]:     wait_set = _rclpy.WaitSet(
+Dec 08 22:19:06 nuc-18 bash[31615]:                ^^^^^^^^^^^^^^^
+Dec 08 22:19:06 nuc-18 bash[31615]: rclpy._rclpy_pybind11.RCLError: failed to initialize wait set: the given context is not valid, either rcl_init() was not called or rcl_shutdown() was called., at ./src/rcl/wait.c:130
+Dec 08 22:19:06 nuc-18 systemd[1317]: fabric-sam-observation-shadow.service: Main process exited, code=exited, status=1/FAILURE
+Dec 08 22:19:06 nuc-18 systemd[1317]: fabric-sam-observation-shadow.service: Failed with result 'exit-code'.
+Dec 08 22:19:06 nuc-18 systemd[1317]: Stopped fabric-sam-observation-shadow.service - /usr/bin/bash /home/nuc/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_estimator_20261208/sam_observation.py --camera overhead --cell-dir /dev/shm/sheet_B_sam_estimator_20261208/cell --out /dev/shm/sheet_B_sam_estimator_20261208/observations.jsonl --seconds 1200.
+Dec 08 22:19:06 nuc-18 systemd[1317]: fabric-sam-observation-shadow.service: Consumed 1min 54.896s CPU time.

@@ -83,7 +83,13 @@ def report(run, hashes):
     note = (run/'note.txt').read_text().strip() if (run/'note.txt').exists() else ''
     if note.startswith('exclude:'):
         print(f'   EXCLUDED ({note[8:].strip()})')
-    missing = [f for f in SMALL if not (run/f).exists()] + [f'large/{f}' for f in LARGE if not (big/f).exists()]
+    # SAM=off (twin-only runs, 2026-12-09): no sheet observations, so no estimate and no sheet depth by design
+    no_seg = 'Segmentation: none' in ((run/'segmentation.txt').read_text() if (run/'segmentation.txt').exists() else '')
+    vision_only = {'estimate.hands.npy', 'estimate.npz', 'twin.depth.npz'}
+    missing = ([f for f in SMALL if not (run/f).exists() and not (no_seg and f in vision_only)]
+               + [f'large/{f}' for f in LARGE if not (big/f).exists() and not (no_seg and f in vision_only)])
+    if no_seg:
+        print('   segmentation none (SAM=off): estimate and sheet depth not expected')
     if missing:
         issues.append('missing ' + ', '.join(missing))
     if (run/'bag').exists():
@@ -167,7 +173,7 @@ def report(run, hashes):
         info = yaml.safe_load(meta.read_text())['rosbag2_bagfile_information']
         counts = {t['topic_metadata']['name']: t['message_count'] for t in info['topics_with_message_count']}
         dur = info['duration']['nanoseconds']/1e9
-        empty = [t for t in BAG_TOPICS if counts.get(t, 0) == 0]
+        empty = [t for t in BAG_TOPICS if counts.get(t, 0) == 0 and not (no_seg and t == '/fabric/estimated_state')]
         print(f'   bag {dur:.0f} s, {info["message_count"]} messages' + (f'; EMPTY: {", ".join(empty)}' if empty else ''))
         if empty:
             issues.append('empty bag topics ' + ', '.join(empty))

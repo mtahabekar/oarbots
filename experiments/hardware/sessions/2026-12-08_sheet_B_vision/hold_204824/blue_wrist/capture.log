@@ -1,0 +1,10 @@
+blue_wrist: tags [21, 20] 0.08 m, HSV [90, 120, 40]..[99, 255, 255], support >= 0.08, depth on; output /dev/shm/sheet_B_vision_20261208_204824/capture/blue_wrist_20261208_204843
+[   0.0s] glove px   21990 regions  6 | no tags in frame
+[   1.1s] glove px   22975 regions  5 | no tags in frame
+[   2.2s] glove px   24660 regions  5 | no tags in frame
+[   3.2s] glove px   25626 regions  6 | no tags in frame
+[   4.2s] glove px   27384 regions  5 | no tags in frame
+[   5.3s] glove px   30025 regions  5 | 21 OK side 53.6 px support 0.26 around tag (p10,p50,p90) H[11, 90, 150] S[1, 7, 231] V[153, 244, 255] grip cam [0.225, -0.395, 1.026]
+[   6.3s] glove px   30109 regions  5 | 21 OK side 53.2 px support 0.27 around tag (p10,p50,p90) H[13, 92, 150] S[1, 7, 233] V[157, 237, 255] grip cam [0.235, -0.388, 1.037]
+[   7.4s] glove px   29198 regions  5 | 21 OK side 52.5 px support 0.26 around tag (p10,p50,p90) H[9, 92, 150] S[1, 8, 234] V[162, 243, 255] grip cam [0.235, -0.377, 1.051]
+summary: {"frames": 8, "detections": {"21": 4}, "saved": 4, "out": "/dev/shm/sheet_B_vision_20261208_204824/capture/blue_wrist_20261208_204843"}

@@ -1,0 +1,12 @@
+Dec 08 22:29:23 nuc-18 bash[32066]:            ^^^^^^^^^^^^^^^
+Dec 08 22:29:23 nuc-18 bash[32066]:   File "/dev/shm/sheet_B_sam_estimator_350_20261208/sam_rgb_relay.py", line 48, in frame
+Dec 08 22:29:23 nuc-18 bash[32066]:     pub.publish(CompressedImage(header=message.header, format='jpeg', data=data.tobytes()))
+Dec 08 22:29:23 nuc-18 bash[32066]:   File "/opt/ros/jazzy/lib/python3.12/site-packages/rclpy/publisher.py", line 70, in publish
+Dec 08 22:29:23 nuc-18 bash[32066]:     self.__publisher.publish(msg)
+Dec 08 22:29:23 nuc-18 bash[32066]: rclpy._rclpy_pybind11.RCLError: Failed to publish: publisher's context is invalid, at ./src/rcl/publisher.c:423
+Dec 08 22:29:23 nuc-18 systemd[1317]: Stopped fabric-sam-observation-shadow.service - /usr/bin/bash /home/nuc/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_estimator_350_20261208/sam_observation.py --camera overhead --cell-dir /dev/shm/sheet_B_sam_estimator_350_20261208/cell --out /dev/shm/sheet_B_sam_estimator_350_20261208/observations.jsonl --seconds 1200 --max-age .35.
+Dec 08 22:29:23 nuc-18 systemd[1317]: fabric-sam-observation-shadow.service: Consumed 1min 47.520s CPU time.
+Dec 08 22:29:23 nuc-18 systemd[1317]: fabric-sam-shadow-relay.service: Main process exited, code=exited, status=1/FAILURE
+Dec 08 22:29:23 nuc-18 systemd[1317]: fabric-sam-shadow-relay.service: Failed with result 'exit-code'.
+Dec 08 22:29:23 nuc-18 systemd[1317]: Stopped fabric-sam-shadow-relay.service - /usr/bin/bash /home/nuc/fabric_ws/scripts/hw/fabric_session.sh exec python3 /dev/shm/sheet_B_sam_estimator_350_20261208/sam_rgb_relay.py --camera overhead --seconds 1200.
+Dec 08 22:29:23 nuc-18 systemd[1317]: fabric-sam-shadow-relay.service: Consumed 2min 31.947s CPU time.

@@ -1,0 +1,230 @@
+{
+  "started": 1796792089.5014071,
+  "ended": 1796792119.5253088,
+  "seconds": 30.02390170097351,
+  "safety_events": [],
+  "cameras": {
+    "overhead": {
+      "masks": 140,
+      "mask_hz": 4.662951584186027,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        237.43,
+        269.63,
+        276.55
+      ],
+      "accepted_observations": 140,
+      "observation_hz": 4.662951584186027,
+      "acceptance_fraction": 1.0,
+      "rejection_counts": {
+        "waiting_for_exact_rgb": 2,
+        "published": 140
+      },
+      "publication_age_ms_p50_p95": [
+        255.981,
+        291.256
+      ],
+      "depth_samples_p50_p95": [
+        171.5,
+        256.0
+      ],
+      "boundary_points_p50_p95": [
+        240.0,
+        240.0
+      ],
+      "depth_fraction_p50_p95": [
+        0.179,
+        0.248
+      ],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    },
+    "blue_wrist": {
+      "masks": 140,
+      "mask_hz": 4.662951584186027,
+      "empty": 1,
+      "mask_age_p50_p95_p99": [
+        229.61,
+        262.79,
+        265.89
+      ],
+      "accepted_observations": 137,
+      "observation_hz": 4.563031193096327,
+      "acceptance_fraction": 0.9785714285714285,
+      "rejection_counts": {
+        "published": 137,
+        "waiting_for_exact_rgb": 1,
+        "empty_mask": 2
+      },
+      "publication_age_ms_p50_p95": [
+        290.408,
+        327.032
+      ],
+      "depth_samples_p50_p95": [
+        256.0,
+        256.0
+      ],
+      "boundary_points_p50_p95": [
+        240.0,
+        240.0
+      ],
+      "depth_fraction_p50_p95": [
+        0.125,
+        0.138
+      ],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    },
+    "silver_wrist": {
+      "masks": 140,
+      "mask_hz": 4.662951584186027,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        227.06,
+        258.66,
+        270.2
+      ],
+      "accepted_observations": 139,
+      "observation_hz": 4.629644787156128,
+      "acceptance_fraction": 0.9928571428571429,
+      "rejection_counts": {
+        "published": 139,
+        "waiting_for_exact_rgb": 1
+      },
+      "publication_age_ms_p50_p95": [
+        256.163,
+        288.52
+      ],
+      "depth_samples_p50_p95": [
+        0.0,
+        3.0
+      ],
+      "boundary_points_p50_p95": [
+        239.0,
+        240.0
+      ],
+      "depth_fraction_p50_p95": [
+        0.0,
+        0.002
+      ],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    }
+  },
+  "twin": {
+    "samples": 59,
+    "messages": {
+      "a grip measurement is missing": 12,
+      "twin following the measured grips": 47
+    },
+    "metrics": {
+      "frame": {
+        "first": 1554.0,
+        "last": 3166.0,
+        "max": 3166.0,
+        "p50_p95": [
+          2358.0,
+          3082.1
+        ]
+      },
+      "skipped_frames": {
+        "first": 63.0,
+        "last": 192.0,
+        "max": 192.0,
+        "p50_p95": [
+          130.0,
+          192.0
+        ]
+      },
+      "stale_grip_frames": {
+        "first": 444.0,
+        "last": 763.0,
+        "max": 763.0,
+        "p50_p95": [
+          763.0,
+          763.0
+        ]
+      },
+      "frame_ms_p95": {
+        "first": 15.497906398377381,
+        "last": 22.39600450375292,
+        "max": 25.54344509917426,
+        "p50_p95": [
+          23.110431002351103,
+          24.977669857180437
+        ]
+      },
+      "cbf_ms_p95": {
+        "first": 5.686275699190446,
+        "last": 7.236311649467098,
+        "max": 7.487343850880278,
+        "p50_p95": [
+          7.236311649467098,
+          7.445153949811356
+        ]
+      },
+      "lag_sec": {
+        "first": 0.163949369,
+        "last": 0.317375629,
+        "max": 0.661076558,
+        "p50_p95": [
+          0.385579815,
+          0.6284687086999999
+        ]
+      }
+    },
+    "commands_enabled": [
+      "False"
+    ]
+  },
+  "estimator": {
+    "samples": 60,
+    "messages": {
+      "Waiting for observations, grips and capture-time TF": 1,
+      "Missing causal, fresh human grip measurements for both corners (needed to start)": 12,
+      "no visual factors": 1,
+      "observations assimilated": 46
+    },
+    "metrics": {
+      "capture_to_analysis_ms": {
+        "first": 0.0,
+        "last": 459.883044,
+        "max": 533.037732,
+        "p50_p95": [
+          438.200692,
+          476.11028224999995
+        ]
+      }
+    },
+    "distinct_positive_measurement_stamps": 47,
+    "diagnostic_levels": {
+      "1": 60
+    }
+  },
+  "guards": {
+    "blue_command_guard": {
+      "samples": 60,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    },
+    "blue_fabric_cbf_bridge": {
+      "samples": 61,
+      "messages": [
+        "not armed"
+      ]
+    },
+    "silver_command_guard": {
+      "samples": 60,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    },
+    "silver_fabric_cbf_bridge": {
+      "samples": 60,
+      "messages": [
+        "not armed"
+      ]
+    }
+  }
+}

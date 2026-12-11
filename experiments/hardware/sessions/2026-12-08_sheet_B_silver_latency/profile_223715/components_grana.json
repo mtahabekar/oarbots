@@ -1,0 +1,243 @@
+{
+  "components": "grana",
+  "environment": {
+    "OPENBLAS_NUM_THREADS": null,
+    "OMP_NUM_THREADS": null,
+    "MKL_NUM_THREADS": null
+  },
+  "samples": 32,
+  "p50_p95": {
+    "workspace_ms": [
+      16.165,
+      27.49
+    ],
+    "evidence_ms": [
+      43.382,
+      57.721
+    ],
+    "total_ms": [
+      57.649,
+      76.17
+    ]
+  },
+  "signatures": {
+    "0": {
+      "digest": "fade144e84b6b0cbb591e7a5a500b23c5c8eab28f650d907e6bc7f4f1a1cecf2",
+      "depth_samples": 256,
+      "boundary_points": 236,
+      "depth_fraction": 0.03574627225240699
+    },
+    "1": {
+      "digest": "b00b42fa855957c9b3818a3a9402949f95237623d56a33ad625ba325a7692126",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12199793671826424
+    },
+    "2": {
+      "digest": "f9f2f93bd50927afeaed7e771a1ae2ff5a673338edb85cf4254fe9041a826a79",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.22695667580055587
+    },
+    "3": {
+      "digest": "c3d767f04de3727e52e4ccadb7ce32b9dcb2ea2c864210537694e0c232269bf5",
+      "depth_samples": 256,
+      "boundary_points": 240,
+      "depth_fraction": 0.12335985029350556
+    }
+  },
+  "rows": [
+    {
+      "case": 0,
+      "workspace_ms": 17.94363500084728,
+      "evidence_ms": 67.72645399905741,
+      "total_ms": 85.67008899990469
+    },
+    {
+      "case": 1,
+      "workspace_ms": 8.195349997549783,
+      "evidence_ms": 43.41963000479154,
+      "total_ms": 51.614980002341326
+    },
+    {
+      "case": 2,
+      "workspace_ms": 20.912009000312537,
+      "evidence_ms": 52.266882004914805,
+      "total_ms": 73.17889100522734
+    },
+    {
+      "case": 3,
+      "workspace_ms": 11.498748004669324,
+      "evidence_ms": 46.27200199320214,
+      "total_ms": 57.77074999787146
+    },
+    {
+      "case": 0,
+      "workspace_ms": 15.047241002321243,
+      "evidence_ms": 59.03031000343617,
+      "total_ms": 74.07755100575741
+    },
+    {
+      "case": 1,
+      "workspace_ms": 8.191347005777061,
+      "evidence_ms": 43.40250399400247,
+      "total_ms": 51.593850999779534
+    },
+    {
+      "case": 2,
+      "workspace_ms": 17.26705100008985,
+      "evidence_ms": 40.25967499910621,
+      "total_ms": 57.52672599919606
+    },
+    {
+      "case": 3,
+      "workspace_ms": 16.18816499831155,
+      "evidence_ms": 20.891034000669606,
+      "total_ms": 37.079198998981155
+    },
+    {
+      "case": 0,
+      "workspace_ms": 19.551163000869565,
+      "evidence_ms": 55.64578199846437,
+      "total_ms": 75.19694499933394
+    },
+    {
+      "case": 1,
+      "workspace_ms": 16.771144997619558,
+      "evidence_ms": 34.468126999854576,
+      "total_ms": 51.239271997474134
+    },
+    {
+      "case": 2,
+      "workspace_ms": 32.34339000482578,
+      "evidence_ms": 33.521878998726606,
+      "total_ms": 65.86526900355238
+    },
+    {
+      "case": 3,
+      "workspace_ms": 16.723077002097853,
+      "evidence_ms": 37.89420700195478,
+      "total_ms": 54.617284004052635
+    },
+    {
+      "case": 0,
+      "workspace_ms": 14.212965004844591,
+      "evidence_ms": 56.649163001566194,
+      "total_ms": 70.86212800641079
+    },
+    {
+      "case": 1,
+      "workspace_ms": 14.970103002269752,
+      "evidence_ms": 39.63740699691698,
+      "total_ms": 54.60750999918673
+    },
+    {
+      "case": 2,
+      "workspace_ms": 14.487968997855205,
+      "evidence_ms": 44.5415070062154,
+      "total_ms": 59.0294760040706
+    },
+    {
+      "case": 3,
+      "workspace_ms": 7.807062997017056,
+      "evidence_ms": 32.05096199963009,
+      "total_ms": 39.858024996647146
+    },
+    {
+      "case": 0,
+      "workspace_ms": 21.47482700092951,
+      "evidence_ms": 51.59224199451273,
+      "total_ms": 73.06706899544224
+    },
+    {
+      "case": 1,
+      "workspace_ms": 14.96698999835644,
+      "evidence_ms": 28.20411900029285,
+      "total_ms": 43.17110899864929
+    },
+    {
+      "case": 2,
+      "workspace_ms": 30.27264199772617,
+      "evidence_ms": 40.7581269973889,
+      "total_ms": 71.03076899511507
+    },
+    {
+      "case": 3,
+      "workspace_ms": 16.14193999557756,
+      "evidence_ms": 27.220948002650402,
+      "total_ms": 43.36288799822796
+    },
+    {
+      "case": 0,
+      "workspace_ms": 19.793607003521174,
+      "evidence_ms": 46.532875996490475,
+      "total_ms": 66.32648300001165
+    },
+    {
+      "case": 1,
+      "workspace_ms": 9.89318099891534,
+      "evidence_ms": 43.362237003748305,
+      "total_ms": 53.255418002663646
+    },
+    {
+      "case": 2,
+      "workspace_ms": 19.911043003958184,
+      "evidence_ms": 49.453744999482296,
+      "total_ms": 69.36478800344048
+    },
+    {
+      "case": 3,
+      "workspace_ms": 9.410067003045697,
+      "evidence_ms": 46.448109998891596,
+      "total_ms": 55.85817700193729
+    },
+    {
+      "case": 0,
+      "workspace_ms": 11.981465999269858,
+      "evidence_ms": 55.47307000233559,
+      "total_ms": 67.45453600160545
+    },
+    {
+      "case": 1,
+      "workspace_ms": 8.336018996487837,
+      "evidence_ms": 42.01449100219179,
+      "total_ms": 50.35050999867963
+    },
+    {
+      "case": 2,
+      "workspace_ms": 16.548120001971256,
+      "evidence_ms": 41.615704001742415,
+      "total_ms": 58.16382400371367
+    },
+    {
+      "case": 3,
+      "workspace_ms": 14.627883996581659,
+      "evidence_ms": 20.694405000540428,
+      "total_ms": 35.32228899712209
+    },
+    {
+      "case": 0,
+      "workspace_ms": 24.034132999076974,
+      "evidence_ms": 53.32606899901293,
+      "total_ms": 77.3602019980899
+    },
+    {
+      "case": 1,
+      "workspace_ms": 16.842794000694994,
+      "evidence_ms": 31.428196998604108,
+      "total_ms": 48.2709909992991
+    },
+    {
+      "case": 2,
+      "workspace_ms": 25.2128520005499,
+      "evidence_ms": 35.42205299891066,
+      "total_ms": 60.63490499946056
+    },
+    {
+      "case": 3,
+      "workspace_ms": 8.456429997750092,
+      "evidence_ms": 43.646153004374355,
+      "total_ms": 52.10258300212445
+    }
+  ]
+}

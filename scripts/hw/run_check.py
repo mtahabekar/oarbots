@@ -12,7 +12,8 @@ Checks, each from the run's own logs and recordings:
     limit relaxes often while the force stays under it (live_151229: 21 % relaxed, 0.9 % of the time above).
   - CBF strain rows (STRAIN=on): the strain measure above its limit for at most 2 % of the motion, and the learned
     strain margin below the limit (8 Dec morning: margin 3.8-5.7 x the 2 % placeholder, rows infeasible)
-  - an exclude note (note.txt) is reported as FAIL
+  - an exclude note (note.txt) is reported as FAIL; a keep note (note.txt "keep: <why>", the user's decision for that run)
+    turns every failure into a note: the run counts, the reasons stay visible
 Writes run_check.txt into the run folder.
 """
 import contextlib
@@ -111,6 +112,9 @@ def check(run):
                 fails.append(line + ' (margin at or above the limit: rows infeasible)')
             else:
                 notes.append(line)
+    if note.startswith('keep:'):
+        notes = [f'kept ({note[5:].strip()}): {f}' for f in fails] + notes
+        fails = []
     return cond, motion, fails, notes
 
 
@@ -118,7 +122,7 @@ def main():
     for arg in sys.argv[1:]:
         run = Path(arg).resolve()
         cond, motion, fails, notes = check(run)
-        keys = ('TWIN', 'CBF', 'GUARD', 'FORCE', 'FORCE_LIMIT_N', 'NUDGE')
+        keys = ('TWIN', 'CBF', 'GUARD', 'FORCE', 'FORCE_LIMIT_N', 'STRAIN', 'NUDGE')
         lines = [f'== {run.name}: {"PASS" if not fails else "FAIL"}  ' + ' '.join(f'{k}={cond.get(k, "")}' for k in keys)
                  + f'  motion {motion:.0f} s']
         lines += [f'   FAIL  {f}' for f in fails] + [f'   note  {n}' for n in notes]

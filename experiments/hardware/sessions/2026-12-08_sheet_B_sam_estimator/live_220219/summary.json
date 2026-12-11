@@ -1,0 +1,190 @@
+{
+  "started": 1796786246.7971282,
+  "ended": 1796786307.0444183,
+  "seconds": 60.24729013442993,
+  "safety_events": [],
+  "cameras": {
+    "overhead": {
+      "masks": 242,
+      "mask_hz": 4.016778173093342,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        250.67,
+        291.54,
+        296.22
+      ],
+      "accepted_observations": 0,
+      "observation_hz": 0.0,
+      "acceptance_fraction": 0.0,
+      "rejection_counts": {
+        "processing_expired": 114,
+        "stale_duplicate_future": 128
+      },
+      "publication_age_ms_p50_p95": [],
+      "depth_samples_p50_p95": [],
+      "boundary_points_p50_p95": [],
+      "depth_fraction_p50_p95": [],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    },
+    "blue_wrist": {
+      "masks": 242,
+      "mask_hz": 4.016778173093342,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        244.86,
+        280.62,
+        285.88
+      ],
+      "accepted_observations": 0,
+      "observation_hz": 0.0,
+      "acceptance_fraction": 0.0,
+      "rejection_counts": {
+        "processing_expired": 134,
+        "stale_duplicate_future": 108
+      },
+      "publication_age_ms_p50_p95": [],
+      "depth_samples_p50_p95": [],
+      "boundary_points_p50_p95": [],
+      "depth_fraction_p50_p95": [],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    },
+    "silver_wrist": {
+      "masks": 242,
+      "mask_hz": 4.016778173093342,
+      "empty": 0,
+      "mask_age_p50_p95_p99": [
+        243.0,
+        277.65,
+        283.51
+      ],
+      "accepted_observations": 0,
+      "observation_hz": 0.0,
+      "acceptance_fraction": 0.0,
+      "rejection_counts": {
+        "processing_expired": 132,
+        "stale_duplicate_future": 105,
+        "waiting_for_exact_rgb": 5
+      },
+      "publication_age_ms_p50_p95": [],
+      "depth_samples_p50_p95": [],
+      "boundary_points_p50_p95": [],
+      "depth_fraction_p50_p95": [],
+      "rejected_completed_age_ms_p50_p95": [],
+      "rejected_mask_arrival_age_ms_p50_p95": []
+    }
+  },
+  "twin": {
+    "samples": 121,
+    "messages": {
+      "estimator output is stale": 121
+    },
+    "metrics": {
+      "frame": {
+        "first": 849.0,
+        "last": 4449.0,
+        "max": 4449.0,
+        "p50_p95": [
+          2649.0,
+          4269.0
+        ]
+      },
+      "skipped_frames": {
+        "first": 76.0,
+        "last": 76.0,
+        "max": 76.0,
+        "p50_p95": [
+          76.0,
+          76.0
+        ]
+      },
+      "stale_grip_frames": {
+        "first": 1.0,
+        "last": 1.0,
+        "max": 1.0,
+        "p50_p95": [
+          1.0,
+          1.0
+        ]
+      },
+      "frame_ms_p95": {
+        "first": 17.323432751436485,
+        "last": 23.40819425517111,
+        "max": 23.40819425517111,
+        "p50_p95": [
+          22.397626201200183,
+          23.33042129539535
+        ]
+      },
+      "cbf_ms_p95": {
+        "first": 5.880806399363791,
+        "last": 7.94485319420346,
+        "max": 8.320380002260208,
+        "p50_p95": [
+          7.283799600190832,
+          7.939643148711182
+        ]
+      },
+      "lag_sec": {
+        "first": 0.170508545,
+        "last": 0.167697927,
+        "max": 0.367785787,
+        "p50_p95": [
+          0.163566577,
+          0.169895127
+        ]
+      }
+    },
+    "commands_enabled": [
+      "False"
+    ]
+  },
+  "estimator": {
+    "samples": 120,
+    "messages": {
+      "Waiting for observations, grips and capture-time TF": 120
+    },
+    "metrics": {
+      "capture_to_analysis_ms": {
+        "first": 0.0,
+        "last": 0.0,
+        "max": 0.0,
+        "p50_p95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "distinct_positive_measurement_stamps": 0,
+    "diagnostic_levels": {
+      "1": 120
+    }
+  },
+  "guards": {
+    "blue_command_guard": {
+      "samples": 121,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    },
+    "blue_fabric_cbf_bridge": {
+      "samples": 121,
+      "messages": [
+        "not armed"
+      ]
+    },
+    "silver_command_guard": {
+      "samples": 120,
+      "messages": [
+        "Stopped; fresh heartbeat and deadman release/press required"
+      ]
+    },
+    "silver_fabric_cbf_bridge": {
+      "samples": 120,
+      "messages": [
+        "not armed"
+      ]
+    }
+  }
+}

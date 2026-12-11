@@ -1,0 +1,25 @@
+/home/taha/.local/share/fabric_sam2/deps/hydra/core/utils.py:215: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/home/taha/.local/share/fabric_sam2/deps/hydra/core/utils.py:221: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/home/taha/.local/share/fabric_sam2/deps/hydra/core/utils.py:233: UserWarning: register_new_resolver() is deprecated and will be removed in a future release.
+Use register_resolver() instead.
+See https://github.com/hydra-ecosystem/omegaconf/issues/426 for migration instructions.
+
+  OmegaConf.register_new_resolver(
+/home/taha/.local/share/fabric_sam2/deps/hydra/_internal/config_loader_impl.py:291: FutureWarning: Implicit conversion from Version to str at 'hydra.runtime.version_base' during assignment is deprecated; pass the declared type or use OmegaConf.update() for an existing path.
+  cfg.hydra.runtime.version_base = version.getbase()
+MODEL WARMUP COMPLETE
+WAITING FOR /home/taha/ros2_colcon_ws/src/oarbots/experiments/hardware/sessions/2026-12-09_fabric_run/live_103116/sam/GO
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 309, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_live_shadow.py", line 170, in main
+    raise RuntimeError(f'Live initialization was not released: {events}')
+RuntimeError: Live initialization was not released: []

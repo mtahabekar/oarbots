@@ -26,14 +26,17 @@ def main():
         head = git(repo, 'rev-parse', 'HEAD')
         if head.returncode or head.stdout.strip() != info['revision']:
             raise SystemExit(f'{repo}: expected revision {info["revision"]}; import packages.repos into a clean workspace')
-        patch = str(patch_dir / info['patch'])
-        if git(repo, 'apply', '--reverse', '--check', patch).returncode == 0:
-            print(f'{name}: patch already applied')
-            continue
-        check = git(repo, 'apply', '--check', patch)
-        if check.returncode:
-            raise SystemExit(f'{name}: patch conflicts with local changes; no patches applied\n{check.stderr}')
-        pending.append((repo, patch))
+        # Independent follow-up patches let an existing reviewed patch remain applied. Validate every
+        # patch before mutating any dependency, and preserve unrelated user changes.
+        for patch_name in [info['patch'], *info.get('additional_patches', [])]:
+            patch = str(patch_dir / patch_name)
+            if git(repo, 'apply', '--reverse', '--check', patch).returncode == 0:
+                print(f'{name}: {patch_name} already applied')
+                continue
+            check = git(repo, 'apply', '--check', patch)
+            if check.returncode:
+                raise SystemExit(f'{name}: patch conflicts with local changes; no patches applied\n{check.stderr}')
+            pending.append((repo, patch))
     for repo, patch in pending:
         if not args.check:
             result = git(repo, 'apply', patch)

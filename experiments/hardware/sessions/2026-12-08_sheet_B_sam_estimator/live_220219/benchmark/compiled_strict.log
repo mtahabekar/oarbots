@@ -1,0 +1,27 @@
+W1208 22:04:43.903000 384029 torch/_inductor/utils.py:1731] [0/0] Not enough SMs to use max_autotune_gemm mode
+Image encoder compilation is enabled. First forward pass will be slow.
+Compiling all components for VOS setting. First time may be very slow.
+overhead initialized in 130.72s
+blue_wrist initialized in 0.10s
+silver_wrist initialized in 0.06s
+/home/taha/venvs/newton_env/lib/python3.12/site-packages/torch/_inductor/lowering.py:2212: UserWarning: Torchinductor does not support code generation for complex operators. Performance may be worse than eager.
+  warnings.warn(
+W1208 22:08:21.037000 384029 torch/_inductor/cudagraph_utils.py:343] [__cudagraphs] CUDAGraph supports dynamic shapes by recording a new graph for each distinct input size. Recording too many CUDAGraphs may lead to extra overhead. We have observed 9 distinct sizes. Please consider the following options for better performance: a) padding inputs to a few fixed number of shapes; or b) set torch._inductor.config.triton.cudagraph_skip_dynamic_graphs=True. Set torch._inductor.config.triton.cudagraph_dynamic_shape_warn_limit=None to silence this warning.
+round 10: 188.8ms; tracking 159.6; CPU/wait 28.9
+round 20: 184.0ms; tracking 154.5; CPU/wait 29.2
+round 30: 183.7ms; tracking 154.8; CPU/wait 28.6
+round 40: 190.9ms; tracking 156.2; CPU/wait 33.6
+round 50: 186.2ms; tracking 155.5; CPU/wait 30.4
+round 60: 181.6ms; tracking 152.2; CPU/wait 29.2
+round 70: 181.0ms; tracking 153.5; CPU/wait 27.3
+round 80: 178.2ms; tracking 153.9; CPU/wait 24.1
+round 90: 176.8ms; tracking 151.7; CPU/wait 24.9
+round 100: 179.9ms; tracking 155.6; CPU/wait 24.0
+{"optimized": true, "threaded": true, "initialisation_sec": {"overhead": 130.71826065200003, "blue_wrist": 0.10049360999983037, "silver_wrist": 0.0639761720012757}, "frames_compared": 327, "min_reference_iou": 0.9876688020692351, "mean_reference_iou": 0.9994594909057843, "timing_p50_p95": {"round_ms": [182.12, 189.59], "preprocess_wait_ms": [28.18, 34.69], "tracking_ms": [154.82, 158.83]}, "peak_allocated_mib": 739.4189453125, "peak_reserved_mib": 916.0}
+Traceback (most recent call last):
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream_benchmark.py", line 71, in <module>
+    main()
+  File "/home/taha/ros2_colcon_ws/src/oarbots/scripts/hw/sam2_stream_benchmark.py", line 67, in main
+    assert min(comparisons) > .99, 'Compiled/threaded adapter changed reference masks excessively'
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Compiled/threaded adapter changed reference masks excessively
