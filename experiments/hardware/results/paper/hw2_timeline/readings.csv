@@ -1,0 +1,82 @@
+group,kind,reading,episodes,seconds,share_of_kind
+"A CBF + distance guard, 7 Dec (G2 nudging)",clearance_lost,twin error: twin clearance stayed above the margin,24,29.8,0.364
+"A CBF + distance guard, 7 Dec (G2 nudging)",clearance_lost,twin saw it; CBF relaxed with another limit active (guard / force / strain rows),13,29.4,0.197
+"A CBF + distance guard, 7 Dec (G2 nudging)",clearance_lost,"twin saw it; CBF relaxed, hands faster than the robot cap",21,49.1,0.318
+"A CBF + distance guard, 7 Dec (G2 nudging)",clearance_lost,"twin saw it; CBF relaxed, no other limit",8,14.7,0.121
+"A CBF + distance guard, 7 Dec (G2 nudging)",load_over_limit,no force rows in this configuration (distance guard on),143,209.9,1.0
+"A CBF + distance guard, 7 Dec (G2 nudging)",twin_force_over,no force rows in this configuration (distance guard on),43,13.3,1.0
+"A CBF + distance guard, 7 Dec (G2 nudging)",input_loss,hand absent,8,11.1,1.0
+A CBF + force rows 5.5/11.1 N + strain 2%,clearance_lost,twin error: twin clearance stayed above the margin,7,7.7,0.28
+A CBF + force rows 5.5/11.1 N + strain 2%,clearance_lost,twin saw it; CBF relaxed with another limit active (guard / force / strain rows),18,48.4,0.72
+A CBF + force rows 5.5/11.1 N + strain 2%,load_over_limit,force rows on; twin force stayed under the limit (twin under-predicted),38,27.1,0.691
+A CBF + force rows 5.5/11.1 N + strain 2%,load_over_limit,force rows on; twin saw it; rows relaxed (infeasible with the other rows),17,21.5,0.309
+A CBF + force rows 5.5/11.1 N + strain 2%,twin_force_over,force rows on; twin saw it; rows relaxed (infeasible with the other rows),72,27.0,1.0
+A CBF + force rows 5.5/11.1 N + strain 2%,span_over,no distance guard; force rows on,3,8.9,1.0
+A CBF + force rows 5.5/11.1 N + strain 2%,input_loss,hand absent,1,0.9,1.0
+A CBF + distance guard,clearance_lost,twin error: twin clearance stayed above the margin,19,17.2,0.297
+A CBF + distance guard,clearance_lost,twin saw it; CBF relaxed with another limit active (guard / force / strain rows),19,34.1,0.297
+A CBF + distance guard,clearance_lost,"twin saw it; CBF relaxed, hands faster than the robot cap",18,30.0,0.281
+A CBF + distance guard,clearance_lost,"twin saw it; CBF relaxed, no other limit",6,10.1,0.094
+A CBF + distance guard,clearance_lost,twin settling after a placement (force/strain rows off),2,3.0,0.031
+A CBF + distance guard,load_over_limit,no force rows in this configuration (distance guard on),105,71.0,1.0
+A CBF + distance guard,twin_force_over,no force rows in this configuration (distance guard on),57,18.6,1.0
+A CBF + distance guard,input_loss,hand absent,6,8.1,0.857
+A CBF + distance guard,input_loss,input loss (arms stopped on a missing grip),1,2.6,0.143
+A CBF + force rows 3.5/7 N,clearance_lost,twin error: twin clearance stayed above the margin,1,0.1,0.053
+A CBF + force rows 3.5/7 N,clearance_lost,twin saw it; CBF relaxed with another limit active (guard / force / strain rows),17,28.5,0.895
+A CBF + force rows 3.5/7 N,clearance_lost,twin settling after a placement (force/strain rows off),1,0.7,0.053
+A CBF + force rows 3.5/7 N,load_over_limit,force rows on; twin force stayed under the limit (twin under-predicted),22,12.9,0.917
+A CBF + force rows 3.5/7 N,load_over_limit,force rows on; twin saw it; rows relaxed (infeasible with the other rows),2,9.3,0.083
+A CBF + force rows 3.5/7 N,twin_force_over,"force rows on; twin saw it; CBF feasible (acted, limit still passed)",3,0.2,0.25
+A CBF + force rows 3.5/7 N,twin_force_over,force rows on; twin saw it; rows relaxed (infeasible with the other rows),7,0.7,0.583
+A CBF + force rows 3.5/7 N,twin_force_over,twin settling after a placement (force/strain rows off),2,0.4,0.167
+A CBF + force rows 3.5/7 N,input_loss,hand absent,5,5.5,1.0
+A CBF + force rows 5.5/11 N,clearance_lost,twin error: twin clearance stayed above the margin,2,3.1,0.286
+A CBF + force rows 5.5/11 N,clearance_lost,twin saw it; CBF relaxed with another limit active (guard / force / strain rows),4,8.6,0.571
+A CBF + force rows 5.5/11 N,clearance_lost,"twin saw it; CBF relaxed, no other limit",1,0.5,0.143
+A CBF + force rows 5.5/11 N,load_over_limit,force rows on; twin force stayed under the limit (twin under-predicted),12,5.9,1.0
+A CBF + force rows 5.5/11 N,twin_force_over,"force rows on; twin saw it; CBF feasible (acted, limit still passed)",1,0.1,1.0
+A CBF + force rows 5.5/11 N,input_loss,hand absent,5,4.7,1.0
+A CBF + force rows 3.5/7 N + strain 7%,clearance_lost,twin error: twin clearance stayed above the margin,3,1.5,0.115
+A CBF + force rows 3.5/7 N + strain 7%,clearance_lost,twin saw it; CBF relaxed with another limit active (guard / force / strain rows),21,60.9,0.808
+A CBF + force rows 3.5/7 N + strain 7%,clearance_lost,twin settling after a placement (force/strain rows off),2,3.1,0.077
+A CBF + force rows 3.5/7 N + strain 7%,load_over_limit,force rows on; twin force stayed under the limit (twin under-predicted),54,35.8,0.74
+A CBF + force rows 3.5/7 N + strain 7%,load_over_limit,force rows on; twin saw it; rows relaxed (infeasible with the other rows),19,28.8,0.26
+A CBF + force rows 3.5/7 N + strain 7%,twin_force_over,force rows on; twin saw it; rows relaxed (infeasible with the other rows),45,12.4,0.978
+A CBF + force rows 3.5/7 N + strain 7%,twin_force_over,input loss (arms stopped on a missing grip),1,0.1,0.022
+A CBF + force rows 3.5/7 N + strain 7%,span_over,no distance guard; force rows on,1,1.1,1.0
+A CBF + force rows 3.5/7 N + strain 7%,input_loss,hand absent,15,18.6,1.0
+A guard only (CBF off),clearance_lost,CBF off (baseline),17,147.3,1.0
+A guard only (CBF off),load_over_limit,no force rows in this configuration (distance guard on),21,9.8,1.0
+A guard only (CBF off),twin_force_over,no force rows in this configuration (distance guard on),16,1.5,1.0
+A guard only (CBF off),input_loss,hand absent,3,3.7,1.0
+"A CBF + force rows 3.5/7 N, distorted+refit cell",clearance_lost,twin error: twin clearance stayed above the margin,1,1.7,0.2
+"A CBF + force rows 3.5/7 N, distorted+refit cell",clearance_lost,twin saw it; CBF relaxed with another limit active (guard / force / strain rows),3,6.3,0.6
+"A CBF + force rows 3.5/7 N, distorted+refit cell",clearance_lost,twin settling after a placement (force/strain rows off),1,1.4,0.2
+"A CBF + force rows 3.5/7 N, distorted+refit cell",load_over_limit,force rows on; twin force stayed under the limit (twin under-predicted),7,4.9,1.0
+"A CBF + force rows 3.5/7 N, distorted+refit cell",twin_force_over,"force rows on; twin saw it; CBF feasible (acted, limit still passed)",1,0.1,0.25
+"A CBF + force rows 3.5/7 N, distorted+refit cell",twin_force_over,force rows on; twin saw it; rows relaxed (infeasible with the other rows),3,2.9,0.75
+"A CBF + force rows 3.5/7 N, distorted+refit cell",span_over,no distance guard; force rows on,1,2.1,1.0
+"A CBF + force rows 3.5/7 N, distorted+refit cell",input_loss,hand absent,1,1.0,1.0
+B CBF + distance guard (live_005409),load_over_limit,no force rows in this configuration (distance guard on),1,0.2,0.25
+B CBF + distance guard (live_005409),load_over_limit,twin settling after a placement (force/strain rows off),3,2.2,0.75
+B CBF + distance guard (live_005409),twin_force_over,no force rows in this configuration (distance guard on),3,7.5,0.5
+B CBF + distance guard (live_005409),twin_force_over,twin settling after a placement (force/strain rows off),3,4.9,0.5
+B CBF + distance guard (live_005409),span_over,distance guard on; guard limited,1,1.8,1.0
+B CBF + distance guard (live_005409),input_loss,hand absent,2,5.2,0.5
+B CBF + distance guard (live_005409),input_loss,twin settling after a placement (force/strain rows off),2,4.1,0.5
+B CBF + force rows 3.5/7 N (live_100703),load_over_limit,force rows on; twin saw it; rows relaxed (infeasible with the other rows),8,12.7,0.889
+B CBF + force rows 3.5/7 N (live_100703),load_over_limit,twin settling after a placement (force/strain rows off),1,1.2,0.111
+B CBF + force rows 3.5/7 N (live_100703),twin_force_over,force rows on; twin saw it; rows relaxed (infeasible with the other rows),4,30.8,0.8
+B CBF + force rows 3.5/7 N (live_100703),twin_force_over,twin settling after a placement (force/strain rows off),1,0.1,0.2
+B CBF + force rows 3.5/7 N (live_100703),span_over,no distance guard; force rows on,2,7.3,1.0
+B CBF + force rows 3.5/7 N (live_100703),input_loss,hand absent,1,4.9,0.333
+B CBF + force rows 3.5/7 N (live_100703),input_loss,input loss (arms stopped on a missing grip),1,1.7,0.333
+B CBF + force rows 3.5/7 N (live_100703),input_loss,twin settling after a placement (force/strain rows off),1,1.6,0.333
+B CBF + distance guard (live_105834),load_over_limit,no force rows in this configuration (distance guard on),13,7.1,1.0
+B CBF + distance guard (live_105834),twin_force_over,no force rows in this configuration (distance guard on),40,52.6,0.976
+B CBF + distance guard (live_105834),twin_force_over,twin settling after a placement (force/strain rows off),1,1.1,0.024
+B CBF + distance guard (live_105834),input_loss,hand absent,5,12.3,1.0
+B CBF + force rows 3.5/7 N (live_111152),load_over_limit,force rows on; twin saw it; rows relaxed (infeasible with the other rows),14,16.0,1.0
+B CBF + force rows 3.5/7 N (live_111152),twin_force_over,force rows on; twin saw it; rows relaxed (infeasible with the other rows),44,78.0,1.0
+B CBF + force rows 3.5/7 N (live_111152),input_loss,hand absent,1,1.1,1.0

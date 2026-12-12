@@ -1,0 +1,92 @@
+{
+ "runs": 44,
+ "failed": [],
+ "excluded": {
+  "deleted recording (user 2026-12-11: no deleted run)": [
+   "live_221550",
+   "live_095755",
+   "live_101338",
+   "live_124335",
+   "live_131124",
+   "live_132051",
+   "live_134004",
+   "live_134439",
+   "live_134650",
+   "live_135053",
+   "live_144449",
+   "live_144741",
+   "live_145805",
+   "live_150956",
+   "live_153903",
+   "live_154229",
+   "live_154910",
+   "live_170450",
+   "live_184803",
+   "live_192509",
+   "warmup_1_1_102843"
+  ],
+  "withdrawn FT=on design (user 2026-12-11: exclude entirely)": [
+   "live_125135"
+  ],
+  "not saved / launch stopped before any press": [
+   "live_223019",
+   "live_223801",
+   "live_110808",
+   "live_142358",
+   "live_182245",
+   "live_185344",
+   "live_103116",
+   "live_104704",
+   "warmup_1_1_000807",
+   "warmup_1_1_001050",
+   "warmup_1_1_001511",
+   "warmup_1_1_090848",
+   "warmup_1_1_091424"
+  ],
+  "short or aborted (user 2026-12-11: exclude short runs)": [
+   "live_215512",
+   "live_095603",
+   "live_103651",
+   "live_104729",
+   "pull_191225",
+   "pull_191451",
+   "pull_192033",
+   "pull_192238",
+   "warmup_1_1_181736",
+   "warmup_10_0.1_194334"
+  ]
+ },
+ "updates": 108196,
+ "episodes": 1149,
+ "params": {
+  "tau": 0.7,
+  "merge_s": 0.5,
+  "hand_age": 0.3,
+  "cam_age": 1.0,
+  "ft_win": 0.5,
+  "load_min_s": 0.2,
+  "limit": [
+   3.5,
+   7.0
+  ],
+  "slip": [
+   6.9,
+   13.9
+  ],
+  "span_delta": 0.03,
+  "span_min_s": 0.5,
+  "v_act": 0.01,
+  "precedence": [
+   "deadman_released",
+   "commands_disabled",
+   "input_degraded",
+   "settling",
+   "relaxed_hard",
+   "relaxed_soft",
+   "guard_limited",
+   "guard_acting",
+   "cbf_acting",
+   "nominal"
+  ]
+ }
+}

@@ -26,6 +26,7 @@ Scripts for [docs/fabric-analysis-procedure.md](../../../docs/fabric-analysis-pr
 | `config_check.py` | `paper config run`: intended (catalogue) vs recorded (condition.txt, the run's cell/twin.yaml and fusion.yaml) vs runtime (guard state and CBF changes in twin.cbf.jsonl) vs the 21 Nov lab log (filing, phase by time against each E5 warm-up, the fitted values it records) for every 21-22 Nov run |
 | `review_forms.py` | Moment-review forms: `paper review seed` (copy and seed from the logs, never over existing forms), `paper review status` |
 | `queue_audit_gpu.sh` | GPU re-runs of the 25 Nov audit (A8 causal prediction, A5 twin-start refits), started after the Isaac queue |
+| `hw2_timeline.py` | `paper hw2 run|report|figure`: session 2 (7–9 Dec) as one recording: every CBF update labelled with its configuration and active state, measured outcomes (depth clearance, wrist load since the press in the world frame, raw spans), incidents with the system's state over [start − 0.7 s, end], groups, readings, timeline figures |
 | `provenance.py` | `provenance.json` (latest) and `provenance_<step>.json` writer, with source and cell-config hashes |
 
 ## Log
@@ -403,3 +404,22 @@ Outputs in `results/paper/hw2/`. Read only; nothing in the paper analyses above 
   - Legacy raises edge strain p95 (35/48 runs, p 0.03).
   - The gated variants do not raise edge strain; gated_k25 slightly reduces edge kinking (p 0.009).
   - The cell keeps `gated`; hardware block G2 decides gated vs gated_k25.
+
+### 2026-12-11: hardware session 2 moment review
+
+Outputs in `results/paper/hw2_timeline/` (`REPORT.md`). 44 recordings, 108 196 CBF updates, 1149 incidents, 51.4 min
+of carries. User decisions (11 Dec): keep live_105834/111152, the unlogged sheet-A runs (143041, 171523, 183235,
+200456 + warm-up 195153) and the sheet-B failures (005409, 100703); exclude every deleted recording, the FT=on design
+and short or aborted runs; load is the world-frame wrist force minus its median over the 0.7 s after each press,
+against 3.5/7 N on both sheets.
+
+- Contact: CBF off 1032 depth-in-box frames in 3 of 3 runs; CBF on 17 frames in 2 of 30, both while strain rows were
+  infeasible (relaxed hard, twin clearance below 0).
+- The twin's clearance tracks depth (Spearman 0.66–0.91); its grip force does not track the measured load (≤ 0.25).
+  133 of 171 load incidents in sheet-A force-row runs had the twin under the limit.
+- Load over the limit: force rows 6.0–6.6 %, distance guard 9.4 % (8 Dec) and 22 % (7 Dec, up to 22 N), strain rows
+  9–15 %, CBF off 4.1 %. Trajectories differ between runs.
+- Sheet B tore at ~20–24 N on both wrists with spans 9 cm inside the sheet's size (the guard did not act); the nominal
+  B twin gave forces of 100–7000 N.
+- Distorted cell (stretch ×0.1, bend ×10): the warm-up fit closed ~85 % of the log distance for both.
+
